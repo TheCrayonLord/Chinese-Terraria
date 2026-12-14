@@ -31,7 +31,8 @@ public class LearnerPlayer : ModPlayer
     /// The local player did something. Narrate it if there is a phrase for it.
     /// <paramref name="fallback"/> is tried when there is no phrase for the exact target.
     /// </summary>
-    public static void Notice(ActionKind kind, string target, string? fallback = null)
+    /// <param name="count">How many things were involved. From two up, the teacher counts them: 捡三块石头.</param>
+    public static void Notice(ActionKind kind, string target, string? fallback = null, int count = 1)
     {
         LearnerPlayer? me = Local;
         if (me == null)
@@ -54,7 +55,16 @@ public class LearnerPlayer : ModPlayer
         Sentence? sentence = null;
         if (!first && me.Progress.Box(phrase.Key) >= 1 && study.NarrateSentences)
             sentence = Sentences.Make(phrase, Sentences.Past);
-        if (sentence != null)
+        // Not the first time: a new phrase is introduced word by word before it is counted.
+        Counted? counted = !first && count >= 2 && study.CountThings ? Counting.Make(ChineseTerraria.Book, phrase, count) : null;
+        if (counted != null)
+        {
+            // The number and the counter word are words to learn too.
+            foreach (Word word in counted.Words)
+                me.Progress.MarkSeen(word.Key);
+            NarrationLine.Show(counted, hideEnglish);
+        }
+        else if (sentence != null)
         {
             foreach (string grammar in sentence.GrammarWords)
             {
@@ -82,7 +92,7 @@ public class LearnerPlayer : ModPlayer
     public override bool OnPickup(Item item)
     {
         if (Player.whoAmI == Main.myPlayer && ItemID.Search.TryGetName(item.type, out string name))
-            Notice(ActionKind.Pickup, name);
+            Notice(ActionKind.Pickup, name, count: item.stack);
         return true;
     }
 
@@ -125,11 +135,40 @@ public class LearnerPlayer : ModPlayer
     private int _placeTimer;
     private bool _worldKnown, _day, _rain, _bloodMoon, _eclipse, _asleep;
 
+    // Armour and accessory slots that do something (the rest of the array is vanity and dye).
+    private const int WornSlots = 10;
+    private readonly int[] _worn = new int[WornSlots];
+    private bool _wornKnown;
+    private int _mount = -1;
+
+    private static Dictionary<int, string>? _mountNames;
+
+    /// <summary>The game's own name for a mount. Minecarts and horses come in many kinds, which all count as one.</summary>
+    private static string? MountName(int type)
+    {
+        if (_mountNames == null)
+        {
+            _mountNames = new Dictionary<int, string>();
+            foreach (System.Reflection.FieldInfo field in typeof(MountID).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
+            {
+                if (field.IsLiteral && field.GetRawConstantValue() is int id)
+                    _mountNames.TryAdd(id, field.Name);
+            }
+        }
+        if (!_mountNames.TryGetValue(type, out string? name))
+            return null;
+        if (name.Contains("Minecart"))
+            return "Minecart";
+        return name.Contains("Horse") ? "PaintedHorse" : name;
+    }
+
     public override void OnEnterWorld()
     {
         _talkingTo = -1;
         _place = _placeSeen = null;
         _worldKnown = false;
+        _wornKnown = false;
+        _mount = -1;
 
         if (Player.whoAmI == Main.myPlayer && Progress.SeenKeys.Count == 0)
         {
@@ -166,6 +205,36 @@ public class LearnerPlayer : ModPlayer
                 Notice(ActionKind.Enter, now);
             }
             _placeSeen = now;
+        }
+
+        // Putting on armour or an accessory. The first look only remembers what is already worn. Something
+        // moved from one slot to another is not new, and when several things change in the same instant
+        // (a loadout swap) only the first is named, armour before accessories.
+        string? putOn = null;
+        int[] before = (int[])_worn.Clone();
+        for (int slot = 0; slot < WornSlots && slot < Player.armor.Length; slot++)
+        {
+            int type = Player.armor[slot]?.type ?? 0;
+            if (type != _worn[slot])
+            {
+                _worn[slot] = type;
+                if (_wornKnown && putOn == null && type > 0 && Array.IndexOf(before, type) < 0
+                    && ItemID.Search.TryGetName(type, out string item)
+                    && ChineseTerraria.Book.Find(ActionKind.Wear, item) != null)
+                    putOn = item;
+            }
+        }
+        _wornKnown = true;
+        if (putOn != null)
+            Notice(ActionKind.Wear, putOn);
+
+        // Getting on a mount.
+        int mount = Player.mount.Active ? Player.mount.Type : -1;
+        if (mount != _mount)
+        {
+            _mount = mount;
+            if (mount >= 0 && MountName(mount) is { } mountName)
+                Notice(ActionKind.Ride, mountName);
         }
 
         // The sky and the player's own state. The first look only remembers; after that, changes are spoken.

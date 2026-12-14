@@ -143,3 +143,21 @@ overall accuracy in the dictionary, and a stricter "cut grass" fallback. The mul
 format moved into `Core` (`Referee.cs`, `Wire.cs`) so they run in tests, and `SessionTests.cs` plays a long
 simulated multiplayer session over the real data. That test found that the referee kept passing the turn after
 a boss appeared mid-round; it now stops.
+
+## Addendum: version 0.5 (numbers, more content, search, smaller download)
+
+The user asked for four items from the next list, and for sketches of a teacher NPC (in `docs/teacher-designs/`;
+the NPC itself waits for a design to be chosen).
+
+- **Numbers and counter words.** `words.tsv` gained an optional sixth column, the counter (measure) word of a
+  thing, and the groups `measure` and `number`. `Core/Counting.cs` writes 1 to 9999 as they are said before a
+  counter (两 for two, 零 for a skipped place) and builds verb + number + counter + thing. Stacks picked up or
+  crafted are narrated that way and spoken word by word from the existing word clips, so no new kind of
+  recording is needed. A seventh quiz kind, Counter, asks which counter goes with a thing.
+- **More content.** New actions `wear` (armour and accessory slots are watched) and `ride` (mounts; every
+  minecart counts as one, every horse as one), plus harder enemies and hardmode materials. 499 phrases, 515
+  words.
+- **Dictionary search.** Reverses the earlier decision against typed search: a search box matching English,
+  characters or toneless pinyin. It uses the game's own text input, and remains untested in a real client.
+- **Smaller download.** Clips are encoded at a lower Vorbis quality. Each clip is so short that the fixed
+  header of an Ogg file is most of it, so the saving is about a quarter per clip, not the half first hoped for.

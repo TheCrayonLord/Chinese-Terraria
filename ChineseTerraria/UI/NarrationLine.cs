@@ -37,6 +37,15 @@ public static class NarrationLine
         Voice.Say(clip);
     }
 
+    /// <summary>A phrase with a number in it, spoken word by word.</summary>
+    public static void Show(Counted counted, bool hideEnglish = false)
+    {
+        _text = $"{counted.Hanzi}  ·  {Glyphs.Fit(counted.Pinyin)}" + (hideEnglish ? "" : $"  ·  {counted.English}");
+        _words = string.Join("   +   ", counted.Words.Skip(1).Take(counted.Words.Count - 2).Select(w => $"{w.Hanzi} {Glyphs.Fit(w.Pinyin)}: {w.English}"));
+        _ticksLeft = WithWordsTicks;
+        Voice.SayInTurn(counted.Words.Select(w => w.Clip));
+    }
+
     public static void Update()
     {
         if (_ticksLeft > 0)

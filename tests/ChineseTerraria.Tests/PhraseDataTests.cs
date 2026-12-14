@@ -101,7 +101,48 @@ public class PhraseDataTests
                 used.Add(g);
             }
         }
-        Assert.Empty(book.Words.Where(w => !used.Contains(w.Hanzi)).Select(w => w.Hanzi));
+        // Counter words and numbers are used when things are counted, not in the phrase list itself.
+        foreach (Word w in book.Words)
+        {
+            if (w.Measure != null)
+                used.Add(w.Measure.Hanzi);
+        }
+        Assert.Empty(book.Words.Where(w => !used.Contains(w.Hanzi) && w.Group != "number" && w.Group != "measure").Select(w => w.Hanzi));
+        Assert.Empty(book.Words.Where(w => w.Group == "measure" && !used.Contains(w.Hanzi)).Select(w => w.Hanzi));
+    }
+
+    /// <summary>Every phrase that can be counted must come out as a sayable counted phrase, for small and large numbers.</summary>
+    [Fact]
+    public void EveryCountablePhraseCanBeCounted()
+    {
+        PhraseBook book = Book();
+        int counted = 0;
+        foreach (Phrase p in book.All.Where(p => p.HasVerbAndObject && p.Object.Measure != null))
+        {
+            foreach (int n in new[] { 2, 3, 10, 15, 99, 100, 101, 250, 999, 1000, 2022, 9999 })
+            {
+                Counted c = Counting.Make(book, p, n)!;
+                Assert.NotNull(c);
+                Assert.StartsWith(p.Verb.Hanzi, c.Hanzi);
+                Assert.EndsWith(p.Object.Hanzi, c.Hanzi);
+                Assert.Equal(c.Hanzi, string.Concat(c.Words.Select(w => w.Hanzi)));
+            }
+            counted++;
+        }
+        Assert.True(counted > 150, $"only {counted} phrases can be counted");
+        // Things that are picked up and crafted are the ones that get counted in play.
+        var uncounted = book.All.Where(p => p.Kind is ActionKind.Pickup or ActionKind.Craft && p.HasVerbAndObject && p.Object.Measure == null)
+            .Select(p => p.Key).ToList();
+        Assert.True(uncounted.Count <= 5, "no counter word for: " + string.Join(", ", uncounted));
+    }
+
+    /// <summary>The numbers one to ten, hundred and thousand, and a zero, must all be words with recordings.</summary>
+    [Fact]
+    public void EveryNumberWordExists()
+    {
+        PhraseBook book = Book();
+        foreach (char c in "一两三四五六七八九十百千零")
+            Assert.True(book.WordByHanzi(c.ToString()) is { Group: "number" }, $"{c} is not a number word");
     }
 
     private static readonly string[] Folders = { "Phrases", "Words", "Sentences" };
@@ -133,6 +174,7 @@ public class PhraseDataTests
         PhraseBook book = Book();
         Assert.Empty(Targets.Places.Where(t => book.Find(ActionKind.Enter, t) == null));
         Assert.Empty(Targets.Events.Where(t => book.Find(ActionKind.Event, t) == null));
+        Assert.Empty(Targets.Mounts.Where(t => book.Find(ActionKind.Ride, t) == null));
         Assert.NotNull(book.Find(ActionKind.Fish, Targets.Any));
         Assert.NotNull(book.Find(ActionKind.Buy, Targets.Any));
         Assert.NotNull(book.Find(ActionKind.Sell, Targets.Any));
@@ -147,13 +189,15 @@ public class PhraseDataTests
             return; // tModLoader has not been downloaded (scripts/setup-dev.sh); nothing to check against.
 
         Assembly tml = Assembly.LoadFrom(dll);
-        Type tiles = tml.GetType("Terraria.ID.TileID", true)!, items = tml.GetType("Terraria.ID.ItemID", true)!, npcs = tml.GetType("Terraria.ID.NPCID", true)!;
+        Type tiles = tml.GetType("Terraria.ID.TileID", true)!, items = tml.GetType("Terraria.ID.ItemID", true)!, npcs = tml.GetType("Terraria.ID.NPCID", true)!,
+            mounts = tml.GetType("Terraria.ID.MountID", true)!;
         bool Has(Type ids, string name) => ids.GetField(name, BindingFlags.Public | BindingFlags.Static) is { IsLiteral: true };
 
         bool Real(Phrase p) => p.Kind switch
         {
             ActionKind.Mine or ActionKind.Place => Has(tiles, p.Target),
-            ActionKind.Craft or ActionKind.Pickup or ActionKind.Use => Has(items, p.Target),
+            ActionKind.Craft or ActionKind.Pickup or ActionKind.Use or ActionKind.Wear => Has(items, p.Target),
+            ActionKind.Ride => Targets.Mounts.Contains(p.Target) && Has(mounts, p.Target),
             ActionKind.Kill or ActionKind.Talk => Has(npcs, p.Target),
             ActionKind.Fish or ActionKind.Buy or ActionKind.Sell => p.Target == Targets.Any || Has(items, p.Target),
             ActionKind.Enter => Targets.Places.Contains(p.Target),

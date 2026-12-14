@@ -112,7 +112,7 @@ def write_ogg(path, samples, rate):
             w.setsampwidth(2)
             w.setframerate(rate)
             w.writeframes((np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-c:a", "libvorbis", "-q:a", "4",
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-c:a", "libvorbis", "-q:a", "1",
                         "-map_metadata", "-1", "-fflags", "+bitexact", path], check=True)
     finally:
         os.unlink(wav)

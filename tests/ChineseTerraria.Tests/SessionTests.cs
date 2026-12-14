@@ -262,9 +262,10 @@ public class SessionTests
             progress.Record(quiz.ItemKey, rng.NextDouble() < 0.9);
         }
         Assert.Equal(new[] { QuizKind.Meaning }, perRank[Rank.Beginner]);
-        Assert.Equal(3, perRank[Rank.Apprentice].Count);
-        Assert.Equal(6, perRank[Rank.Scholar].Count);
-        Assert.Equal(6, perRank[Rank.Master].Count);
+        Assert.Equal(4, perRank[Rank.Apprentice].Count);
+        Assert.Contains(QuizKind.Measure, perRank[Rank.Apprentice]);
+        Assert.Equal(7, perRank[Rank.Scholar].Count);
+        Assert.Equal(7, perRank[Rank.Master].Count);
         Assert.Contains(itemsAsked, k => k.StartsWith("word:"));
         Assert.True(itemsAsked.Count > 300, $"only {itemsAsked.Count} different items were ever asked about");
     }

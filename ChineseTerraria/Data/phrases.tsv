@@ -461,3 +461,78 @@ event	Eclipse	日食开始了	rìshí kāishǐ le	a solar eclipse has begun
 event	Death	你死了	nǐ sǐ le	you died
 event	Respawn	你复活了	nǐ fùhuó le	you are alive again
 event	Sleep	你睡觉了	nǐ shuìjiào le	you went to sleep
+# Wearing armour and accessories
+wear	CopperHelmet	戴铜头盔	dài tóng tóukuī	wear a copper helmet
+wear	IronHelmet	戴铁头盔	dài tiě tóukuī	wear an iron helmet
+wear	SilverHelmet	戴银头盔	dài yín tóukuī	wear a silver helmet
+wear	GoldHelmet	戴金头盔	dài jīn tóukuī	wear a gold helmet
+wear	WoodHelmet	戴木头盔	dài mù tóukuī	wear a wooden helmet
+wear	MiningHelmet	戴矿工帽	dài kuànggōngmào	wear a mining helmet
+wear	DivingHelmet	戴潜水头盔	dài qiánshuǐ tóukuī	wear a diving helmet
+wear	Goggles	戴护目镜	dài hùmùjìng	wear goggles
+wear	WoodBreastplate	穿木胸甲	chuān mù xiōngjiǎ	wear a wooden breastplate
+wear	CopperChainmail	穿铜胸甲	chuān tóng xiōngjiǎ	wear copper chainmail
+wear	IronChainmail	穿铁胸甲	chuān tiě xiōngjiǎ	wear iron chainmail
+wear	SilverChainmail	穿银胸甲	chuān yín xiōngjiǎ	wear silver chainmail
+wear	GoldChainmail	穿金胸甲	chuān jīn xiōngjiǎ	wear gold chainmail
+wear	WoodGreaves	穿木护腿	chuān mù hùtuǐ	wear wooden greaves
+wear	CopperGreaves	穿铜护腿	chuān tóng hùtuǐ	wear copper greaves
+wear	IronGreaves	穿铁护腿	chuān tiě hùtuǐ	wear iron greaves
+wear	SilverGreaves	穿银护腿	chuān yín hùtuǐ	wear silver greaves
+wear	GoldGreaves	穿金护腿	chuān jīn hùtuǐ	wear gold greaves
+wear	HermesBoots	穿疾行靴	chuān jíxíngxuē	wear the Hermes boots
+wear	BandofRegeneration	戴再生手环	dài zàishēng shǒuhuán	wear the band of regeneration
+wear	LuckyHorseshoe	戴幸运马蹄铁	dài xìngyùn mǎtítiě	wear the lucky horseshoe
+# Riding
+ride	Bunny	骑兔子	qí tùzi	ride a bunny
+ride	Slime	骑史莱姆	qí shǐláimǔ	ride a slime
+ride	Bee	骑蜜蜂	qí mìfēng	ride a bee
+ride	Unicorn	骑独角兽	qí dújiǎoshòu	ride a unicorn
+ride	Turtle	骑乌龟	qí wūguī	ride a turtle
+ride	Rudolph	骑驯鹿	qí xùnlù	ride a reindeer
+ride	Pigron	骑猪龙	qí zhūlóng	ride a pigron
+ride	PaintedHorse	骑马	qí mǎ	ride a horse
+ride	Minecart	坐矿车	zuò kuàngchē	ride a minecart
+ride	UFO	坐飞碟	zuò fēidié	ride a flying saucer
+# Harder enemies
+kill	SandSlime	杀沙史莱姆	shā shā shǐláimǔ	kill a sand slime
+kill	MotherSlime	杀史莱姆妈妈	shā shǐláimǔ māma	kill a mother slime
+kill	Tumbleweed	杀风滚草	shā fēnggǔncǎo	kill a tumbleweed
+kill	BloodCrawler	杀血爬虫	shā xuè páchóng	kill a blood crawler
+kill	Crawdad	杀小龙虾	shā xiǎolóngxiā	kill a crawdad
+kill	Salamander	杀蝾螈	shā róngyuán	kill a salamander
+kill	GraniteGolem	杀花岗岩巨人	shā huāgāngyán jùrén	kill a granite golem
+kill	BlackRecluse	杀黑寡妇蜘蛛	shā hēi guǎfu zhīzhū	kill a black recluse
+kill	GiantBat	杀巨型蝙蝠	shā jùxíng biānfú	kill a giant bat
+kill	Lavabat	杀熔岩蝙蝠	shā róngyán biānfú	kill a lava bat
+kill	RedDevil	杀红魔鬼	shā hóng móguǐ	kill a red devil
+kill	ArmoredSkeleton	杀装甲骷髅	shā zhuāngjiǎ kūlóu	kill an armored skeleton
+kill	SkeletonArcher	杀骷髅弓箭手	shā kūlóu gōngjiànshǒu	kill a skeleton archer
+kill	PossessedArmor	杀鬼盔甲	shā guǐ kuījiǎ	kill a possessed armor
+kill	Corruptor	杀腐化者	shā fǔhuàzhě	kill a corruptor
+kill	ChaosElemental	杀混沌元素	shā hùndùn yuánsù	kill a chaos elemental
+kill	IceGolem	杀冰巨人	shā bīng jùrén	kill an ice golem
+kill	AnglerFish	杀鮟鱇鱼	shā ānkāngyú	kill an angler fish
+kill	GreenJellyfish	杀绿水母	shā lǜ shuǐmǔ	kill a green jellyfish
+kill	Lihzahrd	杀蜥蜴人	shā xīyìrén	kill a lihzahrd
+kill	FlyingSnake	杀飞蛇	shā fēishé	kill a flying snake
+kill	Paladin	杀圣骑士	shā shèngqíshì	kill a paladin
+kill	Necromancer	杀死灵法师	shā sǐlíng fǎshī	kill a necromancer
+kill	Vampire	杀吸血鬼	shā xīxuèguǐ	kill a vampire
+kill	Reaper	杀死神	shā sǐshén	kill a reaper
+kill	PirateCaptain	杀海盗船长	shā hǎidào chuánzhǎng	kill a pirate captain
+kill	Mothron	打败巨蛾	dǎbài jù'é	defeat Mothron
+kill	Pumpking	打败南瓜王	dǎbài nánguā wáng	defeat the Pumpking
+kill	IceQueen	打败冰雪女王	dǎbài bīngxuě nǚwáng	defeat the Ice Queen
+kill	MartianSaucer	打败火星飞碟	dǎbài huǒxīng fēidié	defeat the Martian saucer
+# Hardmode materials
+pickup	SoulofFlight	捡飞翔之魂	jiǎn fēixiáng zhī hún	pick up a soul of flight
+pickup	CrystalShard	捡水晶碎片	jiǎn shuǐjīng suìpiàn	pick up a crystal shard
+pickup	CursedFlame	捡诅咒火焰	jiǎn zǔzhòu huǒyàn	pick up a cursed flame
+pickup	Ichor	捡灵液	jiǎn língyè	pick up ichor
+pickup	HallowedBar	捡神圣锭	jiǎn shénshèngdìng	pick up a hallowed bar
+craft	CobaltBar	炼钴锭	liàn gǔdìng	smelt a cobalt bar
+craft	MythrilBar	炼秘银锭	liàn mìyíndìng	smelt a mythril bar
+craft	AdamantiteBar	炼精金锭	liàn jīngjīndìng	smelt an adamantite bar
+craft	ChlorophyteBar	炼叶绿锭	liàn yèlǜdìng	smelt a chlorophyte bar
+craft	MythrilAnvil	做秘银砧	zuò mìyínzhēn	make a mythril anvil

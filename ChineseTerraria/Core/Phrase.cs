@@ -5,7 +5,7 @@ using System.Linq;
 namespace ChineseTerraria.Core;
 
 /// <summary>What the player did, or what happened, to trigger a phrase.</summary>
-public enum ActionKind { Mine, Place, Craft, Pickup, Kill, Talk, Enter, Fish, Use, Buy, Sell, Event }
+public enum ActionKind { Mine, Place, Craft, Pickup, Kill, Talk, Enter, Fish, Use, Buy, Sell, Event, Wear, Ride }
 
 /// <summary>Something that can be learned and quizzed: a whole phrase or a single word.</summary>
 public interface ILearnItem
@@ -43,6 +43,9 @@ public sealed class Word : ILearnItem
     public string English { get; }
     public string Group { get; }
     public string Clip { get; }
+
+    /// <summary>The counter word (measure word) used when counting this thing, as 块 in 三块石头. Null when it is not counted.</summary>
+    public Word? Measure { get; internal set; }
 }
 
 /// <summary>One line the teacher can say. Target is a Terraria id name ("Stone"), or one of the names in <see cref="Targets"/>.</summary>
@@ -94,6 +97,12 @@ public static class Targets
     {
         "Forest", "Jungle", "Snow", "Desert", "Ocean", "Corruption", "Crimson", "Hallow", "Dungeon", "Underworld",
         "Caverns", "Space", "Mushroom", "Meteor", "Graveyard",
+    };
+
+    /// <summary>Mounts the game reports. Every minecart counts as Minecart, every horse as PaintedHorse.</summary>
+    public static readonly IReadOnlyList<string> Mounts = new[]
+    {
+        "Bunny", "Slime", "Bee", "Unicorn", "Turtle", "Rudolph", "Pigron", "PaintedHorse", "Minecart", "UFO",
     };
 
     public static readonly IReadOnlyList<string> Events = new[]

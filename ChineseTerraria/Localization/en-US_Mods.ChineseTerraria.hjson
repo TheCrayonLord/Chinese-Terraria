@@ -58,6 +58,11 @@ Configs: {
 			Tooltip: From Scholar rank the teacher builds sentences around the phrases you know, such as "I want to mine stone"
 		}
 
+		CountThings: {
+			Label: Count things
+			Tooltip: When you pick up or craft several things at once, the teacher counts them with the right counter word, such as "pick up three stones"
+		}
+
 		ColourTones: {
 			Label: Colour pinyin by tone
 			Tooltip: In the dictionary and with quiz answers - 1st tone red, 2nd orange, 3rd green, 4th blue, neutral grey

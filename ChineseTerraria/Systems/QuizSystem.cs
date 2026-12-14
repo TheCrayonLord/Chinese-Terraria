@@ -354,7 +354,7 @@ public class QuizSystem : ModSystem
         }
 
         // The number keys answer, unless the player is typing.
-        bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput;
+        bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput || DictionaryPanel.Typing;
         if (pressed >= 0 && !typing)
             Answer(pressed);
     }

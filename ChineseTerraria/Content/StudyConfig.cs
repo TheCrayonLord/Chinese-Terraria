@@ -33,6 +33,9 @@ public class StudyConfig : ModConfig
     public bool NarrateSentences;
 
     [DefaultValue(true)]
+    public bool CountThings;
+
+    [DefaultValue(true)]
     public bool ColourTones;
 
     [DefaultValue(false)]

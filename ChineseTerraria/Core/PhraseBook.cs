@@ -6,7 +6,8 @@ namespace ChineseTerraria.Core;
 
 /// <summary>
 /// The word list and the phrase list, read from two tab separated files.
-/// words: Chinese, pinyin, syllables, English, group. phrases: action, target, Chinese, pinyin, English.
+/// words: Chinese, pinyin, syllables, English, group, and optionally a counter word.
+/// phrases: action, target, Chinese, pinyin, English.
 /// </summary>
 public sealed class PhraseBook
 {
@@ -28,7 +29,8 @@ public sealed class PhraseBook
         var book = new PhraseBook();
         problems = new List<string>();
 
-        foreach ((int line, string[] f) in Rows(wordsTsv, 5, "words", problems))
+        var measures = new List<(int Line, Word Word, string Measure)>();
+        foreach ((int line, string[] f) in Rows(wordsTsv, 5, "words", problems, optionalFields: 1))
         {
             string[] syllables = f[2].Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (syllables.Length != f[0].Length)
@@ -39,7 +41,16 @@ public sealed class PhraseBook
             {
                 book._words.Add(book._wordByHanzi[f[0]]);
                 book._longestWord = Math.Max(book._longestWord, f[0].Length);
+                if (f.Length > 5)
+                    measures.Add((line, book._wordByHanzi[f[0]], f[5]));
             }
+        }
+        foreach ((int line, Word word, string measure) in measures)
+        {
+            if (book._wordByHanzi.TryGetValue(measure, out Word? counter))
+                word.Measure = counter;
+            else
+                problems.Add($"words line {line}: the counter word \"{measure}\" of \"{word.Hanzi}\" is not in the word list");
         }
 
         foreach ((int line, string[] f) in Rows(phrasesTsv, 5, "phrases", problems))
@@ -69,7 +80,8 @@ public sealed class PhraseBook
         return book;
     }
 
-    private static IEnumerable<(int Line, string[] Fields)> Rows(string tsv, int fieldCount, string file, List<string> problems)
+    private static IEnumerable<(int Line, string[] Fields)> Rows(string tsv, int fieldCount, string file, List<string> problems,
+        int optionalFields = 0)
     {
         string[] lines = tsv.Replace("\r", "").Split('\n');
         for (int i = 0; i < lines.Length; i++)
@@ -78,7 +90,7 @@ public sealed class PhraseBook
             if (line.Trim().Length == 0 || line.TrimStart().StartsWith('#'))
                 continue;
             string[] f = line.Split('\t');
-            if (f.Length != fieldCount)
+            if (f.Length < fieldCount || f.Length > fieldCount + optionalFields)
             {
                 problems.Add($"{file} line {i + 1}: expected {fieldCount} tab separated fields, found {f.Length}");
                 continue;

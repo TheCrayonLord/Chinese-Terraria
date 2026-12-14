@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ChineseTerraria.Content;
 using ChineseTerraria.Core;
 using ReLogic.Utilities;
@@ -14,6 +15,34 @@ public static class Voice
     private const string Folder = "ChineseTerraria/Sounds/";
 
     private static SlotId _speaking = SlotId.Invalid;
+    private static readonly Queue<string> _queue = new();
+
+    /// <summary>
+    /// Says several clips one after another: used for phrases with a number in them, which have no recording
+    /// of their own and are spoken word by word.
+    /// </summary>
+    public static void SayInTurn(IEnumerable<string> clips)
+    {
+        _queue.Clear();
+        if (!Enabled)
+            return;
+        foreach (string clip in clips)
+        {
+            if (Has(clip))
+                _queue.Enqueue(clip);
+        }
+        if (_queue.Count > 0)
+            Play(_queue.Dequeue());
+    }
+
+    /// <summary>Call every tick: starts the next clip in line when the one before has finished.</summary>
+    public static void Update()
+    {
+        if (_queue.Count > 0 && !SoundEngine.TryGetActiveSound(_speaking, out _))
+            Play(_queue.Dequeue());
+    }
+
+    public static void Clear() => _queue.Clear();
 
     /// <summary>The player has the teacher's voice switched on.</summary>
     public static bool Enabled
@@ -34,9 +63,14 @@ public static class Voice
     /// <param name="clip">The clip's path inside the Sounds folder, for example "Phrases/mine_Stone".</param>
     public static void Say(string? clip)
     {
+        _queue.Clear();
         if (!Enabled || !Has(clip))
             return; // something added without a recording is simply silent
+        Play(clip!);
+    }
 
+    private static void Play(string clip)
+    {
         var style = new SoundStyle(Folder + clip)
         {
             Volume = Math.Clamp(ModContent.GetInstance<VoiceConfig>().VoiceVolume, 0, 100) / 100f,

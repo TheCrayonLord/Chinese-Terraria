@@ -14,7 +14,7 @@ public class ActionItems : GlobalItem
         if (Main.dedServ || context is not RecipeItemCreationContext)
             return;
         if (ItemID.Search.TryGetName(item.type, out string name))
-            LearnerPlayer.Notice(ActionKind.Craft, name);
+            LearnerPlayer.Notice(ActionKind.Craft, name, count: item.stack);
     }
 
     public override bool? UseItem(Item item, Player player)

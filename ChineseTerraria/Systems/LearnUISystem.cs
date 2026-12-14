@@ -13,10 +13,11 @@ public class LearnUISystem : ModSystem
     public override void UpdateUI(GameTime gameTime)
     {
         NarrationLine.Update();
+        Voice.Update();
         DictionaryPanel.Update();
 
         // Checked here, not in the player update, so the dictionary also opens while dead or while the game is paused.
-        bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput;
+        bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput || DictionaryPanel.Typing;
         if (!Main.gameMenu && !typing && ChineseTerraria.DictionaryKey?.JustPressed == true)
             DictionaryPanel.Toggle();
         if (!Main.gameMenu && !typing && ChineseTerraria.PracticeKey?.JustPressed == true)
@@ -26,6 +27,7 @@ public class LearnUISystem : ModSystem
     public override void OnWorldUnload()
     {
         NarrationLine.Clear();
+        Voice.Clear();
         DictionaryPanel.Close();
     }
 

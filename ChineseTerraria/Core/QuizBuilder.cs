@@ -19,6 +19,8 @@ public enum QuizKind
     Tone,
     /// <summary>A full sentence shown, pick the English.</summary>
     Sentence,
+    /// <summary>Pick the counter word (measure word) that goes with a thing.</summary>
+    Measure,
 }
 
 /// <summary>
@@ -66,7 +68,14 @@ public static class QuizFacts
             return null;
         ILearnItem item = book.Item(itemKey)!;
         IReadOnlyList<Word> parts = item is Phrase { Words.Count: > 1 } phrase ? phrase.Words : System.Array.Empty<Word>();
-        return face with { RevealSyllables = kind == QuizKind.Sentence ? null : item.Syllables, Parts = parts };
+        IReadOnlyList<string>? syllables = kind == QuizKind.Sentence ? null : item.Syllables;
+        if (kind == QuizKind.Measure && item is Word { Measure: { } measure } && book.WordByHanzi("一") is { } one)
+        {
+            // The answer shown is 一 + counter + thing, so its syllables and parts are those three words'.
+            syllables = one.Syllables.Concat(measure.Syllables).Concat(item.Syllables).ToList();
+            parts = new[] { one, measure, (Word)item };
+        }
+        return face with { RevealSyllables = syllables, Parts = parts };
     }
 
     private static QuizFace? Bare(PhraseBook book, QuizKind kind, string itemKey, int variant)
@@ -101,6 +110,10 @@ public static class QuizFacts
                     : $"Which tone does {item.Hanzi[variant]} ({plain[variant]}) have here?";
                 return new QuizFace(question, item.Hanzi, sub, ToneOptions[tone - 1], null, item.Hanzi, item.Pinyin, item.English);
             }
+            case QuizKind.Measure when variant == 0 && item is Word { Measure: { } measure } thing && book.WordByHanzi("一") is { } one:
+                return new QuizFace($"Which counter word goes with {thing.Hanzi} ({thing.English})?", $"一 ? {thing.Hanzi}",
+                    $"{one.Pinyin} ? {thing.Pinyin}", MeasureOption(measure), null,
+                    one.Hanzi + measure.Hanzi + thing.Hanzi, $"{one.Pinyin} {measure.Pinyin} {thing.Pinyin}", $"one {thing.English}");
             case QuizKind.Sentence when item is Phrase phrase:
             {
                 Sentence? s = Sentences.Make(phrase, variant);
@@ -113,6 +126,18 @@ public static class QuizFacts
                 return null;
         }
     }
+
+    /// <summary>Counters whose uses overlap, so one is never the "wrong" answer when another is right.</summary>
+    private static readonly string[] OverlappingCounters =
+    {
+        "根支条把", "只条匹", "颗块枚片", "件顶双副", "张面片块", "盏台支", "棵根朵", "瓶碗", "辆台", "本张",
+    };
+
+    public static bool CountersOverlap(string a, string b) =>
+        OverlappingCounters.Any(set => set.Contains(a) && set.Contains(b));
+
+    /// <summary>How a counter word is written as a choice: 块 kuài.</summary>
+    public static string MeasureOption(Word measure) => $"{measure.Hanzi}  {measure.Pinyin}";
 
     /// <summary>
     /// Checks a question that came from somewhere else. Returns the position of the right answer,
@@ -182,6 +207,8 @@ public static class QuizBuilder
             kinds.Add(QuizKind.Reverse);
             if (settings.CanListen && (settings.HasClip == null || settings.HasClip(item.Clip)))
                 kinds.Add(QuizKind.Listening);
+            if (box >= 1 && item is Word { Measure: not null })
+                kinds.Add(QuizKind.Measure);
         }
         // The harder kinds only for something already answered right at least once.
         if (settings.Rank >= Rank.Scholar && box >= 1)
@@ -218,6 +245,18 @@ public static class QuizBuilder
             case QuizKind.Pinyin:
                 wrong = Pick(ToneMixUps(asked, rng), asked.Pinyin, count - 1);
                 break;
+            case QuizKind.Measure:
+            {
+                if (asked is not Word { Measure: { } measure })
+                    return null;
+                // 个 can stand in for most counters in everyday speech, so it is never offered as a wrong answer.
+                // Nor is a counter that could reasonably be used for the same kind of thing.
+                List<Word> others = book.Words.Where(w => w.Group == "measure" && w != measure && w.Hanzi != "个"
+                    && !QuizFacts.CountersOverlap(measure.Hanzi, w.Hanzi)).ToList();
+                Shuffle(others, rng);
+                wrong = Pick(others.Select(QuizFacts.MeasureOption), QuizFacts.MeasureOption(measure), count - 1);
+                break;
+            }
             case QuizKind.Tone:
             {
                 List<int> toned = Enumerable.Range(0, asked.Syllables.Count).Where(i => Pinyin.Tone(asked.Syllables[i]) != 0).ToList();

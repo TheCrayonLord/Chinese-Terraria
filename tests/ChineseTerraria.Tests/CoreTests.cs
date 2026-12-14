@@ -625,3 +625,175 @@ public class TurnOrderTests
         Assert.Equal(5, turns.Next(new[] { 5 }));
     }
 }
+
+public class CountingTests
+{
+    private const string Words =
+        "捡\tjiǎn\tjiǎn\tpick up\tverb\n" +
+        "骑\tqí\tqí\tride\tverb\n" +
+        "石头\tshítou\tshí tou\tstone\tmine\t块\n" +
+        "木头\tmùtou\tmù tou\twood\tmine\t根\n" +
+        "鱼\tyú\tyú\tfish\tfish\t条\n" +
+        "兔子\ttùzi\ttù zi\trabbit\tkill\t只\n" +
+        "水\tshuǐ\tshuǐ\twater\tmine\n" +
+        "绿鱼\tlǜyú\tlǜ yú\tgreen fish\tfish\t条\n" +
+        "块\tkuài\tkuài\t(counter for lumps and pieces)\tmeasure\n" +
+        "根\tgēn\tgēn\t(counter for long thin things)\tmeasure\n" +
+        "条\ttiáo\ttiáo\t(counter for long bendy things)\tmeasure\n" +
+        "只\tzhī\tzhī\t(counter for animals)\tmeasure\n" +
+        "个\tgè\tgè\t(general counter)\tmeasure\n" +
+        "扇\tshàn\tshàn\t(counter for doors)\tmeasure\n" +
+        "辆\tliàng\tliàng\t(counter for vehicles)\tmeasure\n" +
+        "双\tshuāng\tshuāng\tpair of\tmeasure\n" +
+        "一\tyī\tyī\tone\tnumber\n" +
+        "两\tliǎng\tliǎng\ttwo (of something)\tnumber\n" +
+        "二\tèr\tèr\ttwo\tnumber\n" +
+        "三\tsān\tsān\tthree\tnumber\n" +
+        "五\twǔ\twǔ\tfive\tnumber\n" +
+        "十\tshí\tshí\tten\tnumber\n" +
+        "百\tbǎi\tbǎi\thundred\tnumber\n";
+
+    private const string Phrases =
+        "pickup\tStoneBlock\t捡石头\tjiǎn shítou\tpick up stone\n" +
+        "pickup\tWood\t捡木头\tjiǎn mùtou\tpick up wood\n" +
+        "pickup\tBass\t捡鱼\tjiǎn yú\tpick up a fish\n" +
+        "pickup\tNeonTetra\t捡绿鱼\tjiǎn lǜyú\tpick up a green fish\n" +
+        "pickup\tWaterBucket\t捡水\tjiǎn shuǐ\tpick up water\n" +
+        "ride\tBunny\t骑兔子\tqí tùzi\tride a rabbit\n";
+
+    private static PhraseBook Book()
+    {
+        PhraseBook book = PhraseBook.Parse(Phrases, Words, out var problems);
+        Assert.Empty(problems);
+        return book;
+    }
+
+    [Theory]
+    [InlineData(1, "一")]
+    [InlineData(2, "两")]
+    [InlineData(3, "三")]
+    [InlineData(10, "十")]
+    [InlineData(12, "十二")]
+    [InlineData(20, "二十")]
+    [InlineData(22, "二十二")]
+    [InlineData(99, "九十九")]
+    [InlineData(100, "一百")]
+    [InlineData(101, "一百零一")]
+    [InlineData(110, "一百一十")]
+    [InlineData(112, "一百一十二")]
+    [InlineData(200, "两百")]
+    [InlineData(222, "两百二十二")]
+    [InlineData(999, "九百九十九")]
+    [InlineData(1000, "一千")]
+    [InlineData(1001, "一千零一")]
+    [InlineData(1010, "一千零一十")]
+    [InlineData(1100, "一千一百")]
+    [InlineData(2000, "两千")]
+    [InlineData(2022, "两千零二十二")]
+    [InlineData(9999, "九千九百九十九")]
+    [InlineData(0, "")]
+    [InlineData(-3, "")]
+    [InlineData(10000, "")]
+    public void NumbersAreWrittenAsTheyAreSaid(int n, string expected) => Assert.Equal(expected, Counting.Number(n));
+
+    [Fact]
+    public void TheCounterWordIsReadFromTheSixthColumn()
+    {
+        PhraseBook book = Book();
+        Assert.Equal("块", book.WordByHanzi("石头")!.Measure!.Hanzi);
+        Assert.Null(book.WordByHanzi("水")!.Measure);
+        PhraseBook.Parse(Phrases, Words.Replace("\t根\n", "\t棵\n"), out var problems);
+        Assert.Contains(problems, p => p.Contains("棵"));
+    }
+
+    [Fact]
+    public void AStackIsCountedWithItsCounterWord()
+    {
+        PhraseBook book = Book();
+        Counted three = Counting.Make(book, book.Find(ActionKind.Pickup, "StoneBlock")!, 3)!;
+        Assert.Equal("捡三块石头", three.Hanzi);
+        Assert.Equal("jiǎn sān kuài shítou", three.Pinyin);
+        Assert.Equal("pick up stone (x3)", three.English);
+        Assert.Equal(new[] { "捡", "三", "块", "石头" }, three.Words.Select(w => w.Hanzi));
+
+        Assert.Equal("捡两根木头", Counting.Make(book, book.Find(ActionKind.Pickup, "Wood")!, 2)!.Hanzi);
+        Counted fifteen = Counting.Make(book, book.Find(ActionKind.Pickup, "Bass")!, 15)!;
+        Assert.Equal("捡十五条鱼", fifteen.Hanzi);
+        Assert.Equal("jiǎn shíwǔ tiáo yú", fifteen.Pinyin);
+        Assert.Equal("jiǎn shí'èr tiáo yú", Counting.Make(book, book.Find(ActionKind.Pickup, "Bass")!, 12)!.Pinyin);
+    }
+
+    [Fact]
+    public void WhatCannotBeCountedIsLeftAlone()
+    {
+        PhraseBook book = Book();
+        Phrase stone = book.Find(ActionKind.Pickup, "StoneBlock")!;
+        Assert.Null(Counting.Make(book, stone, 1));
+        Assert.Null(Counting.Make(book, stone, 0));
+        Assert.Null(Counting.Make(book, stone, 10000));
+        Assert.Null(Counting.Make(book, stone, 4));   // 四 is not in this small book
+        Assert.Null(Counting.Make(book, book.Find(ActionKind.Pickup, "WaterBucket")!, 3)); // no counter word
+    }
+
+    [Fact]
+    public void SearchFindsEnglishChineseAndPinyin()
+    {
+        PhraseBook book = Book();
+        Word stone = book.WordByHanzi("石头")!;
+        Phrase fish = book.Find(ActionKind.Pickup, "NeonTetra")!;
+        Assert.True(Search.Matches(stone, ""));
+        Assert.True(Search.Matches(stone, "   "));
+        Assert.True(Search.Matches(stone, "STON"));
+        Assert.True(Search.Matches(stone, "石"));
+        Assert.True(Search.Matches(stone, "shitou"));
+        Assert.True(Search.Matches(stone, "shi tou"));
+        Assert.True(Search.Matches(stone, "shítou"));
+        Assert.True(Search.Matches(stone, " Shi "));
+        Assert.False(Search.Matches(stone, "wood"));
+        Assert.False(Search.Matches(stone, "木"));
+        Assert.True(Search.Matches(fish, "lvyu"));
+        Assert.True(Search.Matches(fish, "lüyú"));
+        Assert.True(Search.Matches(fish, "green"));
+        Assert.True(Search.Matches(fish, "捡绿"));
+        Assert.False(Search.Matches(fish, "!!!"));
+    }
+
+    [Fact]
+    public void TheCounterQuestionAsksForTheRightCounter()
+    {
+        PhraseBook book = Book();
+        QuizFace face = QuizFacts.Face(book, QuizKind.Measure, "word:石头", 0)!;
+        Assert.Contains("石头", face.Question);
+        Assert.Equal(QuizFacts.MeasureOption(book.WordByHanzi("块")!), face.Answer);
+        Assert.Equal("一块石头", face.RevealHanzi);
+        Assert.NotNull(Pinyin.Runs(face.RevealPinyin, face.RevealSyllables!));
+        Assert.Equal(new[] { "一", "块", "石头" }, face.Parts.Select(w => w.Hanzi));
+        Assert.Null(QuizFacts.Face(book, QuizKind.Measure, "word:水", 0));
+        Assert.Null(QuizFacts.Face(book, QuizKind.Measure, "word:石头", 1));
+        Assert.Null(QuizFacts.Face(book, QuizKind.Measure, "pickup:StoneBlock", 0));
+
+        var seen = new Progress();
+        foreach (Word w in book.Words)
+            seen.MarkSeen(w.Key);
+        var rows = seen.Export().Select(r => (r.Key, 2, 0, 2, 0, false)).ToList();
+        Progress progress = Progress.Import(rows, 0, 0, 0, book);
+        int asked = 0;
+        for (int seed = 0; seed < 400; seed++)
+        {
+            Quiz quiz = QuizBuilder.Build(book, progress, new QuizSettings(Rank.Master), new Random(seed))!;
+            Assert.Equal(quiz.CorrectIndex, QuizFacts.Check(book, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options));
+            if (quiz.Kind != QuizKind.Measure)
+                continue;
+            asked++;
+            Assert.Equal(4, quiz.Options.Count);
+            Assert.DoesNotContain(quiz.Options, o => o.StartsWith("个"));
+            Assert.Equal(quiz.Options.Count, quiz.Options.Distinct().Count());
+            // 根 and 条 are both for long things, so neither is offered against the other.
+            string right = quiz.Options[quiz.CorrectIndex].Substring(0, 1);
+            Assert.DoesNotContain(quiz.Options, o => o.Substring(0, 1) != right && QuizFacts.CountersOverlap(right, o.Substring(0, 1)));
+        }
+        Assert.True(QuizFacts.CountersOverlap("根", "条"));
+        Assert.False(QuizFacts.CountersOverlap("根", "扇"));
+        Assert.True(asked > 0, "the counter question was never asked");
+    }
+}

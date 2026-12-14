@@ -47,7 +47,7 @@ public static class Sentences
         ["ask"] = ("asking", "asked"), ["pet"] = ("petting", "petted"), ["enter"] = ("entering", "entered"),
         ["catch"] = ("catching", "caught"), ["drink"] = ("drinking", "drank"), ["eat"] = ("eating", "ate"),
         ["use"] = ("using", "used"), ["throw"] = ("throwing", "threw"), ["buy"] = ("buying", "bought"),
-        ["sell"] = ("selling", "sold"),
+        ["sell"] = ("selling", "sold"), ["wear"] = ("wearing", "wore"), ["ride"] = ("riding", "rode"),
     };
 
     /// <summary>Whether sentences can be built from this phrase.</summary>

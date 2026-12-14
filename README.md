@@ -27,22 +27,29 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 ## What it does
 
 - **Narration.** The teacher names what you do: mining, placing, crafting, picking things up, killing enemies,
-  talking to townspeople, fishing, eating and drinking, buying and selling, walking into a new kind of place
-  (jungle, desert, the Underworld...), and things that happen (night falls, it rains, you die). 428
-  phrases, built from 411 words.
+  talking to townspeople, fishing, eating and drinking, buying and selling, putting on armour and accessories,
+  getting on a mount, walking into a new kind of place (jungle, desert, the Underworld...), and things that
+  happen (night falls, it rains, you die). 499 phrases, built from 515 words, from the first copper pickaxe to
+  hardmode bars, souls and the invasion bosses.
+- **Counting.** Pick up or craft several things at once and the teacher counts them, with the counter word
+  (measure word) that Mandarin puts between a number and a thing: 捡三块石头 (jiǎn sān kuài shítou, "pick up
+  three stones"), 捡两条鱼 ("pick up two fish"). The numbers and 27 counter words are words in your dictionary
+  like any other.
 - **Words, not only phrases.** The first time you meet a phrase, a second line breaks it into its words. Each
   word is learned and quizzed on its own, so you can tell the verb from the thing.
 - **Whole sentences.** Once you have answered a phrase right, the teacher starts saying what you did as a
   sentence: 我挖了石头 (wǒ wā le shítou, "I mined stone").
 - **Voice.** The teacher says each phrase, word and sentence when it appears, reads quiz questions aloud, and
   says the answer again afterwards. Click a row in the dictionary, or *Hear it again* in a quiz, to replay it.
-- **Six kinds of question**, opening up as you learn (see [Ranks](#ranks)):
+- **Seven kinds of question**, opening up as you learn (see [Ranks](#ranks)):
   1. *Meaning*: Chinese shown, pick the English.
   2. *Listening*: Chinese heard but not shown, pick the English.
   3. *Reverse*: English shown, pick the Chinese.
-  4. *Pinyin*: characters shown, pick the pinyin with the right tones.
-  5. *Tone*: which of the four tones does this syllable have?
-  6. *Sentence*: a full sentence built around a phrase you know, such as 我想挖石头 ("I want to mine stone") or
+  4. *Counter*: 一 ? 石头. Pick the counter word that goes with the thing (块). 个, which can stand in for most
+     counters in everyday speech, is never offered as a wrong answer.
+  5. *Pinyin*: characters shown, pick the pinyin with the right tones.
+  6. *Tone*: which of the four tones does this syllable have?
+  7. *Sentence*: a full sentence built around a phrase you know, such as 我想挖石头 ("I want to mine stone") or
      别挖石头! ("Don't mine stone!"). Pick the English.
 
   Click an answer or press its number key. With the answer you see the pinyin, the meaning and the words the
@@ -63,7 +70,8 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   1st red, 2nd orange, 3rd green, 4th blue, neutral grey.
 - **Dictionary.** Press **K** for everything your character has met: a Phrases tab and a Words tab, sorted A to Z,
   weakest first or newest first, with how well you know each item, your rank, your streak, your overall accuracy and a bar showing
-  how far the next rank is. Progress is saved with the character.
+  how far the next rank is. Click the search box and type English ("stone"), pinyin without tones ("shitou") or
+  Chinese to find something. Progress is saved with the character.
 - **Fair timing.** The teacher needs you to have met at least 3 things, and never asks while a boss is alive,
   an enemy is near you, or you have the map, a menu, the chat or an NPC conversation open.
 
@@ -72,7 +80,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 | Rank | Items ever mastered | Questions |
 |---|---|---|
 | 初学者 Beginner | 0 | Meaning, three choices |
-| 学徒 Apprentice | 8 | adds Listening and Reverse, four choices |
+| 学徒 Apprentice | 8 | adds Listening, Reverse and Counter, four choices |
 | 学者 Scholar | 25 | adds Pinyin, Tone and Sentence |
 | 大师 Master | 80 | the same questions; the title is the reward |
 
@@ -143,6 +151,7 @@ Each player has their own **Chinese Terraria Study** settings:
 | Ask about single words | on | Quiz the words inside phrases, not only whole phrases |
 | Ask about whole sentences | on | Sentence questions (from Scholar) |
 | Narrate in whole sentences | on | "I mined stone" instead of "mine stone" once you know the phrase |
+| Count things | on | Count a stack you pick up or craft, with its counter word |
 | Colour pinyin by tone | on | Colour each syllable by its tone in the dictionary and with quiz answers |
 | Hide English for mastered phrases | off | Mastered phrases are narrated in Chinese only, so you recall the meaning |
 
@@ -193,13 +202,13 @@ fields:
 mine	Stone	挖石头	wā shítou	mine stone
 ```
 
-1. The action: `mine`, `place`, `craft`, `pickup`, `kill`, `talk`, `fish`, `use`, `buy`, `sell`, `enter` or
-   `event`.
+1. The action: `mine`, `place`, `craft`, `pickup`, `kill`, `talk`, `fish`, `use`, `buy`, `sell`, `wear`,
+   `ride`, `enter` or `event`.
 2. What it is about. For most actions this is Terraria's internal name: a tile name for `mine` and `place`; an
-   item name for `craft`, `pickup`, `fish`, `use`, `buy` and `sell`; an NPC name for `kill` and `talk`. These are
+   item name for `craft`, `pickup`, `fish`, `use`, `buy`, `sell` and `wear`; an NPC name for `kill` and `talk`. These are
    the names on the tModLoader wiki's
    [Vanilla Content IDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs) pages. `fish`, `buy`
-   and `sell` also accept `Any`, used when there is no line for the exact item. `enter` and `event` use the fixed
+   and `sell` also accept `Any`, used when there is no line for the exact item. `ride`, `enter` and `event` use the fixed
    names listed in `ChineseTerraria/Core/Phrase.cs` (`Jungle`, `Night`, ...).
 3. Chinese characters. 4. Pinyin. 5. English, starting with the verb ("mine stone").
 
@@ -210,7 +219,9 @@ Every phrase must be made of words from `ChineseTerraria/Data/words.tsv`, so add
 ```
 
 That is the word, its pinyin, the pinyin again with a space between syllables (one per character), the English,
-and a group. Words in the same group are used as each other's wrong answers; verbs use the group `verb`. An
+and a group. Words in the same group are used as each other's wrong answers; verbs use the group `verb`. A
+thing that can be counted has a sixth field, its counter word (`石头 ... mine 块`), which must itself be a word
+in the group `measure`. An
 action phrase must be exactly one verb followed by one thing, so it can be turned into sentences.
 
 Each English meaning and each Chinese phrase should be used only once, so a quiz never shows two right answers.
@@ -220,12 +231,15 @@ silent until you generate its clip (see below). A bad line is skipped and report
 
 ### The voice
 
-The voice is synthetic: 1,259 clips (every phrase, every word, and an "I did it" sentence for every action
+The voice is synthetic: 1,505 clips (every phrase, every word, and an "I did it" sentence for every action
 phrase) made with the open-source Kokoro text-to-speech model (Apache License 2.0), run locally, and stored in
-`ChineseTerraria/Sounds`. The other sentence patterns are shown but not spoken.
+`ChineseTerraria/Sounds`. The other sentence patterns are shown but not spoken, and a counted phrase is spoken
+word by word from the word clips. The clips are compressed harder than before (about a quarter smaller each;
+a clip this short is mostly file header, so there is little more to gain), which keeps the download at about
+14 MB even with 245 more clips.
 
-To check them, every clip was decoded with the game's own audio library (all 1,259 play) and fed back through
-a speech recogniser: 410 of the 420 sentences, 400 of the 428 phrases and 320 of the 411 single words came back as
+To check them, every clip was decoded with the game's own audio library (all 1,505 play) and fed back through
+a speech recogniser: 483 of the 491 sentences, 474 of the 499 phrases and 384 of the 515 single words came back as
 the right syllables. Most misses are near-homophones, and a recogniser has little to go on with a one-syllable
 word, so the word figure says more about the recogniser than the voice; still, single words are where a strange
 reading is most likely. Tones were checked against the voice's pronunciation dictionary, and the readings it got wrong are
@@ -261,6 +275,13 @@ Things to try in the game, since they could not be tried while writing the mod:
       the pinyin and meaning appear.
 - [ ] A right answer gives Teacher's Praise; a wrong one gives Teacher's Scolding.
 - [ ] After a right answer, repeating that action is narrated as a sentence (我挖了土 · I dug dirt).
+- [ ] Picking up a stack of several blocks shows a counted line (捡三块石头) and the words are spoken one after
+      another without overlapping or being cut off.
+- [ ] Putting on a helmet or an accessory, and getting on a mount or into a minecart, each show a line.
+      Entering the world wearing armour does not.
+- [ ] In the dictionary, clicking the search box and typing filters the list; letters typed there do not close
+      the dictionary or trigger other keys; Escape, Enter or a click elsewhere leaves the box.
+- [ ] From Apprentice, a Counter question (一 ? 石头) appears for a word answered right once.
 - [ ] K opens the dictionary; the tabs and sort buttons work; the mouse wheel scrolls it; clicking a row says
       it; K or Close shuts it.
 - [ ] The pinyin in the dictionary and with quiz answers is coloured by tone, with the pieces lined up properly.
@@ -298,6 +319,7 @@ ChineseTerraria/            the mod
 tests/ChineseTerraria.Tests unit tests for Core and for the word and phrase lists
 scripts/voice/              how the voice clips are generated
 docs/superpowers/           the design and the build plan
+docs/teacher-designs/       three sketches for a teacher NPC that is not built yet
 ```
 
 To build and test outside the game (Linux or macOS, with the .NET 8 SDK, `curl` and `unzip`):

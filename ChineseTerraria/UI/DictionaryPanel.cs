@@ -17,7 +17,8 @@ public static class DictionaryPanel
     private const int Height = 480;
     private const int RowHeight = 26;
     private const int Pad = 14;
-    private const int HeaderHeight = 104;
+    private const int HeaderHeight = 138;
+    private const int MaxSearch = 24;
 
     private enum Sort { Pinyin, Weakest, Newest }
 
@@ -28,17 +29,27 @@ public static class DictionaryPanel
     private static bool _words;
     private static Sort _sort;
     private static int _seenWhenBuilt = -1;
+    private static string _search = "";
+    private static bool _searching;
 
     public static bool Visible { get; private set; }
+
+    /// <summary>The player is typing in the search box, so letter keys are text and not commands.</summary>
+    public static bool Typing => Visible && _searching;
 
     public static void Toggle()
     {
         Visible = !Visible;
+        _searching = false;
         if (Visible)
             Refresh();
     }
 
-    public static void Close() => Visible = false;
+    public static void Close()
+    {
+        Visible = false;
+        _searching = false;
+    }
 
     private static void Refresh()
     {
@@ -52,7 +63,7 @@ public static class DictionaryPanel
 
         // SeenKeys is oldest first, and the sorts below keep that order among equals.
         IEnumerable<ILearnItem> seen = progress.SeenKeys.Select(ChineseTerraria.Book.Item)
-            .Where(item => item != null && item is Word == _words).Select(item => item!);
+            .Where(item => item != null && item is Word == _words && Search.Matches(item, _search)).Select(item => item!);
         _rows = _sort switch
         {
             Sort.Weakest => seen.OrderBy(i => progress.Box(i.Key)).ThenByDescending(i => progress.Score(i.Key).Wrong).ToList(),
@@ -72,7 +83,25 @@ public static class DictionaryPanel
     {
         if (Visible && Mouse.Over(PanelArea))
             _scroll -= Math.Sign(PlayerInput.ScrollWheelDeltaForUI) * 3;
+
+        // The panel is only drawn while the interface is shown; do not keep the keyboard when it is hidden.
+        if (Main.hideUI || Main.gameMenu || !Visible)
+            _searching = false;
+        if (_searching)
+        {
+            // Every update, not only every draw: the game forgets this each tick, and with it set, typed
+            // letters are not also read as game keys and Enter does not open the chat.
+            PlayerInput.WritingText = true;
+            Main.CurrentInputTextTakerOverride = InputTaker;
+            Main.chatRelease = false;
+        }
     }
+
+    private static readonly object InputTaker = new();
+
+    /// <summary>Square brackets and backslashes would be read as chat codes (icons, colours) when drawn.</summary>
+    private static string Clean(string typed) =>
+        new string(typed.Where(c => c != '[' && c != ']' && c != '\\' && !char.IsControl(c)).ToArray());
 
     public static void Draw(SpriteBatch spriteBatch)
     {
@@ -142,6 +171,38 @@ public static class DictionaryPanel
             if (Draw2.Button(spriteBatch, button, SortNames[i], selected: (int)_sort == i) && (int)_sort != i)
                 (_sort, changed) = ((Sort)i, true);
         }
+
+        // Search: click the searchBox and type English, pinyin without tones, or Chinese.
+        var searchBox = new Rectangle(panel.X + Pad, by + 34, 330, 28);
+        Draw2.Panel(spriteBatch, searchBox, (_searching ? new Color(70, 86, 160) : new Color(24, 31, 70)) * 0.95f);
+        if (Mouse.Clicked)
+            _searching = Mouse.Over(searchBox);
+        if (_searching)
+        {
+            PlayerInput.WritingText = true;
+            Main.instance.HandleIME();
+            string typed = Clean(Main.GetInputText(_search));
+            Main.instance.DrawWindowsIMEPanel(new Vector2(searchBox.X, searchBox.Bottom + 4), 0f);
+            if (typed.Length > MaxSearch)
+                typed = typed.Substring(0, MaxSearch);
+            if (typed != _search)
+                (_search, changed) = (typed, true);
+            if (Main.inputTextEnter || Main.inputTextEscape)
+                _searching = false;
+        }
+        string shown = _search.Length == 0 && !_searching
+            ? "Search: click here and type"
+            : _search + (_searching && Main.GameUpdateCount / 30 % 2 == 0 ? "|" : "");
+        Utils.DrawBorderString(spriteBatch, shown, new Vector2(searchBox.X + 10, searchBox.Center.Y + 4), _search.Length == 0 && !_searching ? Color.Gray : Color.White,
+            Draw2.Fit(shown, 0.85f, searchBox.Width - 20), 0f, 0.5f);
+        if (_search.Length > 0 && Draw2.Button(spriteBatch, new Rectangle(searchBox.Right + 6, searchBox.Y, 70, 28), "Clear"))
+            (_search, _searching, changed) = ("", false, true);
+        if (_search.Length > 0)
+        {
+            string found = $"{_rows.Count} found";
+            Utils.DrawBorderString(spriteBatch, found, new Vector2(searchBox.Right + 90, searchBox.Center.Y + 4), Color.LightGray, 0.8f, 0f, 0.5f);
+        }
+
         if (changed)
             Refresh();
 
@@ -154,7 +215,8 @@ public static class DictionaryPanel
 
         if (_rows.Count == 0)
         {
-            Utils.DrawBorderString(spriteBatch, "Nothing yet. Mine, build, craft, fish or fight and the teacher will name what you do.",
+            Utils.DrawBorderString(spriteBatch, _search.Length > 0 ? "Nothing you have met matches that."
+                    : "Nothing yet. Mine, build, craft, fish or fight and the teacher will name what you do.",
                 new Vector2(panel.Center.X, panel.Center.Y + 30), new Color(220, 220, 220), 0.85f, 0.5f, 0.5f);
             return;
         }
