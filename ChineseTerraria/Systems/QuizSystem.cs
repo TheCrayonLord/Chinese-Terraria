@@ -216,7 +216,7 @@ public class QuizSystem : ModSystem
     /// </summary>
     public static void StartDialogue()
     {
-        if (LearnerPlayer.Local == null || Current != null || ScreenBusy())
+        if (LearnerPlayer.Local == null || Current != null || _lesson != null || ScreenBusy())
             return;
         Dialogue? dialogue = Dialogues.Pick(ChineseTerraria.TeacherDialogues, _lastDialogue, Rng);
         if (dialogue == null)
@@ -322,7 +322,7 @@ public class QuizSystem : ModSystem
         {
             // Nobody else is involved: the answer is checked here.
             Quiz quiz = _myQuiz!;
-            if (Current.LessonLabel.Length > 0)
+            if (Current.LessonLabel.Length > 0 && Current.Dialogue == null)
                 _lesson?.Record(choice == quiz.CorrectIndex);
             ShowResult(Main.myPlayer, choice, quiz.CorrectIndex, quiz.Kind, quiz.ItemKey, quiz.Variant);
         }
@@ -443,7 +443,7 @@ public class QuizSystem : ModSystem
         string who = alone || answerer < 0 || answerer >= Main.maxPlayers ? "You" : Main.player[answerer].name;
         string verdict = correct ? "answered right" : timedOut ? "ran out of time" : "answered wrong";
         string fate = practice ? " (Practice: no reward or penalty.)" : alone ? "" : correct ? " Everyone is praised." : softened ? "" : " Everyone is scolded.";
-        string reveal = face == null ? "" : $" {face.RevealHanzi} ({Glyphs.Fit(face.RevealPinyin)}) = {face.RevealEnglish}.";
+        string reveal = face == null ? "" : $" {face.RevealHanzi} ({Glyphs.Fit(face.RevealPinyin)}) = {face.RevealEnglish.TrimEnd('.')}.";
         // In a conversation, also say what the reply the player picked would have meant.
         if (dialogue != null && !correct && chosen >= 0 && Current != null && chosen < Current.Options.Count
             && dialogue.Wrong.FirstOrDefault(w => Core.Dialogue.Option(w) == Current.Options[chosen]) is { } picked)

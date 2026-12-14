@@ -206,14 +206,22 @@ public static class DictionaryPanel
 
         // The teacher's path of goals takes the place of the list.
         int pathDone = GoalPath.Completed(ChineseTerraria.Path, progress);
-        if (Draw2.Button(spriteBatch, new Rectangle(panel.Right - Pad - 180, by + 34, 180, 28),
-                $"Path ({pathDone} of {ChineseTerraria.Path.Count})", selected: _path))
+        if (ChineseTerraria.Path.Count == 0)
+            _path = false;
+        else if (Draw2.Button(spriteBatch, new Rectangle(panel.Right - Pad - 150, by + 34, 150, 28),
+                     $"Path ({pathDone} of {ChineseTerraria.Path.Count})", selected: _path))
             (_path, _searching) = (!_path, false);
 
         if (changed)
+        {
+            // Choosing a tab, a sort order or a search goes back to the list.
+            _path = false;
             Refresh();
+        }
 
         int top = panel.Y + Pad + HeaderHeight;
+        if (over)
+            PlayerInput.LockVanillaMouseScroll("ChineseTerraria/Dictionary");
         if (_path)
         {
             DrawPath(spriteBatch, panel, top, progress, pathDone);

@@ -16,7 +16,7 @@ reply	nottired	我不累。	wǒ bú lèi.	I am not tired.
 reply	understood	我明白了。	wǒ míngbai le.	I understand now.
 reply	student	是，我是学生。	shì, wǒ shì xuésheng.	Yes, I am a student.
 reply	likeit	我很喜欢。	wǒ hěn xǐhuan.	I like it very much.
-reply	hungry	我很饿。	wǒ hěn è.	I am very hungry.
+reply	hungry	我很饿。	wǒ hěn è.	I am hungry.
 reply	thanksteacher	谢谢老师！	xièxie lǎoshī!	Thank you, teacher!
 reply	ok	好的！	hǎo de!	All right!
 reply	mining	我去挖矿。	wǒ qù wā kuàng.	I am going mining.
@@ -29,7 +29,7 @@ ask	morning	早上好！	zǎoshang hǎo!	Good morning!	morning	evening,night,bye
 ask	evening	晚上好！	wǎnshang hǎo!	Good evening!	evening	morning,thanks,welcome
 ask	night	祝你晚安。	zhù nǐ wǎn'ān.	I wish you a good night.	night	morning,fine,welcome
 ask	tired	你累吗？	nǐ lèi ma?	Are you tired?	nottired	welcome,bye,student
-ask	understand	你明白吗？	nǐ míngbai ma?	Do you understand?	understood	nevermind,welcome,night
+ask	understand	你明白了吗？	nǐ míngbai le ma?	Do you understand?	understood	nevermind,welcome,night
 ask	student	你是学生吗？	nǐ shì xuésheng ma?	Are you a student?	student	welcome,fine,bye
 ask	likechinese	你喜欢中文吗？	nǐ xǐhuan Zhōngwén ma?	Do you like Chinese?	likeit	nottired,nevermind,morning
 ask	hungry	你饿吗？	nǐ è ma?	Are you hungry?	hungry	understood,welcome,bye

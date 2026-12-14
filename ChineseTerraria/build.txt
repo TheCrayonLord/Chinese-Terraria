@@ -1,4 +1,4 @@
 displayName = Chinese Terraria
 author = TheCrayonLord
-version = 0.8.0
+version = 0.8.1
 side = Both

@@ -84,7 +84,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   Both sides are spoken aloud. Sixteen exchanges, nothing won or lost. Afterwards the chat tells you what
   your reply meant if it was the wrong one.
 - **A path to follow.** Twelve goals, five things each, from "First steps" (dig dirt, chop a tree, make a
-  workbench) to "Dangers" (a blood moon, the Corruption or Crimson). The teacher tells you the next thing to
+  workbench) to "Deeper" (obsidian, the Underworld). No goal depends on luck such as rain or a blood moon. The teacher tells you the next thing to
   try, the *Path* button in the dictionary shows the goal you are on, and each goal finished earns a Praise
   Scroll. Goals are done in order; where worlds differ (copper or tin), either counts.
 - **A daily lesson.** Once a day (by your computer's calendar) the teacher's first button reads *Today's

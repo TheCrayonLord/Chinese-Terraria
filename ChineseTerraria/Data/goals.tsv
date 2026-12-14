@@ -2,14 +2,14 @@
 # Each thing is a phrase written as action:target (as in phrases.tsv); alternatives are separated by |, and any one
 # of them counts (worlds differ: copper or tin, corruption or crimson). Lines starting with # are ignored.
 firststeps	First steps	mine:Dirt	mine:Trees	pickup:Wood	craft:WorkBench	place:WorkBenches
-light	Light and shelter	craft:Torch	place:Torches	place:WoodBlock	craft:WoodenDoor	place:ClosedDoor
-tools	A sword and a first fight	craft:WoodenSword	kill:BlueSlime	pickup:Gel	mine:Stone	pickup:StoneBlock
-neighbours	Day and night	talk:Guide	event:Night	kill:Zombie	event:Day	craft:WoodenChair
+shelter	Shelter	place:WoodBlock	craft:WoodenDoor	place:ClosedDoor	craft:WoodenChair	place:Chairs
+tools	A sword and a first fight	craft:WoodenSword	kill:BlueSlime	pickup:Gel	craft:Torch	place:Torches
+neighbours	Day and night	talk:Guide	event:Night	kill:Zombie|kill:DemonEye	event:Day	mine:Stone
 underground	Underground	enter:Caverns	mine:Copper|mine:Tin	mine:Iron|mine:Lead	kill:CaveBat|kill:Skeleton	craft:Furnace
 workshop	A workshop	place:Furnaces	place:Anvils	craft:Chest	place:Containers	place:Tables
-town	A town	talk:Merchant	buy:Any	sell:Any	talk:Teacher	talk:Nurse
-food	Food and drink	fish:Any	use:LesserHealingPotion	use:Mushroom|use:Apple|use:CookedFish	pickup:Mushroom	event:Sleep|place:Beds
+town	A town	talk:Merchant	buy:Any	sell:Any	talk:Teacher	craft:Bed|place:Beds|event:Sleep
+food	Food and drink	fish:Any|fish:Bass|fish:Trout|fish:Salmon|fish:Tuna|fish:RedSnapper|fish:AtlanticCod|fish:Shrimp|fish:Flounder|fish:OldShoe|fish:TinCan|fish:FishingSeaweed|fish:WoodenCrate	use:LesserHealingPotion	use:Mushroom|use:Apple|use:CookedFish	pickup:Mushroom	craft:Campfire|place:Campfire
 explorer	Explorer	enter:Desert	enter:Snow	enter:Jungle	enter:Ocean	pickup:FallenStar
-armour	Dressed for it	wear:CopperHelmet|wear:IronHelmet|wear:SilverHelmet|wear:GoldHelmet|wear:WoodHelmet|wear:MiningHelmet	wear:WoodBreastplate|wear:CopperChainmail|wear:IronChainmail|wear:SilverChainmail|wear:GoldChainmail	wear:WoodGreaves|wear:CopperGreaves|wear:IronGreaves|wear:SilverGreaves|wear:GoldGreaves	ride:Minecart|ride:Bunny|ride:Slime|ride:PaintedHorse	use:LifeCrystal
-deeper	Deeper	mine:Gold|mine:Platinum	mine:Obsidian	enter:Underworld	mine:Hellstone	kill:Demon|kill:FireImp
-dangers	Dangers	event:BloodMoon	event:Rain	kill:DemonEye	enter:Corruption|enter:Crimson	mine:Demonite|mine:Crimtane
+armour	Dressed for it	wear:WoodHelmet|wear:CopperHelmet|wear:IronHelmet|wear:SilverHelmet|wear:GoldHelmet|wear:MiningHelmet	wear:WoodBreastplate|wear:CopperChainmail|wear:IronChainmail|wear:SilverChainmail|wear:GoldChainmail	wear:WoodGreaves|wear:CopperGreaves|wear:IronGreaves|wear:SilverGreaves|wear:GoldGreaves	ride:Minecart|ride:Bunny|ride:Slime|ride:PaintedHorse	use:LifeCrystal|talk:Nurse
+dangers	Dangers	enter:Corruption|enter:Crimson	kill:EaterofSouls|kill:FaceMonster|kill:BloodCrawler	kill:Hornet|kill:Vulture|kill:Antlion	pickup:Lens	use:Bomb|use:Grenade
+deeper	Deeper	mine:Gold|mine:Platinum	mine:Obsidian	enter:Underworld	mine:Ash	kill:Demon|kill:FireImp|kill:LavaSlime

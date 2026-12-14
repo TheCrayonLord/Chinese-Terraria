@@ -97,7 +97,7 @@ public class Laoshi : ModNPC
         Progress p = me.Progress;
         int met = p.SeenKeys.Count;
         if (met < QuizBuilder.MinSeen)
-            return "Go and mine, build and fight. I will name what you do, and then I can quiz you.";
+            return "Go and mine, build and fight. I will name what you do.";
         string path = "";
         int done = GoalPath.Completed(ChineseTerraria.Path, p);
         if (done < ChineseTerraria.Path.Count)
@@ -106,15 +106,12 @@ public class Laoshi : ModNPC
             Goal? next = stage.Goals.FirstOrDefault(g => !g.Done(p));
             Phrase? phrase = next == null ? null : ChineseTerraria.Book.Item(next.Keys[0]) as Phrase;
             if (phrase != null)
-                path = $"Your goal now: \"{stage.Title}\" ({stage.DoneCount(p)} of {stage.Goals.Count} done). "
-                    + $"Next, try this: {phrase.Hanzi} ({Glyphs.Fit(phrase.Pinyin)}), {phrase.English}. The dictionary shows the whole path.\n\n";
+                path = $"Next on your path (\"{stage.Title}\", {stage.DoneCount(p)} of {stage.Goals.Count} done): "
+                    + $"{phrase.Hanzi} ({Glyphs.Fit(phrase.Pinyin)}), {phrase.English}. ";
         }
-        return path + $"You have met {met} phrases and words and mastered {p.MasteredCount}. Your rank: {p.Rank}. "
-            + (me.LessonReady
-                ? $"I have today's lesson ready: {Lesson.Length} questions on what you know least well."
-                : me.LessonAvailable
-                    ? "Ask me for a question whenever you like; nothing is lost if you get it wrong."
-                    : "You have had today's lesson. Ask me for a question whenever you like; nothing is lost if you get it wrong.");
+        // Kept short: the game's conversation window shows about ten lines.
+        return path + $"You have met {met} phrases and words and mastered {p.MasteredCount}. "
+            + (me.LessonReady ? "Today's lesson is ready." : "Shall we chat in Chinese?");
     }
 
     public override void SetChatButtons(ref string button, ref string button2)

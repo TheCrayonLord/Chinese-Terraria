@@ -279,7 +279,10 @@ public class LearnerPlayer : ModPlayer
             else if (asleep && !_asleep)
                 Notice(ActionKind.Event, "Sleep");
         }
-        (_worldKnown, _day, _rain, _bloodMoon, _eclipse, _asleep) = (true, day, rain, bloodMoon, eclipse, asleep);
+        // Rain counts as noticed only once the player has been on the surface in it, so that coming up from
+        // a cave into the rain is still named.
+        bool rainNoticed = rain && (_rain || Player.ZoneOverworldHeight);
+        (_worldKnown, _day, _rain, _bloodMoon, _eclipse, _asleep) = (true, day, rainNoticed, bloodMoon, eclipse, asleep);
     }
 
     /// <summary>The most particular place the player is in; one of the names in <see cref="Targets.Places"/>.</summary>
@@ -395,18 +398,20 @@ public class LearnerPlayer : ModPlayer
     {
         IReadOnlyList<GoalStage> path = ChineseTerraria.Path;
         int done = GoalPath.Completed(path, Progress);
-        while (GoalsClaimed < done)
-        {
-            GoalStage stage = path[GoalsClaimed];
-            GoalsClaimed++;
-            Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ModContent.ItemType<Items.PraiseScroll>());
-            string next = GoalsClaimed < path.Count
-                ? $"Next: \"{path[GoalsClaimed].Title}\". The dictionary shows what to do."
-                : "That was the last one. You have walked the whole path!";
-            Main.NewText($"老师: goal {GoalsClaimed} of {path.Count} done: \"{stage.Title}\". A scroll for you. {next}", Draw2.Gold);
-        }
-        // A character from before the path existed, or a shorter path than when it was saved.
-        GoalsClaimed = Math.Min(GoalsClaimed, path.Count);
+        if (GoalsClaimed >= done)
+            return;
+        // Usually one goal at a time; a character from before the path existed may have finished several already.
+        int earned = done - GoalsClaimed;
+        GoalStage last = path[done - 1];
+        GoalsClaimed = done;
+        Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ModContent.ItemType<Items.PraiseScroll>(), earned);
+        string what = earned == 1
+            ? $"goal {done} of {path.Count} done: \"{last.Title}\". A scroll for you."
+            : $"you have already done {earned} goals of my path, up to \"{last.Title}\". {earned} scrolls for you.";
+        string next = done < path.Count
+            ? $"Next: \"{path[done].Title}\". The dictionary shows what to do."
+            : "That was the last one. You have walked the whole path!";
+        Main.NewText($"老师: {what} {next}", Draw2.Gold);
     }
 
     /// <summary>The calendar day of the last finished lesson (see <see cref="Lesson.DayNumber"/>), and how many were finished.</summary>
