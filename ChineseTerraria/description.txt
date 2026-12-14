@@ -1,0 +1,5 @@
+Learn Mandarin Chinese while you play.
+
+A teacher names what you do in Chinese (characters, pinyin and English), then quizzes you on it.
+Answer right for a buff, answer wrong for a penalty. In multiplayer the whole team shares the result.
+Press K for your dictionary.

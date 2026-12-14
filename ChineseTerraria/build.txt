@@ -1,0 +1,4 @@
+displayName = Chinese Terraria
+author = TheCrayonLord
+version = 0.1.0
+side = Both

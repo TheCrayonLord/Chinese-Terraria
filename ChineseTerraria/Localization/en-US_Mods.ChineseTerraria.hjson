@@ -1,0 +1,34 @@
+Buffs: {
+	TeachersPraise: {
+		DisplayName: Teacher's Praise
+		Description: Right answer! You heal, move and mine faster
+	}
+
+	TeachersScolding: {
+		DisplayName: Teacher's Scolding
+		Description: Wrong answer. You are slower and easier to hurt
+	}
+}
+
+Keybinds.OpenDictionary.DisplayName: Open Chinese dictionary
+
+Configs: {
+	LearnConfig: {
+		DisplayName: Chinese Terraria
+
+		QuizIntervalMinutes: {
+			Label: Minutes between quizzes
+			Tooltip: How long the teacher waits before asking the next question
+		}
+
+		AnswerSeconds: {
+			Label: Seconds to answer (multiplayer)
+			Tooltip: In multiplayer the game cannot pause, so running out of time counts as a wrong answer
+		}
+
+		HarshMode: {
+			Label: Harsh mode
+			Tooltip: A wrong answer also costs a quarter of your maximum life. It never kills you
+		}
+	}
+}

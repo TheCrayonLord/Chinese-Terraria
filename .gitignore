@@ -1,0 +1,6 @@
+bin/
+obj/
+.tml/
+*.user
+.vs/
+/tModLoader.targets

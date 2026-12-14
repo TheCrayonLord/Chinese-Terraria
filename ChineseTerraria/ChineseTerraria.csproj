@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- tModLoader writes tModLoader.targets into its ModSources folder; this mod folder sits next to it. -->
+  <Import Project="..\tModLoader.targets" />
+  <PropertyGroup>
+    <AssemblyName>ChineseTerraria</AssemblyName>
+    <RootNamespace>ChineseTerraria</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

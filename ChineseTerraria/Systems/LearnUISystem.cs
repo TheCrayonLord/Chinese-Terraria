@@ -1,0 +1,40 @@
+using System.Collections.Generic;
+using ChineseTerraria.UI;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ModLoader;
+using Terraria.UI;
+
+namespace ChineseTerraria.Systems;
+
+/// <summary>Draws the narration line, the quiz and the dictionary on top of the game.</summary>
+public class LearnUISystem : ModSystem
+{
+    public override void UpdateUI(GameTime gameTime)
+    {
+        NarrationLine.Update();
+        DictionaryPanel.Update();
+    }
+
+    public override void OnWorldUnload()
+    {
+        NarrationLine.Clear();
+        DictionaryPanel.Close();
+    }
+
+    public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
+    {
+        int index = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
+        if (index < 0)
+            index = layers.Count;
+
+        layers.Insert(index, new LegacyGameInterfaceLayer("ChineseTerraria: Teacher", () =>
+        {
+            Mouse.Update();
+            NarrationLine.Draw(Main.spriteBatch);
+            DictionaryPanel.Draw(Main.spriteBatch);
+            QuizPanel.Draw(Main.spriteBatch);
+            return true;
+        }, InterfaceScaleType.UI));
+    }
+}

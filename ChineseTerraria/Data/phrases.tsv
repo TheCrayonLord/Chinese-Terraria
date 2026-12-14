@@ -1,0 +1,251 @@
+# Chinese Terraria phrase list. Tab separated: action, Terraria id name, Chinese, pinyin, English.
+# Actions: mine, place (TileID names), craft, pickup (ItemID names), kill (NPCID names).
+# Lines starting with # are ignored.
+# Mining and breaking
+mine	Dirt	挖土	wā tǔ	dig dirt
+mine	Stone	挖石头	wā shítou	mine stone
+mine	Grass	挖草地	wā cǎodì	dig up grass
+mine	Trees	砍树	kǎn shù	chop down a tree
+mine	Sand	挖沙子	wā shāzi	dig sand
+mine	ClayBlock	挖黏土	wā niántǔ	dig clay
+mine	Mud	挖泥	wā ní	dig mud
+mine	SnowBlock	挖雪	wā xuě	dig snow
+mine	IceBlock	凿冰	záo bīng	break ice
+mine	Copper	挖铜矿	wā tóngkuàng	mine copper ore
+mine	Tin	挖锡矿	wā xīkuàng	mine tin ore
+mine	Iron	挖铁矿	wā tiěkuàng	mine iron ore
+mine	Lead	挖铅矿	wā qiānkuàng	mine lead ore
+mine	Silver	挖银矿	wā yínkuàng	mine silver ore
+mine	Tungsten	挖钨矿	wā wūkuàng	mine tungsten ore
+mine	Gold	挖金矿	wā jīnkuàng	mine gold ore
+mine	Platinum	挖铂金矿	wā bójīnkuàng	mine platinum ore
+mine	Demonite	挖魔矿	wā mókuàng	mine demonite ore
+mine	Crimtane	挖猩红矿	wā xīnghóngkuàng	mine crimtane ore
+mine	Meteorite	挖陨石	wā yǔnshí	mine meteorite
+mine	Hellstone	挖狱石	wā yùshí	mine hellstone
+mine	Obsidian	挖黑曜石	wā hēiyàoshí	mine obsidian
+mine	Ash	挖灰烬	wā huījìn	dig ash
+mine	Cobweb	清除蜘蛛网	qīngchú zhīzhūwǎng	clear a cobweb
+mine	Pots	打碎罐子	dǎsuì guànzi	smash a pot
+mine	Plants	割草	gē cǎo	cut the grass
+mine	Heart	打碎生命水晶	dǎsuì shēngmìng shuǐjīng	break a life crystal
+mine	Sapphire	挖蓝宝石	wā lánbǎoshí	mine a sapphire
+mine	Ruby	挖红宝石	wā hóngbǎoshí	mine a ruby
+mine	Emerald	挖绿宝石	wā lǜbǎoshí	mine an emerald
+mine	Topaz	挖黄玉	wā huángyù	mine a topaz
+mine	Amethyst	挖紫水晶	wā zǐshuǐjīng	mine an amethyst
+mine	Diamond	挖钻石	wā zuànshí	mine a diamond
+mine	Silt	挖淤泥	wā yūní	dig silt
+mine	Sandstone	挖砂岩	wā shāyán	mine sandstone
+mine	Granite	挖花岗岩	wā huāgāngyán	mine granite
+mine	Marble	挖大理石	wā dàlǐshí	mine marble
+mine	Cactus	砍仙人掌	kǎn xiānrénzhǎng	cut down a cactus
+mine	Ebonstone	挖黑檀石	wā hēitánshí	mine ebonstone
+mine	Crimstone	挖猩红石	wā xīnghóngshí	mine crimstone
+mine	JungleGrass	挖丛林草	wā cónglín cǎo	dig up jungle grass
+mine	Hive	挖蜂巢	wā fēngcháo	break into a hive
+mine	ShadowOrbs	打碎暗影珠	dǎsuì ànyǐngzhū	smash a shadow orb
+mine	Cloud	挖云	wā yún	dig a cloud
+mine	Vines	砍藤蔓	kǎn téngmàn	cut a vine
+mine	Sunflower	摘向日葵	zhāi xiàngrìkuí	pick a sunflower
+mine	Pumpkins	摘南瓜	zhāi nánguā	pick a pumpkin
+mine	Cobalt	挖钴矿	wā gǔkuàng	mine cobalt ore
+mine	Mythril	挖秘银矿	wā mìyínkuàng	mine mythril ore
+mine	Adamantite	挖精金矿	wā jīngjīnkuàng	mine adamantite ore
+mine	Chlorophyte	挖叶绿矿	wā yèlǜkuàng	mine chlorophyte ore
+
+# Placing and building
+place	Torches	插火把	chā huǒbǎ	place a torch
+place	WoodBlock	放木头	fàng mùtou	place wood
+place	Stone	放石头	fàng shítou	place stone
+place	Dirt	放土块	fàng tǔkuài	place dirt
+place	Sand	放沙子	fàng shāzi	place sand
+place	WorkBenches	放工作台	fàng gōngzuòtái	place a workbench
+place	Furnaces	放熔炉	fàng rónglú	place a furnace
+place	Anvils	放铁砧	fàng tiězhēn	place an anvil
+place	Chairs	放椅子	fàng yǐzi	place a chair
+place	Tables	放桌子	fàng zhuōzi	place a table
+place	ClosedDoor	装门	zhuāng mén	put in a door
+place	Containers	放箱子	fàng xiāngzi	place a chest
+place	Platforms	搭平台	dā píngtái	build a platform
+place	Beds	放床	fàng chuáng	place a bed
+place	Campfire	生营火	shēng yínghuǒ	light a campfire
+place	Rope	挂绳子	guà shéngzi	hang a rope
+place	GrayBrick	砌砖	qì zhuān	lay bricks
+place	Glass	装玻璃	zhuāng bōli	put in glass
+place	Saplings	种树	zhòng shù	plant a tree
+place	Signs	立牌子	lì páizi	put up a sign
+place	Bookcases	放书架	fàng shūjià	place a bookcase
+place	Sawmill	放锯木机	fàng jùmùjī	place a sawmill
+place	Loom	放织布机	fàng zhībùjī	place a loom
+place	Bottles	放瓶子	fàng píngzi	place a bottle
+place	CookingPots	放锅	fàng guō	place a cooking pot
+place	Kegs	放酒桶	fàng jiǔtǒng	place a keg
+place	Candles	点蜡烛	diǎn làzhú	light a candle
+place	Sunflower	种向日葵	zhòng xiàngrìkuí	plant a sunflower
+place	Banners	挂旗子	guà qízi	hang a banner
+place	Statues	放雕像	fàng diāoxiàng	place a statue
+place	MinecartTrack	铺轨道	pū guǐdào	lay minecart track
+place	Lever	装拉杆	zhuāng lāgān	install a lever
+place	PiggyBank	放存钱罐	fàng cúnqiánguàn	place a piggy bank
+place	Bathtubs	放浴缸	fàng yùgāng	place a bathtub
+place	Pianos	放钢琴	fàng gāngqín	place a piano
+place	Dressers	放梳妆台	fàng shūzhuāngtái	place a dresser
+place	Sinks	放水槽	fàng shuǐcáo	place a sink
+place	Lamps	放灯	fàng dēng	place a lamp
+
+# Crafting
+craft	Torch	做火把	zuò huǒbǎ	make a torch
+craft	WorkBench	做工作台	zuò gōngzuòtái	make a workbench
+craft	Furnace	做熔炉	zuò rónglú	make a furnace
+craft	IronAnvil	做铁砧	zuò tiězhēn	make an anvil
+craft	WoodenSword	做木剑	zuò mùjiàn	make a wooden sword
+craft	WoodenBow	做木弓	zuò mùgōng	make a wooden bow
+craft	WoodenArrow	做木箭	zuò mùjiàn	make wooden arrows
+craft	WoodenHammer	做木锤	zuò mùchuí	make a wooden hammer
+craft	CopperPickaxe	做铜镐	zuò tónggǎo	make a copper pickaxe
+craft	CopperAxe	做铜斧	zuò tóngfǔ	make a copper axe
+craft	CopperShortsword	做铜短剑	zuò tóng duǎnjiàn	make a copper shortsword
+craft	IronPickaxe	做铁镐	zuò tiěgǎo	make an iron pickaxe
+craft	IronBroadsword	做铁剑	zuò tiějiàn	make an iron sword
+craft	GoldPickaxe	做金镐	zuò jīngǎo	make a gold pickaxe
+craft	WoodenDoor	做木门	zuò mùmén	make a wooden door
+craft	WoodenChair	做木椅	zuò mùyǐ	make a wooden chair
+craft	WoodenTable	做木桌	zuò mùzhuō	make a wooden table
+craft	Chest	做箱子	zuò xiāngzi	make a chest
+craft	WoodPlatform	做木平台	zuò mù píngtái	make a wood platform
+craft	Bed	做床	zuò chuáng	make a bed
+craft	Campfire	做营火	zuò yínghuǒ	make a campfire
+craft	CopperBar	炼铜锭	liàn tóngdìng	smelt a copper bar
+craft	IronBar	炼铁锭	liàn tiědìng	smelt an iron bar
+craft	SilverBar	炼银锭	liàn yíndìng	smelt a silver bar
+craft	GoldBar	炼金锭	liàn jīndìng	smelt a gold bar
+craft	Glass	烧玻璃	shāo bōli	make glass
+craft	GrayBrick	烧砖	shāo zhuān	make bricks
+craft	Bottle	做瓶子	zuò píngzi	make a bottle
+craft	LesserHealingPotion	做治疗药水	zuò zhìliáo yàoshuǐ	make a healing potion
+craft	WoodHelmet	做木头盔	zuò mù tóukuī	make a wooden helmet
+craft	Silk	织丝绸	zhī sīchóu	weave silk
+craft	Sawmill	做锯木机	zuò jùmùjī	make a sawmill
+craft	Loom	做织布机	zuò zhībùjī	make a loom
+craft	Bowl	做碗	zuò wǎn	make a bowl
+craft	BowlofSoup	煮汤	zhǔ tāng	cook soup
+craft	CookedFish	煮鱼	zhǔ yú	cook a fish
+craft	Book	做书	zuò shū	make a book
+craft	Bookcase	做书架	zuò shūjià	make a bookcase
+craft	Sign	做牌子	zuò páizi	make a sign
+craft	Chain	做铁链	zuò tiěliàn	make a chain
+craft	EmptyBucket	做水桶	zuò shuǐtǒng	make a bucket
+craft	GrapplingHook	做抓钩	zuò zhuāgōu	make a grappling hook
+craft	Barrel	做木桶	zuò mùtǒng	make a barrel
+craft	WoodWall	做木墙	zuò mùqiáng	make a wood wall
+craft	ManaCrystal	做魔力水晶	zuò mólì shuǐjīng	make a mana crystal
+craft	SuspiciousLookingEye	做可疑的眼球	zuò kěyí de yǎnqiú	make a suspicious looking eye
+craft	GoldCrown	做金王冠	zuò jīn wángguān	make a gold crown
+craft	Sunglasses	做墨镜	zuò mòjìng	make sunglasses
+craft	FlamingArrow	做火焰箭	zuò huǒyànjiàn	make flaming arrows
+craft	Keg	做酒桶	zuò jiǔtǒng	make a keg
+craft	Ale	酿啤酒	niàng píjiǔ	brew ale
+craft	Candle	做蜡烛	zuò làzhú	make a candle
+craft	Minecart	做矿车	zuò kuàngchē	make a minecart
+
+# Picking things up
+pickup	Wood	捡木头	jiǎn mùtou	pick up wood
+pickup	StoneBlock	捡石头	jiǎn shítou	pick up stone
+pickup	DirtBlock	捡土块	jiǎn tǔkuài	pick up dirt
+pickup	SandBlock	捡沙子	jiǎn shāzi	pick up sand
+pickup	SnowBlock	捡雪块	jiǎn xuěkuài	pick up snow
+pickup	ClayBlock	捡黏土	jiǎn niántǔ	pick up clay
+pickup	Acorn	捡橡子	jiǎn xiàngzi	pick up an acorn
+pickup	Mushroom	捡蘑菇	jiǎn mógu	pick up a mushroom
+pickup	GlowingMushroom	捡发光蘑菇	jiǎn fāguāng mógu	pick up a glowing mushroom
+pickup	Gel	捡凝胶	jiǎn níngjiāo	pick up gel
+pickup	CopperCoin	捡铜币	jiǎn tóngbì	pick up a copper coin
+pickup	SilverCoin	捡银币	jiǎn yínbì	pick up a silver coin
+pickup	GoldCoin	捡金币	jiǎn jīnbì	pick up a gold coin
+pickup	Heart	捡一颗心	jiǎn yī kē xīn	pick up a heart
+pickup	Star	捡星星	jiǎn xīngxing	pick up a star
+pickup	FallenStar	捡坠落之星	jiǎn zhuìluò zhī xīng	pick up a fallen star
+pickup	Lens	捡晶状体	jiǎn jīngzhuàngtǐ	pick up a lens
+pickup	Cobweb	捡蜘蛛网	jiǎn zhīzhūwǎng	pick up cobweb
+pickup	CopperOre	捡铜矿	jiǎn tóngkuàng	pick up copper ore
+pickup	IronOre	捡铁矿	jiǎn tiěkuàng	pick up iron ore
+pickup	GoldOre	捡金矿	jiǎn jīnkuàng	pick up gold ore
+pickup	Obsidian	捡黑曜石	jiǎn hēiyàoshí	pick up obsidian
+pickup	Daybloom	采太阳花	cǎi tàiyánghuā	gather daybloom
+pickup	Bone	捡骨头	jiǎn gǔtou	pick up a bone
+pickup	Feather	捡羽毛	jiǎn yǔmáo	pick up a feather
+pickup	Stinger	捡毒刺	jiǎn dúcì	pick up a stinger
+pickup	Vine	捡藤蔓	jiǎn téngmàn	pick up a vine
+pickup	Diamond	捡钻石	jiǎn zuànshí	pick up a diamond
+pickup	Ruby	捡红宝石	jiǎn hóngbǎoshí	pick up a ruby
+pickup	LifeCrystal	捡生命水晶	jiǎn shēngmìng shuǐjīng	pick up a life crystal
+pickup	Bomb	捡炸弹	jiǎn zhàdàn	pick up a bomb
+pickup	Rope	捡绳子	jiǎn shéngzi	pick up rope
+pickup	Cactus	捡仙人掌	jiǎn xiānrénzhǎng	pick up cactus
+pickup	Pumpkin	捡南瓜	jiǎn nánguā	pick up a pumpkin
+pickup	Seashell	捡贝壳	jiǎn bèiké	pick up a seashell
+pickup	Starfish	捡海星	jiǎn hǎixīng	pick up a starfish
+pickup	Coral	捡珊瑚	jiǎn shānhú	pick up coral
+pickup	SharkFin	捡鲨鱼鳍	jiǎn shāyúqí	pick up a shark fin
+pickup	Leather	捡皮革	jiǎn pígé	pick up leather
+pickup	Apple	捡苹果	jiǎn píngguǒ	pick up an apple
+pickup	Lemon	捡柠檬	jiǎn níngméng	pick up a lemon
+pickup	Peach	捡桃子	jiǎn táozi	pick up a peach
+pickup	Banana	捡香蕉	jiǎn xiāngjiāo	pick up a banana
+pickup	Coconut	捡椰子	jiǎn yēzi	pick up a coconut
+pickup	RottenChunk	捡腐肉	jiǎn fǔròu	pick up a rotten chunk
+pickup	Shuriken	捡手里剑	jiǎn shǒulǐjiàn	pick up a shuriken
+pickup	GoldenKey	捡金钥匙	jiǎn jīn yàoshi	pick up a golden key
+pickup	Hay	捡干草	jiǎn gāncǎo	pick up hay
+pickup	Torch	捡火把	jiǎn huǒbǎ	pick up a torch
+pickup	WoodenArrow	捡木箭	jiǎn mùjiàn	pick up wooden arrows
+
+# Fighting
+kill	BlueSlime	杀史莱姆	shā shǐláimǔ	kill a slime
+kill	IceSlime	杀冰史莱姆	shā bīng shǐláimǔ	kill an ice slime
+kill	LavaSlime	杀熔岩史莱姆	shā róngyán shǐláimǔ	kill a lava slime
+kill	Zombie	杀僵尸	shā jiāngshī	kill a zombie
+kill	DemonEye	杀恶魔眼	shā èmóyǎn	kill a demon eye
+kill	Skeleton	杀骷髅	shā kūlóu	kill a skeleton
+kill	CaveBat	杀蝙蝠	shā biānfú	kill a bat
+kill	Bunny	杀兔子	shā tùzi	kill a rabbit
+kill	Bird	杀小鸟	shā xiǎoniǎo	kill a bird
+kill	Squirrel	杀松鼠	shā sōngshǔ	kill a squirrel
+kill	Goldfish	杀金鱼	shā jīnyú	kill a goldfish
+kill	Hornet	杀黄蜂	shā huángfēng	kill a hornet
+kill	Vulture	杀秃鹫	shā tūjiù	kill a vulture
+kill	Antlion	杀蚁狮	shā yǐshī	kill an antlion
+kill	Harpy	杀鹰身女妖	shā yīngshēn nǚyāo	kill a harpy
+kill	EaterofSouls	杀噬魂怪	shā shìhúnguài	kill an eater of souls
+kill	Demon	杀恶魔	shā èmó	kill a demon
+kill	FireImp	杀火焰小鬼	shā huǒyàn xiǎoguǐ	kill a fire imp
+kill	Piranha	杀食人鱼	shā shírényú	kill a piranha
+kill	Shark	杀鲨鱼	shā shāyú	kill a shark
+kill	Crab	杀螃蟹	shā pángxiè	kill a crab
+kill	PinkJellyfish	杀水母	shā shuǐmǔ	kill a jellyfish
+kill	Mimic	杀宝箱怪	shā bǎoxiāngguài	kill a mimic
+kill	Werewolf	杀狼人	shā lángrén	kill a werewolf
+kill	Unicorn	杀独角兽	shā dújiǎoshòu	kill a unicorn
+kill	Mummy	杀木乃伊	shā mùnǎiyī	kill a mummy
+kill	Ghost	杀鬼	shā guǐ	kill a ghost
+kill	Wraith	杀幽灵	shā yōulíng	kill a wraith
+kill	Pixie	杀小妖精	shā xiǎo yāojing	kill a pixie
+kill	Penguin	杀企鹅	shā qǐ'é	kill a penguin
+kill	Duck	杀鸭子	shā yāzi	kill a duck
+kill	Frog	杀青蛙	shā qīngwā	kill a frog
+kill	Mouse	杀老鼠	shā lǎoshǔ	kill a mouse
+kill	Snail	杀蜗牛	shā wōniú	kill a snail
+kill	Scorpion	杀蝎子	shā xiēzi	kill a scorpion
+kill	Worm	杀虫子	shā chóngzi	kill a worm
+kill	Butterfly	杀蝴蝶	shā húdié	kill a butterfly
+kill	Raven	杀乌鸦	shā wūyā	kill a raven
+kill	GoblinScout	杀哥布林	shā gēbùlín	kill a goblin
+kill	Medusa	杀美杜莎	shā Měidùshā	kill Medusa
+kill	WallCreeper	杀蜘蛛	shā zhīzhū	kill a spider
+kill	ManEater	杀食人花	shā shírénhuā	kill a man eater
+kill	KingSlime	打败史莱姆王	dǎbài shǐláimǔ wáng	defeat King Slime
+kill	EyeofCthulhu	打败克苏鲁之眼	dǎbài Kèsūlǔ zhī yǎn	defeat the Eye of Cthulhu
+kill	SkeletronHead	打败骷髅王	dǎbài kūlóu wáng	defeat Skeletron
+kill	QueenBee	打败蜂王	dǎbài fēngwáng	defeat the Queen Bee
+kill	WallofFlesh	打败血肉墙	dǎbài xuèròu qiáng	defeat the Wall of Flesh
