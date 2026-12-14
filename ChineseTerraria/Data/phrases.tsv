@@ -537,3 +537,15 @@ craft	MythrilBar	炼秘银锭	liàn mìyíndìng	smelt a mythril bar
 craft	AdamantiteBar	炼精金锭	liàn jīngjīndìng	smelt an adamantite bar
 craft	ChlorophyteBar	炼叶绿锭	liàn yèlǜdìng	smelt a chlorophyte bar
 craft	MythrilAnvil	做秘银砧	zuò mìyínzhēn	make a mythril anvil
+wear	TinHelmet	戴锡头盔	dài xī tóukuī	wear a tin helmet
+wear	TinChainmail	穿锡胸甲	chuān xī xiōngjiǎ	wear tin chainmail
+wear	TinGreaves	穿锡护腿	chuān xī hùtuǐ	wear tin greaves
+wear	LeadHelmet	戴铅头盔	dài qiān tóukuī	wear a lead helmet
+wear	LeadChainmail	穿铅胸甲	chuān qiān xiōngjiǎ	wear lead chainmail
+wear	LeadGreaves	穿铅护腿	chuān qiān hùtuǐ	wear lead greaves
+wear	TungstenHelmet	戴钨头盔	dài wū tóukuī	wear a tungsten helmet
+wear	TungstenChainmail	穿钨胸甲	chuān wū xiōngjiǎ	wear tungsten chainmail
+wear	TungstenGreaves	穿钨护腿	chuān wū hùtuǐ	wear tungsten greaves
+wear	PlatinumHelmet	戴铂金头盔	dài bójīn tóukuī	wear a platinum helmet
+wear	PlatinumChainmail	穿铂金胸甲	chuān bójīn xiōngjiǎ	wear platinum chainmail
+wear	PlatinumGreaves	穿铂金护腿	chuān bójīn hùtuǐ	wear platinum greaves

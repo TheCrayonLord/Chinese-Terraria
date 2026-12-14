@@ -51,7 +51,7 @@ public class QuizSystem : ModSystem
 
         /// <summary>The clip the player may hear before answering, or null when hearing it would give the answer away.</summary>
         public string? QuestionClip =>
-            Kind is QuizKind.Meaning or QuizKind.Listening or QuizKind.Sentence or QuizKind.Character or QuizKind.Dialogue ? Face.Clip : null;
+            Kind is QuizKind.Meaning or QuizKind.Listening or QuizKind.Sentence or QuizKind.Character or QuizKind.Dialogue or QuizKind.HearTones ? Face.Clip : null;
 
         /// <summary>The pinyin is part of the answer, so it stays hidden until the result is in.</summary>
         public bool PinyinHidden => Correct < 0 && Kind is QuizKind.Meaning or QuizKind.Sentence;

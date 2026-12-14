@@ -48,7 +48,7 @@ public static class QuizPanel
         y += Portrait + 10;
 
         // The thing asked about. A listening question shows nothing until it is answered.
-        bool listening = view.Kind == QuizKind.Listening && !resultIn;
+        bool listening = view.Kind is QuizKind.Listening or QuizKind.HearTones && !resultIn;
         string main = listening ? "?  ?  ?" : resultIn ? face.RevealHanzi : face.Main;
         float mainScale = Draw2.Fit(main, view.Kind is QuizKind.Reverse or QuizKind.Character && !resultIn ? 1.3f : 1.9f, inner);
         Utils.DrawBorderString(spriteBatch, main, new Vector2(panel.Center.X, y + 30), Color.White, mainScale, 0.5f, 0.5f);

@@ -197,3 +197,20 @@ Chosen by the user from the next list.
   own practice question (`QuizKind.Dialogue`, never sent between players) and does not touch any word's score.
   It replaces "Quiz me" on the teacher's first button; a practice question is still on the practice key and the
   Quiz Bell.
+
+## Addendum: version 0.9 (closing gaps, and tones by ear)
+
+Chosen from the next list; the user said to keep going.
+
+- **Look-alike enemies.** `Core/Variants.cs` maps the game's variant enemies (zombies, demon eyes, skeletons,
+  slimes, hornets, bunnies, bats) to the plain one the book has a phrase for. It is only tried when the exact
+  name has no phrase of its own. Tin, lead, tungsten and platinum armour got phrases and words, and count for
+  the armour stage of the path.
+- **Conversations that are not echoes.** The four exchanges answered by repeating the teacher (hello, goodbye,
+  good morning, good evening) are gone; seven that need understanding replace them. 19 exchanges, 24 replies.
+- **Tone listening** (`QuizKind.HearTones`, appended so the numbers sent between players do not move). The clip
+  is played with nothing shown and the choices are the right pinyin and three that are exactly one tone off.
+  Asked from Scholar, for something answered right before, with sound on and a recording present. Left out
+  where the written tones are not the spoken ones (一, 不, two third tones in a row), for ü, for single
+  syllables (the synthetic voice is least dependable there) and above four syllables.
+

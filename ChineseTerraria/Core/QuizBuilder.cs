@@ -28,6 +28,8 @@ public enum QuizKind
     /// between players: its item is a dialogue, not something in the book.
     /// </summary>
     Dialogue,
+    /// <summary>Chinese heard and not shown, pick the pinyin with the tones that were said.</summary>
+    HearTones,
 }
 
 /// <summary>
@@ -105,6 +107,9 @@ public static class QuizFacts
             case QuizKind.Listening when variant == 0:
                 return new QuizFace("Listen. What does it mean?", "", "", item.English, item.Clip,
                     item.Hanzi, item.Pinyin, item.English);
+            case QuizKind.HearTones when variant == 0 && CanHearTones(item):
+                return new QuizFace("Listen. Which tones do you hear?", "", "", item.Pinyin, item.Clip,
+                    item.Hanzi, item.Pinyin, item.English);
             case QuizKind.Pinyin when variant == 0:
                 return new QuizFace("Which pinyin has the right tones?", item.Hanzi, "", item.Pinyin, null,
                     item.Hanzi, item.Pinyin, item.English);
@@ -135,6 +140,29 @@ public static class QuizFacts
             default:
                 return null;
         }
+    }
+
+    /// <summary>
+    /// Whether the tones written for this item are the tones a speaker says, so that it can be asked by ear.
+    /// Left out: 一 and 不, which change tone with what follows; two third tones in a row, where the first is said
+    /// as a second tone; ü, which some fonts cannot draw with tone marks; single syllables, where the voice is least dependable; and anything too
+    /// long to hold in the ear.
+    /// </summary>
+    public static bool CanHearTones(ILearnItem item)
+    {
+        IReadOnlyList<string> syllables = item.Syllables;
+        if (syllables.Count < 2 || syllables.Count > 4 || syllables.All(s => Pinyin.Tone(s) == 0))
+            return false;
+        if (item.Hanzi.Contains('一') || item.Hanzi.Contains('不'))
+            return false;
+        if (syllables.Any(s => s.Contains('ü') || Pinyin.Plain(s).Contains('ü')))
+            return false;
+        for (int i = 1; i < syllables.Count; i++)
+        {
+            if (Pinyin.Tone(syllables[i - 1]) == 3 && Pinyin.Tone(syllables[i]) == 3)
+                return false;
+        }
+        return true;
     }
 
     /// <summary>Counters whose uses overlap, so one is never the "wrong" answer when another is right.</summary>
@@ -233,6 +261,8 @@ public static class QuizBuilder
                 kinds.Add(QuizKind.Pinyin);
             if (item.Syllables.Any(s => Pinyin.Tone(s) != 0))
                 kinds.Add(QuizKind.Tone);
+            if (settings.CanListen && QuizFacts.CanHearTones(item) && (settings.HasClip == null || settings.HasClip(item.Clip)))
+                kinds.Add(QuizKind.HearTones);
             if (item is Word && LookAlikes.Miswritten(item.Hanzi).Count >= QuizFacts.MaxOptions - 1)
                 kinds.Add(QuizKind.Character);
         }
@@ -261,6 +291,9 @@ public static class QuizBuilder
                 break;
             case QuizKind.Pinyin:
                 wrong = Pick(ToneMixUps(asked, rng), asked.Pinyin, count - 1);
+                break;
+            case QuizKind.HearTones:
+                wrong = Pick(OneToneOff(asked, rng), asked.Pinyin, count - 1);
                 break;
             case QuizKind.Character:
             {
@@ -349,6 +382,32 @@ public static class QuizBuilder
     }
 
     /// <summary>The same pinyin with the tones of one or two syllables changed.</summary>
+    /// <summary>
+    /// Every way of getting exactly one tone wrong, in a random order. Neutral syllables are left alone:
+    /// by ear, a light syllable is not a fair trap.
+    /// </summary>
+    private static List<string> OneToneOff(ILearnItem item, Random rng)
+    {
+        var results = new List<string>();
+        for (int at = 0; at < item.Syllables.Count; at++)
+        {
+            int old = Pinyin.Tone(item.Syllables[at]);
+            if (old == 0)
+                continue;
+            for (int tone = 1; tone <= 4; tone++)
+            {
+                if (tone == old)
+                    continue;
+                string[] changed = item.Syllables.ToArray();
+                changed[at] = Pinyin.WithTone(item.Syllables[at], tone);
+                if (Pinyin.Replace(item.Pinyin, item.Syllables, changed) is { } text)
+                    results.Add(text);
+            }
+        }
+        Shuffle(results, rng);
+        return results;
+    }
+
     private static IEnumerable<string> ToneMixUps(ILearnItem item, Random rng)
     {
         var results = new List<string>();

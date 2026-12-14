@@ -86,7 +86,7 @@ public class LearnerPlayer : ModPlayer
         if (Player.whoAmI != Main.myPlayer || target.life > 0)
             return;
         if (NPCID.Search.TryGetName(target.type, out string name))
-            Notice(ActionKind.Kill, name);
+            Notice(ActionKind.Kill, name, Variants.Enemy(name));
     }
 
     public override bool OnPickup(Item item)

@@ -454,11 +454,11 @@ public class QuizTests
         {
             Quiz quiz = QuizBuilder.Build(book, progress, new QuizSettings(Rank.Master), new Random(seed))!;
             kinds.Add(quiz.Kind);
-            Assert.Equal(4, quiz.Options.Count);
+            Assert.True(4 == quiz.Options.Count, quiz.Kind + " " + quiz.ItemKey + " " + string.Join("|", quiz.Options));
             Assert.Equal(quiz.Options.Count, quiz.Options.Distinct().Count());
             Assert.Equal(quiz.CorrectIndex, QuizFacts.Check(book, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options));
         }
-        Assert.Equal(7, kinds.Count); // every kind but the counter question: this small book has no counter words
+        Assert.Equal(8, kinds.Count); // every kind but the counter question: this small book has no counter words
         Assert.DoesNotContain(QuizKind.Measure, kinds);
     }
 
@@ -953,5 +953,102 @@ public class CharacterAndLessonTests
         Assert.Equal(20261214, Lesson.DayNumber(new DateTime(2026, 12, 14, 23, 59, 0)));
         Assert.NotEqual(Lesson.DayNumber(new DateTime(2026, 12, 14)), Lesson.DayNumber(new DateTime(2026, 12, 15)));
         Assert.NotEqual(Lesson.DayNumber(new DateTime(2026, 1, 21)), Lesson.DayNumber(new DateTime(2026, 12, 1)));
+    }
+}
+
+public class HearTonesTests
+{
+    [Fact]
+    public void TonesAreOnlyAskedByEarWhenTheyAreSaidAsWritten()
+    {
+        PhraseBook book = PhraseDataTests.Book();
+        Assert.True(QuizFacts.CanHearTones(book.Item("mine:Stone")!));
+        foreach (ILearnItem item in book.All)
+        {
+            if (!QuizFacts.CanHearTones(item))
+            {
+                Assert.Null(QuizFacts.Face(book, QuizKind.HearTones, item.Key, 0));
+                continue;
+            }
+            Assert.DoesNotContain('一', item.Hanzi);
+            Assert.DoesNotContain('不', item.Hanzi);
+            Assert.InRange(item.Syllables.Count, 2, 4);
+            for (int i = 1; i < item.Syllables.Count; i++)
+                Assert.False(Pinyin.Tone(item.Syllables[i - 1]) == 3 && Pinyin.Tone(item.Syllables[i]) == 3, item.Hanzi);
+            QuizFace face = QuizFacts.Face(book, QuizKind.HearTones, item.Key, 0)!;
+            Assert.Equal("", face.Main);
+            Assert.Equal("", face.Sub);
+            Assert.Equal(item.Pinyin, face.Answer);
+            Assert.Equal(item.Clip, face.Clip);
+        }
+        Assert.InRange(book.All.Count(QuizFacts.CanHearTones), 300, book.All.Count());
+    }
+
+    [Fact]
+    public void EveryWrongAnswerIsExactlyOneToneOff()
+    {
+        PhraseBook book = PhraseDataTests.Book();
+        var progress = new Progress();
+        foreach (ILearnItem item in book.All)
+        {
+            progress.Record(item.Key, true);
+        }
+        var settings = new QuizSettings(Rank.Master);
+        int asked = 0;
+        for (int seed = 0; seed < 4000; seed++)
+        {
+            Quiz quiz = QuizBuilder.Build(book, progress, settings, new Random(seed))!;
+            if (quiz.Kind != QuizKind.HearTones)
+                continue;
+            asked++;
+            ILearnItem item = book.Item(quiz.ItemKey)!;
+            Assert.Equal(4, quiz.Options.Count);
+            Assert.Equal(item.Pinyin, quiz.Options[quiz.CorrectIndex]);
+            string plain = Pinyin.Replace(item.Pinyin, item.Syllables, item.Syllables.Select(Pinyin.Plain).ToArray())!;
+            foreach (string option in quiz.Options)
+            {
+                if (option == item.Pinyin)
+                    continue;
+                // The same letters, and a different mark in exactly one place.
+                Assert.Equal(item.Pinyin.Length, option.Length);
+                Assert.Equal(1, Enumerable.Range(0, option.Length).Count(i => option[i] != item.Pinyin[i]));
+                Assert.Equal(plain.Length, option.Length);
+            }
+        }
+        Assert.True(asked > 100, $"only {asked} tone-listening questions");
+    }
+
+    [Fact]
+    public void NoToneListeningWithoutSoundOrARecording()
+    {
+        PhraseBook book = PhraseDataTests.Book();
+        ILearnItem stone = book.Item("mine:Stone")!;
+        var progress = new Progress();
+        progress.Record(stone.Key, true);
+        Assert.Contains(QuizKind.HearTones, QuizBuilder.KindsFor(stone, progress, new QuizSettings(Rank.Scholar)));
+        Assert.DoesNotContain(QuizKind.HearTones, QuizBuilder.KindsFor(stone, progress, new QuizSettings(Rank.Apprentice)));
+        Assert.DoesNotContain(QuizKind.HearTones, QuizBuilder.KindsFor(stone, progress, new QuizSettings(Rank.Scholar, CanListen: false)));
+        Assert.DoesNotContain(QuizKind.HearTones, QuizBuilder.KindsFor(stone, progress, new QuizSettings(Rank.Scholar, HasClip: _ => false)));
+        Assert.DoesNotContain(QuizKind.HearTones, QuizBuilder.KindsFor(stone, new Progress(), new QuizSettings(Rank.Scholar)));
+    }
+}
+
+public class VariantTests
+{
+    [Fact]
+    public void EveryLookAlikeEnemyCountsAsOneTheBookTeaches()
+    {
+        PhraseBook book = PhraseDataTests.Book();
+        Assert.Equal("Zombie", Variants.Enemy("BaldZombie"));
+        Assert.Equal("DemonEye", Variants.Enemy("SleepyEye"));
+        Assert.Null(Variants.Enemy("Zombie"));
+        Assert.Null(Variants.Enemy("Nothing"));
+        foreach ((string other, string plain) in Variants.Enemies)
+        {
+            Assert.NotNull(book.Find(ActionKind.Kill, plain));
+            // A look-alike with a phrase of its own would never reach the table.
+            Assert.Null(book.Find(ActionKind.Kill, other));
+            Assert.Null(Variants.Enemy(plain));
+        }
     }
 }

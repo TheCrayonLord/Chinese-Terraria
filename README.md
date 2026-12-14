@@ -29,7 +29,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 - **Narration.** The teacher names what you do: mining, placing, crafting, picking things up, killing enemies,
   talking to townspeople, fishing, eating and drinking, buying and selling, putting on armour and accessories,
   getting on a mount, walking into a new kind of place (jungle, desert, the Underworld...), and things that
-  happen (night falls, it rains, you die). 500 phrases, built from 516 words, from the first copper pickaxe to
+  happen (night falls, it rains, you die). 512 phrases, built from 528 words, from the first copper pickaxe to
   hardmode bars, souls and the invasion bosses.
 - **Counting.** Pick up or craft several things at once and the teacher counts them, with the counter word
   (measure word) that Mandarin puts between a number and a thing: 捡三块石头 (jiǎn sān kuài shítou, "pick up
@@ -41,7 +41,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   sentence: 我挖了石头 (wǒ wā le shítou, "I mined stone").
 - **Voice.** The teacher says each phrase, word and sentence when it appears, reads quiz questions aloud, and
   says the answer again afterwards. Click a row in the dictionary, or *Hear it again* in a quiz, to replay it.
-- **Eight kinds of question**, opening up as you learn (see [Ranks](#ranks)):
+- **Nine kinds of question**, opening up as you learn (see [Ranks](#ranks)):
   1. *Meaning*: Chinese shown, pick the English.
   2. *Listening*: Chinese heard but not shown, pick the English.
   3. *Reverse*: English shown, pick the Chinese.
@@ -53,6 +53,11 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
      (石头, 右头, 后头, 石买). Trains the eye to tell similar characters apart.
   8. *Sentence*: a full sentence built around a phrase you know, such as 我想挖石头 ("I want to mine stone") or
      别挖石头! ("Don't mine stone!"). Pick the English.
+  9. *Tone listening*: the word is heard but not shown; pick the pinyin with the tones you heard (shítou,
+     shìtou, shǐtou, shītou). Every wrong choice is exactly one tone off. Only asked where the tones are said
+     as written: nothing with 一 or 不, no two third tones in a row, and no single syllables.
+- **Look-alike enemies count.** A bald zombie, a sleepy eye or a pantless skeleton teaches the same phrase as
+  the plain one (over 120 of the game's variants are covered).
 
   Click an answer or press its number key. With the answer you see the pinyin, the meaning and the words the
   phrase is made of. Wrong answers are taken from the same family as the right one
@@ -99,7 +104,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 |---|---|---|
 | 初学者 Beginner | 0 | Meaning, three choices |
 | 学徒 Apprentice | 8 | adds Listening, Reverse and Counter, four choices |
-| 学者 Scholar | 25 | adds Pinyin, Tone, Character and Sentence |
+| 学者 Scholar | 25 | adds Pinyin, Tone, Tone listening, Character and Sentence |
 | 大师 Master | 80 | the same questions; the title is the reward |
 
 You can fix the difficulty instead of following your rank; see [Settings](#settings).
@@ -249,15 +254,15 @@ silent until you generate its clip (see below). A bad line is skipped and report
 
 ### The voice
 
-The voice is synthetic: 1,552 clips (every phrase, every word, an "I did it" sentence for every action
-phrase, the teacher's ten greetings and the 34 lines of her conversations) made with the open-source Kokoro text-to-speech model (Apache License 2.0), run locally, and stored in
+The voice is synthetic: 1,597 clips (every phrase, every word, an "I did it" sentence for every action
+phrase, the teacher's ten greetings and the 43 lines of her conversations) made with the open-source Kokoro text-to-speech model (Apache License 2.0), run locally, and stored in
 `ChineseTerraria/Sounds`. The other sentence patterns are shown but not spoken, and a counted phrase is spoken
 word by word from the word clips. The clips are compressed harder than before (about a quarter smaller each;
 a clip this short is mostly file header, so there is little more to gain), which keeps the download at about
 14 MB even with 245 more clips.
 
-To check them, every clip was decoded with the game's own audio library (all 1,552 play) and fed back through
-a speech recogniser: 483 of the 491 sentences, 474 of the 499 phrases and 384 of the 515 single words came back as
+To check them, every clip was decoded with the game's own audio library (all 1,597 play) and fed back through
+a speech recogniser: 496 of the 504 sentences, 487 of the 512 phrases and 396 of the 528 single words came back as
 the right syllables. Most misses are near-homophones, and a recogniser has little to go on with a one-syllable
 word, so the word figure says more about the recogniser than the voice; still, single words are where a strange
 reading is most likely. Tones were checked against the voice's pronunciation dictionary, and the readings it got wrong are
@@ -306,6 +311,10 @@ Things to try in the game, since they could not be tried while writing the mod:
       conversation and opens a practice question. *Shop* sells three items, and each does what it says.
 - [ ] *Today's lesson* asks five questions one after another, shows "lesson, question 2 of 5" in the title, and
       ends with a score in chat and the reward. Afterwards the button reads *Quiz me* until the next day.
+- [ ] At Scholar, a Tone listening question shows "? ? ?", plays the word, and offers four pinyin spellings that
+      differ in one tone mark only.
+- [ ] Killing a variant zombie (bald, raincoat, torch) narrates 杀僵尸, and tin, lead, tungsten or platinum armour
+      narrates when put on.
 - [ ] At Scholar, a Character question shows four look-alike spellings, all drawn properly (no boxes).
 - [ ] *Chat in Chinese* closes the conversation window and shows the teacher's line with four replies; both the
       line and the right reply are spoken; the scores in the dictionary do not change.

@@ -10,7 +10,6 @@ reply	bye	再见！	zàijiàn!	Goodbye!
 reply	sorry	对不起。	duìbuqǐ.	I am sorry.
 reply	thanks	谢谢！	xièxie!	Thank you!
 reply	morning	早上好！	zǎoshang hǎo!	Good morning!
-reply	evening	晚上好！	wǎnshang hǎo!	Good evening!
 reply	night	晚安，老师。	wǎn'ān, lǎoshī.	Good night, teacher.
 reply	nottired	我不累。	wǒ bú lèi.	I am not tired.
 reply	understood	我明白了。	wǒ míngbai le.	I understand now.
@@ -20,13 +19,16 @@ reply	hungry	我很饿。	wǒ hěn è.	I am hungry.
 reply	thanksteacher	谢谢老师！	xièxie lǎoshī!	Thank you, teacher!
 reply	ok	好的！	hǎo de!	All right!
 reply	mining	我去挖矿。	wǒ qù wā kuàng.	I am going mining.
-ask	hello	你好！	nǐ hǎo!	Hello!	hello	bye,welcome,sorry
+reply	notteacher	不是，我是学生。	bú shì, wǒ shì xuésheng.	No, I am a student.
+reply	notbusy	我不忙。	wǒ bù máng.	I am not busy.
+reply	alittle	会一点。	huì yìdiǎn.	I can, a little.
+reply	nice	是啊，很好。	shì a, hěn hǎo.	Yes, very nice.
+reply	yesplease	好的，谢谢。	hǎo de, xièxie.	Yes, thank you.
+reply	studying	我在学中文。	wǒ zài xué Zhōngwén.	I am studying Chinese.
+reply	gladtoo	我也很高兴。	wǒ yě hěn gāoxìng.	I am glad too.
 ask	howareyou	你好吗？	nǐ hǎo ma?	How are you?	fine	welcome,bye,nevermind
 ask	thanks	谢谢你！	xièxie nǐ!	Thank you!	welcome	sorry,hello,night
 ask	sorry	对不起。	duìbuqǐ.	I am sorry.	nevermind	welcome,thanks,morning
-ask	bye	再见！	zàijiàn!	Goodbye!	bye	hello,nevermind,welcome
-ask	morning	早上好！	zǎoshang hǎo!	Good morning!	morning	evening,night,bye
-ask	evening	晚上好！	wǎnshang hǎo!	Good evening!	evening	morning,thanks,welcome
 ask	night	祝你晚安。	zhù nǐ wǎn'ān.	I wish you a good night.	night	morning,fine,welcome
 ask	tired	你累吗？	nǐ lèi ma?	Are you tired?	nottired	welcome,bye,student
 ask	understand	你明白了吗？	nǐ míngbai le ma?	Do you understand?	understood	nevermind,welcome,night
@@ -36,3 +38,10 @@ ask	hungry	你饿吗？	nǐ è ma?	Are you hungry?	hungry	understood,welcome,bye
 ask	welldone	你做得很好！	nǐ zuò de hěn hǎo!	You did very well!	thanksteacher	sorry,nevermind,bye
 ask	begin	我们开始吧？	wǒmen kāishǐ ba?	Shall we begin?	ok	bye,night,welcome
 ask	where	你去哪儿？	nǐ qù nǎr?	Where are you going?	mining	fine,student,welcome
+ask	teacher	你是老师吗？	nǐ shì lǎoshī ma?	Are you a teacher?	notteacher	nottired,welcome,understood
+ask	busy	你忙吗？	nǐ máng ma?	Are you busy?	notbusy	welcome,hello,bye
+ask	speak	你会说中文吗？	nǐ huì shuō Zhōngwén ma?	Can you speak Chinese?	alittle	nottired,nevermind,morning
+ask	weather	今天天气很好。	jīntiān tiānqì hěn hǎo.	The weather is nice today.	nice	welcome,sorry,notbusy
+ask	water	你想喝水吗？	nǐ xiǎng hē shuǐ ma?	Would you like some water?	yesplease	understood,hello,student
+ask	doing	你在做什么？	nǐ zài zuò shénme?	What are you doing?	studying	welcome,nottired,morning
+ask	meet	认识你很高兴。	rènshi nǐ hěn gāoxìng.	I am glad to meet you.	gladtoo	nevermind,mining,notbusy

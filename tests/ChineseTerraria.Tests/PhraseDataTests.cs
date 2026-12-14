@@ -15,7 +15,7 @@ public class PhraseDataTests
     private static readonly string Words = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "words.tsv"));
     private static readonly string ModFolder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../ChineseTerraria"));
 
-    private static PhraseBook Book() => PhraseBook.Parse(Phrases, Words, out _);
+    internal static PhraseBook Book() => PhraseBook.Parse(Phrases, Words, out _);
 
     private static bool IsChinese(string text) => text.Length > 0 && text.All(c => c >= 0x4E00 && c <= 0x9FFF);
 
