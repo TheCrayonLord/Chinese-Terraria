@@ -8,6 +8,7 @@ public sealed class PhraseBook
 {
     private readonly List<Phrase> _all = new();
     private readonly Dictionary<string, Phrase> _byKey = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Phrase> _byHanzi = new(StringComparer.Ordinal);
 
     public IReadOnlyList<Phrase> All => _all;
 
@@ -53,11 +54,15 @@ public sealed class PhraseBook
             var phrase = new Phrase(key, kind, f[1], f[2], f[3], f[4]);
             book._all.Add(phrase);
             book._byKey[key] = phrase;
+            book._byHanzi.TryAdd(phrase.Hanzi, phrase);
         }
         return book;
     }
 
     public Phrase? Find(ActionKind kind, string target) => ByKey(Phrase.MakeKey(kind, target));
+
+    /// <summary>Finds a phrase by its Chinese text. Used in multiplayer, where another player's question arrives as text.</summary>
+    public Phrase? ByHanzi(string hanzi) => _byHanzi.TryGetValue(hanzi, out Phrase? p) ? p : null;
 
     public Phrase? ByKey(string key) => _byKey.TryGetValue(key, out Phrase? p) ? p : null;
 }

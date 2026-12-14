@@ -2,7 +2,8 @@
 
 A Terraria mod that teaches you Mandarin Chinese while you play.
 
-A teacher (老师, lǎoshī) names what you do in Chinese. Mine a stone block and you see:
+A teacher (老师, lǎoshī) names what you do in Chinese, out loud and on screen. Mine a stone block and you hear
+"wā shítou" and see:
 
 ```
 挖石头  ·  wā shítou  ·  mine stone
@@ -22,6 +23,8 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 
 - **Narration.** Mining, placing, crafting, picking things up and killing enemies show a line with the Chinese
   characters, the pinyin (pronunciation) and the English. 239 phrases to start with.
+- **Voice.** The teacher says each phrase when it appears, reads each quiz question aloud, and says it again with
+  the answer. Click a phrase in the dictionary to hear it again.
 - **Quizzes.** The teacher shows a Chinese phrase and three English meanings. Click one, or press 1, 2 or 3.
   The pinyin appears with the answer.
 - **Stakes.**
@@ -85,11 +88,18 @@ multiplayer the host's settings apply to everyone, and only the host can change 
 | Seconds to answer (multiplayer) | 15 | Time limit when the game cannot pause (5 to 60) |
 | Harsh mode | off | A wrong answer also costs a quarter of your maximum life |
 
+Each player also has their own **Chinese Terraria Voice** settings:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Teacher speaks | on | Play the spoken Chinese |
+| Voice volume | 80 | How loud the teacher is, on top of the game's sound volume |
+
 The dictionary key can be changed in **Settings → Controls → Keybindings**, under Chinese Terraria.
 
 ## What it does not do
 
-- No sound and no speech recognition. It is text only.
+- No speech recognition. The teacher speaks, but you answer by clicking or with the number keys.
 - No internet access, no downloads and no other programs. The only messages it sends are the quiz messages
   between players and the server of the world you are already in (see `ChineseTerraria/Net/Packets.cs`).
 - It does not change your world or your items. It only adds two buffs and saves your word list with your
@@ -121,8 +131,19 @@ mine	Stone	挖石头	wā shítou	mine stone
    [Vanilla Content IDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs) pages.
 3. Chinese characters. 4. Pinyin. 5. English.
 
-Each English meaning should be used only once, so a quiz never shows two right answers. Rebuild the mod
-afterwards. A bad line is skipped and reported in tModLoader's log (`client.log`).
+Each English meaning and each Chinese phrase should be used only once, so a quiz never shows two right answers.
+Rebuild the mod afterwards. A new phrase is silent until you generate its clip (see below). A bad line is skipped and reported in tModLoader's log (`client.log`).
+
+### The voice
+
+The voice is synthetic: 239 clips made with the open-source Kokoro text-to-speech model (Apache License 2.0),
+run locally, and stored in `ChineseTerraria/Sounds/Phrases`. To check them, every clip was fed back through a
+speech recogniser: 221 came back as the right syllables, and the other 18 as near-homophones. Tones were checked
+against the voice's pronunciation dictionary, but nobody has listened to the clips, so expect the odd flat or
+strange reading.
+
+To add clips for new phrases, or to fix a word the voice reads wrongly, see the notes at the top of
+`scripts/voice/generate.py`.
 
 ## Test checklist
 
@@ -137,12 +158,14 @@ Things to try in the game, since they could not be tried while writing the mod:
       line.
 - [ ] The pinyin tone marks are drawn (for example the ǎ in `kǎn shù` when chopping a tree). Check `client.log`
       for lines saying "The game font has no ...".
+- [ ] The teacher says each phrase aloud, and the voice settings (on/off, volume) work.
 - [ ] Repeating the same action does not repeat the line for about 20 seconds.
 - [ ] After 3 different phrases and 3 minutes, away from enemies, a quiz opens and the game pauses.
+- [ ] The question is read aloud even though the game is paused.
 - [ ] Clicking an answer and pressing 1, 2 or 3 both work. The right answer turns green, a wrong pick red, and the
       pinyin appears.
 - [ ] A right answer gives Teacher's Praise; a wrong one gives Teacher's Scolding.
-- [ ] K opens the dictionary, the mouse wheel scrolls it, and K or Close shuts it.
+- [ ] K opens the dictionary, the mouse wheel scrolls it, clicking a phrase says it, and K or Close shuts it.
 - [ ] After saving and re-entering the world, the dictionary still has your phrases.
 
 **Multiplayer**
@@ -164,7 +187,9 @@ ChineseTerraria/            the mod
   UI/                       narration line, quiz panel, dictionary
   Net/                      the multiplayer messages
   Data/phrases.tsv          the phrase list
+  Sounds/Phrases/           one voice clip per phrase
 tests/ChineseTerraria.Tests unit tests for Core and for the phrase list
+scripts/voice/              how the voice clips are generated
 docs/superpowers/           the design and the build plan
 ```
 

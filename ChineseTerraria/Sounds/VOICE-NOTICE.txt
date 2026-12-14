@@ -1,0 +1,4 @@
+The clips in Sounds/Phrases were generated for this mod with the Kokoro v1.1 text-to-speech model
+(https://github.com/hexgrad/kokoro, Apache License 2.0), speaker 45, run locally through sherpa-onnx
+(https://github.com/k2-fsa/sherpa-onnx, Apache License 2.0). They are synthetic speech, not a recording of a person.
+See scripts/voice/generate.py in the mod's repository for how they were made.

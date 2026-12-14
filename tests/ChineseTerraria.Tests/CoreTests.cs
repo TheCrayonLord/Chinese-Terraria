@@ -20,6 +20,15 @@ public class PhraseBookTests
     }
 
     [Fact]
+    public void FindsAPhraseByItsChineseTextAndNamesItsSoundClip()
+    {
+        PhraseBook book = PhraseBook.Parse("mine\tStone\t挖石头\twā shítou\tmine stone\nplace\tStone\t放石头\tfàng shítou\tplace stone\n", out _);
+        Assert.Equal("place:Stone", book.ByHanzi("放石头")!.Key);
+        Assert.Null(book.ByHanzi("没有"));
+        Assert.Equal("place_Stone", book.ByHanzi("放石头")!.ClipName);
+    }
+
+    [Fact]
     public void IgnoresCommentsBlankLinesAndWindowsLineEndings()
     {
         PhraseBook book = PhraseBook.Parse("﻿# header\r\n\r\nkill\tZombie\t杀僵尸\tshā jiāngshī\tkill a zombie\r\n", out var problems);

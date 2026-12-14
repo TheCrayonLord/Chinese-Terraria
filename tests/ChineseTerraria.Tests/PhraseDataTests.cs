@@ -43,6 +43,26 @@ public class PhraseDataTests
         Assert.Empty(repeated);
     }
 
+    /// <summary>In multiplayer a question is matched to its sound clip by its Chinese text, so that text must be unique.</summary>
+    [Fact]
+    public void NoTwoPhrasesShareTheSameChineseText()
+    {
+        PhraseBook book = PhraseBook.Parse(Tsv, out _);
+        Assert.Empty(book.All.GroupBy(p => p.Hanzi).Where(g => g.Count() > 1).Select(g => g.Key));
+    }
+
+    /// <summary>Every phrase should have a recording, and there should be no recordings left over from removed phrases.</summary>
+    [Fact]
+    public void EveryPhraseHasASoundClip()
+    {
+        string folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../ChineseTerraria/Sounds/Phrases"));
+        PhraseBook book = PhraseBook.Parse(Tsv, out _);
+        var wanted = book.All.Select(p => p.ClipName + ".ogg").OrderBy(n => n, StringComparer.Ordinal).ToList();
+        var found = Directory.GetFiles(folder, "*.ogg").Select(Path.GetFileName).OrderBy(n => n, StringComparer.Ordinal).ToList();
+        Assert.Equal(wanted, found);
+        Assert.All(Directory.GetFiles(folder, "*.ogg"), f => Assert.True(new FileInfo(f).Length > 2000, f + " looks empty"));
+    }
+
     /// <summary>Every target must be a real Terraria id name, or the phrase could never be triggered.</summary>
     [Fact]
     public void EveryTargetIsARealTerrariaId()

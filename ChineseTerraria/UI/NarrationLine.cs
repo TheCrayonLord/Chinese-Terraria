@@ -18,6 +18,7 @@ public static class NarrationLine
     {
         _text = $"{phrase.Hanzi}  ·  {Glyphs.Fit(phrase.Pinyin)}  ·  {phrase.English}";
         _ticksLeft = ShownTicks;
+        Voice.Say(phrase);
     }
 
     public static void Update()

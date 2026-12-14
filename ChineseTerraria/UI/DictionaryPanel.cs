@@ -110,6 +110,13 @@ public static class DictionaryPanel
             Phrase phrase = _rows[_scroll + i];
             (int right, int wrong) = me.Progress.Score(phrase.Key);
             float y = top + i * RowHeight;
+            var row = new Rectangle(panel.X + Pad - 4, (int)y - 3, Width - Pad * 2 + 8, RowHeight);
+            if (Mouse.Over(row))
+            {
+                Utils.DrawInvBG(spriteBatch, row, new Color(70, 90, 160) * 0.6f);
+                if (Mouse.Clicked)
+                    Voice.Say(phrase);
+            }
             Utils.DrawBorderString(spriteBatch, phrase.Hanzi, new Vector2(panel.X + Pad, y), Color.White, 0.9f);
             Utils.DrawBorderString(spriteBatch, Glyphs.Fit(phrase.Pinyin), new Vector2(panel.X + Pad + 150, y), new Color(200, 215, 255), 0.8f);
             Utils.DrawBorderString(spriteBatch, phrase.English, new Vector2(panel.X + Pad + 340, y), new Color(225, 225, 225), 0.8f);
@@ -118,8 +125,8 @@ public static class DictionaryPanel
         }
 
         string footer = maxScroll > 0
-            ? $"Scroll for more ({_scroll + 1} to {Math.Min(_rows.Count, _scroll + visibleRows)}).  Green: right answers. Red: wrong answers."
-            : "Green: right answers. Red: wrong answers.";
+            ? $"Click a phrase to hear it. Scroll for more ({_scroll + 1} to {Math.Min(_rows.Count, _scroll + visibleRows)}). Green: right. Red: wrong."
+            : "Click a phrase to hear it. Green: right answers. Red: wrong answers.";
         Utils.DrawBorderString(spriteBatch, footer, new Vector2(panel.Center.X, panel.Bottom - Pad - 6), new Color(200, 200, 200), 0.75f, 0.5f, 0.5f);
     }
 }

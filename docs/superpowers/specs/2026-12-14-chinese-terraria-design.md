@@ -99,3 +99,10 @@ and how many times it was answered right and wrong. Saved with the character.
 - Exact buff numbers, colours and panel size.
 - The phrase list itself, as long as each phrase maps to a real in-game action and has correct pinyin.
 - How phrases are stored (a data file in the mod is expected).
+
+## Addendum: voice (added after the first version)
+
+The user asked for audio using an open-source voice. Each phrase has one clip in `Sounds/Phrases`, generated
+locally with the Kokoro v1.1 model (Apache License 2.0). The teacher speaks on narration, when a quiz question
+appears, and when the answer is revealed; a dictionary row speaks when clicked. Each player has a client-side
+on/off and volume setting. "Spoken audio" is therefore no longer a non-goal; speech recognition still is.

@@ -31,4 +31,18 @@ Configs: {
 			Tooltip: A wrong answer also costs a quarter of your maximum life. It never kills you
 		}
 	}
+
+	VoiceConfig: {
+		DisplayName: Chinese Terraria Voice
+
+		SpeakPhrases: {
+			Label: Teacher speaks
+			Tooltip: Play the spoken Chinese for each phrase
+		}
+
+		VoiceVolume: {
+			Label: Voice volume
+			Tooltip: How loud the teacher is, on top of the game's own sound volume
+		}
+	}
 }

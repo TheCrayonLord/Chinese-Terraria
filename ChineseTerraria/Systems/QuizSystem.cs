@@ -37,6 +37,8 @@ public class QuizSystem : ModSystem
         public int ResultTicks;
         /// <summary>Input is ignored for a moment after the panel appears, so a click or key meant for the game is not taken as an answer.</summary>
         public int GraceTicks = 30;
+        /// <summary>The teacher has read the question aloud.</summary>
+        public bool Spoken;
     }
 
     private const int ResultShownTicks = 60 * 4;
@@ -238,6 +240,8 @@ public class QuizSystem : ModSystem
             Current.ResultTicks = ResultShownTicks;
         }
 
+        Voice.Say(ChineseTerraria.Book.ByHanzi(hanzi));
+
         LearnerPlayer? me = LearnerPlayer.Local;
         if (me != null)
         {
@@ -285,6 +289,14 @@ public class QuizSystem : ModSystem
             view.TicksLeft--;
         if (view.GraceTicks > 0)
             view.GraceTicks--;
+
+        // Read the question aloud a moment after it appears. In singleplayer the game pauses its sounds on the tick
+        // the pause begins, so a clip started any earlier would be cut off until the game resumes.
+        if (!view.Spoken && view.GraceTicks <= 15)
+        {
+            view.Spoken = true;
+            Voice.Say(ChineseTerraria.Book.ByHanzi(view.Hanzi));
+        }
 
         // Number keys 1 to 3 answer, unless the player is typing.
         bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput;
