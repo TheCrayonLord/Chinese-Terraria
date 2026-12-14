@@ -1,5 +1,6 @@
 Learn Mandarin Chinese while you play.
 
-A teacher names what you do in Chinese (characters, pinyin and English), then quizzes you on it.
+A teacher names what you do in Mandarin (characters, pinyin, English and voice), word by word and then in whole
+sentences, and quizzes you on it: meaning, listening, pinyin, tones and sentences. Review adapts to what you know.
 Answer right for a buff, answer wrong for a penalty. In multiplayer the whole team shares the result.
 Press K for your dictionary.

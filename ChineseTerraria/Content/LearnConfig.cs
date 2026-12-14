@@ -5,6 +5,15 @@ using Terraria.ModLoader.Config;
 
 namespace ChineseTerraria.Content;
 
+/// <summary>What a wrong answer in multiplayer does to the players who were not asked.</summary>
+public enum SharedPenalty
+{
+    /// <summary>Everyone is scolded.</summary>
+    Shared,
+    /// <summary>Only the player who answered is scolded. Praise is still shared.</summary>
+    Softened,
+}
+
 /// <summary>Settings. In multiplayer the server's values apply to everyone.</summary>
 public class LearnConfig : ModConfig
 {
@@ -20,6 +29,10 @@ public class LearnConfig : ModConfig
 
     [DefaultValue(false)]
     public bool HarshMode;
+
+    [DefaultValue(SharedPenalty.Shared)]
+    [DrawTicks]
+    public SharedPenalty SharedPenalty;
 
     /// <summary>In multiplayer only the host may change the settings, since they affect everyone.</summary>
     public override bool AcceptClientChanges(ModConfig pendingConfig, int whoAmI, ref NetworkText message)

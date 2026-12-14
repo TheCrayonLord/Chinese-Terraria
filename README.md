@@ -2,40 +2,76 @@
 
 A Terraria mod that teaches you Mandarin Chinese while you play.
 
-A teacher (老师, lǎoshī) names what you do in Chinese, out loud and on screen. Mine a stone block and you hear
+A teacher (老师, lǎoshī) names what you do in Mandarin, out loud and on screen. Mine a stone block and you hear
 "wā shítou" and see:
 
 ```
 挖石头  ·  wā shítou  ·  mine stone
+挖 wā: dig; mine   +   石头 shítou: stone
 ```
 
-Every few minutes the teacher quizzes you on a phrase you have already seen. Answer right and you get a buff.
+Every few minutes the teacher quizzes you on something you have already met. Answer right and you get a buff.
 Answer wrong and you get a penalty. In multiplayer, the whole team shares the result.
+
+It teaches **Mandarin** (普通话), in Simplified characters with Hanyu Pinyin. Mandarin has four tones (mā, má,
+mǎ, mà); some syllables are unstressed and carry no tone mark, like the *tou* in *shítou*. It is not Cantonese.
 
 The mod runs on [tModLoader](https://store.steampowered.com/app/1281930/tModLoader/), the free official mod
 platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader installed.
 
-> **Status: first version, not yet played.** The code compiles against tModLoader, its logic is unit tested, and a
-> tModLoader server loads it without errors. Nobody has played it in the game yet. Please run through the
-> [test checklist](#test-checklist) and report what you see.
+> **Status: not yet played.** The code compiles against tModLoader, its logic and word lists are unit tested, and
+> a tModLoader server loads it without errors. Nobody has played it in the game yet, and no native speaker has
+> checked the Chinese or listened to the voice. Please run through the [test checklist](#test-checklist) and
+> report what you see.
 
 ## What it does
 
-- **Narration.** Mining, placing, crafting, picking things up and killing enemies show a line with the Chinese
-  characters, the pinyin (pronunciation) and the English. 239 phrases to start with.
-- **Voice.** The teacher says each phrase when it appears, reads each quiz question aloud, and says it again with
-  the answer. Click a phrase in the dictionary to hear it again.
-- **Quizzes.** The teacher shows a Chinese phrase and three English meanings. Click one, or press 1, 2 or 3.
-  The pinyin appears with the answer.
+- **Narration.** The teacher names what you do: mining, placing, crafting, picking things up, killing enemies,
+  talking to townspeople, fishing, eating and drinking, buying and selling, walking into a new kind of place
+  (jungle, desert, the Underworld...), and things that happen (night falls, it rains, you die). 428
+  phrases, built from 411 words.
+- **Words, not only phrases.** The first time you meet a phrase, a second line breaks it into its words. Each
+  word is learned and quizzed on its own, so you can tell the verb from the thing.
+- **Whole sentences.** Once you have answered a phrase right, the teacher starts saying what you did as a
+  sentence: 我挖了石头 (wǒ wā le shítou, "I mined stone").
+- **Voice.** The teacher says each phrase, word and sentence when it appears, reads quiz questions aloud, and
+  says the answer again afterwards. Click a row in the dictionary, or *Hear it again* in a quiz, to replay it.
+- **Six kinds of question**, opening up as you learn (see [Ranks](#ranks)):
+  1. *Meaning*: Chinese shown, pick the English.
+  2. *Listening*: Chinese heard but not shown, pick the English.
+  3. *Reverse*: English shown, pick the Chinese.
+  4. *Pinyin*: characters shown, pick the pinyin with the right tones.
+  5. *Tone*: which of the four tones does this syllable have?
+  6. *Sentence*: a full sentence built around a phrase you know, such as 我想挖石头 ("I want to mine stone") or
+     别挖石头! ("Don't mine stone!"). Pick the English.
+
+  Click an answer or press its number key. Wrong answers are taken from the same family as the right one
+  (verbs for a verb, monsters for a monster), so you cannot guess by elimination.
+- **Review that adapts.** Each right answer makes an item come back later (after 2, 4, 10, 30, then 90
+  quizzes); a wrong answer brings it back soon. Three right answers in a row *master* an item; slip on a
+  mastered item and one right answer restores it. Only 12 unmastered items are in rotation at once, and reviews
+  take at most every other quiz, so neither new nor old material buries you.
 - **Stakes.**
-  - Right: *Teacher's Praise* for 2 minutes. You regenerate life, move faster and mine faster.
-  - Wrong: *Teacher's Scolding* for 1 minute. You are slower and have less defense.
+  - Right: *Teacher's Praise* for 2 minutes: you regenerate life, move faster and mine faster. Each right answer
+    in a row adds 20 seconds, up to 5 minutes, and the teacher cheers at 3, 5, 10 and 20 in a row.
+  - Wrong: *Teacher's Scolding* for 1 minute: you are slower and have less defense.
   - Harsh mode (off by default): a wrong answer also costs a quarter of your maximum life. It never kills you.
-- **Dictionary.** Press **K** to see every phrase your character has met and how often you got it right or wrong.
-  Progress is saved with the character.
-- **Fair timing.** The teacher needs you to have seen at least 3 phrases, and never asks while a boss is alive,
-  an enemy is near you, or you have the map, a menu, the chat or an NPC conversation open. Phrases you get wrong
-  come up more often.
+- **Dictionary.** Press **K** for everything your character has met: a Phrases tab and a Words tab, sorted A to Z,
+  weakest first or newest first, with how well you know each item, your rank, your streak and a bar showing
+  how far the next rank is. Progress is saved with the character.
+- **Fair timing.** The teacher needs you to have met at least 3 things, and never asks while a boss is alive,
+  an enemy is near you, or you have the map, a menu, the chat or an NPC conversation open.
+
+### Ranks
+
+| Rank | Items ever mastered | Questions |
+|---|---|---|
+| 初学者 Beginner | 0 | Meaning, three choices |
+| 学徒 Apprentice | 8 | adds Listening and Reverse, four choices |
+| 学者 Scholar | 25 | adds Pinyin, Tone and Sentence |
+| 大师 Master | 80 | the same questions; the title is the reward |
+
+You can fix the difficulty instead of following your rank; see [Settings](#settings).
 
 ## The two modes
 
@@ -45,12 +81,17 @@ The game **pauses** while a question is open, so take your time. There is no tim
 
 ### Multiplayer: shared fate
 
-- The server picks one player at a time, in turn, and asks them about a phrase *they* have seen.
+- The server picks one player at a time, in turn, and asks them about something *they* have met, at *their*
+  rank.
 - Everyone sees the question. Only the chosen player can answer.
 - The game does not pause. The player has 15 seconds; running out of time counts as wrong.
 - **Everyone gets the result.** One right answer praises the whole team; one wrong answer scolds the whole team.
-- If the chosen player is busy fighting, has not seen enough phrases, or leaves, the teacher moves on to the next
+  If that is too harsh for your group, the host can set *Wrong answers in multiplayer* to **Softened**: praise
+  is still shared, but only the player who answered is scolded.
+- If the chosen player is busy fighting, has not met enough things, or leaves, the teacher moves on to the next
   player and nobody is punished.
+- The server works out the right answer itself from its own copy of the word list, so a tampered game cannot
+  claim a wrong answer was right.
 
 Every player needs the mod. When you use *Host & Play* or join a server, tModLoader offers to download the mods
 the host is running.
@@ -87,8 +128,18 @@ multiplayer the host's settings apply to everyone, and only the host can change 
 | Minutes between quizzes | 3 | How long the teacher waits between questions (1 to 30) |
 | Seconds to answer (multiplayer) | 15 | Time limit when the game cannot pause (5 to 60) |
 | Harsh mode | off | A wrong answer also costs a quarter of your maximum life |
+| Wrong answers in multiplayer | Shared | Shared: everyone is scolded. Softened: only the player who answered |
 
-Each player also has their own **Chinese Terraria Voice** settings:
+Each player has their own **Chinese Terraria Study** settings:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Difficulty | Auto | Auto follows your rank; or fix it at Beginner, Apprentice or Scholar |
+| Ask about single words | on | Quiz the words inside phrases, not only whole phrases |
+| Ask about whole sentences | on | Sentence questions (from Scholar) |
+| Narrate in whole sentences | on | "I mined stone" instead of "mine stone" once you know the phrase |
+
+and their own **Chinese Terraria Voice** settings:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -102,19 +153,29 @@ The dictionary key can be changed in **Settings → Controls → Keybindings**, 
 - No speech recognition. The teacher speaks, but you answer by clicking or with the number keys.
 - No internet access, no downloads and no other programs. The only messages it sends are the quiz messages
   between players and the server of the world you are already in (see `ChineseTerraria/Net/Packets.cs`).
+- No town NPC and no new items. The teacher is a voice and a portrait, not a character in the world.
 - It does not change your world or your items. It only adds two buffs and saves your word list with your
   character.
 
 ## About the Chinese
 
-The phrases are Simplified Chinese with tone-marked pinyin, written for this mod. They were **not reviewed by a
-native speaker**, and names of Terraria-specific things (ores, monsters, bosses) are our own choices and may
-differ from the official Chinese version of the game. If you spot a mistake, fix the line in
-`ChineseTerraria/Data/phrases.tsv`.
+Everything is Mandarin: Simplified characters and tone-marked Hanyu Pinyin, written for this mod. It was **not
+reviewed by a native speaker**, and names of Terraria-specific things (ores, monsters, bosses) are our own
+choices and may differ from the official Chinese version of the game. If you spot a mistake, fix the line in
+`ChineseTerraria/Data/phrases.tsv` or `words.tsv`.
+
+Two things to know about the tones:
+
+- Pinyin is written with each syllable's own tone. In speech some tones shift next to each other (two third
+  tones in a row, as in *huǒbǎ*, are said second-then-third). The voice does this; the spelling does not, which
+  is the normal way to write pinyin. A Tone question always asks for the written tone.
+- The sentence patterns are simple textbook grammar (我…了, 我在…, 我想…, 我不想…, 我会…, 我喜欢…, 别…!,
+  我们一起…吧, 你想…吗?). Applied mechanically to 400 phrases, a few sentences will sound odd ("I like killing
+  the Wall of Flesh"), and their English can be slightly unnatural.
 
 Terraria's font may not have every pinyin tone letter (the third tone, as in ǎ, and toned ü are the likely gaps).
 When a letter is missing, the mod shows the closest one the font has (ă for ǎ, plain ü for ǚ) and notes it in
-`client.log`. The phrase file always keeps the correct pinyin.
+`client.log`. The data files always keep the correct pinyin.
 
 ### Adding or fixing phrases
 
@@ -125,22 +186,44 @@ fields:
 mine	Stone	挖石头	wā shítou	mine stone
 ```
 
-1. The action: `mine`, `place`, `craft`, `pickup` or `kill`.
-2. Terraria's internal name of the thing: a tile name for `mine` and `place`, an item name for `craft` and
-   `pickup`, an enemy name for `kill`. These are the names on the tModLoader wiki's
-   [Vanilla Content IDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs) pages.
-3. Chinese characters. 4. Pinyin. 5. English.
+1. The action: `mine`, `place`, `craft`, `pickup`, `kill`, `talk`, `fish`, `use`, `buy`, `sell`, `enter` or
+   `event`.
+2. What it is about. For most actions this is Terraria's internal name: a tile name for `mine` and `place`; an
+   item name for `craft`, `pickup`, `fish`, `use`, `buy` and `sell`; an NPC name for `kill` and `talk`. These are
+   the names on the tModLoader wiki's
+   [Vanilla Content IDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs) pages. `fish`, `buy`
+   and `sell` also accept `Any`, used when there is no line for the exact item. `enter` and `event` use the fixed
+   names listed in `ChineseTerraria/Core/Phrase.cs` (`Jungle`, `Night`, ...).
+3. Chinese characters. 4. Pinyin. 5. English, starting with the verb ("mine stone").
+
+Every phrase must be made of words from `ChineseTerraria/Data/words.tsv`, so add any new word there too:
+
+```
+石头	shítou	shí tou	stone	mine
+```
+
+That is the word, its pinyin, the pinyin again with a space between syllables (one per character), the English,
+and a group. Words in the same group are used as each other's wrong answers; verbs use the group `verb`. An
+action phrase must be exactly one verb followed by one thing, so it can be turned into sentences.
 
 Each English meaning and each Chinese phrase should be used only once, so a quiz never shows two right answers.
-Rebuild the mod afterwards. A new phrase is silent until you generate its clip (see below). A bad line is skipped and reported in tModLoader's log (`client.log`).
+Rebuild the mod afterwards. `dotnet test tests/ChineseTerraria.Tests` checks all of these rules. A new phrase is
+silent until you generate its clip (see below). A bad line is skipped and reported in tModLoader's log
+(`client.log`).
 
 ### The voice
 
-The voice is synthetic: 239 clips made with the open-source Kokoro text-to-speech model (Apache License 2.0),
-run locally, and stored in `ChineseTerraria/Sounds/Phrases`. To check them, every clip was fed back through a
-speech recogniser: 221 came back as the right syllables, and the other 18 as near-homophones. Tones were checked
-against the voice's pronunciation dictionary, but nobody has listened to the clips, so expect the odd flat or
-strange reading.
+The voice is synthetic: 1,259 clips (every phrase, every word, and an "I did it" sentence for every action
+phrase) made with the open-source Kokoro text-to-speech model (Apache License 2.0), run locally, and stored in
+`ChineseTerraria/Sounds`. The other sentence patterns are shown but not spoken.
+
+To check them, every clip was decoded with the game's own audio library (all 1,259 play) and fed back through
+a speech recogniser: 410 of the 420 sentences, 400 of the 428 phrases and 320 of the 411 single words came back as
+the right syllables. Most misses are near-homophones, and a recogniser has little to go on with a one-syllable
+word, so the word figure says more about the recogniser than the voice; still, single words are where a strange
+reading is most likely. Tones were checked against the voice's pronunciation dictionary, and the readings it got wrong are
+corrected in `scripts/voice/pronunciation-overrides.txt`. But nobody has listened to the clips, so expect the
+odd flat or strange reading.
 
 To add clips for new phrases, or to fix a word the voice reads wrongly, see the notes at the top of
 `scripts/voice/generate.py`.
@@ -153,26 +236,37 @@ Things to try in the game, since they could not be tried while writing the mod:
 
 - [ ] The mod loads and appears in Manage Mods.
 - [ ] Mining a dirt block shows `挖土 · wā tǔ · dig dirt` near the bottom of the screen, with the Chinese
-      characters drawn properly (not as boxes).
-- [ ] Chopping a tree, placing a torch, crafting a workbench, picking up wood and killing a slime each show a
-      line.
+      characters drawn properly (not as boxes), and a second line with the two words.
+- [ ] Chopping a tree, cutting grass with a sword, placing a torch, crafting a workbench, picking up wood and
+      killing a slime each show a line.
+- [ ] A bomb, or another player, breaking blocks near you does **not** show a line.
+- [ ] Talking to the Guide, catching a fish, drinking a healing potion, buying and selling at the Merchant each
+      show a line.
+- [ ] Walking into another biome, nightfall, daybreak, rain, dying and respawning each show a line.
 - [ ] The pinyin tone marks are drawn (for example the ǎ in `kǎn shù` when chopping a tree). Check `client.log`
       for lines saying "The game font has no ...".
 - [ ] The teacher says each phrase aloud, and the voice settings (on/off, volume) work.
 - [ ] Repeating the same action does not repeat the line for about 20 seconds.
-- [ ] After 3 different phrases and 3 minutes, away from enemies, a quiz opens and the game pauses.
-- [ ] The question is read aloud even though the game is paused.
-- [ ] Clicking an answer and pressing 1, 2 or 3 both work. The right answer turns green, a wrong pick red, and the
-      pinyin appears.
+- [ ] After 3 different things and 3 minutes, away from enemies, a quiz opens and the game pauses.
+- [ ] The quiz panel has a frame and the teacher's portrait, and long text shrinks to fit.
+- [ ] The question is read aloud even though the game is paused, and *Hear it again* replays it.
+- [ ] Clicking an answer and pressing its number both work. The right answer turns green, a wrong pick red, and
+      the pinyin and meaning appear.
 - [ ] A right answer gives Teacher's Praise; a wrong one gives Teacher's Scolding.
-- [ ] K opens the dictionary, the mouse wheel scrolls it, clicking a phrase says it, and K or Close shuts it.
-- [ ] After saving and re-entering the world, the dictionary still has your phrases.
+- [ ] After a right answer, repeating that action is narrated as a sentence (我挖了土 · I dug dirt).
+- [ ] K opens the dictionary; the tabs and sort buttons work; the mouse wheel scrolls it; clicking a row says
+      it; K or Close shuts it.
+- [ ] After saving and re-entering the world, the dictionary still has your phrases, levels and streak.
+- [ ] Setting Difficulty to Scholar brings pinyin, tone and sentence questions (for items answered right once),
+      with four choices and keys 1 to 4.
+- [ ] A character from an earlier version of the mod keeps their phrases.
 
 **Multiplayer**
 
 - [ ] A friend can join with the mod.
 - [ ] A quiz shows on both screens with the chosen player's name. Only that player can answer.
 - [ ] Both players get the same buff or debuff, and a chat line explains the result.
+- [ ] With *Wrong answers in multiplayer* set to Softened, only the answering player is scolded.
 - [ ] Letting the timer run out counts as wrong.
 - [ ] The next quiz goes to the other player.
 - [ ] If the chosen player leaves mid-question, the question disappears and nobody is punished.
@@ -181,14 +275,16 @@ Things to try in the game, since they could not be tried while writing the mod:
 
 ```
 ChineseTerraria/            the mod
-  Core/                     plain C# with no Terraria code: phrases, progress, quiz building, turn order
+  Core/                     plain C# with no Terraria code: words and phrases, pinyin, sentences,
+                            spaced repetition, quiz building and checking, turn order
   Content/                  hooks into the game, buffs, settings
   Systems/                  when to ask, the multiplayer referee, drawing
   UI/                       narration line, quiz panel, dictionary
   Net/                      the multiplayer messages
-  Data/phrases.tsv          the phrase list
-  Sounds/Phrases/           one voice clip per phrase
-tests/ChineseTerraria.Tests unit tests for Core and for the phrase list
+  Data/                     phrases.tsv and words.tsv
+  Images/                   the panel frame and the teacher's portrait
+  Sounds/                   voice clips: Phrases, Words, Sentences
+tests/ChineseTerraria.Tests unit tests for Core and for the word and phrase lists
 scripts/voice/              how the voice clips are generated
 docs/superpowers/           the design and the build plan
 ```

@@ -4,3 +4,4 @@ obj/
 *.user
 .vs/
 /tModLoader.targets
+__pycache__/

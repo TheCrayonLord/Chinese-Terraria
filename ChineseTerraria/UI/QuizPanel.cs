@@ -1,4 +1,6 @@
 using System;
+using ChineseTerraria.Content;
+using ChineseTerraria.Core;
 using ChineseTerraria.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -7,43 +9,69 @@ using Terraria.ID;
 
 namespace ChineseTerraria.UI;
 
-/// <summary>The question: a Chinese phrase and three meanings to choose from.</summary>
+/// <summary>The question: something in Chinese or English, and three or four answers to choose from.</summary>
 public static class QuizPanel
 {
-    private const int Width = 440;
+    private const int Width = 500;
     private const int RowHeight = 36;
     private const int Pad = 14;
+    private const int Portrait = 48;
 
     public static void Draw(SpriteBatch spriteBatch)
     {
         QuizSystem.View? view = QuizSystem.Current;
         if (view == null)
             return;
+        QuizFace face = view.Face;
 
-        int height = Pad + 26 + 56 + 30 + view.Options.Length * (RowHeight + 6) + 30 + Pad;
-        var panel = new Rectangle((Main.screenWidth - Width) / 2, Math.Max(90, (int)(Main.screenHeight * 0.2f)), Width, height);
-        Utils.DrawInvBG(spriteBatch, panel, new Color(33, 43, 90) * 0.95f);
+        int height = Pad + Portrait + 10 + 60 + 30 + view.Options.Count * (RowHeight + 6) + 30 + Pad;
+        var panel = new Rectangle((Main.screenWidth - Width) / 2, Math.Max(90, (int)(Main.screenHeight * 0.16f)), Width, height);
+        Draw2.Panel(spriteBatch, panel, Draw2.PanelBlue * 0.96f);
         if (Mouse.Over(panel))
             Mouse.Capture();
 
         bool multiplayer = Main.netMode != NetmodeID.SinglePlayer;
         bool resultIn = view.Correct >= 0;
         string name = view.Answerer >= 0 && view.Answerer < Main.maxPlayers ? Main.player[view.Answerer].name : "?";
+        float inner = Width - Pad * 2;
 
+        // The teacher, who is being asked, and what is being asked.
         int y = panel.Y + Pad;
+        Draw2.Teacher(spriteBatch, new Vector2(panel.X + Pad, y));
+        float textX = panel.X + Pad + Portrait + 10;
         string title = multiplayer ? $"老师 asks {name}" : "老师 asks";
-        Utils.DrawBorderString(spriteBatch, title, new Vector2(panel.X + Pad, y), new Color(255, 240, 170), 0.9f);
-        y += 26;
+        Utils.DrawBorderString(spriteBatch, title, new Vector2(textX, y + 2), Draw2.Gold, 0.9f);
+        Utils.DrawBorderString(spriteBatch, face.Question, new Vector2(textX, y + 26), Color.White,
+            Draw2.Fit(face.Question, 0.9f, inner - Portrait - 10));
+        y += Portrait + 10;
 
-        Utils.DrawBorderString(spriteBatch, view.Hanzi, new Vector2(panel.Center.X, y + 28), Color.White, 1.9f, 0.5f, 0.5f);
-        y += 56;
+        // The thing asked about. A listening question shows nothing until it is answered.
+        bool listening = view.Kind == QuizKind.Listening && !resultIn;
+        string main = listening ? "?  ?  ?" : resultIn ? face.RevealHanzi : face.Main;
+        float mainScale = Draw2.Fit(main, view.Kind == QuizKind.Reverse && !resultIn ? 1.3f : 1.9f, inner);
+        Utils.DrawBorderString(spriteBatch, main, new Vector2(panel.Center.X, y + 30), Color.White, mainScale, 0.5f, 0.5f);
+        y += 60;
 
-        // The pinyin is the reveal: it appears with the answer.
-        if (resultIn)
-            Utils.DrawBorderString(spriteBatch, Glyphs.Fit(view.Pinyin), new Vector2(panel.Center.X, y + 10), new Color(200, 215, 255), 1f, 0.5f, 0.5f);
+        string sub = resultIn ? $"{face.RevealPinyin}  ·  {face.RevealEnglish}" : view.PinyinHidden || listening ? "" : face.Sub;
+        sub = Glyphs.Fit(sub);
+        if (sub.Length > 0)
+            Utils.DrawBorderString(spriteBatch, sub, new Vector2(panel.Center.X, y + 10), Draw2.PinyinBlue, Draw2.Fit(sub, 1f, inner), 0.5f, 0.5f);
+
+        // "Hear it again", when hearing it does not give the answer away.
+        if (!resultIn && Voice.Enabled && Voice.Has(view.QuestionClip))
+        {
+            var again = new Rectangle(panel.Right - Pad - 120, y - 2, 120, 26);
+            if (Draw2.Button(spriteBatch, again, "Hear it again"))
+                QuizSystem.SayQuestion();
+        }
+        else if (listening && !Voice.Enabled)
+        {
+            const string hint = "(a listening question: the teacher's voice is switched off here)";
+            Utils.DrawBorderString(spriteBatch, hint, new Vector2(panel.Center.X, y + 10), Color.LightGray, Draw2.Fit(hint, 0.75f, inner), 0.5f, 0.5f);
+        }
         y += 30;
 
-        for (int i = 0; i < view.Options.Length; i++)
+        for (int i = 0; i < view.Options.Count; i++)
         {
             var row = new Rectangle(panel.X + Pad, y, Width - Pad * 2, RowHeight);
             bool hover = QuizSystem.AcceptingInput && Mouse.Over(row);
@@ -57,26 +85,35 @@ public static class QuizPanel
                 fill = new Color(110, 110, 150);
             else if (hover)
                 fill = new Color(90, 110, 190);
-            Utils.DrawInvBG(spriteBatch, row, fill);
+            Draw2.Panel(spriteBatch, row, fill);
 
-            string label = $"[{i + 1}]  {view.Options[i]}";
-            Utils.DrawBorderString(spriteBatch, label, new Vector2(row.X + 12, row.Center.Y + 3), Color.White, 0.95f, 0f, 0.5f);
+            string label = $"[{i + 1}]  {Glyphs.Fit(view.Options[i])}";
+            Utils.DrawBorderString(spriteBatch, label, new Vector2(row.X + 12, row.Center.Y + 3), Color.White,
+                Draw2.Fit(label, 0.95f, row.Width - 24), 0f, 0.5f);
 
             if (hover && Mouse.Clicked)
                 QuizSystem.Answer(i);
             y += RowHeight + 6;
         }
 
+        string keys = $"Click or press 1 to {view.Options.Count}.";
         string footer;
         if (resultIn)
             footer = view.Chosen == view.Correct ? "Right!" : view.Chosen == byte.MaxValue ? "Out of time" : "Wrong";
         else if (!view.CanAnswer)
-            footer = $"{name} is answering. You share the result.  {SecondsLeft(view)}s";
+            footer = Watching(view, name);
         else if (view.TicksLeft >= 0)
-            footer = $"Click or press 1 to 3.  {SecondsLeft(view)}s left";
+            footer = $"{keys}  {SecondsLeft(view)}s left";
         else
-            footer = "Click or press 1 to 3. The game is paused.";
-        Utils.DrawBorderString(spriteBatch, footer, new Vector2(panel.Center.X, y + 14), new Color(220, 220, 220), 0.8f, 0.5f, 0.5f);
+            footer = $"{keys} The game is paused.";
+        Utils.DrawBorderString(spriteBatch, footer, new Vector2(panel.Center.X, y + 14), new Color(220, 220, 220), Draw2.Fit(footer, 0.8f, inner), 0.5f, 0.5f);
+    }
+
+    private static string Watching(QuizSystem.View view, string name)
+    {
+        bool softened = Terraria.ModLoader.ModContent.GetInstance<LearnConfig>().SharedPenalty == SharedPenalty.Softened;
+        string stake = softened ? "You share the praise." : "You share the result.";
+        return $"{name} is answering. {stake}  {SecondsLeft(view)}s";
     }
 
     private static int SecondsLeft(QuizSystem.View view) => (int)Math.Ceiling(Math.Max(0, view.TicksLeft) / 60.0);

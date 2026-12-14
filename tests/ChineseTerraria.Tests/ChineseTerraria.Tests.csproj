@@ -9,6 +9,7 @@
   <ItemGroup>
     <Compile Include="../../ChineseTerraria/Core/**/*.cs" LinkBase="Core" />
     <None Include="../../ChineseTerraria/Data/phrases.tsv" Link="phrases.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../ChineseTerraria/Data/words.tsv" Link="words.tsv" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />

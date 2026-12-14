@@ -24,9 +24,11 @@ public class QuizSystem : ModSystem
     public sealed class View
     {
         public int Answerer;
-        public string Hanzi = "";
-        public string Pinyin = "";
-        public string[] Options = Array.Empty<string>();
+        public QuizKind Kind;
+        public string ItemKey = "";
+        /// <summary>What the question shows, worked out from this player's own book.</summary>
+        public QuizFace Face = null!;
+        public IReadOnlyList<string> Options = Array.Empty<string>();
         public bool CanAnswer;
         /// <summary>Ticks left to answer, or -1 when there is no timer.</summary>
         public int TicksLeft = -1;
@@ -39,6 +41,30 @@ public class QuizSystem : ModSystem
         public int GraceTicks = 30;
         /// <summary>The teacher has read the question aloud.</summary>
         public bool Spoken;
+
+        /// <summary>The clip the player may hear before answering, or null when hearing it would give the answer away.</summary>
+        public string? QuestionClip =>
+            Kind is QuizKind.Meaning or QuizKind.Listening or QuizKind.Sentence ? Face.Clip : null;
+
+        /// <summary>The pinyin is part of the answer, so it stays hidden until the result is in.</summary>
+        public bool PinyinHidden => Correct < 0 && Kind is QuizKind.Meaning or QuizKind.Sentence;
+    }
+
+    private static View? MakeView(int answerer, QuizKind kind, string itemKey, int variant, IReadOnlyList<string> options, int seconds)
+    {
+        QuizFace? face = QuizFacts.Face(ChineseTerraria.Book, kind, itemKey, variant);
+        if (face == null)
+            return null;
+        return new View
+        {
+            Answerer = answerer,
+            Kind = kind,
+            ItemKey = itemKey,
+            Face = face,
+            Options = options,
+            CanAnswer = answerer == Main.myPlayer,
+            TicksLeft = seconds > 0 ? seconds * 60 : -1,
+        };
     }
 
     private const int ResultShownTicks = 60 * 4;
@@ -66,8 +92,8 @@ public class QuizSystem : ModSystem
     private static Quiz? _myQuiz;
 
     private static int _ticksSinceQuiz;
-    private static readonly Keys[] AnswerKeys = { Keys.D1, Keys.D2, Keys.D3 };
-    private static readonly bool[] _keyWasDown = new bool[Packets.OptionCount];
+    private static readonly Keys[] AnswerKeys = { Keys.D1, Keys.D2, Keys.D3, Keys.D4 };
+    private static readonly bool[] _keyWasDown = new bool[AnswerKeys.Length];
     private static bool _swallowNumberKeys;
 
     // The settings screen limits these, but a hand-edited settings file does not.
@@ -148,29 +174,27 @@ public class QuizSystem : ModSystem
             return;
 
         LearnerPlayer? me = LearnerPlayer.Local;
-        Quiz? quiz = me != null && !ScreenBusy() && SafeToAsk(me.Player) ? QuizBuilder.Build(ChineseTerraria.Book, me.Progress, Rng) : null;
-        if (quiz == null)
+        Quiz? quiz = me != null && !ScreenBusy() && SafeToAsk(me.Player) ? BuildFor(me) : null;
+        View? view = quiz == null ? null : MakeView(Main.myPlayer, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options, 0);
+        if (view == null)
         {
             _ticksSinceQuiz = Math.Max(0, IntervalTicks - RetryTicks);
             return;
         }
 
         _myQuiz = quiz;
-        Current = new View
-        {
-            Answerer = Main.myPlayer,
-            Hanzi = quiz.Hanzi,
-            Options = quiz.Options,
-            CanAnswer = true,
-        };
+        Current = view;
     }
+
+    private static Quiz? BuildFor(LearnerPlayer me) =>
+        QuizBuilder.Build(ChineseTerraria.Book, me.Progress, StudyConfig.For(me.Progress, Voice.Enabled, Voice.Has), Rng);
 
     // ------------------------------------------------------------------ this client
 
     /// <summary>The local player picked an option.</summary>
     public static void Answer(int choice)
     {
-        if (!AcceptingInput || choice < 0 || choice >= Current!.Options.Length)
+        if (!AcceptingInput || choice < 0 || choice >= Current!.Options.Count)
             return;
         Current.Chosen = choice;
         _swallowNumberKeys = true;
@@ -178,8 +202,7 @@ public class QuizSystem : ModSystem
         if (Main.netMode == NetmodeID.SinglePlayer)
         {
             Quiz quiz = _myQuiz!;
-            Phrase? phrase = ChineseTerraria.Book.ByKey(quiz.PhraseKey);
-            ShowResult(Main.myPlayer, choice, quiz.CorrectIndex, quiz.Hanzi, quiz.Pinyin, phrase?.English ?? quiz.Options[quiz.CorrectIndex]);
+            ShowResult(Main.myPlayer, choice, quiz.CorrectIndex, quiz.Kind, quiz.ItemKey, quiz.Variant);
         }
         else
         {
@@ -191,28 +214,20 @@ public class QuizSystem : ModSystem
     public static void ClientAsked()
     {
         LearnerPlayer? me = LearnerPlayer.Local;
-        Quiz? quiz = me != null && Current == null && !ScreenBusy() && SafeToAsk(me.Player)
-            ? QuizBuilder.Build(ChineseTerraria.Book, me.Progress, Rng)
-            : null;
+        Quiz? quiz = me != null && Current == null && !ScreenBusy() && SafeToAsk(me.Player) ? BuildFor(me) : null;
         if (quiz == null)
         {
             Packets.SendDecline();
             return;
         }
         _myQuiz = quiz;
-        Packets.SendOffer(quiz.Hanzi, quiz.Pinyin, quiz.Options, quiz.CorrectIndex);
+        Packets.SendOffer(quiz);
     }
 
-    public static void ClientShow(int answerer, string hanzi, string[] options, int seconds)
+    public static void ClientShow(int answerer, QuizKind kind, string itemKey, int variant, string[] options, int seconds)
     {
-        Current = new View
-        {
-            Answerer = answerer,
-            Hanzi = hanzi,
-            Options = options,
-            CanAnswer = answerer == Main.myPlayer,
-            TicksLeft = seconds * 60,
-        };
+        // Null only if this game's book differs from the server's, which the game does not allow for this mod.
+        Current = MakeView(answerer, kind, itemKey, variant, options, Math.Max(1, seconds));
     }
 
     public static void ClientCancel()
@@ -224,15 +239,25 @@ public class QuizSystem : ModSystem
         Main.NewText("老师: the question was cancelled.", Color.LightGray);
     }
 
-    /// <summary>The answer is in. Every player on this world gets the reward or the penalty.</summary>
-    public static void ShowResult(int answerer, int chosen, int correctIndex, string hanzi, string pinyin, string english)
+    /// <summary>Replays the question's clip, for the "hear it again" button.</summary>
+    public static void SayQuestion()
+    {
+        if (Current is { Correct: < 0 } view)
+            Voice.Say(view.QuestionClip);
+    }
+
+    /// <summary>The answer is in. Rewards are shared by every player on this world; so are penalties, unless the server softens them.</summary>
+    public static void ShowResult(int answerer, int chosen, int correctIndex, QuizKind kind, string itemKey, int variant)
     {
         bool correct = chosen == correctIndex;
         bool timedOut = chosen == byte.MaxValue;
+        bool mine = answerer == Main.myPlayer;
 
+        // Normally the question is on screen. Someone who joined in the middle of it has only the result.
+        bool sawQuestion = Current != null;
+        QuizFace? face = Current?.Face ?? QuizFacts.Face(ChineseTerraria.Book, kind, itemKey, variant);
         if (Current != null)
         {
-            Current.Pinyin = pinyin;
             Current.Chosen = chosen;
             Current.Correct = correctIndex;
             Current.CanAnswer = false;
@@ -240,23 +265,28 @@ public class QuizSystem : ModSystem
             Current.ResultTicks = ResultShownTicks;
         }
 
-        Voice.Say(ChineseTerraria.Book.ByHanzi(hanzi));
+        // Say the right answer: the sentence if it has a recording, otherwise the phrase or word itself.
+        Voice.Say(Voice.Has(face?.Clip) ? face!.Clip : ChineseTerraria.Book.Item(itemKey)?.Clip);
 
         LearnerPlayer? me = LearnerPlayer.Local;
         if (me != null)
         {
-            if (answerer == Main.myPlayer && _myQuiz != null)
-                me.Progress.Record(_myQuiz.PhraseKey, correct);
-            me.ApplyResult(correct);
+            if (mine && _myQuiz != null)
+                me.RecordAnswer(_myQuiz.ItemKey, correct);
+            // Someone who joined in the middle never saw the question, and is left out of its result.
+            if (mine || sawQuestion)
+                me.ApplyResult(correct, mine);
         }
         _myQuiz = null;
         _ticksSinceQuiz = 0;
 
         bool alone = Main.netMode == NetmodeID.SinglePlayer;
+        bool softened = ModContent.GetInstance<LearnConfig>().SharedPenalty == SharedPenalty.Softened;
         string who = alone || answerer < 0 || answerer >= Main.maxPlayers ? "You" : Main.player[answerer].name;
         string verdict = correct ? "answered right" : timedOut ? "ran out of time" : "answered wrong";
-        string fate = alone ? "" : correct ? " Everyone is praised." : " Everyone is scolded.";
-        Main.NewText($"老师: {who} {verdict}. {hanzi} ({Glyphs.Fit(pinyin)}) = {english}.{fate}", correct ? new Color(120, 230, 140) : new Color(240, 120, 110));
+        string fate = alone ? "" : correct ? " Everyone is praised." : softened ? "" : " Everyone is scolded.";
+        string reveal = face == null ? "" : $" {face.RevealHanzi} ({Glyphs.Fit(face.RevealPinyin)}) = {face.RevealEnglish}.";
+        Main.NewText($"老师: {who} {verdict}.{reveal}{fate}", correct ? new Color(120, 230, 140) : new Color(240, 120, 110));
     }
 
     public override void UpdateUI(GameTime gameTime)
@@ -295,10 +325,10 @@ public class QuizSystem : ModSystem
         if (!view.Spoken && view.GraceTicks <= 15)
         {
             view.Spoken = true;
-            Voice.Say(ChineseTerraria.Book.ByHanzi(view.Hanzi));
+            Voice.Say(view.QuestionClip);
         }
 
-        // Number keys 1 to 3 answer, unless the player is typing.
+        // The number keys answer, unless the player is typing.
         bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput;
         if (pressed >= 0 && !typing)
             Answer(pressed);
@@ -315,8 +345,9 @@ public class QuizSystem : ModSystem
     private static readonly HashSet<int> _askedThisRound = new();
     private static int _phasePlayer;
     private static int _phaseTicks;
-    private static string _hanzi = "", _pinyin = "", _english = "";
-    private static int _correctIndex;
+    private static QuizKind _kind;
+    private static string _itemKey = "";
+    private static int _variant, _optionCount, _correctIndex;
 
     private static void UpdateServer()
     {
@@ -391,30 +422,40 @@ public class QuizSystem : ModSystem
             AskNextPlayer();
     }
 
-    public static void ServerOffered(int from, string hanzi, string pinyin, string[] options, int correctIndex)
+    public static void ServerOffered(int from, QuizKind kind, string itemKey, int variant, string[] options)
     {
-        if (_phase != Phase.Asking || from != _phasePlayer || correctIndex < 0 || correctIndex >= options.Length)
+        if (_phase != Phase.Asking || from != _phasePlayer)
             return;
+
+        // The server works out the right answer itself, from its own copy of the book.
+        // A question it could not have asked is treated as "cannot be asked right now".
+        int correctIndex = QuizFacts.Check(ChineseTerraria.Book, kind, itemKey, variant, options);
+        if (correctIndex < 0)
+        {
+            AskNextPlayer();
+            return;
+        }
 
         int seconds = AnswerSeconds;
         _phase = Phase.Running;
         _phaseTicks = seconds * 60;
-        _hanzi = hanzi;
-        _pinyin = pinyin;
-        _english = options[correctIndex];
+        _kind = kind;
+        _itemKey = itemKey;
+        _variant = variant;
+        _optionCount = options.Length;
         _correctIndex = correctIndex;
-        Packets.SendShow(from, hanzi, options, seconds);
+        Packets.SendShow(from, kind, itemKey, variant, options, seconds);
     }
 
     public static void ServerAnswered(int from, int choice)
     {
-        if (_phase == Phase.Running && from == _phasePlayer)
+        if (_phase == Phase.Running && from == _phasePlayer && choice >= 0 && choice < _optionCount)
             FinishRunning(choice);
     }
 
     private static void FinishRunning(int chosen)
     {
-        Packets.SendResult(_phasePlayer, chosen, _correctIndex, _hanzi, _pinyin, _english);
+        Packets.SendResult(_phasePlayer, chosen, _correctIndex, _kind, _itemKey, _variant);
         EndRound(0);
     }
 }

@@ -1,0 +1,413 @@
+# Chinese Terraria word list (Mandarin). Tab separated: Chinese, pinyin, syllables (one per character), English, group.
+# Every phrase in phrases.tsv must be made of words from this file. Lines starting with # are ignored.
+挖	wā	wā	dig; mine	verb
+土	tǔ	tǔ	dirt	mine
+石头	shítou	shí tou	stone	mine
+草地	cǎodì	cǎo dì	grass	mine
+砍	kǎn	kǎn	chop; cut down	verb
+树	shù	shù	tree	mine
+沙子	shāzi	shā zi	sand	mine
+黏土	niántǔ	nián tǔ	clay	mine
+泥	ní	ní	mud	mine
+雪	xuě	xuě	snow	mine
+凿	záo	záo	chisel; break	verb
+冰	bīng	bīng	ice	mine
+铜矿	tóngkuàng	tóng kuàng	copper ore	mine
+锡矿	xīkuàng	xī kuàng	tin ore	mine
+铁矿	tiěkuàng	tiě kuàng	iron ore	mine
+铅矿	qiānkuàng	qiān kuàng	lead ore	mine
+银矿	yínkuàng	yín kuàng	silver ore	mine
+钨矿	wūkuàng	wū kuàng	tungsten ore	mine
+金矿	jīnkuàng	jīn kuàng	gold ore	mine
+铂金矿	bójīnkuàng	bó jīn kuàng	platinum ore	mine
+魔矿	mókuàng	mó kuàng	demonite ore	mine
+猩红矿	xīnghóngkuàng	xīng hóng kuàng	crimtane ore	mine
+陨石	yǔnshí	yǔn shí	meteorite	mine
+狱石	yùshí	yù shí	hellstone	mine
+黑曜石	hēiyàoshí	hēi yào shí	obsidian	mine
+灰烬	huījìn	huī jìn	ash	mine
+清除	qīngchú	qīng chú	clear away	verb
+蜘蛛网	zhīzhūwǎng	zhī zhū wǎng	cobweb	mine
+打碎	dǎsuì	dǎ suì	smash	verb
+罐子	guànzi	guàn zi	pot	mine
+割	gē	gē	cut	verb
+草	cǎo	cǎo	grass	mine
+生命水晶	shēngmìng shuǐjīng	shēng mìng shuǐ jīng	life crystal	mine
+蓝宝石	lánbǎoshí	lán bǎo shí	sapphire	mine
+红宝石	hóngbǎoshí	hóng bǎo shí	ruby	mine
+绿宝石	lǜbǎoshí	lǜ bǎo shí	emerald	mine
+黄玉	huángyù	huáng yù	topaz	mine
+紫水晶	zǐshuǐjīng	zǐ shuǐ jīng	amethyst	mine
+钻石	zuànshí	zuàn shí	diamond	mine
+淤泥	yūní	yū ní	silt	mine
+砂岩	shāyán	shā yán	sandstone	mine
+花岗岩	huāgāngyán	huā gāng yán	granite	mine
+大理石	dàlǐshí	dà lǐ shí	marble	mine
+仙人掌	xiānrénzhǎng	xiān rén zhǎng	cactus	mine
+黑檀石	hēitánshí	hēi tán shí	ebonstone	mine
+猩红石	xīnghóngshí	xīng hóng shí	crimstone	mine
+丛林草	cónglín cǎo	cóng lín cǎo	jungle grass	mine
+蜂巢	fēngcháo	fēng cháo	hive	mine
+暗影珠	ànyǐngzhū	àn yǐng zhū	shadow orb	mine
+云	yún	yún	cloud	mine
+藤蔓	téngwàn	téng wàn	vine	mine
+摘	zhāi	zhāi	pick (fruit or flowers)	verb
+向日葵	xiàngrìkuí	xiàng rì kuí	sunflower	mine
+南瓜	nánguā	nán guā	pumpkin	mine
+钴矿	gǔkuàng	gǔ kuàng	cobalt ore	mine
+秘银矿	mìyínkuàng	mì yín kuàng	mythril ore	mine
+精金矿	jīngjīnkuàng	jīng jīn kuàng	adamantite ore	mine
+叶绿矿	yèlǜkuàng	yè lǜ kuàng	chlorophyte ore	mine
+插	chā	chā	stick in	verb
+火把	huǒbǎ	huǒ bǎ	torch	place
+放	fàng	fàng	put; place	verb
+木头	mùtou	mù tou	wood	place
+土块	tǔkuài	tǔ kuài	dirt	place
+工作台	gōngzuòtái	gōng zuò tái	workbench	place
+熔炉	rónglú	róng lú	furnace	place
+铁砧	tiězhēn	tiě zhēn	anvil	place
+椅子	yǐzi	yǐ zi	chair	place
+桌子	zhuōzi	zhuō zi	table	place
+装	zhuāng	zhuāng	install; fit	verb
+门	mén	mén	door	place
+箱子	xiāngzi	xiāng zi	chest	place
+搭	dā	dā	put up; build	verb
+平台	píngtái	píng tái	platform	place
+床	chuáng	chuáng	bed	place
+生	shēng	shēng	light (a fire)	verb
+营火	yínghuǒ	yíng huǒ	campfire	place
+挂	guà	guà	hang	verb
+绳子	shéngzi	shéng zi	rope	place
+砌	qì	qì	lay (bricks)	verb
+砖	zhuān	zhuān	bricks	place
+玻璃	bōli	bō li	glass	place
+种	zhòng	zhòng	plant	verb
+立	lì	lì	stand up; set up	verb
+牌子	páizi	pái zi	sign	place
+书架	shūjià	shū jià	bookcase	place
+锯木机	jùmùjī	jù mù jī	sawmill	place
+织布机	zhībùjī	zhī bù jī	loom	place
+瓶子	píngzi	píng zi	bottle	place
+锅	guō	guō	cooking pot	place
+酒桶	jiǔtǒng	jiǔ tǒng	keg	place
+点	diǎn	diǎn	light (a candle)	verb
+蜡烛	làzhú	là zhú	candle	place
+旗子	qízi	qí zi	banner	place
+雕像	diāoxiàng	diāo xiàng	statue	place
+铺	pū	pū	lay out	verb
+轨道	guǐdào	guǐ dào	minecart track	place
+拉杆	lāgǎn	lā gǎn	lever	place
+存钱罐	cúnqiánguàn	cún qián guàn	piggy bank	place
+浴缸	yùgāng	yù gāng	bathtub	place
+钢琴	gāngqín	gāng qín	piano	place
+梳妆台	shūzhuāngtái	shū zhuāng tái	dresser	place
+水槽	shuǐcáo	shuǐ cáo	sink	place
+灯	dēng	dēng	lamp	place
+做	zuò	zuò	make	verb
+木剑	mùjiàn	mù jiàn	wooden sword	craft
+木弓	mùgōng	mù gōng	wooden bow	craft
+木箭	mùjiàn	mù jiàn	wooden arrows	craft
+木锤	mùchuí	mù chuí	wooden hammer	craft
+铜镐	tónggǎo	tóng gǎo	copper pickaxe	craft
+铜斧	tóngfǔ	tóng fǔ	copper axe	craft
+铜短剑	tóng duǎnjiàn	tóng duǎn jiàn	copper shortsword	craft
+铁镐	tiěgǎo	tiě gǎo	iron pickaxe	craft
+铁剑	tiějiàn	tiě jiàn	iron sword	craft
+金镐	jīngǎo	jīn gǎo	gold pickaxe	craft
+木门	mùmén	mù mén	wooden door	craft
+木椅	mùyǐ	mù yǐ	wooden chair	craft
+木桌	mùzhuō	mù zhuō	wooden table	craft
+木平台	mù píngtái	mù píng tái	wood platform	craft
+炼	liàn	liàn	smelt	verb
+铜锭	tóngdìng	tóng dìng	copper bar	craft
+铁锭	tiědìng	tiě dìng	iron bar	craft
+银锭	yíndìng	yín dìng	silver bar	craft
+金锭	jīndìng	jīn dìng	gold bar	craft
+烧	shāo	shāo	fire; bake	verb
+治疗药水	zhìliáo yàoshuǐ	zhì liáo yào shuǐ	healing potion	craft
+木头盔	mù tóukuī	mù tóu kuī	wooden helmet	craft
+织	zhī	zhī	weave	verb
+丝绸	sīchóu	sī chóu	silk	craft
+碗	wǎn	wǎn	bowl	craft
+煮	zhǔ	zhǔ	boil; cook	verb
+汤	tāng	tāng	soup	craft
+鱼	yú	yú	fish	craft
+书	shū	shū	book	craft
+铁链	tiěliàn	tiě liàn	chain	craft
+水桶	shuǐtǒng	shuǐ tǒng	bucket	craft
+抓钩	zhuāgōu	zhuā gōu	grappling hook	craft
+木桶	mùtǒng	mù tǒng	barrel	craft
+木墙	mùqiáng	mù qiáng	wood wall	craft
+魔力水晶	mólì shuǐjīng	mó lì shuǐ jīng	mana crystal	craft
+可疑的眼球	kěyí de yǎnqiú	kě yí de yǎn qiú	suspicious looking eye	craft
+金王冠	jīn wángguān	jīn wáng guān	gold crown	craft
+墨镜	mòjìng	mò jìng	sunglasses	craft
+火焰箭	huǒyànjiàn	huǒ yàn jiàn	flaming arrows	craft
+酿	niàng	niàng	brew	verb
+啤酒	píjiǔ	pí jiǔ	ale	craft
+矿车	kuàngchē	kuàng chē	minecart	craft
+捡	jiǎn	jiǎn	pick up	verb
+雪块	xuěkuài	xuě kuài	snow	pickup
+橡子	xiàngzi	xiàng zi	acorn	pickup
+蘑菇	mógu	mó gu	mushroom	pickup
+发光蘑菇	fāguāng mógu	fā guāng mó gu	glowing mushroom	pickup
+凝胶	níngjiāo	níng jiāo	gel	pickup
+铜币	tóngbì	tóng bì	copper coin	pickup
+银币	yínbì	yín bì	silver coin	pickup
+金币	jīnbì	jīn bì	gold coin	pickup
+一颗心	yī kē xīn	yī kē xīn	a heart (one heart)	pickup
+星星	xīngxing	xīng xing	star	pickup
+坠落之星	zhuìluò zhī xīng	zhuì luò zhī xīng	fallen star	pickup
+晶状体	jīngzhuàngtǐ	jīng zhuàng tǐ	lens	pickup
+采	cǎi	cǎi	gather	verb
+太阳花	tàiyánghuā	tài yáng huā	daybloom	pickup
+骨头	gǔtou	gǔ tou	bone	pickup
+羽毛	yǔmáo	yǔ máo	feather	pickup
+毒刺	dúcì	dú cì	stinger	pickup
+炸弹	zhàdàn	zhà dàn	bomb	pickup
+贝壳	bèiké	bèi ké	seashell	pickup
+海星	hǎixīng	hǎi xīng	starfish	pickup
+珊瑚	shānhú	shān hú	coral	pickup
+鲨鱼鳍	shāyúqí	shā yú qí	shark fin	pickup
+皮革	pígé	pí gé	leather	pickup
+苹果	píngguǒ	píng guǒ	apple	pickup
+柠檬	níngméng	níng méng	lemon	pickup
+桃子	táozi	táo zi	peach	pickup
+香蕉	xiāngjiāo	xiāng jiāo	banana	pickup
+椰子	yēzi	yē zi	coconut	pickup
+腐肉	fǔròu	fǔ ròu	rotten chunk	pickup
+手里剑	shǒulǐjiàn	shǒu lǐ jiàn	shuriken	pickup
+金钥匙	jīn yàoshi	jīn yào shi	golden key	pickup
+干草	gāncǎo	gān cǎo	hay	pickup
+杀	shā	shā	kill	verb
+史莱姆	shǐláimǔ	shǐ lái mǔ	slime	kill
+冰史莱姆	bīng shǐláimǔ	bīng shǐ lái mǔ	ice slime	kill
+熔岩史莱姆	róngyán shǐláimǔ	róng yán shǐ lái mǔ	lava slime	kill
+僵尸	jiāngshī	jiāng shī	zombie	kill
+恶魔眼	èmóyǎn	è mó yǎn	demon eye	kill
+骷髅	kūlóu	kū lóu	skeleton	kill
+蝙蝠	biānfú	biān fú	bat	kill
+兔子	tùzi	tù zi	rabbit	kill
+小鸟	xiǎoniǎo	xiǎo niǎo	bird	kill
+松鼠	sōngshǔ	sōng shǔ	squirrel	kill
+金鱼	jīnyú	jīn yú	goldfish	kill
+黄蜂	huángfēng	huáng fēng	hornet	kill
+秃鹫	tūjiù	tū jiù	vulture	kill
+蚁狮	yǐshī	yǐ shī	antlion	kill
+鹰身女妖	yīngshēn nǚyāo	yīng shēn nǚ yāo	harpy	kill
+噬魂怪	shìhúnguài	shì hún guài	eater of souls	kill
+恶魔	èmó	è mó	demon	kill
+火焰小鬼	huǒyàn xiǎoguǐ	huǒ yàn xiǎo guǐ	fire imp	kill
+食人鱼	shírényú	shí rén yú	piranha	kill
+鲨鱼	shāyú	shā yú	shark	kill
+螃蟹	pángxiè	páng xiè	crab	kill
+水母	shuǐmǔ	shuǐ mǔ	jellyfish	kill
+宝箱怪	bǎoxiāngguài	bǎo xiāng guài	mimic	kill
+狼人	lángrén	láng rén	werewolf	kill
+独角兽	dújiǎoshòu	dú jiǎo shòu	unicorn	kill
+木乃伊	mùnǎiyī	mù nǎi yī	mummy	kill
+鬼	guǐ	guǐ	ghost	kill
+幽灵	yōulíng	yōu líng	wraith	kill
+小妖精	xiǎo yāojing	xiǎo yāo jing	pixie	kill
+企鹅	qǐ'é	qǐ é	penguin	kill
+鸭子	yāzi	yā zi	duck	kill
+青蛙	qīngwā	qīng wā	frog	kill
+老鼠	lǎoshǔ	lǎo shǔ	mouse	kill
+蜗牛	wōniú	wō niú	snail	kill
+蝎子	xiēzi	xiē zi	scorpion	kill
+虫子	chóngzi	chóng zi	worm	kill
+蝴蝶	húdié	hú dié	butterfly	kill
+乌鸦	wūyā	wū yā	raven	kill
+哥布林	gēbùlín	gē bù lín	goblin	kill
+美杜莎	Měidùshā	měi dù shā	Medusa	kill
+蜘蛛	zhīzhū	zhī zhū	spider	kill
+食人花	shírénhuā	shí rén huā	man eater	kill
+打败	dǎbài	dǎ bài	defeat	verb
+史莱姆王	shǐláimǔ wáng	shǐ lái mǔ wáng	King Slime	kill
+克苏鲁之眼	Kèsūlǔ zhī yǎn	kè sū lǔ zhī yǎn	Eye of Cthulhu	kill
+骷髅王	kūlóu wáng	kū lóu wáng	Skeletron	kill
+蜂王	fēngwáng	fēng wáng	Queen Bee	kill
+血肉墙	xuèròu qiáng	xuè ròu qiáng	Wall of Flesh	kill
+钯金矿	bǎjīnkuàng	bǎ jīn kuàng	palladium ore	mine
+山铜矿	shāntóngkuàng	shān tóng kuàng	orichalcum ore	mine
+钛金矿	tàijīnkuàng	tài jīn kuàng	titanium ore	mine
+珍珠石	zhēnzhūshí	zhēn zhū shí	pearlstone	mine
+化石	huàshí	huà shí	fossil	mine
+祭坛	jìtán	jì tán	altar	mine
+生命果	shēngmìngguǒ	shēng mìng guǒ	life fruit	mine
+竹子	zhúzi	zhú zi	bamboo	mine
+画	huà	huà	painting	place
+钟	zhōng	zhōng	clock	place
+马桶	mǎtǒng	mǎ tǒng	toilet	place
+壁炉	bìlú	bì lú	fireplace	place
+长凳	chángdèng	cháng dèng	bench	place
+吊灯	diàodēng	diào dēng	chandelier	place
+灯笼	dēnglong	dēng long	lantern	place
+开关	kāiguān	kāi guān	switch	place
+炸药	zhàyào	zhà yào	explosives	place
+熔岩镐	róngyángǎo	róng yán gǎo	molten pickaxe	craft
+铁头盔	tiě tóukuī	tiě tóu kuī	iron helmet	craft
+铁甲	tiějiǎ	tiě jiǎ	iron armor	craft
+金剑	jīnjiàn	jīn jiàn	gold sword	craft
+银剑	yínjiàn	yín jiàn	silver sword	craft
+回旋镖	huíxuánbiāo	huí xuán biāo	boomerang	craft
+铁皮药水	tiěpí yàoshuǐ	tiě pí yào shuǐ	ironskin potion	craft
+敏捷药水	mǐnjié yàoshuǐ	mǐn jié yào shuǐ	swiftness potion	craft
+南瓜派	nánguāpài	nán guā pài	pumpkin pie	craft
+金表	jīnbiǎo	jīn biǎo	gold watch	craft
+王座	wángzuò	wáng zuò	throne	craft
+鱼竿	yúgān	yú gān	fishing pole	craft
+铜头盔	tóng tóukuī	tóng tóu kuī	copper helmet	craft
+护目镜	hùmùjìng	hù mù jìng	goggles	craft
+琥珀	hǔpò	hǔ pò	amber	pickup
+冰块	bīngkuài	bīng kuài	ice	pickup
+泥块	níkuài	ní kuài	mud	pickup
+闪耀根	shǎnyàogēn	shǎn yào gēn	blinkroot	pickup
+月光草	yuèguāngcǎo	yuè guāng cǎo	moonglow	pickup
+水叶草	shuǐyècǎo	shuǐ yè cǎo	waterleaf	pickup
+火焰花	huǒyànhuā	huǒ yàn huā	fireblossom	pickup
+死亡草	sǐwángcǎo	sǐ wáng cǎo	deathweed	pickup
+荧光棒	yíngguāngbàng	yíng guāng bàng	glowstick	pickup
+手榴弹	shǒuliúdàn	shǒu liú dàn	grenade	pickup
+飞刀	fēidāo	fēi dāo	throwing knife	pickup
+丛林孢子	cónglín bāozǐ	cóng lín bāo zǐ	jungle spores	pickup
+蜂蜡	fēnglà	fēng là	beeswax	pickup
+光明之魂	guāngmíng zhī hún	guāng míng zhī hún	soul of light	pickup
+暗夜之魂	ànyè zhī hún	àn yè zhī hún	soul of night	pickup
+妖精尘	yāojingchén	yāo jing chén	pixie dust	pickup
+独角兽角	dújiǎoshòu jiǎo	dú jiǎo shòu jiǎo	unicorn horn	pickup
+樱桃	yīngtao	yīng tao	cherry	pickup
+芒果	mángguǒ	máng guǒ	mango	pickup
+菠萝	bōluó	bō luó	pineapple	pickup
+葡萄	pútao	pú tao	grapes	pickup
+脸怪	liǎnguài	liǎn guài	face monster	kill
+地狱蝙蝠	dìyù biānfú	dì yù biān fú	hellbat	kill
+冰蝙蝠	bīng biānfú	bīng biān fú	ice bat	kill
+丛林蝙蝠	cónglín biānfú	cóng lín biān fú	jungle bat	kill
+愤怒骷髅	fènnù kūlóu	fèn nù kū lóu	angry skeleton	kill
+黑暗法师	hēi'àn fǎshī	hēi àn fǎ shī	dark caster	kill
+诅咒骷髅头	zǔzhòu kūlóutóu	zǔ zhòu kū lóu tóu	cursed skull	kill
+亡灵矿工	wánglíng kuànggōng	wáng líng kuàng gōng	undead miner	kill
+哥布林战士	gēbùlín zhànshì	gē bù lín zhàn shì	goblin warrior	kill
+哥布林弓箭手	gēbùlín gōngjiànshǒu	gē bù lín gōng jiàn shǒu	goblin archer	kill
+哥布林巫师	gēbùlín wūshī	gē bù lín wū shī	goblin sorcerer	kill
+狼	láng	láng	wolf	kill
+小丑	xiǎochǒu	xiǎo chǒu	clown	kill
+鹦鹉	yīngwǔ	yīng wǔ	parrot	kill
+海盗	hǎidào	hǎi dào	pirate	kill
+巨龟	jùguī	jù guī	giant tortoise	kill
+蜜蜂	mìfēng	mì fēng	bee	kill
+乌贼	wūzéi	wū zéi	squid	kill
+海鸥	hǎi'ōu	hǎi ōu	seagull	kill
+猫头鹰	māotóuyīng	māo tóu yīng	owl	kill
+乌龟	wūguī	wū guī	turtle	kill
+蚱蜢	zhàměng	zhà měng	grasshopper	kill
+瓢虫	piáochóng	piáo chóng	ladybug	kill
+萤火虫	yínghuǒchóng	yíng huǒ chóng	firefly	kill
+海马	hǎimǎ	hǎi mǎ	seahorse	kill
+克苏鲁之脑	Kèsūlǔ zhī nǎo	kè sū lǔ zhī nǎo	Brain of Cthulhu	kill
+世界吞噬者	shìjiè tūnshìzhě	shì jiè tūn shì zhě	Eater of Worlds	kill
+史莱姆皇后	shǐláimǔ huánghòu	shǐ lái mǔ huáng hòu	Queen Slime	kill
+独眼巨鹿	dúyǎn jùlù	dú yǎn jù lù	Deerclops	kill
+毁灭者	huǐmièzhě	huǐ miè zhě	Destroyer	kill
+机械骷髅王	jīxiè kūlóu wáng	jī xiè kū lóu wáng	Skeletron Prime	kill
+双子魔眼	shuāngzǐ móyǎn	shuāng zǐ mó yǎn	Twins	kill
+世纪之花	shìjì zhī huā	shì jì zhī huā	Plantera	kill
+石巨人	shíjùrén	shí jù rén	Golem	kill
+猪鲨公爵	zhūshā gōngjué	zhū shā gōng jué	Duke Fishron	kill
+光之女皇	guāng zhī nǚhuáng	guāng zhī nǚ huáng	Empress of Light	kill
+邪教徒	xiéjiàotú	xié jiào tú	Lunatic Cultist	kill
+月亮领主	yuèliang lǐngzhǔ	yuè liang lǐng zhǔ	Moon Lord	kill
+问	wèn	wèn	ask	verb
+向导	xiàngdǎo	xiàng dǎo	guide	talk
+商人	shāngrén	shāng rén	merchant	talk
+护士	hùshi	hù shi	nurse	talk
+爆破专家	bàopò zhuānjiā	bào pò zhuān jiā	demolitionist	talk
+树妖	shùyāo	shù yāo	dryad	talk
+军火商	jūnhuǒshāng	jūn huǒ shāng	arms dealer	talk
+渔夫	yúfū	yú fū	angler	talk
+油漆工	yóuqīgōng	yóu qī gōng	painter	talk
+染料商	rǎnliàoshāng	rǎn liào shāng	dye trader	talk
+发型师	fàxíngshī	fà xíng shī	stylist	talk
+哥布林工匠	gēbùlín gōngjiàng	gē bù lín gōng jiàng	goblin tinkerer	talk
+机械师	jīxièshī	jī xiè shī	mechanic	talk
+巫师	wūshī	wū shī	wizard	talk
+裁缝	cáifeng	cái feng	clothier	talk
+老人	lǎorén	lǎo rén	old man	talk
+旅商	lǚshāng	lǚ shāng	travelling merchant	talk
+动物学家	dòngwùxuéjiā	dòng wù xué jiā	zoologist	talk
+派对女孩	pàiduì nǚhái	pài duì nǚ hái	party girl	talk
+酒馆老板	jiǔguǎn lǎobǎn	jiǔ guǎn lǎo bǎn	tavernkeep	talk
+海盗船长	hǎidào chuánzhǎng	hǎi dào chuán zhǎng	pirate captain	talk
+圣诞老人	shèngdàn lǎorén	shèng dàn lǎo rén	Santa Claus	talk
+公主	gōngzhǔ	gōng zhǔ	princess	talk
+税务官	shuìwùguān	shuì wù guān	tax collector	talk
+巫医	wūyī	wū yī	witch doctor	talk
+摸	mō	mō	stroke; pet	verb
+猫	māo	māo	cat	talk
+狗	gǒu	gǒu	dog	talk
+进入	jìnrù	jìn rù	enter	verb
+森林	sēnlín	sēn lín	forest	enter
+丛林	cónglín	cóng lín	jungle	enter
+雪原	xuěyuán	xuě yuán	snow	enter
+沙漠	shāmò	shā mò	desert	enter
+海洋	hǎiyáng	hǎi yáng	ocean	enter
+腐化之地	fǔhuà zhī dì	fǔ huà zhī dì	Corruption	enter
+猩红之地	xīnghóng zhī dì	xīng hóng zhī dì	Crimson	enter
+神圣之地	shénshèng zhī dì	shén shèng zhī dì	Hallow	enter
+地牢	dìláo	dì láo	dungeon	enter
+地狱	dìyù	dì yù	underworld	enter
+洞穴	dòngxué	dòng xué	caverns	enter
+太空	tàikōng	tài kōng	space	enter
+蘑菇地	mógudì	mó gu dì	mushroom fields	enter
+陨石坑	yǔnshíkēng	yǔn shí kēng	meteor crater	enter
+墓地	mùdì	mù dì	graveyard	enter
+钓	diào	diào	catch (with a hook)	verb
+鲈鱼	lúyú	lú yú	bass	fish
+鳟鱼	zūnyú	zūn yú	trout	fish
+三文鱼	sānwényú	sān wén yú	salmon	fish
+金枪鱼	jīnqiāngyú	jīn qiāng yú	tuna	fish
+红鲷鱼	hóngdiāoyú	hóng diāo yú	red snapper	fish
+鳕鱼	xuěyú	xuě yú	cod	fish
+虾	xiā	xiā	shrimp	fish
+比目鱼	bǐmùyú	bǐ mù yú	flounder	fish
+旧鞋子	jiù xiézi	jiù xié zi	old shoe	fish
+罐头	guàntou	guàn tou	tin can	fish
+海草	hǎicǎo	hǎi cǎo	seaweed	fish
+木箱	mùxiāng	mù xiāng	wooden crate	fish
+金箱	jīnxiāng	jīn xiāng	golden crate	fish
+喝	hē	hē	drink	verb
+魔力药水	mólì yàoshuǐ	mó lì yào shuǐ	mana potion	use
+回城药水	huíchéng yàoshuǐ	huí chéng yào shuǐ	recall potion	use
+水	shuǐ	shuǐ	water	use
+吃	chī	chī	eat	verb
+用	yòng	yòng	use	verb
+魔镜	mójìng	mó jìng	magic mirror	use
+扔	rēng	rēng	throw	verb
+买	mǎi	mǎi	buy	verb
+东西	dōngxi	dōng xi	something; a thing	buy
+卖	mài	mài	sell	verb
+天	tiān	tiān	sky; day	event
+亮	liàng	liàng	bright	event
+黑	hēi	hēi	dark; black	event
+下雨	xià yǔ	xià yǔ	to rain	event
+血月	xuèyuè	xuè yuè	blood moon	event
+升起	shēngqǐ	shēng qǐ	to rise	event
+日食	rìshí	rì shí	solar eclipse	event
+开始	kāishǐ	kāi shǐ	to begin	event
+死	sǐ	sǐ	to die	event
+复活	fùhuó	fù huó	to come back to life	event
+睡觉	shuìjiào	shuì jiào	to sleep	event
+你	nǐ	nǐ	you	grammar
+了	le	le	(marks a finished action or a change)	grammar
+我	wǒ	wǒ	I; me	grammar
+在	zài	zài	(am doing); at	grammar
+想	xiǎng	xiǎng	want to	grammar
+不	bù	bù	not	grammar
+会	huì	huì	know how to; can	grammar
+喜欢	xǐhuan	xǐ huan	like	grammar
+别	bié	bié	don't	grammar
+我们	wǒmen	wǒ men	we; us	grammar
+一起	yīqǐ	yī qǐ	together	grammar
+吧	ba	ba	(makes a suggestion)	grammar
+吗	ma	ma	(turns a sentence into a question)	grammar

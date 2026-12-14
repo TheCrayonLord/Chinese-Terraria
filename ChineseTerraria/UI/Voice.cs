@@ -8,35 +8,45 @@ using Terraria.ModLoader;
 
 namespace ChineseTerraria.UI;
 
-/// <summary>Plays the recorded Chinese for a phrase. The clips are in Sounds/Phrases, one per phrase.</summary>
+/// <summary>Plays the recorded Chinese. The clips are in Sounds/Phrases, Sounds/Words and Sounds/Sentences.</summary>
 public static class Voice
 {
-    private const string Folder = "ChineseTerraria/Sounds/Phrases/";
+    private const string Folder = "ChineseTerraria/Sounds/";
 
     private static SlotId _speaking = SlotId.Invalid;
 
-    public static void Say(Phrase? phrase)
+    /// <summary>The player has the teacher's voice switched on.</summary>
+    public static bool Enabled
     {
-        if (phrase == null || Main.dedServ)
-            return;
-        VoiceConfig config = ModContent.GetInstance<VoiceConfig>();
-        if (!config.SpeakPhrases || config.VoiceVolume <= 0)
-            return;
-
-        string path = Folder + phrase.ClipName;
-        if (!ModContent.HasAsset(path))
-            return; // a phrase added without a recording is simply silent
-
-        var clip = new SoundStyle(path)
+        get
         {
-            Volume = Math.Clamp(config.VoiceVolume, 0, 100) / 100f,
+            if (Main.dedServ)
+                return false;
+            VoiceConfig config = ModContent.GetInstance<VoiceConfig>();
+            return config.SpeakPhrases && config.VoiceVolume > 0;
+        }
+    }
+
+    public static bool Has(string? clip) => clip != null && !Main.dedServ && ModContent.HasAsset(Folder + clip);
+
+    public static void Say(ILearnItem? item) => Say(item?.Clip);
+
+    /// <param name="clip">The clip's path inside the Sounds folder, for example "Phrases/mine_Stone".</param>
+    public static void Say(string? clip)
+    {
+        if (!Enabled || !Has(clip))
+            return; // something added without a recording is simply silent
+
+        var style = new SoundStyle(Folder + clip)
+        {
+            Volume = Math.Clamp(ModContent.GetInstance<VoiceConfig>().VoiceVolume, 0, 100) / 100f,
             MaxInstances = 1,
             SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest,
         };
 
-        // One voice at a time: a new phrase cuts off the one still being spoken.
+        // One voice at a time: a new clip cuts off the one still being spoken.
         if (SoundEngine.TryGetActiveSound(_speaking, out ActiveSound? earlier))
             earlier.Stop();
-        _speaking = SoundEngine.PlaySound(clip);
+        _speaking = SoundEngine.PlaySound(style);
     }
 }

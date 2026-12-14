@@ -1,7 +1,7 @@
 Buffs: {
 	TeachersPraise: {
 		DisplayName: Teacher's Praise
-		Description: Right answer! You heal, move and mine faster
+		Description: Right answer! You heal, move and mine faster. Answer right several times in a row and it lasts longer
 	}
 
 	TeachersScolding: {
@@ -30,6 +30,35 @@ Configs: {
 			Label: Harsh mode
 			Tooltip: A wrong answer also costs a quarter of your maximum life. It never kills you
 		}
+
+		SharedPenalty: {
+			Label: Wrong answers in multiplayer
+			Tooltip: Shared - everyone is scolded for a wrong answer. Softened - only the player who answered is scolded. Praise for a right answer is always shared
+		}
+	}
+
+	StudyConfig: {
+		DisplayName: Chinese Terraria Study
+
+		Difficulty: {
+			Label: Difficulty
+			Tooltip: Auto follows your rank. Beginner - Chinese to English only, three choices. Apprentice - adds listening and English to Chinese, four choices. Scholar - adds pinyin, tones and whole sentences
+		}
+
+		WordQuizzes: {
+			Label: Ask about single words
+			Tooltip: The teacher also asks about the words inside the phrases you have met, such as the verb or the thing on its own
+		}
+
+		SentenceQuizzes: {
+			Label: Ask about whole sentences
+			Tooltip: From Scholar rank the teacher builds sentences around the phrases you know, such as "I want to mine stone"
+		}
+
+		NarrateSentences: {
+			Label: Narrate in whole sentences
+			Tooltip: Once you have answered a phrase right, the teacher says what you did as a sentence, such as "I mined stone"
+		}
 	}
 
 	VoiceConfig: {
@@ -45,4 +74,54 @@ Configs: {
 			Tooltip: How loud the teacher is, on top of the game's own sound volume
 		}
 	}
+
+	SharedPenalty: {
+		Tooltip: ""
+
+		Shared: {
+			Label: Shared
+			Tooltip: ""
+		}
+
+		Softened: {
+			Label: Softened
+			Tooltip: ""
+		}
+	}
+
+	Difficulty: {
+		Tooltip: ""
+
+		Auto: {
+			Label: Auto
+			Tooltip: ""
+		}
+
+		Beginner: {
+			Label: Beginner
+			Tooltip: ""
+		}
+
+		Apprentice: {
+			Label: Apprentice
+			Tooltip: ""
+		}
+
+		Scholar: {
+			Label: Scholar
+			Tooltip: ""
+		}
+	}
+}
+
+SharedPenalty: {
+	Shared.Label: Shared
+	Softened.Label: Softened
+}
+
+Difficulty: {
+	Auto.Label: Auto
+	Beginner.Label: Beginner
+	Apprentice.Label: Apprentice
+	Scholar.Label: Scholar
 }

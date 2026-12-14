@@ -1,5 +1,6 @@
-# Chinese Terraria phrase list. Tab separated: action, Terraria id name, Chinese, pinyin, English.
-# Actions: mine, place (TileID names), craft, pickup (ItemID names), kill (NPCID names).
+# Chinese Terraria phrase list (Mandarin). Tab separated: action, target, Chinese, pinyin, English.
+# Targets are Terraria id names: tiles for mine/place, items for craft/pickup/fish/use/buy/sell, NPCs for kill/talk.
+# 'Any' is a catch-all for fish, buy and sell. enter and event use the fixed names in Core/Phrase.cs.
 # Lines starting with # are ignored.
 # Mining and breaking
 mine	Dirt	挖土	wā tǔ	dig dirt
@@ -46,7 +47,7 @@ mine	JungleGrass	挖丛林草	wā cónglín cǎo	dig up jungle grass
 mine	Hive	挖蜂巢	wā fēngcháo	break into a hive
 mine	ShadowOrbs	打碎暗影珠	dǎsuì ànyǐngzhū	smash a shadow orb
 mine	Cloud	挖云	wā yún	dig a cloud
-mine	Vines	砍藤蔓	kǎn téngmàn	cut a vine
+mine	Vines	砍藤蔓	kǎn téngwàn	cut a vine
 mine	Sunflower	摘向日葵	zhāi xiàngrìkuí	pick a sunflower
 mine	Pumpkins	摘南瓜	zhāi nánguā	pick a pumpkin
 mine	Cobalt	挖钴矿	wā gǔkuàng	mine cobalt ore
@@ -176,7 +177,7 @@ pickup	Daybloom	采太阳花	cǎi tàiyánghuā	gather daybloom
 pickup	Bone	捡骨头	jiǎn gǔtou	pick up a bone
 pickup	Feather	捡羽毛	jiǎn yǔmáo	pick up a feather
 pickup	Stinger	捡毒刺	jiǎn dúcì	pick up a stinger
-pickup	Vine	捡藤蔓	jiǎn téngmàn	pick up a vine
+pickup	Vine	捡藤蔓	jiǎn téngwàn	pick up a vine
 pickup	Diamond	捡钻石	jiǎn zuànshí	pick up a diamond
 pickup	Ruby	捡红宝石	jiǎn hóngbǎoshí	pick up a ruby
 pickup	LifeCrystal	捡生命水晶	jiǎn shēngmìng shuǐjīng	pick up a life crystal
@@ -249,3 +250,214 @@ kill	EyeofCthulhu	打败克苏鲁之眼	dǎbài Kèsūlǔ zhī yǎn	defeat the E
 kill	SkeletronHead	打败骷髅王	dǎbài kūlóu wáng	defeat Skeletron
 kill	QueenBee	打败蜂王	dǎbài fēngwáng	defeat the Queen Bee
 kill	WallofFlesh	打败血肉墙	dǎbài xuèròu qiáng	defeat the Wall of Flesh
+
+# More mining
+mine	Palladium	挖钯金矿	wā bǎjīnkuàng	mine palladium ore
+mine	Orichalcum	挖山铜矿	wā shāntóngkuàng	mine orichalcum ore
+mine	Titanium	挖钛金矿	wā tàijīnkuàng	mine titanium ore
+mine	Pearlstone	挖珍珠石	wā zhēnzhūshí	mine pearlstone
+mine	DesertFossil	挖化石	wā huàshí	dig up a fossil
+mine	DemonAltar	打碎祭坛	dǎsuì jìtán	smash an altar
+mine	LifeFruit	摘生命果	zhāi shēngmìngguǒ	pick a life fruit
+mine	Bamboo	砍竹子	kǎn zhúzi	cut bamboo
+
+# More building
+place	Painting3X3	挂画	guà huà	hang a painting
+place	GrandfatherClocks	放钟	fàng zhōng	place a clock
+place	Toilets	放马桶	fàng mǎtǒng	place a toilet
+place	Fireplace	放壁炉	fàng bìlú	place a fireplace
+place	Benches	放长凳	fàng chángdèng	place a bench
+place	Chandeliers	挂吊灯	guà diàodēng	hang a chandelier
+place	HangingLanterns	挂灯笼	guà dēnglong	hang a lantern
+place	Switches	装开关	zhuāng kāiguān	install a switch
+place	Explosives	放炸药	fàng zhàyào	place explosives
+
+# More crafting
+craft	MoltenPickaxe	做熔岩镐	zuò róngyángǎo	make a molten pickaxe
+craft	IronHelmet	做铁头盔	zuò tiě tóukuī	make an iron helmet
+craft	IronChainmail	做铁甲	zuò tiějiǎ	make iron armor
+craft	GoldBroadsword	做金剑	zuò jīnjiàn	make a gold sword
+craft	SilverBroadsword	做银剑	zuò yínjiàn	make a silver sword
+craft	WoodenBoomerang	做回旋镖	zuò huíxuánbiāo	make a boomerang
+craft	IronskinPotion	做铁皮药水	zuò tiěpí yàoshuǐ	make an ironskin potion
+craft	SwiftnessPotion	做敏捷药水	zuò mǐnjié yàoshuǐ	make a swiftness potion
+craft	PumpkinPie	做南瓜派	zuò nánguāpài	make a pumpkin pie
+craft	GoldWatch	做金表	zuò jīnbiǎo	make a gold watch
+craft	Throne	做王座	zuò wángzuò	make a throne
+craft	Piano	做钢琴	zuò gāngqín	make a piano
+craft	Bathtub	做浴缸	zuò yùgāng	make a bathtub
+craft	WoodFishingPole	做鱼竿	zuò yúgān	make a fishing pole
+craft	CopperHelmet	做铜头盔	zuò tóng tóukuī	make a copper helmet
+craft	Goggles	做护目镜	zuò hùmùjìng	make goggles
+
+# More things to pick up
+pickup	Amethyst	捡紫水晶	jiǎn zǐshuǐjīng	pick up an amethyst
+pickup	Emerald	捡绿宝石	jiǎn lǜbǎoshí	pick up an emerald
+pickup	Sapphire	捡蓝宝石	jiǎn lánbǎoshí	pick up a sapphire
+pickup	Topaz	捡黄玉	jiǎn huángyù	pick up a topaz
+pickup	Amber	捡琥珀	jiǎn hǔpò	pick up amber
+pickup	SilverOre	捡银矿	jiǎn yínkuàng	pick up silver ore
+pickup	TinOre	捡锡矿	jiǎn xīkuàng	pick up tin ore
+pickup	LeadOre	捡铅矿	jiǎn qiānkuàng	pick up lead ore
+pickup	DemoniteOre	捡魔矿	jiǎn mókuàng	pick up demonite ore
+pickup	Hellstone	捡狱石	jiǎn yùshí	pick up hellstone
+pickup	Meteorite	捡陨石	jiǎn yǔnshí	pick up meteorite
+pickup	IceBlock	捡冰块	jiǎn bīngkuài	pick up ice
+pickup	MudBlock	捡泥块	jiǎn níkuài	pick up mud
+pickup	Cloud	捡云	jiǎn yún	pick up a cloud
+pickup	Blinkroot	采闪耀根	cǎi shǎnyàogēn	gather blinkroot
+pickup	Moonglow	采月光草	cǎi yuèguāngcǎo	gather moonglow
+pickup	Waterleaf	采水叶草	cǎi shuǐyècǎo	gather waterleaf
+pickup	Fireblossom	采火焰花	cǎi huǒyànhuā	gather fireblossom
+pickup	Deathweed	采死亡草	cǎi sǐwángcǎo	gather deathweed
+pickup	Glowstick	捡荧光棒	jiǎn yíngguāngbàng	pick up a glowstick
+pickup	Grenade	捡手榴弹	jiǎn shǒuliúdàn	pick up a grenade
+pickup	ThrowingKnife	捡飞刀	jiǎn fēidāo	pick up a throwing knife
+pickup	JungleSpores	捡丛林孢子	jiǎn cónglín bāozǐ	pick up jungle spores
+pickup	BeeWax	捡蜂蜡	jiǎn fēnglà	pick up beeswax
+pickup	SoulofLight	捡光明之魂	jiǎn guāngmíng zhī hún	pick up a soul of light
+pickup	SoulofNight	捡暗夜之魂	jiǎn ànyè zhī hún	pick up a soul of night
+pickup	PixieDust	捡妖精尘	jiǎn yāojingchén	pick up pixie dust
+pickup	UnicornHorn	捡独角兽角	jiǎn dújiǎoshòu jiǎo	pick up a unicorn horn
+pickup	Cherry	捡樱桃	jiǎn yīngtao	pick up a cherry
+pickup	Mango	捡芒果	jiǎn mángguǒ	pick up a mango
+pickup	Pineapple	捡菠萝	jiǎn bōluó	pick up a pineapple
+pickup	Grapes	捡葡萄	jiǎn pútao	pick up grapes
+
+# More fighting
+kill	FaceMonster	杀脸怪	shā liǎnguài	kill a face monster
+kill	Hellbat	杀地狱蝙蝠	shā dìyù biānfú	kill a hellbat
+kill	IceBat	杀冰蝙蝠	shā bīng biānfú	kill an ice bat
+kill	JungleBat	杀丛林蝙蝠	shā cónglín biānfú	kill a jungle bat
+kill	AngryBones	杀愤怒骷髅	shā fènnù kūlóu	kill an angry skeleton
+kill	DarkCaster	杀黑暗法师	shā hēi'àn fǎshī	kill a dark caster
+kill	CursedSkull	杀诅咒骷髅头	shā zǔzhòu kūlóutóu	kill a cursed skull
+kill	UndeadMiner	杀亡灵矿工	shā wánglíng kuànggōng	kill an undead miner
+kill	GoblinWarrior	杀哥布林战士	shā gēbùlín zhànshì	kill a goblin warrior
+kill	GoblinArcher	杀哥布林弓箭手	shā gēbùlín gōngjiànshǒu	kill a goblin archer
+kill	GoblinSorcerer	杀哥布林巫师	shā gēbùlín wūshī	kill a goblin sorcerer
+kill	Wolf	杀狼	shā láng	kill a wolf
+kill	Clown	杀小丑	shā xiǎochǒu	kill a clown
+kill	Parrot	杀鹦鹉	shā yīngwǔ	kill a parrot
+kill	PirateDeckhand	杀海盗	shā hǎidào	kill a pirate
+kill	GiantTortoise	杀巨龟	shā jùguī	kill a giant tortoise
+kill	Bee	杀蜜蜂	shā mìfēng	kill a bee
+kill	Squid	杀乌贼	shā wūzéi	kill a squid
+kill	Seagull	杀海鸥	shā hǎi'ōu	kill a seagull
+kill	Owl	杀猫头鹰	shā māotóuyīng	kill an owl
+kill	Turtle	杀乌龟	shā wūguī	kill a turtle
+kill	Grasshopper	杀蚱蜢	shā zhàměng	kill a grasshopper
+kill	LadyBug	杀瓢虫	shā piáochóng	kill a ladybug
+kill	Firefly	杀萤火虫	shā yínghuǒchóng	kill a firefly
+kill	Seahorse	杀海马	shā hǎimǎ	kill a seahorse
+kill	BrainofCthulhu	打败克苏鲁之脑	dǎbài Kèsūlǔ zhī nǎo	defeat the Brain of Cthulhu
+kill	EaterofWorldsHead	打败世界吞噬者	dǎbài shìjiè tūnshìzhě	defeat the Eater of Worlds
+kill	QueenSlimeBoss	打败史莱姆皇后	dǎbài shǐláimǔ huánghòu	defeat Queen Slime
+kill	Deerclops	打败独眼巨鹿	dǎbài dúyǎn jùlù	defeat Deerclops
+kill	TheDestroyer	打败毁灭者	dǎbài huǐmièzhě	defeat the Destroyer
+kill	SkeletronPrime	打败机械骷髅王	dǎbài jīxiè kūlóu wáng	defeat Skeletron Prime
+kill	Retinazer	打败双子魔眼	dǎbài shuāngzǐ móyǎn	defeat the Twins
+kill	Plantera	打败世纪之花	dǎbài shìjì zhī huā	defeat Plantera
+kill	Golem	打败石巨人	dǎbài shíjùrén	defeat Golem
+kill	DukeFishron	打败猪鲨公爵	dǎbài zhūshā gōngjué	defeat Duke Fishron
+kill	HallowBoss	打败光之女皇	dǎbài guāng zhī nǚhuáng	defeat the Empress of Light
+kill	CultistBoss	打败邪教徒	dǎbài xiéjiàotú	defeat the Lunatic Cultist
+kill	MoonLordCore	打败月亮领主	dǎbài yuèliang lǐngzhǔ	defeat the Moon Lord
+
+# Talking to townspeople
+talk	Guide	问向导	wèn xiàngdǎo	ask the guide
+talk	Merchant	问商人	wèn shāngrén	ask the merchant
+talk	Nurse	问护士	wèn hùshi	ask the nurse
+talk	Demolitionist	问爆破专家	wèn bàopò zhuānjiā	ask the demolitionist
+talk	Dryad	问树妖	wèn shùyāo	ask the dryad
+talk	ArmsDealer	问军火商	wèn jūnhuǒshāng	ask the arms dealer
+talk	Angler	问渔夫	wèn yúfū	ask the angler
+talk	Painter	问油漆工	wèn yóuqīgōng	ask the painter
+talk	DyeTrader	问染料商	wèn rǎnliàoshāng	ask the dye trader
+talk	Stylist	问发型师	wèn fàxíngshī	ask the stylist
+talk	GoblinTinkerer	问哥布林工匠	wèn gēbùlín gōngjiàng	ask the goblin tinkerer
+talk	Mechanic	问机械师	wèn jīxièshī	ask the mechanic
+talk	Wizard	问巫师	wèn wūshī	ask the wizard
+talk	Clothier	问裁缝	wèn cáifeng	ask the clothier
+talk	OldMan	问老人	wèn lǎorén	ask the old man
+talk	TravellingMerchant	问旅商	wèn lǚshāng	ask the travelling merchant
+talk	BestiaryGirl	问动物学家	wèn dòngwùxuéjiā	ask the zoologist
+talk	PartyGirl	问派对女孩	wèn pàiduì nǚhái	ask the party girl
+talk	DD2Bartender	问酒馆老板	wèn jiǔguǎn lǎobǎn	ask the tavernkeep
+talk	Pirate	问海盗船长	wèn hǎidào chuánzhǎng	ask the pirate captain
+talk	SantaClaus	问圣诞老人	wèn shèngdàn lǎorén	ask Santa Claus
+talk	Princess	问公主	wèn gōngzhǔ	ask the princess
+talk	TaxCollector	问税务官	wèn shuìwùguān	ask the tax collector
+talk	WitchDoctor	问巫医	wèn wūyī	ask the witch doctor
+talk	TownCat	摸猫	mō māo	pet the cat
+talk	TownDog	摸狗	mō gǒu	pet the dog
+
+# Going places
+enter	Forest	进入森林	jìnrù sēnlín	enter the forest
+enter	Jungle	进入丛林	jìnrù cónglín	enter the jungle
+enter	Snow	进入雪原	jìnrù xuěyuán	enter the snow
+enter	Desert	进入沙漠	jìnrù shāmò	enter the desert
+enter	Ocean	进入海洋	jìnrù hǎiyáng	enter the ocean
+enter	Corruption	进入腐化之地	jìnrù fǔhuà zhī dì	enter the Corruption
+enter	Crimson	进入猩红之地	jìnrù xīnghóng zhī dì	enter the Crimson
+enter	Hallow	进入神圣之地	jìnrù shénshèng zhī dì	enter the Hallow
+enter	Dungeon	进入地牢	jìnrù dìláo	enter the dungeon
+enter	Underworld	进入地狱	jìnrù dìyù	enter the underworld
+enter	Caverns	进入洞穴	jìnrù dòngxué	enter the caverns
+enter	Space	进入太空	jìnrù tàikōng	enter space
+enter	Mushroom	进入蘑菇地	jìnrù mógudì	enter the mushroom fields
+enter	Meteor	进入陨石坑	jìnrù yǔnshíkēng	enter the meteor crater
+enter	Graveyard	进入墓地	jìnrù mùdì	enter a graveyard
+
+# Fishing
+fish	Any	钓鱼	diào yú	catch a fish
+fish	Bass	钓鲈鱼	diào lúyú	catch a bass
+fish	Trout	钓鳟鱼	diào zūnyú	catch a trout
+fish	Salmon	钓三文鱼	diào sānwényú	catch a salmon
+fish	Tuna	钓金枪鱼	diào jīnqiāngyú	catch a tuna
+fish	RedSnapper	钓红鲷鱼	diào hóngdiāoyú	catch a red snapper
+fish	AtlanticCod	钓鳕鱼	diào xuěyú	catch a cod
+fish	Shrimp	钓虾	diào xiā	catch a shrimp
+fish	Flounder	钓比目鱼	diào bǐmùyú	catch a flounder
+fish	OldShoe	钓旧鞋子	diào jiù xiézi	catch an old shoe
+fish	TinCan	钓罐头	diào guàntou	catch a tin can
+fish	FishingSeaweed	钓海草	diào hǎicǎo	catch seaweed
+fish	WoodenCrate	钓木箱	diào mùxiāng	catch a wooden crate
+fish	GoldenCrate	钓金箱	diào jīnxiāng	catch a golden crate
+
+# Eating, drinking and using things
+use	LesserHealingPotion	喝治疗药水	hē zhìliáo yàoshuǐ	drink a healing potion
+use	LesserManaPotion	喝魔力药水	hē mólì yàoshuǐ	drink a mana potion
+use	RecallPotion	喝回城药水	hē huíchéng yàoshuǐ	drink a recall potion
+use	IronskinPotion	喝铁皮药水	hē tiěpí yàoshuǐ	drink an ironskin potion
+use	SwiftnessPotion	喝敏捷药水	hē mǐnjié yàoshuǐ	drink a swiftness potion
+use	BottledWater	喝水	hē shuǐ	drink water
+use	BowlofSoup	喝汤	hē tāng	drink soup
+use	Ale	喝啤酒	hē píjiǔ	drink ale
+use	Apple	吃苹果	chī píngguǒ	eat an apple
+use	Mushroom	吃蘑菇	chī mógu	eat a mushroom
+use	CookedFish	吃鱼	chī yú	eat a fish
+use	PumpkinPie	吃南瓜派	chī nánguāpài	eat pumpkin pie
+use	Banana	吃香蕉	chī xiāngjiāo	eat a banana
+use	Lemon	吃柠檬	chī níngméng	eat a lemon
+use	Peach	吃桃子	chī táozi	eat a peach
+use	Coconut	吃椰子	chī yēzi	eat a coconut
+use	MagicMirror	用魔镜	yòng mójìng	use the magic mirror
+use	LifeCrystal	用生命水晶	yòng shēngmìng shuǐjīng	use a life crystal
+use	ManaCrystal	用魔力水晶	yòng mólì shuǐjīng	use a mana crystal
+use	Bomb	扔炸弹	rēng zhàdàn	throw a bomb
+use	Grenade	扔手榴弹	rēng shǒuliúdàn	throw a grenade
+
+# Shopping
+buy	Any	买东西	mǎi dōngxi	buy something
+sell	Any	卖东西	mài dōngxi	sell something
+
+# Things that happen
+event	Day	天亮了	tiān liàng le	the sun is up
+event	Night	天黑了	tiān hēi le	night has fallen
+event	Rain	下雨了	xià yǔ le	it is raining
+event	BloodMoon	血月升起了	xuèyuè shēngqǐ le	the blood moon is rising
+event	Eclipse	日食开始了	rìshí kāishǐ le	a solar eclipse has begun
+event	Death	你死了	nǐ sǐ le	you died
+event	Respawn	你复活了	nǐ fùhuó le	you are alive again
+event	Sleep	你睡觉了	nǐ shuìjiào le	you went to sleep

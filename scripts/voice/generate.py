@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the teacher's voice clips, one per phrase in ChineseTerraria/Data/phrases.tsv.
+"""Generate the teacher's voice clips: one per phrase in ChineseTerraria/Data/phrases.tsv (Sounds/Phrases),
+one per word in words.tsv (Sounds/Words), and one "I did it" sentence per action phrase (Sounds/Sentences).
 
 Voice: Kokoro v1.1 (Apache License 2.0), speaker 45, run locally with sherpa-onnx. Nothing is sent anywhere.
 
@@ -10,8 +11,8 @@ Setup (once):
 It also needs ffmpeg on the PATH.
 
 Run from the repository root:
-    python3 scripts/voice/generate.py path/to/kokoro-multi-lang-v1_1            # only phrases without a clip
-    python3 scripts/voice/generate.py path/to/kokoro-multi-lang-v1_1 --all      # every phrase again
+    python3 scripts/voice/generate.py path/to/kokoro-multi-lang-v1_1            # only what has no clip yet
+    python3 scripts/voice/generate.py path/to/kokoro-multi-lang-v1_1 --all      # everything again
 
 pronunciation-overrides.txt fixes words the voice's dictionary reads wrongly (for example 种 as zhǒng instead of
 zhòng in 种向日葵). Add a line there, in the dictionary's own notation, if you hear a wrong reading.
@@ -29,17 +30,47 @@ SPEAKER = 45
 SPEED = 1.0
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-TSV = os.path.join(ROOT, "ChineseTerraria", "Data", "phrases.tsv")
-OUT = os.path.join(ROOT, "ChineseTerraria", "Sounds", "Phrases")
+DATA = os.path.join(ROOT, "ChineseTerraria", "Data")
+SOUNDS = os.path.join(ROOT, "ChineseTerraria", "Sounds")
 
 
-def phrases():
-    for line in open(TSV, encoding="utf-8"):
+def rows(name):
+    for line in open(os.path.join(DATA, name), encoding="utf-8"):
         line = line.rstrip("\n")
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        kind, target, hanzi, _pinyin, _english = line.split("\t")
-        yield kind.strip().lower() + "_" + target.strip(), hanzi.strip()
+        if line.strip() and not line.lstrip().startswith("#"):
+            yield [field.strip() for field in line.split("\t")]
+
+
+def wanted_clips():
+    """{folder: {file name: Chinese text to speak}}"""
+    words = [row[0] for row in rows("words.tsv")]
+    longest = max(len(w) for w in words)
+    known = set(words)
+
+    def split(hanzi):
+        parts, i = [], 0
+        while i < len(hanzi):
+            for n in range(min(longest, len(hanzi) - i), 0, -1):
+                if hanzi[i:i + n] in known:
+                    parts.append(hanzi[i:i + n])
+                    i += n
+                    break
+            else:
+                sys.exit("not in words.tsv: " + hanzi)
+        return parts
+
+    phrases, sentences = {}, {}
+    for kind, target, hanzi, _pinyin, _english in rows("phrases.tsv"):
+        name = kind.lower() + "_" + target
+        phrases[name] = hanzi
+        parts = split(hanzi)
+        if kind.lower() != "event" and len(parts) == 2:
+            sentences[name] = "我" + parts[0] + "了" + parts[1]  # "I mined stone"
+    return {
+        "Phrases": phrases,
+        "Words": {"w_" + "_".join("%04X" % ord(c) for c in w): w for w in words},
+        "Sentences": sentences,
+    }
 
 
 def make_tts(model_dir):
@@ -92,25 +123,26 @@ def main():
     if len(args) != 1:
         sys.exit(__doc__)
     everything = "--all" in sys.argv
-    os.makedirs(OUT, exist_ok=True)
     tts = make_tts(args[0])
 
-    wanted = dict(phrases())
-    made = 0
-    for name, hanzi in wanted.items():
-        path = os.path.join(OUT, name + ".ogg")
-        if os.path.exists(path) and not everything:
-            continue
-        audio = tts.generate(hanzi, sid=SPEAKER, speed=SPEED)
-        write_ogg(path, tidy(audio.samples, audio.sample_rate), audio.sample_rate)
-        made += 1
+    for folder, wanted in wanted_clips().items():
+        out = os.path.join(SOUNDS, folder)
+        os.makedirs(out, exist_ok=True)
+        made = 0
+        for name, hanzi in wanted.items():
+            path = os.path.join(out, name + ".ogg")
+            if os.path.exists(path) and not everything:
+                continue
+            audio = tts.generate(hanzi, sid=SPEAKER, speed=SPEED)
+            write_ogg(path, tidy(audio.samples, audio.sample_rate), audio.sample_rate)
+            made += 1
 
-    removed = 0
-    for file in os.listdir(OUT):
-        if file.endswith(".ogg") and file[:-4] not in wanted:
-            os.remove(os.path.join(OUT, file))
-            removed += 1
-    print(f"{made} clips made, {removed} old clips removed, {len(wanted)} phrases in total")
+        removed = 0
+        for file in os.listdir(out):
+            if file.endswith(".ogg") and file[:-4] not in wanted:
+                os.remove(os.path.join(out, file))
+                removed += 1
+        print(f"{folder}: {made} clips made, {removed} old clips removed, {len(wanted)} in total", flush=True)
 
 
 if __name__ == "__main__":

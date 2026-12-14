@@ -4,66 +4,310 @@ using System.Linq;
 
 namespace ChineseTerraria.Core;
 
-/// <summary>One question: a phrase and three English meanings, one of them right.</summary>
-public sealed record Quiz(string PhraseKey, string Hanzi, string Pinyin, string[] Options, int CorrectIndex);
+/// <summary>The kinds of question. The numbers are sent between players, so only ever add to the end.</summary>
+public enum QuizKind
+{
+    /// <summary>Chinese shown, pick the English.</summary>
+    Meaning,
+    /// <summary>English shown, pick the Chinese.</summary>
+    Reverse,
+    /// <summary>Chinese heard and not shown, pick the English.</summary>
+    Listening,
+    /// <summary>Characters shown, pick the pinyin with the right tones.</summary>
+    Pinyin,
+    /// <summary>Pick the tone of one syllable.</summary>
+    Tone,
+    /// <summary>A full sentence shown, pick the English.</summary>
+    Sentence,
+}
+
+/// <summary>
+/// One question. Variant is the sentence pattern for a sentence question, the syllable asked about for a tone
+/// question, and 0 otherwise. What the question shows is worked out from these by <see cref="QuizFacts"/>.
+/// </summary>
+public sealed record Quiz(QuizKind Kind, string ItemKey, int Variant, IReadOnlyList<string> Options, int CorrectIndex);
+
+/// <summary>What a question shows on screen and what its right answer is.</summary>
+public sealed record QuizFace(
+    string Question, string Main, string Sub, string Answer, string? Clip,
+    string RevealHanzi, string RevealPinyin, string RevealEnglish);
+
+/// <summary>What the player allows and has reached. Decides the kinds of question they get.</summary>
+/// <param name="HasClip">Says whether a recording exists for a clip path. Null means every clip exists.</param>
+public sealed record QuizSettings(Rank Rank, bool Words = true, bool Sentences = true, bool CanListen = true, Func<string, bool>? HasClip = null);
+
+/// <summary>
+/// Works out a question's text and right answer from the book alone. In multiplayer the server does this itself,
+/// so a player's game cannot make up a question or claim a wrong answer was right.
+/// </summary>
+public static class QuizFacts
+{
+    public const int MinOptions = 3, MaxOptions = 4;
+
+    public static readonly IReadOnlyList<string> ToneOptions = new[]
+    {
+        "1st tone: high and level (mā)",
+        "2nd tone: rising (má)",
+        "3rd tone: dips, then rises (mǎ)",
+        "4th tone: falling (mà)",
+    };
+
+    public static QuizFace? Face(PhraseBook book, QuizKind kind, string itemKey, int variant)
+    {
+        ILearnItem? item = book.Item(itemKey);
+        if (item == null)
+            return null;
+        string what = item is Word ? "word" : "phrase";
+        switch (kind)
+        {
+            case QuizKind.Meaning when variant == 0:
+                return new QuizFace($"What does this {what} mean?", item.Hanzi, item.Pinyin, item.English, item.Clip,
+                    item.Hanzi, item.Pinyin, item.English);
+            case QuizKind.Reverse when variant == 0:
+                return new QuizFace("How do you say this in Chinese?", item.English, "", item.Hanzi, null,
+                    item.Hanzi, item.Pinyin, item.English);
+            case QuizKind.Listening when variant == 0:
+                return new QuizFace("Listen. What does it mean?", "", "", item.English, item.Clip,
+                    item.Hanzi, item.Pinyin, item.English);
+            case QuizKind.Pinyin when variant == 0:
+                return new QuizFace("Which pinyin has the right tones?", item.Hanzi, "", item.Pinyin, null,
+                    item.Hanzi, item.Pinyin, item.English);
+            case QuizKind.Tone when variant >= 0 && variant < item.Syllables.Count:
+            {
+                int tone = Pinyin.Tone(item.Syllables[variant]);
+                if (tone == 0)
+                    return null;
+                string[] plain = item.Syllables.Select(Pinyin.Plain).ToArray();
+                string sub = Pinyin.Replace(item.Pinyin, item.Syllables, plain) ?? string.Join(" ", plain);
+                string question = item.Hanzi.Length == 1
+                    ? $"Which tone does {item.Hanzi} ({plain[variant]}) have?"
+                    : $"Which tone does {item.Hanzi[variant]} ({plain[variant]}) have here?";
+                return new QuizFace(question, item.Hanzi, sub, ToneOptions[tone - 1], null, item.Hanzi, item.Pinyin, item.English);
+            }
+            case QuizKind.Sentence when item is Phrase phrase:
+            {
+                Sentence? s = Sentences.Make(phrase, variant);
+                if (s == null)
+                    return null;
+                string? clip = variant == Sentences.Past ? "Sentences/" + phrase.ClipName : null;
+                return new QuizFace("What does this sentence mean?", s.Hanzi, s.Pinyin, s.English, clip, s.Hanzi, s.Pinyin, s.English);
+            }
+            default:
+                return null;
+        }
+    }
+
+    /// <summary>
+    /// Checks a question that came from somewhere else. Returns the position of the right answer,
+    /// or -1 when the question is not one this book could have asked.
+    /// </summary>
+    public static int Check(PhraseBook book, QuizKind kind, string itemKey, int variant, IReadOnlyList<string> options)
+    {
+        QuizFace? face = Face(book, kind, itemKey, variant);
+        if (face == null || options.Count < MinOptions || options.Count > MaxOptions)
+            return -1;
+        if (options.Any(string.IsNullOrWhiteSpace) || options.Distinct(StringComparer.Ordinal).Count() != options.Count)
+            return -1;
+        // The game's text drawing treats [..] as colour and icon codes. Nothing in the book uses these characters,
+        // so an option that does was not built from it.
+        if (options.Any(o => o.Any(c => c == '[' || c == ']' || c == '\\' || char.IsControl(c))))
+            return -1;
+        if (kind == QuizKind.Tone && !options.SequenceEqual(ToneOptions))
+            return -1;
+        int index = -1;
+        for (int i = 0; i < options.Count; i++)
+        {
+            if (options[i] == face.Answer)
+                index = i;
+        }
+        return index;
+    }
+}
 
 public static class QuizBuilder
 {
-    /// <summary>A character needs to have seen this many phrases before the teacher asks anything.</summary>
+    /// <summary>A character needs to have met this many things before the teacher asks anything.</summary>
     public const int MinSeen = 3;
-    public const int OptionCount = 3;
 
-    /// <summary>Builds a question about a phrase the player has seen, or null when that is not possible yet.</summary>
-    public static Quiz? Build(PhraseBook book, Progress progress, Random rng)
+    /// <summary>Builds the next question for this learner, or null when that is not possible yet.</summary>
+    public static Quiz? Build(PhraseBook book, Progress progress, QuizSettings settings, Random rng)
     {
-        List<Phrase> seen = progress.SeenKeys.Select(book.ByKey).Where(p => p != null).Select(p => p!).ToList();
-        if (seen.Count < MinSeen)
+        bool Eligible(string key) => book.Item(key) is { } item && (settings.Words || item is Phrase);
+
+        if (progress.SeenKeys.Count(Eligible) < MinSeen)
             return null;
-        // A stable order, so the same random seed always gives the same question.
-        seen.Sort((a, b) => string.CompareOrdinal(a.Key, b.Key));
-
-        Phrase asked = PickWeighted(seen, progress, rng);
-
-        // Wrong answers: other meanings, never equal to the right one or to each other.
-        List<string> others = book.All.Select(p => p.English)
-            .Where(e => !SameMeaning(e, asked.English))
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToList();
-        if (others.Count < OptionCount - 1)
+        string? key = progress.Next(Eligible, rng);
+        if (key == null)
             return null;
+        ILearnItem asked = book.Item(key)!;
 
-        var options = new List<string>();
-        for (int i = 0; i < OptionCount - 1; i++)
+        List<QuizKind> kinds = KindsFor(asked, progress, settings);
+        // Try the kinds in a random order; a kind can fail when the book is too small to offer wrong answers.
+        while (kinds.Count > 0)
         {
-            int pick = rng.Next(others.Count);
-            options.Add(others[pick]);
-            others.RemoveAt(pick);
+            int pick = rng.Next(kinds.Count);
+            QuizKind kind = kinds[pick];
+            kinds.RemoveAt(pick);
+            Quiz? quiz = Make(book, asked, kind, settings, rng);
+            if (quiz != null)
+                return quiz;
         }
-        int correctIndex = rng.Next(OptionCount);
-        options.Insert(correctIndex, asked.English);
-        return new Quiz(asked.Key, asked.Hanzi, asked.Pinyin, options.ToArray(), correctIndex);
+        return null;
     }
 
-    private static bool SameMeaning(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
-
-    /// <summary>Phrases answered wrong more often than right come up more.</summary>
-    private static Phrase PickWeighted(List<Phrase> seen, Progress progress, Random rng)
+    /// <summary>The kinds of question this learner can get about this item. Harder kinds open up with rank.</summary>
+    public static List<QuizKind> KindsFor(ILearnItem item, Progress progress, QuizSettings settings)
     {
-        var weights = new double[seen.Count];
-        double total = 0;
-        for (int i = 0; i < seen.Count; i++)
+        var kinds = new List<QuizKind> { QuizKind.Meaning };
+        int box = progress.Box(item.Key);
+        if (settings.Rank >= Rank.Apprentice)
         {
-            (int right, int wrong) = progress.Score(seen[i].Key);
-            weights[i] = (1.0 + wrong) / (1.0 + right);
-            total += weights[i];
+            kinds.Add(QuizKind.Reverse);
+            if (settings.CanListen && (settings.HasClip == null || settings.HasClip(item.Clip)))
+                kinds.Add(QuizKind.Listening);
         }
-        double roll = rng.NextDouble() * total;
-        for (int i = 0; i < seen.Count; i++)
+        // The harder kinds only for something already answered right at least once.
+        if (settings.Rank >= Rank.Scholar && box >= 1)
         {
-            roll -= weights[i];
-            if (roll < 0)
-                return seen[i];
+            // Not for ü: some fonts cannot draw its tone marks, and the choices would look the same.
+            if (!item.Syllables.Any(s => s.Contains('ü') || Pinyin.Plain(s).Contains('ü')))
+                kinds.Add(QuizKind.Pinyin);
+            if (item.Syllables.Any(s => Pinyin.Tone(s) != 0))
+                kinds.Add(QuizKind.Tone);
         }
-        return seen[^1];
+        if (settings.Rank >= Rank.Scholar && settings.Sentences && box >= 1 && item is Phrase phrase && Sentences.CanMake(phrase))
+        {
+            // Twice, so that sentences come up as often as the two tone kinds together.
+            kinds.Add(QuizKind.Sentence);
+            kinds.Add(QuizKind.Sentence);
+        }
+        return kinds;
+    }
+
+    private static Quiz? Make(PhraseBook book, ILearnItem asked, QuizKind kind, QuizSettings settings, Random rng)
+    {
+        int count = settings.Rank >= Rank.Apprentice ? QuizFacts.MaxOptions : QuizFacts.MinOptions;
+        int variant = 0;
+        List<string> wrong;
+        switch (kind)
+        {
+            case QuizKind.Meaning:
+            case QuizKind.Listening:
+                wrong = Pick(Similar(book, asked, rng).Select(i => i.English), asked.English, count - 1);
+                break;
+            case QuizKind.Reverse:
+                wrong = Pick(Similar(book, asked, rng).Select(i => i.Hanzi), asked.Hanzi, count - 1);
+                break;
+            case QuizKind.Pinyin:
+                wrong = Pick(ToneMixUps(asked, rng), asked.Pinyin, count - 1);
+                break;
+            case QuizKind.Tone:
+            {
+                List<int> toned = Enumerable.Range(0, asked.Syllables.Count).Where(i => Pinyin.Tone(asked.Syllables[i]) != 0).ToList();
+                if (toned.Count == 0)
+                    return null;
+                variant = toned[rng.Next(toned.Count)];
+                int answer = Pinyin.Tone(asked.Syllables[variant]) - 1;
+                return new Quiz(kind, asked.Key, variant, QuizFacts.ToneOptions, answer);
+            }
+            case QuizKind.Sentence:
+            {
+                if (asked is not Phrase phrase)
+                    return null;
+                variant = rng.Next(Sentences.Count);
+                Sentence? right = Sentences.Make(phrase, variant);
+                if (right == null)
+                    return null;
+                // Wrong answers: the same phrase in other patterns (tests the grammar)
+                // and other phrases in the same pattern (tests the words).
+                var candidates = new List<string>();
+                List<int> frames = Enumerable.Range(0, Sentences.Count).Where(f => f != variant).ToList();
+                Shuffle(frames, rng);
+                candidates.AddRange(frames.Take(2).Select(f => Sentences.Make(phrase, f)!.English));
+                foreach (ILearnItem other in Similar(book, asked, rng))
+                {
+                    if (other is Phrase p && Sentences.Make(p, variant) is { } s)
+                        candidates.Add(s.English);
+                    if (candidates.Count >= 6)
+                        break;
+                }
+                wrong = Pick(candidates, right.English, count - 1);
+                break;
+            }
+            default:
+                return null;
+        }
+        if (wrong.Count < QuizFacts.MinOptions - 1)
+            return null;
+
+        QuizFace? face = QuizFacts.Face(book, kind, asked.Key, variant);
+        if (face == null)
+            return null;
+        var options = new List<string>(wrong);
+        int correctIndex = rng.Next(options.Count + 1);
+        options.Insert(correctIndex, face.Answer);
+        return new Quiz(kind, asked.Key, variant, options, correctIndex);
+    }
+
+    /// <summary>
+    /// Other items of the same sort with a different meaning: the ones from the same group first
+    /// (verbs for a verb, monsters for a monster), each part in a random order.
+    /// </summary>
+    private static IEnumerable<ILearnItem> Similar(PhraseBook book, ILearnItem asked, Random rng)
+    {
+        IEnumerable<ILearnItem> pool = asked is Word ? book.Words : book.All;
+        var same = new List<ILearnItem>();
+        var rest = new List<ILearnItem>();
+        foreach (ILearnItem item in pool)
+        {
+            if (item.Key != asked.Key && !string.Equals(item.English, asked.English, StringComparison.OrdinalIgnoreCase))
+                (item.Group == asked.Group ? same : rest).Add(item);
+        }
+        Shuffle(same, rng);
+        Shuffle(rest, rng);
+        return same.Concat(rest);
+    }
+
+    /// <summary>The same pinyin with the tones of one or two syllables changed.</summary>
+    private static IEnumerable<string> ToneMixUps(ILearnItem item, Random rng)
+    {
+        var results = new List<string>();
+        for (int attempt = 0; attempt < 40 && results.Count < 8; attempt++)
+        {
+            string[] changed = item.Syllables.ToArray();
+            int changes = changed.Length > 1 && rng.Next(3) == 0 ? 2 : 1;
+            for (int c = 0; c < changes; c++)
+            {
+                int at = rng.Next(changed.Length);
+                int old = Pinyin.Tone(item.Syllables[at]);
+                int tone = 1 + rng.Next(4);
+                if (tone == old)
+                    tone = tone % 4 + 1;
+                changed[at] = Pinyin.WithTone(item.Syllables[at], tone);
+            }
+            string? text = Pinyin.Replace(item.Pinyin, item.Syllables, changed);
+            if (text != null && !results.Contains(text))
+                results.Add(text);
+        }
+        return results;
+    }
+
+    /// <summary>Takes the first <paramref name="count"/> different texts that are not the right answer.</summary>
+    private static List<string> Pick(IEnumerable<string> candidates, string answer, int count)
+    {
+        return candidates
+            .Where(c => !string.Equals(c, answer, StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Take(count)
+            .ToList();
+    }
+
+    private static void Shuffle<T>(List<T> list, Random rng)
+    {
+        for (int i = list.Count - 1; i > 0; i--)
+        {
+            int j = rng.Next(i + 1);
+            (list[i], list[j]) = (list[j], list[i]);
+        }
     }
 }

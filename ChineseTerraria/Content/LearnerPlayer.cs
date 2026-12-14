@@ -7,6 +7,7 @@ using ChineseTerraria.Systems;
 using ChineseTerraria.UI;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,7 +15,7 @@ using Terraria.ModLoader.IO;
 
 namespace ChineseTerraria.Content;
 
-/// <summary>One character's learning: what they have seen, their scores, and the hooks that notice their actions.</summary>
+/// <summary>One character's learning: what they have met, how well they know it, and the hooks that notice what they do.</summary>
 public class LearnerPlayer : ModPlayer
 {
     public Progress Progress { get; private set; } = new();
@@ -26,17 +27,47 @@ public class LearnerPlayer : ModPlayer
             ? null
             : Main.LocalPlayer.GetModPlayer<LearnerPlayer>();
 
-    /// <summary>The local player did something. Narrate it if there is a phrase for it.</summary>
-    public static void Notice(ActionKind kind, string target)
+    /// <summary>
+    /// The local player did something. Narrate it if there is a phrase for it.
+    /// <paramref name="fallback"/> is tried when there is no phrase for the exact target.
+    /// </summary>
+    public static void Notice(ActionKind kind, string target, string? fallback = null)
     {
         LearnerPlayer? me = Local;
-        Phrase? phrase = ChineseTerraria.Book.Find(kind, target);
-        if (me == null || phrase == null)
+        if (me == null)
             return;
-        me.Progress.MarkSeen(phrase.Key);
-        if (me._throttle.ShouldNarrate(phrase.Key, Main.GameUpdateCount / 60.0))
-            NarrationLine.Show(phrase);
+        Phrase? phrase = ChineseTerraria.Book.Find(kind, target);
+        if (phrase == null && fallback != null)
+            phrase = ChineseTerraria.Book.Find(kind, fallback);
+        if (phrase == null)
+            return;
+
+        bool first = me.Progress.MarkSeen(phrase.Key);
+        foreach (Word word in phrase.Words)
+            me.Progress.MarkSeen(word.Key);
+        if (!me._throttle.ShouldNarrate(phrase.Key, Main.GameUpdateCount / 60.0))
+            return;
+
+        // Once a phrase has been answered right, the teacher says it as a whole sentence: "I mined stone".
+        Sentence? sentence = null;
+        if (!first && me.Progress.Box(phrase.Key) >= 1 && ModContent.GetInstance<StudyConfig>().NarrateSentences)
+            sentence = Sentences.Make(phrase, Sentences.Past);
+        if (sentence != null)
+        {
+            foreach (string grammar in sentence.GrammarWords)
+            {
+                if (ChineseTerraria.Book.WordByHanzi(grammar) is { } word)
+                    me.Progress.MarkSeen(word.Key);
+            }
+            NarrationLine.Show(sentence, "Sentences/" + phrase.ClipName);
+        }
+        else
+        {
+            NarrationLine.Show(phrase, withWords: first);
+        }
     }
+
+    // ------------------------------------------------------------------ things the player does
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
@@ -53,6 +84,123 @@ public class LearnerPlayer : ModPlayer
         return true;
     }
 
+    public override void ModifyCaughtFish(Item fish)
+    {
+        if (Player.whoAmI == Main.myPlayer && ItemID.Search.TryGetName(fish.type, out string name))
+            Notice(ActionKind.Fish, name, Targets.Any);
+    }
+
+    public override void PostBuyItem(NPC vendor, Item[] shopInventory, Item item)
+    {
+        if (Player.whoAmI == Main.myPlayer)
+            Notice(ActionKind.Buy, ItemID.Search.TryGetName(item.type, out string name) ? name : Targets.Any, Targets.Any);
+    }
+
+    public override void PostSellItem(NPC vendor, Item[] shopInventory, Item item)
+    {
+        if (Player.whoAmI == Main.myPlayer)
+            Notice(ActionKind.Sell, ItemID.Search.TryGetName(item.type, out string name) ? name : Targets.Any, Targets.Any);
+    }
+
+    public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+    {
+        if (Player.whoAmI == Main.myPlayer)
+            Notice(ActionKind.Event, "Death");
+    }
+
+    public override void OnRespawn()
+    {
+        if (Player.whoAmI == Main.myPlayer)
+            Notice(ActionKind.Event, "Respawn");
+    }
+
+    // ------------------------------------------------------------------ things that happen around the player
+
+    private const int PlaceCheckTicks = 60;
+
+    private int _talkingTo = -1;
+    private string? _place, _placeSeen;
+    private int _placeTimer;
+    private bool _worldKnown, _day, _rain, _bloodMoon, _eclipse, _asleep;
+
+    public override void OnEnterWorld()
+    {
+        _talkingTo = -1;
+        _place = _placeSeen = null;
+        _worldKnown = false;
+    }
+
+    public override void PostUpdate()
+    {
+        if (Player.whoAmI != Main.myPlayer || Main.dedServ)
+            return;
+
+        // Talking to a townsperson.
+        int talking = Player.talkNPC;
+        if (talking != _talkingTo)
+        {
+            _talkingTo = talking;
+            if (talking >= 0 && talking < Main.maxNPCs && Main.npc[talking].active
+                && NPCID.Search.TryGetName(Main.npc[talking].type, out string name))
+                Notice(ActionKind.Talk, name);
+        }
+
+        // Walking into a different kind of place. It has to hold for two checks, so a border does not flicker.
+        if (++_placeTimer >= PlaceCheckTicks)
+        {
+            _placeTimer = 0;
+            string? now = Player.dead ? null : CurrentPlace();
+            if (now != null && now == _placeSeen && now != _place)
+            {
+                _place = now;
+                Notice(ActionKind.Enter, now);
+            }
+            _placeSeen = now;
+        }
+
+        // The sky and the player's own state. The first look only remembers; after that, changes are spoken.
+        bool day = Main.dayTime, rain = Main.raining, bloodMoon = Main.bloodMoon, eclipse = Main.eclipse;
+        bool asleep = Player.sleeping.isSleeping;
+        if (_worldKnown)
+        {
+            if (eclipse && !_eclipse)
+                Notice(ActionKind.Event, "Eclipse");
+            else if (bloodMoon && !_bloodMoon)
+                Notice(ActionKind.Event, "BloodMoon");
+            else if (day != _day)
+                Notice(ActionKind.Event, day ? "Day" : "Night");
+            else if (rain && !_rain && Player.ZoneOverworldHeight)
+                Notice(ActionKind.Event, "Rain");
+            else if (asleep && !_asleep)
+                Notice(ActionKind.Event, "Sleep");
+        }
+        (_worldKnown, _day, _rain, _bloodMoon, _eclipse, _asleep) = (true, day, rain, bloodMoon, eclipse, asleep);
+    }
+
+    /// <summary>The most particular place the player is in; one of the names in <see cref="Targets.Places"/>.</summary>
+    private string? CurrentPlace()
+    {
+        Player p = Player;
+        if (p.ZoneUnderworldHeight) return "Underworld";
+        if (p.ZoneDungeon) return "Dungeon";
+        if (p.ZoneMeteor) return "Meteor";
+        if (p.ZoneGlowshroom) return "Mushroom";
+        if (p.ZoneCorrupt) return "Corruption";
+        if (p.ZoneCrimson) return "Crimson";
+        if (p.ZoneHallow) return "Hallow";
+        if (p.ZoneGraveyard) return "Graveyard";
+        if (p.ZoneJungle) return "Jungle";
+        if (p.ZoneSnow) return "Snow";
+        if (p.ZoneSkyHeight) return "Space";
+        if (p.ZoneBeach) return "Ocean";
+        if (p.ZoneDesert) return "Desert";
+        if (p.ZoneRockLayerHeight) return "Caverns";
+        if (p.ZoneForest) return "Forest";
+        return null;
+    }
+
+    // ------------------------------------------------------------------ the quiz
+
     public override void ProcessTriggers(TriggersSet triggersSet)
     {
         // The number keys answer the quiz and must not also switch the hotbar.
@@ -61,22 +209,32 @@ public class LearnerPlayer : ModPlayer
             triggersSet.Hotbar1 = false;
             triggersSet.Hotbar2 = false;
             triggersSet.Hotbar3 = false;
+            triggersSet.Hotbar4 = false;
         }
     }
 
-    /// <summary>Reward or penalty. In multiplayer every player gets it, whoever answered.</summary>
-    public void ApplyResult(bool correct)
+    /// <summary>
+    /// Reward or penalty. In multiplayer every player gets the reward, whoever answered; whether the
+    /// others share the penalty is the server's choice.
+    /// </summary>
+    /// <param name="answeredByMe">This player is the one who was asked.</param>
+    public void ApplyResult(bool correct, bool answeredByMe)
     {
         if (Player.whoAmI != Main.myPlayer || !Player.active)
             return;
         if (correct)
         {
-            Player.AddBuff(ModContent.BuffType<TeachersPraise>(), TeachersPraise.DurationTicks, quiet: false);
+            int ticks = answeredByMe ? TeachersPraise.DurationFor(Progress.Streak) : TeachersPraise.DurationTicks;
+            Player.AddBuff(ModContent.BuffType<TeachersPraise>(), ticks, quiet: false);
             return;
         }
 
+        LearnConfig config = ModContent.GetInstance<LearnConfig>();
+        if (!answeredByMe && config.SharedPenalty == SharedPenalty.Softened)
+            return;
+
         Player.AddBuff(ModContent.BuffType<TeachersScolding>(), TeachersScolding.DurationTicks, quiet: false);
-        if (!ModContent.GetInstance<LearnConfig>().HarshMode || Player.dead || Player.ghost)
+        if (!config.HarshMode || Player.dead || Player.ghost)
             return;
 
         int loss = Math.Min(Player.statLifeMax2 / 4, Player.statLife - 1);
@@ -88,12 +246,54 @@ public class LearnerPlayer : ModPlayer
             NetMessage.SendData(MessageID.PlayerLifeMana, number: Player.whoAmI);
     }
 
+    /// <summary>Records the local player's own answer, and cheers for streaks and new ranks.</summary>
+    public void RecordAnswer(string itemKey, bool correct)
+    {
+        Rank before = Progress.Rank;
+        Progress.Record(itemKey, correct);
+        if (!correct)
+            return;
+
+        var gold = new Color(255, 225, 120);
+        (string hanzi, string pinyin, string english)? cheer = Progress.Streak switch
+        {
+            3 => ("连对三次", "lián duì sān cì", "three right in a row"),
+            5 => ("连对五次", "lián duì wǔ cì", "five right in a row"),
+            10 => ("连对十次", "lián duì shí cì", "ten right in a row"),
+            20 => ("连对二十次", "lián duì èrshí cì", "twenty right in a row"),
+            _ => null,
+        };
+        if (cheer is { } c)
+            Main.NewText($"老师: {c.hanzi}! ({Glyphs.Fit(c.pinyin)}: {c.english}). Your praise lasts longer.", gold);
+
+        Rank after = Progress.Rank;
+        if (after > before)
+        {
+            (string hanzi, string pinyin, string english) = Ranks.Title(after);
+            string news = after switch
+            {
+                Rank.Apprentice => "The teacher will now also ask by ear and from English to Chinese.",
+                Rank.Scholar => "The teacher will now also ask about pinyin, tones and whole sentences.",
+                _ => "You have mastered a great deal. Keep going!",
+            };
+            Main.NewText($"老师: you are now {hanzi} ({Glyphs.Fit(pinyin)}), {english}. {news}", gold);
+        }
+    }
+
+    // ------------------------------------------------------------------ saving
+
     public override void SaveData(TagCompound tag)
     {
-        List<(string Key, int Right, int Wrong)> rows = Progress.Export().ToList();
+        var rows = Progress.Export().ToList();
         tag["keys"] = rows.Select(r => r.Key).ToList();
         tag["right"] = rows.Select(r => r.Right).ToList();
         tag["wrong"] = rows.Select(r => r.Wrong).ToList();
+        tag["box"] = rows.Select(r => r.Box).ToList();
+        tag["due"] = rows.Select(r => r.Due).ToList();
+        tag["sequence"] = Progress.Sequence;
+        tag["streak"] = Progress.Streak;
+        tag["bestStreak"] = Progress.BestStreak;
+        tag["everMastered"] = rows.Select(r => r.EverMastered).ToList();
     }
 
     public override void LoadData(TagCompound tag)
@@ -104,10 +304,28 @@ public class LearnerPlayer : ModPlayer
         IList<string> keys = tag.GetList<string>("keys");
         IList<int> right = tag.GetList<int>("right");
         IList<int> wrong = tag.GetList<int>("wrong");
+        // Saves from before spaced repetition have no boxes: start those from the scores.
+        IList<int>? box = tag.ContainsKey("box") ? tag.GetList<int>("box") : null;
+        IList<int>? due = tag.ContainsKey("due") ? tag.GetList<int>("due") : null;
+        IList<bool>? ever = tag.ContainsKey("everMastered") ? tag.GetList<bool>("everMastered") : null;
         int count = Math.Min(keys.Count, Math.Min(right.Count, wrong.Count));
-        var rows = new List<(string, int, int)>();
+        var rows = new List<(string, int, int, int, int, bool)>();
         for (int i = 0; i < count; i++)
-            rows.Add((keys[i], right[i], wrong[i]));
-        Progress = Progress.Import(rows, ChineseTerraria.Book);
+        {
+            int b = box != null && i < box.Count ? box[i] : Math.Clamp(right[i] - wrong[i], 0, 2);
+            rows.Add((keys[i], right[i], wrong[i], b, due != null && i < due.Count ? due[i] : 0, ever != null && i < ever.Count && ever[i]));
+        }
+        PhraseBook book = ChineseTerraria.Book;
+        Progress = Progress.Import(rows, tag.GetInt("sequence"), tag.GetInt("streak"), tag.GetInt("bestStreak"), book);
+
+        // Older saves know phrases only; their words count as met too.
+        foreach (string key in Progress.SeenKeys.ToList())
+        {
+            if (book.ByKey(key) is { } phrase)
+            {
+                foreach (Word word in phrase.Words)
+                    Progress.MarkSeen(word.Key);
+            }
+        }
     }
 }

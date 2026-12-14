@@ -8,83 +8,158 @@ using Xunit;
 
 namespace ChineseTerraria.Tests;
 
-/// <summary>Checks on the real phrase list that ships with the mod.</summary>
+/// <summary>Checks on the real phrase and word lists that ship with the mod.</summary>
 public class PhraseDataTests
 {
-    private static readonly string Tsv = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "phrases.tsv"));
+    private static readonly string Phrases = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "phrases.tsv"));
+    private static readonly string Words = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "words.tsv"));
+    private static readonly string ModFolder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../ChineseTerraria"));
+
+    private static PhraseBook Book() => PhraseBook.Parse(Phrases, Words, out _);
+
+    private static bool IsChinese(string text) => text.Length > 0 && text.All(c => c >= 0x4E00 && c <= 0x9FFF);
 
     [Fact]
-    public void TheShippedListLoadsWithoutProblems()
+    public void TheShippedListsLoadWithoutProblems()
     {
-        PhraseBook book = PhraseBook.Parse(Tsv, out List<string> problems);
+        PhraseBook book = PhraseBook.Parse(Phrases, Words, out List<string> problems);
         Assert.Empty(problems);
-        Assert.True(book.All.Count >= 150, $"only {book.All.Count} phrases");
-        Assert.True(book.All.Select(p => p.English).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 3);
+        Assert.True(book.All.Count >= 400, $"only {book.All.Count} phrases");
+        Assert.True(book.Words.Count >= 300, $"only {book.Words.Count} words");
     }
 
     [Fact]
-    public void EveryPhraseHasChineseCharactersAndToneMarkedPinyin()
+    public void EveryPhraseAndWordHasChineseCharactersAndPinyinThatMatchesItsSyllables()
     {
-        PhraseBook book = PhraseBook.Parse(Tsv, out _);
-        foreach (Phrase p in book.All)
+        PhraseBook book = Book();
+        foreach (ILearnItem item in book.All.Cast<ILearnItem>().Concat(book.Words))
         {
-            Assert.True(p.Hanzi.All(c => c >= 0x4E00 && c <= 0x9FFF), $"{p.Key}: \"{p.Hanzi}\" is not all Chinese characters");
-            Assert.True(p.Pinyin.All(c => char.IsLetter(c) || c == ' ' || c == '\''), $"{p.Key}: odd character in pinyin \"{p.Pinyin}\"");
+            Assert.True(IsChinese(item.Hanzi), $"{item.Key}: \"{item.Hanzi}\" is not all Chinese characters");
+            Assert.True(item.Pinyin.All(c => char.IsLetter(c) || c == ' ' || c == '\''), $"{item.Key}: odd character in pinyin \"{item.Pinyin}\"");
+            Assert.Equal(item.Hanzi.Length, item.Syllables.Count);
+            Assert.True(Pinyin.Replace(item.Pinyin, item.Syllables, item.Syllables) == item.Pinyin,
+                $"{item.Key}: pinyin \"{item.Pinyin}\" is not spelled by its syllables \"{string.Join(" ", item.Syllables)}\"");
+            Assert.True(item.English.Length > 0 && item.English.All(c => c >= 32 && c < 127), $"{item.Key}: English \"{item.English}\" is not plain text");
+        }
+        foreach (Phrase p in book.All)
             Assert.True(p.Pinyin.Any(c => c > 127), $"{p.Key}: pinyin \"{p.Pinyin}\" has no tone marks");
-            Assert.True(p.English.All(c => c < 128), $"{p.Key}: English \"{p.English}\" is not plain text");
+    }
+
+    /// <summary>Mandarin has four tones. Every syllable must carry one of them, or none (the neutral tone).</summary>
+    [Fact]
+    public void EverySyllableHasOneOfTheFourMandarinTonesOrIsNeutral()
+    {
+        foreach (Word w in Book().Words)
+        {
+            foreach (string syllable in w.Syllables)
+            {
+                int tone = Pinyin.Tone(syllable);
+                Assert.InRange(tone, 0, 4);
+                if (tone > 0)
+                    Assert.True(Pinyin.WithTone(syllable, tone) == syllable, $"{w.Key}: the tone mark in \"{syllable}\" is on the wrong letter");
+                Assert.True(Pinyin.Plain(syllable).All(c => (c >= 'a' && c <= 'z') || c == 'ü'), $"{w.Key}: odd letter in \"{syllable}\"");
+            }
         }
     }
 
     [Fact]
-    public void NoTwoPhrasesShareAnEnglishMeaning()
+    public void NoTwoPhrasesShareAnEnglishMeaningOrTheSameChineseText()
     {
-        PhraseBook book = PhraseBook.Parse(Tsv, out _);
-        var repeated = book.All.GroupBy(p => p.English, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1).Select(g => g.Key);
-        Assert.Empty(repeated);
-    }
-
-    /// <summary>In multiplayer a question is matched to its sound clip by its Chinese text, so that text must be unique.</summary>
-    [Fact]
-    public void NoTwoPhrasesShareTheSameChineseText()
-    {
-        PhraseBook book = PhraseBook.Parse(Tsv, out _);
+        PhraseBook book = Book();
+        Assert.Empty(book.All.GroupBy(p => p.English, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1).Select(g => g.Key));
         Assert.Empty(book.All.GroupBy(p => p.Hanzi).Where(g => g.Count() > 1).Select(g => g.Key));
     }
 
-    /// <summary>Every phrase should have a recording, and there should be no recordings left over from removed phrases.</summary>
     [Fact]
-    public void EveryPhraseHasASoundClip()
+    public void EveryActionPhraseIsAVerbAndAThingAndCanBecomeEverySentence()
     {
-        string folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../ChineseTerraria/Sounds/Phrases"));
-        PhraseBook book = PhraseBook.Parse(Tsv, out _);
-        var wanted = book.All.Select(p => p.ClipName + ".ogg").OrderBy(n => n, StringComparer.Ordinal).ToList();
+        PhraseBook book = Book();
+        foreach (Phrase p in book.All.Where(p => p.Kind != ActionKind.Event))
+        {
+            Assert.True(p.HasVerbAndObject, $"{p.Key}: \"{p.Hanzi}\" is not one verb and one thing");
+            Assert.True(p.Verb.Group == "verb", $"{p.Key}: \"{p.Verb.Hanzi}\" is not listed as a verb");
+            Assert.True(Sentences.CanMake(p), $"{p.Key}: no sentence forms for the English verb in \"{p.English}\"");
+            for (int f = 0; f < Sentences.Count; f++)
+            {
+                Sentence s = Sentences.Make(p, f)!;
+                Assert.NotNull(book.Segment(s.Hanzi.TrimEnd('!', '?')));
+            }
+        }
+    }
+
+    [Fact]
+    public void EveryWordIsUsedSomewhere()
+    {
+        PhraseBook book = Book();
+        var used = book.All.SelectMany(p => p.Words).Select(w => w.Hanzi).ToHashSet();
+        Phrase any = book.All.First(p => p.Kind == ActionKind.Mine);
+        for (int f = 0; f < Sentences.Count; f++)
+        {
+            foreach (string g in Sentences.Make(any, f)!.GrammarWords)
+            {
+                Assert.True(book.WordByHanzi(g) != null, $"the sentence word \"{g}\" is not in the word list");
+                used.Add(g);
+            }
+        }
+        Assert.Empty(book.Words.Where(w => !used.Contains(w.Hanzi)).Select(w => w.Hanzi));
+    }
+
+    private static readonly string[] Folders = { "Phrases", "Words", "Sentences" };
+
+    /// <summary>Everything should have a recording, and there should be no recordings left over from removed lines.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void EveryClipExistsAndNoneIsLeftOver(int which)
+    {
+        PhraseBook book = Book();
+        IEnumerable<string> names = which switch
+        {
+            0 => book.All.Select(p => p.ClipName),
+            1 => book.Words.Select(w => w.Clip.Substring("Words/".Length)),
+            _ => book.All.Where(Sentences.CanMake).Select(p => p.ClipName),
+        };
+        string folder = Path.Combine(ModFolder, "Sounds", Folders[which]);
+        var wanted = names.Select(n => n + ".ogg").OrderBy(n => n, StringComparer.Ordinal).ToList();
         var found = Directory.GetFiles(folder, "*.ogg").Select(Path.GetFileName).OrderBy(n => n, StringComparer.Ordinal).ToList();
         Assert.Equal(wanted, found);
         Assert.All(Directory.GetFiles(folder, "*.ogg"), f => Assert.True(new FileInfo(f).Length > 2000, f + " looks empty"));
     }
 
-    /// <summary>Every target must be a real Terraria id name, or the phrase could never be triggered.</summary>
     [Fact]
-    public void EveryTargetIsARealTerrariaId()
+    public void EveryPlaceAndEventTheGameReportsHasAPhrase()
     {
-        string dll = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../.tml/tModLoader/tModLoader.dll"));
+        PhraseBook book = Book();
+        Assert.Empty(Targets.Places.Where(t => book.Find(ActionKind.Enter, t) == null));
+        Assert.Empty(Targets.Events.Where(t => book.Find(ActionKind.Event, t) == null));
+        Assert.NotNull(book.Find(ActionKind.Fish, Targets.Any));
+        Assert.NotNull(book.Find(ActionKind.Buy, Targets.Any));
+        Assert.NotNull(book.Find(ActionKind.Sell, Targets.Any));
+    }
+
+    /// <summary>Every target must be a real Terraria id name or one of the mod's own names, or the phrase could never be triggered.</summary>
+    [Fact]
+    public void EveryTargetIsReal()
+    {
+        string dll = Path.GetFullPath(Path.Combine(ModFolder, "../.tml/tModLoader/tModLoader.dll"));
         if (!File.Exists(dll))
             return; // tModLoader has not been downloaded (scripts/setup-dev.sh); nothing to check against.
 
         Assembly tml = Assembly.LoadFrom(dll);
-        var idClass = new Dictionary<ActionKind, Type>
-        {
-            [ActionKind.Mine] = tml.GetType("Terraria.ID.TileID", true)!,
-            [ActionKind.Place] = tml.GetType("Terraria.ID.TileID", true)!,
-            [ActionKind.Craft] = tml.GetType("Terraria.ID.ItemID", true)!,
-            [ActionKind.Pickup] = tml.GetType("Terraria.ID.ItemID", true)!,
-            [ActionKind.Kill] = tml.GetType("Terraria.ID.NPCID", true)!,
-        };
+        Type tiles = tml.GetType("Terraria.ID.TileID", true)!, items = tml.GetType("Terraria.ID.ItemID", true)!, npcs = tml.GetType("Terraria.ID.NPCID", true)!;
+        bool Has(Type ids, string name) => ids.GetField(name, BindingFlags.Public | BindingFlags.Static) is { IsLiteral: true };
 
-        PhraseBook book = PhraseBook.Parse(Tsv, out _);
-        var unknown = book.All
-            .Where(p => idClass[p.Kind].GetField(p.Target, BindingFlags.Public | BindingFlags.Static) is not { IsLiteral: true })
-            .Select(p => p.Key);
-        Assert.Empty(unknown);
+        bool Real(Phrase p) => p.Kind switch
+        {
+            ActionKind.Mine or ActionKind.Place => Has(tiles, p.Target),
+            ActionKind.Craft or ActionKind.Pickup or ActionKind.Use => Has(items, p.Target),
+            ActionKind.Kill or ActionKind.Talk => Has(npcs, p.Target),
+            ActionKind.Fish or ActionKind.Buy or ActionKind.Sell => p.Target == Targets.Any || Has(items, p.Target),
+            ActionKind.Enter => Targets.Places.Contains(p.Target),
+            ActionKind.Event => Targets.Events.Contains(p.Target),
+            _ => false,
+        };
+        Assert.Empty(Book().All.Where(p => !Real(p)).Select(p => p.Key));
     }
 }

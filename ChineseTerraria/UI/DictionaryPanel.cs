@@ -10,17 +10,24 @@ using Terraria.GameInput;
 
 namespace ChineseTerraria.UI;
 
-/// <summary>Every phrase this character has met, with their score on each.</summary>
+/// <summary>Everything this character has met, with how well they know each: phrases on one tab, words on the other.</summary>
 public static class DictionaryPanel
 {
-    private const int Width = 620;
-    private const int Height = 440;
+    private const int Width = 700;
+    private const int Height = 480;
     private const int RowHeight = 26;
     private const int Pad = 14;
-    private const int HeaderHeight = 40;
+    private const int HeaderHeight = 104;
 
-    private static List<Phrase> _rows = new();
+    private enum Sort { Pinyin, Weakest, Newest }
+
+    private static readonly string[] SortNames = { "A to Z", "Weakest first", "Newest first" };
+
+    private static List<ILearnItem> _rows = new();
     private static int _scroll;
+    private static bool _words;
+    private static Sort _sort;
+    private static int _seenWhenBuilt = -1;
 
     public static bool Visible { get; private set; }
 
@@ -35,16 +42,27 @@ public static class DictionaryPanel
 
     private static void Refresh()
     {
-        LearnerPlayer? me = LearnerPlayer.Local;
-        _rows = me == null
-            ? new List<Phrase>()
-            : me.Progress.SeenKeys.Select(ChineseTerraria.Book.ByKey).Where(p => p != null).Select(p => p!)
-                .OrderBy(p => p.Pinyin, StringComparer.InvariantCultureIgnoreCase).ToList();
         _scroll = 0;
+        _rows = new List<ILearnItem>();
+        LearnerPlayer? me = LearnerPlayer.Local;
+        if (me == null)
+            return;
+        Progress progress = me.Progress;
+        _seenWhenBuilt = progress.SeenKeys.Count;
+
+        // SeenKeys is oldest first, and the sorts below keep that order among equals.
+        IEnumerable<ILearnItem> seen = progress.SeenKeys.Select(ChineseTerraria.Book.Item)
+            .Where(item => item != null && item is Word == _words).Select(item => item!);
+        _rows = _sort switch
+        {
+            Sort.Weakest => seen.OrderBy(i => progress.Box(i.Key)).ThenByDescending(i => progress.Score(i.Key).Wrong).ToList(),
+            Sort.Newest => seen.Reverse().ToList(),
+            _ => seen.OrderBy(i => i.Pinyin, StringComparer.InvariantCultureIgnoreCase).ToList(),
+        };
     }
 
     private static Rectangle PanelArea =>
-        new((Main.screenWidth - Width) / 2, (Main.screenHeight - Height) / 2, Width, Height);
+        new((Main.screenWidth - Width) / 2, Math.Max(10, (Main.screenHeight - Height) / 2), Width, Height);
 
     /// <summary>
     /// Reads the mouse wheel. This must run in the interface update, because the game clears the wheel value
@@ -66,7 +84,8 @@ public static class DictionaryPanel
             Visible = false;
             return;
         }
-        if (_rows.Count != me.Progress.SeenKeys.Count)
+        Progress progress = me.Progress;
+        if (_seenWhenBuilt != progress.SeenKeys.Count)
         {
             int keep = _scroll;
             Refresh();
@@ -74,22 +93,54 @@ public static class DictionaryPanel
         }
 
         Rectangle panel = PanelArea;
-        Utils.DrawInvBG(spriteBatch, panel, new Color(33, 43, 90) * 0.95f);
+        Draw2.Panel(spriteBatch, panel, Draw2.PanelBlue * 0.96f);
         bool over = Mouse.Over(panel);
         if (over)
             Mouse.Capture();
 
-        Utils.DrawBorderString(spriteBatch, $"词典 Dictionary   {_rows.Count} of {ChineseTerraria.Book.All.Count} phrases",
-            new Vector2(panel.X + Pad, panel.Y + Pad), new Color(255, 240, 170), 0.95f);
-
-        var close = new Rectangle(panel.Right - Pad - 70, panel.Y + Pad - 4, 70, 26);
-        bool overClose = Mouse.Over(close);
-        Utils.DrawBorderString(spriteBatch, "Close", new Vector2(close.Center.X, close.Center.Y + 3), overClose ? Color.White : new Color(200, 200, 200), 0.9f, 0.5f, 0.5f);
-        if (overClose && Mouse.Clicked)
+        // Title, rank and streak.
+        (string rankHanzi, _, string rankEnglish) = Ranks.Title(progress.Rank);
+        Utils.DrawBorderString(spriteBatch, "词典 Dictionary", new Vector2(panel.X + Pad, panel.Y + Pad), Draw2.Gold, 0.95f);
+        string standing = $"Rank: {rankHanzi} {rankEnglish}     Streak: {progress.Streak} (best {progress.BestStreak})";
+        Utils.DrawBorderString(spriteBatch, standing, new Vector2(panel.X + Pad + 170, panel.Y + Pad + 2), Color.White, 0.8f);
+        if (Draw2.Button(spriteBatch, new Rectangle(panel.Right - Pad - 70, panel.Y + Pad - 4, 70, 26), "Close"))
         {
             Visible = false;
             return;
         }
+
+        // Progress towards the next rank.
+        int mastered = progress.EverMasteredCount;
+        int goal = Ranks.NextAt(progress.Rank);
+        var bar = new Rectangle(panel.X + Pad, panel.Y + Pad + 32, Width - Pad * 2, 18);
+        Utils.DrawInvBG(spriteBatch, bar, new Color(20, 26, 60));
+        if (goal > 0 && mastered > 0)
+        {
+            int filled = Math.Max(8, (int)((bar.Width - 4) * Math.Min(1f, mastered / (float)goal)));
+            Utils.DrawInvBG(spriteBatch, new Rectangle(bar.X + 2, bar.Y + 2, filled, bar.Height - 4), new Color(70, 170, 95));
+        }
+        string barText = goal > 0
+            ? $"{mastered} of {goal} mastered for the next rank ({Ranks.Title(progress.Rank + 1).English})"
+            : $"{mastered} mastered. This is the highest rank.";
+        Utils.DrawBorderString(spriteBatch, barText, new Vector2(bar.Center.X, bar.Center.Y + 4), Color.White, 0.7f, 0.5f, 0.5f);
+
+        // Tabs and sorting.
+        int by = panel.Y + Pad + 60;
+        int phraseCount = progress.SeenKeys.Count(k => ChineseTerraria.Book.Item(k) is Phrase);
+        int wordCount = progress.SeenKeys.Count(k => ChineseTerraria.Book.Item(k) is Word);
+        bool changed = false;
+        if (Draw2.Button(spriteBatch, new Rectangle(panel.X + Pad, by, 150, 28), $"Phrases ({phraseCount})", selected: !_words) && _words)
+            (_words, changed) = (false, true);
+        if (Draw2.Button(spriteBatch, new Rectangle(panel.X + Pad + 156, by, 150, 28), $"Words ({wordCount})", selected: _words) && !_words)
+            (_words, changed) = (true, true);
+        for (int i = 0; i < SortNames.Length; i++)
+        {
+            var button = new Rectangle(panel.Right - Pad - (SortNames.Length - i) * 116 + 6, by, 110, 28);
+            if (Draw2.Button(spriteBatch, button, SortNames[i], selected: (int)_sort == i) && (int)_sort != i)
+                (_sort, changed) = ((Sort)i, true);
+        }
+        if (changed)
+            Refresh();
 
         int top = panel.Y + Pad + HeaderHeight;
         int visibleRows = (panel.Bottom - Pad - 22 - top) / RowHeight;
@@ -100,33 +151,45 @@ public static class DictionaryPanel
 
         if (_rows.Count == 0)
         {
-            Utils.DrawBorderString(spriteBatch, "Nothing yet. Mine, build, craft or fight and the teacher will name what you do.",
-                new Vector2(panel.Center.X, panel.Center.Y), new Color(220, 220, 220), 0.85f, 0.5f, 0.5f);
+            Utils.DrawBorderString(spriteBatch, "Nothing yet. Mine, build, craft, fish or fight and the teacher will name what you do.",
+                new Vector2(panel.Center.X, panel.Center.Y + 30), new Color(220, 220, 220), 0.85f, 0.5f, 0.5f);
             return;
         }
 
+        const int pinyinX = 170, englishX = 360, levelX = 110;
         for (int i = 0; i < visibleRows && _scroll + i < _rows.Count; i++)
         {
-            Phrase phrase = _rows[_scroll + i];
-            (int right, int wrong) = me.Progress.Score(phrase.Key);
+            ILearnItem item = _rows[_scroll + i];
+            (int right, int wrong) = progress.Score(item.Key);
+            int box = progress.Box(item.Key);
             float y = top + i * RowHeight;
             var row = new Rectangle(panel.X + Pad - 4, (int)y - 3, Width - Pad * 2 + 8, RowHeight);
             if (Mouse.Over(row))
             {
                 Utils.DrawInvBG(spriteBatch, row, new Color(70, 90, 160) * 0.6f);
                 if (Mouse.Clicked)
-                    Voice.Say(phrase);
+                    Voice.Say(item);
             }
-            Utils.DrawBorderString(spriteBatch, phrase.Hanzi, new Vector2(panel.X + Pad, y), Color.White, 0.9f);
-            Utils.DrawBorderString(spriteBatch, Glyphs.Fit(phrase.Pinyin), new Vector2(panel.X + Pad + 150, y), new Color(200, 215, 255), 0.8f);
-            Utils.DrawBorderString(spriteBatch, phrase.English, new Vector2(panel.X + Pad + 340, y), new Color(225, 225, 225), 0.8f);
+            string pinyin = Glyphs.Fit(item.Pinyin);
+            Utils.DrawBorderString(spriteBatch, item.Hanzi, new Vector2(panel.X + Pad, y), Color.White, Draw2.Fit(item.Hanzi, 0.9f, pinyinX - 8));
+            Utils.DrawBorderString(spriteBatch, pinyin, new Vector2(panel.X + Pad + pinyinX, y), Draw2.PinyinBlue, Draw2.Fit(pinyin, 0.8f, englishX - pinyinX - 8));
+            Utils.DrawBorderString(spriteBatch, item.English, new Vector2(panel.X + Pad + englishX, y), new Color(225, 225, 225),
+                Draw2.Fit(item.English, 0.8f, Width - Pad * 2 - englishX - levelX - 70));
+
+            // How well it is known: five steps, gold once mastered.
+            for (int step = 0; step < Progress.TopBox; step++)
+            {
+                var pip = new Rectangle(panel.Right - Pad - levelX - 62 + step * 12, (int)y + 5, 9, 9);
+                Color colour = step >= box ? new Color(20, 26, 60) : box >= Progress.MasteredBox ? new Color(240, 200, 80) : new Color(120, 200, 235);
+                Utils.DrawInvBG(spriteBatch, pip, colour);
+            }
             Utils.DrawBorderString(spriteBatch, right.ToString(), new Vector2(panel.Right - Pad - 44, y), new Color(120, 230, 140), 0.8f, 1f);
             Utils.DrawBorderString(spriteBatch, wrong.ToString(), new Vector2(panel.Right - Pad, y), new Color(240, 120, 110), 0.8f, 1f);
         }
 
-        string footer = maxScroll > 0
-            ? $"Click a phrase to hear it. Scroll for more ({_scroll + 1} to {Math.Min(_rows.Count, _scroll + visibleRows)}). Green: right. Red: wrong."
-            : "Click a phrase to hear it. Green: right answers. Red: wrong answers.";
-        Utils.DrawBorderString(spriteBatch, footer, new Vector2(panel.Center.X, panel.Bottom - Pad - 6), new Color(200, 200, 200), 0.75f, 0.5f, 0.5f);
+        string more = maxScroll > 0 ? $" Scroll for more ({_scroll + 1} to {Math.Min(_rows.Count, _scroll + visibleRows)} of {_rows.Count})." : "";
+        string footer = $"Click a row to hear it.{more} Squares: how well you know it. Green: right. Red: wrong.";
+        Utils.DrawBorderString(spriteBatch, footer, new Vector2(panel.Center.X, panel.Bottom - Pad - 6), new Color(200, 200, 200),
+            Draw2.Fit(footer, 0.75f, Width - Pad * 2), 0.5f, 0.5f);
     }
 }

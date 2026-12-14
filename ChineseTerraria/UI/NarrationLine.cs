@@ -1,3 +1,4 @@
+using System.Linq;
 using ChineseTerraria.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -9,16 +10,30 @@ namespace ChineseTerraria.UI;
 public static class NarrationLine
 {
     private const int ShownTicks = 60 * 4;
+    private const int WithWordsTicks = 60 * 6;
     private const int FadeTicks = 30;
 
     private static string _text = "";
+    private static string _words = "";
     private static int _ticksLeft;
 
-    public static void Show(Phrase phrase)
+    /// <param name="withWords">Also show the phrase word by word, for a phrase met for the first time.</param>
+    public static void Show(Phrase phrase, bool withWords)
     {
         _text = $"{phrase.Hanzi}  ·  {Glyphs.Fit(phrase.Pinyin)}  ·  {phrase.English}";
-        _ticksLeft = ShownTicks;
+        _words = withWords && phrase.Words.Count > 1
+            ? string.Join("   +   ", phrase.Words.Select(w => $"{w.Hanzi} {Glyphs.Fit(w.Pinyin)}: {w.English}"))
+            : "";
+        _ticksLeft = _words.Length > 0 ? WithWordsTicks : ShownTicks;
         Voice.Say(phrase);
+    }
+
+    public static void Show(Sentence sentence, string clip)
+    {
+        _text = $"{sentence.Hanzi}  ·  {Glyphs.Fit(sentence.Pinyin)}  ·  {sentence.English}";
+        _words = "";
+        _ticksLeft = ShownTicks;
+        Voice.Say(clip);
     }
 
     public static void Update()
@@ -34,7 +49,10 @@ public static class NarrationLine
         if (_ticksLeft <= 0)
             return;
         float alpha = _ticksLeft >= FadeTicks ? 1f : _ticksLeft / (float)FadeTicks;
-        var position = new Vector2(Main.screenWidth / 2f, Main.screenHeight - 110f);
-        Utils.DrawBorderString(spriteBatch, _text, position, new Color(255, 240, 170) * alpha, 1.15f, 0.5f, 0.5f);
+        float width = Main.screenWidth - 40f;
+        var position = new Vector2(Main.screenWidth / 2f, Main.screenHeight - (_words.Length > 0 ? 132f : 110f));
+        Utils.DrawBorderString(spriteBatch, _text, position, new Color(255, 240, 170) * alpha, Draw2.Fit(_text, 1.15f, width), 0.5f, 0.5f);
+        if (_words.Length > 0)
+            Utils.DrawBorderString(spriteBatch, _words, position + new Vector2(0, 30f), new Color(200, 215, 255) * alpha, Draw2.Fit(_words, 0.85f, width), 0.5f, 0.5f);
     }
 }

@@ -9,18 +9,19 @@ namespace ChineseTerraria;
 
 public class ChineseTerraria : Mod
 {
-    /// <summary>The phrase list, loaded once from Data/phrases.tsv inside the mod file.</summary>
-    public static PhraseBook Book { get; private set; } = PhraseBook.Parse("", out _);
+    /// <summary>The words and phrases, loaded once from the Data folder inside the mod file.</summary>
+    public static PhraseBook Book { get; private set; } = PhraseBook.Empty;
 
     public static ModKeybind? DictionaryKey { get; private set; }
 
     public override void Load()
     {
-        string tsv = Encoding.UTF8.GetString(GetFileBytes("Data/phrases.tsv"));
-        Book = PhraseBook.Parse(tsv, out List<string> problems);
+        string phrases = Encoding.UTF8.GetString(GetFileBytes("Data/phrases.tsv"));
+        string words = Encoding.UTF8.GetString(GetFileBytes("Data/words.tsv"));
+        Book = PhraseBook.Parse(phrases, words, out List<string> problems);
         foreach (string problem in problems)
-            Logger.Warn("phrases.tsv " + problem);
-        Logger.Info($"{Book.All.Count} phrases loaded");
+            Logger.Warn(problem);
+        Logger.Info($"{Book.All.Count} phrases and {Book.Words.Count} words loaded");
 
         if (!Terraria.Main.dedServ)
             DictionaryKey = KeybindLoader.RegisterKeybind(this, "OpenDictionary", "K");
@@ -29,7 +30,7 @@ public class ChineseTerraria : Mod
     public override void Unload()
     {
         DictionaryKey = null;
-        Book = PhraseBook.Parse("", out _);
+        Book = PhraseBook.Empty;
     }
 
     public override void HandlePacket(BinaryReader reader, int whoAmI) => Packets.Handle(reader, whoAmI);

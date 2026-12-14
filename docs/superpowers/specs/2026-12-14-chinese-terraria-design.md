@@ -106,3 +106,30 @@ The user asked for audio using an open-source voice. Each phrase has one clip in
 locally with the Kokoro v1.1 model (Apache License 2.0). The teacher speaks on narration, when a quiz question
 appears, and when the answer is revealed; a dictionary row speaks when clicked. Each player has a client-side
 on/off and volume setting. "Spoken audio" is therefore no longer a non-goal; speech recognition still is.
+
+## Addendum: version 0.3 (the improvement list)
+
+The user asked for a list of improvements, confirmed the language is Mandarin (not Cantonese), and then asked
+for every item that needs no playtesting or outside person to be done. What changed:
+
+- **Words.** `Data/words.tsv` lists every word; each phrase must split into them (an action phrase is exactly
+  verb + thing). Words are learned and quizzed alongside phrases, and shown under a phrase the first time.
+- **Sentences.** Nine fixed patterns in `Core/Sentences.cs` wrap a verb + thing phrase. The past pattern is used
+  for narration once a phrase has been answered right, and has voice clips; the others appear in quizzes only.
+- **Quiz kinds.** Meaning, Reverse, Listening, Pinyin, Tone, Sentence. Wrong answers come from the same group.
+- **Spaced repetition and ranks.** Boxes 0 to 5 with review after 2, 2, 4, 10, 30, 90 quizzes; box 3 is
+  "mastered"; a mastered item answered wrong drops to box 2; 12 unmastered items in rotation; reviews take at
+  most every other quiz. Ranks at 8, 25 and 80 items ever mastered open the harder kinds and are never lost.
+  (A simulated learner who is right 70% of the time reaches the top rank; the first tuning did not allow that.)
+- **More actions.** talk, fish, use, buy, sell, enter (biomes), event (day, night, rain, blood moon, eclipse,
+  death, respawn, sleep). 428 phrases.
+- **Exact mining.** The mod wraps the player's own digging and cutting code instead of guessing by distance.
+- **Multiplayer.** A question travels as kind + item + variant + options; the server derives the right answer
+  from its own book and rejects anything else. New server setting: Softened penalty (only the answerer is
+  scolded).
+- **Rewards and looks.** Streak-scaled praise, streak and rank messages, framed panels, a teacher portrait,
+  dictionary tabs, sorting and a rank progress bar.
+
+Still open, because they need a person: playing it, a native speaker's review of text and voice, and publishing
+on the Steam Workshop. Decided against: a town NPC (a large feature of its own) and typed search in the
+dictionary (sorting and tabs cover the need without text input handling that cannot be tested here).
