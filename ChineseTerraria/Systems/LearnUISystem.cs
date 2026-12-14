@@ -14,6 +14,11 @@ public class LearnUISystem : ModSystem
     {
         NarrationLine.Update();
         DictionaryPanel.Update();
+
+        // Checked here, not in the player update, so the dictionary also opens while dead or while the game is paused.
+        bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput;
+        if (!Main.gameMenu && !typing && ChineseTerraria.DictionaryKey?.JustPressed == true)
+            DictionaryPanel.Toggle();
     }
 
     public override void OnWorldUnload()

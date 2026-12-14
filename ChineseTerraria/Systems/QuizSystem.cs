@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using ChineseTerraria.Content;
 using ChineseTerraria.Core;
 using ChineseTerraria.Net;
+using ChineseTerraria.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Terraria;
+using Terraria.Graphics.Capture;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -33,6 +35,8 @@ public class QuizSystem : ModSystem
         /// <summary>The right option, known once the result is in; -1 before that.</summary>
         public int Correct = -1;
         public int ResultTicks;
+        /// <summary>Input is ignored for a moment after the panel appears, so a click or key meant for the game is not taken as an answer.</summary>
+        public int GraceTicks = 30;
     }
 
     private const int ResultShownTicks = 60 * 4;
@@ -46,16 +50,28 @@ public class QuizSystem : ModSystem
     /// <summary>It is this player's turn and they have not answered yet.</summary>
     public static bool LocalCanAnswer => Current is { CanAnswer: true, Chosen: < 0, Correct: < 0 };
 
-    /// <summary>Singleplayer only: the world stands still while a question is waiting.</summary>
-    public static bool PausesGame => Main.netMode == NetmodeID.SinglePlayer && !Main.gameMenu && LocalCanAnswer;
+    /// <summary>The player can answer right now: it is their turn and the panel has been up for a moment.</summary>
+    public static bool AcceptingInput => LocalCanAnswer && Current!.GraceTicks <= 0;
+
+    /// <summary>The number keys belong to the quiz, not the hotbar: while it is our turn, and until the answering key is let go.</summary>
+    public static bool SuppressHotbarKeys => LocalCanAnswer || _swallowNumberKeys;
+
+    /// <summary>Singleplayer only: the world stands still while a question is waiting and can be seen.</summary>
+    public static bool PausesGame =>
+        Main.netMode == NetmodeID.SinglePlayer && !Main.gameMenu && !Main.hideUI && !Main.mapFullscreen && LocalCanAnswer;
 
     // The question this client built, kept so the result can be recorded in its own progress.
     private static Quiz? _myQuiz;
 
     private static int _ticksSinceQuiz;
+    private static readonly Keys[] AnswerKeys = { Keys.D1, Keys.D2, Keys.D3 };
     private static readonly bool[] _keyWasDown = new bool[Packets.OptionCount];
+    private static bool _swallowNumberKeys;
 
-    private static int IntervalTicks => ModContent.GetInstance<LearnConfig>().QuizIntervalMinutes * 60 * 60;
+    // The settings screen limits these, but a hand-edited settings file does not.
+    private static int IntervalTicks => Math.Clamp(ModContent.GetInstance<LearnConfig>().QuizIntervalMinutes, 1, 30) * 60 * 60;
+
+    private static int AnswerSeconds => Math.Clamp(ModContent.GetInstance<LearnConfig>().AnswerSeconds, 5, 60);
 
     public override void Load()
     {
@@ -77,6 +93,7 @@ public class QuizSystem : ModSystem
         _phase = Phase.Idle;
         _askedThisRound.Clear();
         _turns = new TurnOrder();
+        _swallowNumberKeys = false;
     }
 
     public override void PostUpdateEverything()
@@ -114,6 +131,11 @@ public class QuizSystem : ModSystem
         return true;
     }
 
+    /// <summary>The player could not see or use the quiz panel right now, so the teacher waits.</summary>
+    private static bool ScreenBusy() =>
+        Main.mapFullscreen || Main.hideUI || Main.ingameOptionsWindow || Main.inFancyUI || Main.drawingPlayerChat
+        || Main.editSign || Main.editChest || Main.LocalPlayer.talkNPC >= 0 || CaptureManager.Instance.Active;
+
     // ------------------------------------------------------------------ singleplayer
 
     private static void UpdateSingleplayer()
@@ -124,7 +146,7 @@ public class QuizSystem : ModSystem
             return;
 
         LearnerPlayer? me = LearnerPlayer.Local;
-        Quiz? quiz = me != null && SafeToAsk(me.Player) ? QuizBuilder.Build(ChineseTerraria.Book, me.Progress, Rng) : null;
+        Quiz? quiz = me != null && !ScreenBusy() && SafeToAsk(me.Player) ? QuizBuilder.Build(ChineseTerraria.Book, me.Progress, Rng) : null;
         if (quiz == null)
         {
             _ticksSinceQuiz = Math.Max(0, IntervalTicks - RetryTicks);
@@ -146,9 +168,10 @@ public class QuizSystem : ModSystem
     /// <summary>The local player picked an option.</summary>
     public static void Answer(int choice)
     {
-        if (!LocalCanAnswer || choice < 0 || choice >= Current!.Options.Length)
+        if (!AcceptingInput || choice < 0 || choice >= Current!.Options.Length)
             return;
         Current.Chosen = choice;
+        _swallowNumberKeys = true;
 
         if (Main.netMode == NetmodeID.SinglePlayer)
         {
@@ -166,7 +189,7 @@ public class QuizSystem : ModSystem
     public static void ClientAsked()
     {
         LearnerPlayer? me = LearnerPlayer.Local;
-        Quiz? quiz = me != null && Current == null && SafeToAsk(me.Player)
+        Quiz? quiz = me != null && Current == null && !ScreenBusy() && SafeToAsk(me.Player)
             ? QuizBuilder.Build(ChineseTerraria.Book, me.Progress, Rng)
             : null;
         if (quiz == null)
@@ -229,11 +252,25 @@ public class QuizSystem : ModSystem
         string who = alone || answerer < 0 || answerer >= Main.maxPlayers ? "You" : Main.player[answerer].name;
         string verdict = correct ? "answered right" : timedOut ? "ran out of time" : "answered wrong";
         string fate = alone ? "" : correct ? " Everyone is praised." : " Everyone is scolded.";
-        Main.NewText($"老师: {who} {verdict}. {hanzi} ({pinyin}) = {english}.{fate}", correct ? new Color(120, 230, 140) : new Color(240, 120, 110));
+        Main.NewText($"老师: {who} {verdict}. {hanzi} ({Glyphs.Fit(pinyin)}) = {english}.{fate}", correct ? new Color(120, 230, 140) : new Color(240, 120, 110));
     }
 
     public override void UpdateUI(GameTime gameTime)
     {
+        // Track the number keys every tick, quiz or not, so a key already held when a question appears is not an answer.
+        int pressed = -1;
+        bool anyDown = false;
+        for (int i = 0; i < AnswerKeys.Length; i++)
+        {
+            bool down = Main.keyState.IsKeyDown(AnswerKeys[i]);
+            if (down && !_keyWasDown[i] && pressed < 0)
+                pressed = i;
+            _keyWasDown[i] = down;
+            anyDown |= down;
+        }
+        if (!anyDown)
+            _swallowNumberKeys = false;
+
         View? view = Current;
         if (view == null)
             return;
@@ -246,17 +283,13 @@ public class QuizSystem : ModSystem
         }
         if (view.TicksLeft > 0)
             view.TicksLeft--;
+        if (view.GraceTicks > 0)
+            view.GraceTicks--;
 
         // Number keys 1 to 3 answer, unless the player is typing.
         bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput;
-        Keys[] keys = { Keys.D1, Keys.D2, Keys.D3 };
-        for (int i = 0; i < keys.Length; i++)
-        {
-            bool down = Main.keyState.IsKeyDown(keys[i]);
-            if (down && !_keyWasDown[i] && !typing && LocalCanAnswer)
-                Answer(i);
-            _keyWasDown[i] = down;
-        }
+        if (pressed >= 0 && !typing)
+            Answer(pressed);
     }
 
     // ------------------------------------------------------------------ server
@@ -351,7 +384,7 @@ public class QuizSystem : ModSystem
         if (_phase != Phase.Asking || from != _phasePlayer || correctIndex < 0 || correctIndex >= options.Length)
             return;
 
-        int seconds = ModContent.GetInstance<LearnConfig>().AnswerSeconds;
+        int seconds = AnswerSeconds;
         _phase = Phase.Running;
         _phaseTicks = seconds * 60;
         _hanzi = hanzi;

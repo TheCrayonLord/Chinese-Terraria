@@ -16,7 +16,7 @@ public static class NarrationLine
 
     public static void Show(Phrase phrase)
     {
-        _text = $"{phrase.Hanzi}  ·  {phrase.Pinyin}  ·  {phrase.English}";
+        _text = $"{phrase.Hanzi}  ·  {Glyphs.Fit(phrase.Pinyin)}  ·  {phrase.English}";
         _ticksLeft = ShownTicks;
     }
 

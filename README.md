@@ -30,8 +30,9 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   - Harsh mode (off by default): a wrong answer also costs a quarter of your maximum life. It never kills you.
 - **Dictionary.** Press **K** to see every phrase your character has met and how often you got it right or wrong.
   Progress is saved with the character.
-- **Fair timing.** The teacher needs you to have seen at least 3 phrases, and never asks while a boss is alive or
-  an enemy is near you. Phrases you get wrong come up more often.
+- **Fair timing.** The teacher needs you to have seen at least 3 phrases, and never asks while a boss is alive,
+  an enemy is near you, or you have the map, a menu, the chat or an NPC conversation open. Phrases you get wrong
+  come up more often.
 
 ## The two modes
 
@@ -76,7 +77,7 @@ This is the way to be sure the mod you run is exactly the code in this repositor
 ## Settings
 
 **Workshop → Manage Mods → Chinese Terraria → Config** (or Settings → Mod Configuration in a world). In
-multiplayer the host's settings apply to everyone.
+multiplayer the host's settings apply to everyone, and only the host can change them.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -100,6 +101,10 @@ The phrases are Simplified Chinese with tone-marked pinyin, written for this mod
 native speaker**, and names of Terraria-specific things (ores, monsters, bosses) are our own choices and may
 differ from the official Chinese version of the game. If you spot a mistake, fix the line in
 `ChineseTerraria/Data/phrases.tsv`.
+
+Terraria's font may not have every pinyin tone letter (the third tone, as in ǎ, and toned ü are the likely gaps).
+When a letter is missing, the mod shows the closest one the font has (ă for ǎ, plain ü for ǚ) and notes it in
+`client.log`. The phrase file always keeps the correct pinyin.
 
 ### Adding or fixing phrases
 
@@ -130,6 +135,8 @@ Things to try in the game, since they could not be tried while writing the mod:
       characters drawn properly (not as boxes).
 - [ ] Chopping a tree, placing a torch, crafting a workbench, picking up wood and killing a slime each show a
       line.
+- [ ] The pinyin tone marks are drawn (for example the ǎ in `kǎn shù` when chopping a tree). Check `client.log`
+      for lines saying "The game font has no ...".
 - [ ] Repeating the same action does not repeat the line for about 20 seconds.
 - [ ] After 3 different phrases and 3 minutes, away from enemies, a quiz opens and the game pauses.
 - [ ] Clicking an answer and pressing 1, 2 or 3 both work. The right answer turns green, a wrong pick red, and the

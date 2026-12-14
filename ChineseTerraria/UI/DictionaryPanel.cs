@@ -111,7 +111,7 @@ public static class DictionaryPanel
             (int right, int wrong) = me.Progress.Score(phrase.Key);
             float y = top + i * RowHeight;
             Utils.DrawBorderString(spriteBatch, phrase.Hanzi, new Vector2(panel.X + Pad, y), Color.White, 0.9f);
-            Utils.DrawBorderString(spriteBatch, phrase.Pinyin, new Vector2(panel.X + Pad + 150, y), new Color(200, 215, 255), 0.8f);
+            Utils.DrawBorderString(spriteBatch, Glyphs.Fit(phrase.Pinyin), new Vector2(panel.X + Pad + 150, y), new Color(200, 215, 255), 0.8f);
             Utils.DrawBorderString(spriteBatch, phrase.English, new Vector2(panel.X + Pad + 340, y), new Color(225, 225, 225), 0.8f);
             Utils.DrawBorderString(spriteBatch, right.ToString(), new Vector2(panel.Right - Pad - 44, y), new Color(120, 230, 140), 0.8f, 1f);
             Utils.DrawBorderString(spriteBatch, wrong.ToString(), new Vector2(panel.Right - Pad, y), new Color(240, 120, 110), 0.8f, 1f);

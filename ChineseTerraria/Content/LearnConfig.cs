@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using Terraria;
+using Terraria.Localization;
 using Terraria.ModLoader.Config;
 
 namespace ChineseTerraria.Content;
@@ -18,4 +20,13 @@ public class LearnConfig : ModConfig
 
     [DefaultValue(false)]
     public bool HarshMode;
+
+    /// <summary>In multiplayer only the host may change the settings, since they affect everyone.</summary>
+    public override bool AcceptClientChanges(ModConfig pendingConfig, int whoAmI, ref NetworkText message)
+    {
+        if (NetMessage.DoesPlayerSlotCountAsAHost(whoAmI))
+            return true;
+        message = NetworkText.FromLiteral("Only the host can change the Chinese Terraria settings.");
+        return false;
+    }
 }

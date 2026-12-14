@@ -40,13 +40,13 @@ public static class QuizPanel
 
         // The pinyin is the reveal: it appears with the answer.
         if (resultIn)
-            Utils.DrawBorderString(spriteBatch, view.Pinyin, new Vector2(panel.Center.X, y + 10), new Color(200, 215, 255), 1f, 0.5f, 0.5f);
+            Utils.DrawBorderString(spriteBatch, Glyphs.Fit(view.Pinyin), new Vector2(panel.Center.X, y + 10), new Color(200, 215, 255), 1f, 0.5f, 0.5f);
         y += 30;
 
         for (int i = 0; i < view.Options.Length; i++)
         {
             var row = new Rectangle(panel.X + Pad, y, Width - Pad * 2, RowHeight);
-            bool hover = QuizSystem.LocalCanAnswer && Mouse.Over(row);
+            bool hover = QuizSystem.AcceptingInput && Mouse.Over(row);
 
             Color fill = new Color(60, 75, 140) * 0.9f;
             if (resultIn && i == view.Correct)

@@ -55,11 +55,8 @@ public class LearnerPlayer : ModPlayer
 
     public override void ProcessTriggers(TriggersSet triggersSet)
     {
-        if (ChineseTerraria.DictionaryKey?.JustPressed == true)
-            DictionaryPanel.Toggle();
-
-        // While it is this player's turn, the number keys answer the quiz and must not switch the hotbar.
-        if (QuizSystem.LocalCanAnswer)
+        // The number keys answer the quiz and must not also switch the hotbar.
+        if (QuizSystem.SuppressHotbarKeys)
         {
             triggersSet.Hotbar1 = false;
             triggersSet.Hotbar2 = false;

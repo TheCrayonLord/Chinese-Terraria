@@ -19,6 +19,9 @@ public class ActionTiles : GlobalTile
         Player player = Main.LocalPlayer;
         if (!player.active || player.dead || player.itemAnimation <= 0)
             return;
+        Item held = player.HeldItem;
+        if (held.pick <= 0 && held.axe <= 0 && held.hammer <= 0 && held.damage <= 0)
+            return;
         float dx = Math.Abs(i * 16f + 8f - player.Center.X) / 16f;
         float dy = Math.Abs(j * 16f + 8f - player.Center.Y) / 16f;
         if (dx > Player.tileRangeX + 12 || dy > Player.tileRangeY + 12)
