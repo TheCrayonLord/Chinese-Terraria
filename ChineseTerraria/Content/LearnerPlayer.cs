@@ -140,6 +140,7 @@ public class LearnerPlayer : ModPlayer
     private readonly int[] _worn = new int[WornSlots];
     private bool _wornKnown;
     private int _mount = -1;
+    private bool _teacherAsked;
 
     private static Dictionary<int, string>? _mountNames;
 
@@ -169,6 +170,7 @@ public class LearnerPlayer : ModPlayer
         _worldKnown = false;
         _wornKnown = false;
         _mount = -1;
+        _teacherAsked = false;
 
         if (Player.whoAmI == Main.myPlayer && Progress.SeenKeys.Count == 0)
         {
@@ -189,9 +191,19 @@ public class LearnerPlayer : ModPlayer
         if (talking != _talkingTo)
         {
             _talkingTo = talking;
-            if (talking >= 0 && talking < Main.maxNPCs && Main.npc[talking].active
-                && NPCID.Search.TryGetName(Main.npc[talking].type, out string name))
-                Notice(ActionKind.Talk, name);
+            if (talking >= 0 && talking < Main.maxNPCs && Main.npc[talking].active)
+            {
+                if (Main.npc[talking].type == ModContent.NPCType<NPCs.Laoshi>())
+                {
+                    Notice(ActionKind.Talk, Targets.Teacher);
+                    // She has just greeted the player aloud; the greeting is heard, not the narration.
+                    Voice.Say(NPCs.Laoshi.LastGreetingClip);
+                }
+                else if (NPCID.Search.TryGetName(Main.npc[talking].type, out string name))
+                {
+                    Notice(ActionKind.Talk, name);
+                }
+            }
         }
 
         // Walking into a different kind of place. It has to hold for two checks, so a border does not flicker.
@@ -205,6 +217,17 @@ public class LearnerPlayer : ModPlayer
                 Notice(ActionKind.Enter, now);
             }
             _placeSeen = now;
+        }
+
+        // The teacher moves in once someone has met enough phrases. The world remembers.
+        if (!_teacherAsked && Main.GameUpdateCount % 60 == 0
+            && Progress.SeenKeys.Count(k => !k.StartsWith("word:")) >= TeacherSystem.PhrasesToArrive)
+        {
+            _teacherAsked = true;
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+                Net.Packets.SendTeacherUnlock();
+            else
+                TeacherSystem.Unlocked = true;
         }
 
         // Putting on armour or an accessory. The first look only remembers what is already worn. Something

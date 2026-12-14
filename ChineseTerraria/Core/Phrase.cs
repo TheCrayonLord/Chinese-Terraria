@@ -99,6 +99,9 @@ public static class Targets
         "Caverns", "Space", "Mushroom", "Meteor", "Graveyard",
     };
 
+    /// <summary>The mod's own teacher, for the talk action.</summary>
+    public const string Teacher = "Teacher";
+
     /// <summary>Mounts the game reports. Every minecart counts as Minecart, every horse as PaintedHorse.</summary>
     public static readonly IReadOnlyList<string> Mounts = new[]
     {

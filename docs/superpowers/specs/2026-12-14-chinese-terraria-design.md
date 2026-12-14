@@ -161,3 +161,13 @@ the NPC itself waits for a design to be chosen).
   characters or toneless pinyin. It uses the game's own text input, and remains untested in a real client.
 - **Smaller download.** Clips are encoded at a lower Vorbis quality. Each clip is so short that the fixed
   header of an Ogg file is most of it, so the saving is about a quarter per clip, not the half first hoped for.
+
+## Addendum: version 0.6 (the teacher NPC)
+
+The user chose sketch A or B; A (the scholar in the red robe) was built, and B can replace it by changing
+`scripts/art/teacher.py`. `Content/NPCs/Laoshi.cs` is a town NPC who arrives once a player has met ten phrases.
+Progress lives with the player, which a server never sees, so the player's game tells the server once (the one
+new message, with nothing in it) and the world remembers. She greets the player with a line from
+`Data/greetings.tsv`, spoken aloud; her first button gives a practice question, her second opens a shop with a
+Pocket Dictionary, a Quiz Bell and Praise Scrolls. Talking to her is itself a phrase (问老师). Her art is drawn
+by a script in the same blocky style as the sketches; it follows the Merchant's 25-frame layout.

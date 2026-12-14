@@ -1,0 +1,154 @@
+using System.Collections.Generic;
+using ChineseTerraria.Content.Items;
+using ChineseTerraria.Core;
+using ChineseTerraria.Systems;
+using ChineseTerraria.UI;
+using Terraria;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.Personalities;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace ChineseTerraria.Content.NPCs;
+
+/// <summary>
+/// 老师, the teacher. She moves into a free house once a player has met ten phrases, greets you in Mandarin,
+/// asks a practice question when you want one, and sells a few study things.
+/// </summary>
+[AutoloadHead]
+public class Laoshi : ModNPC
+{
+    public const string ShopName = "Shop";
+
+    /// <summary>The clip of the greeting she last gave, so it can be said again after the narration.</summary>
+    public static string? LastGreetingClip { get; private set; }
+
+    private static readonly System.Random Rng = new();
+
+    public override void SetStaticDefaults()
+    {
+        // The sheet has the same layout as the Merchant's. See scripts/art/teacher.py.
+        Main.npcFrameCount[Type] = 25;
+        NPCID.Sets.ExtraFramesCount[Type] = 9;
+        NPCID.Sets.AttackFrameCount[Type] = 4;
+        NPCID.Sets.DangerDetectRange[Type] = 500;
+        NPCID.Sets.AttackType[Type] = 0; // throws
+        NPCID.Sets.AttackTime[Type] = 90;
+        NPCID.Sets.AttackAverageChance[Type] = 30;
+        NPCID.Sets.HatOffsetY[Type] = 2;
+
+        NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, new NPCID.Sets.NPCBestiaryDrawModifiers { Velocity = 1f, Direction = 1 });
+
+        NPC.Happiness
+            .SetBiomeAffection<ForestBiome>(AffectionLevel.Like)
+            .SetBiomeAffection<UndergroundBiome>(AffectionLevel.Dislike)
+            .SetNPCAffection(NPCID.Guide, AffectionLevel.Like)
+            .SetNPCAffection(NPCID.Wizard, AffectionLevel.Like)
+            .SetNPCAffection(NPCID.GoblinTinkerer, AffectionLevel.Dislike);
+    }
+
+    public override void SetDefaults()
+    {
+        NPC.townNPC = true;
+        NPC.friendly = true;
+        NPC.width = 18;
+        NPC.height = 40;
+        NPC.aiStyle = NPCAIStyleID.Passive;
+        NPC.damage = 10;
+        NPC.defense = 15;
+        NPC.lifeMax = 250;
+        NPC.HitSound = SoundID.NPCHit1;
+        NPC.DeathSound = SoundID.NPCDeath1;
+        NPC.knockBackResist = 0.5f;
+        AnimationType = NPCID.Merchant;
+    }
+
+    public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+    {
+        bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
+        {
+            BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
+            new FlavorTextBestiaryInfoElement("Mods.ChineseTerraria.Bestiary.Laoshi"),
+        });
+    }
+
+    public override bool CanTownNPCSpawn(int numTownNPCs) => TeacherSystem.Unlocked;
+
+    public override List<string> SetNPCNameList() => new() { "Li Laoshi", "Wang Laoshi", "Zhang Laoshi", "Chen Laoshi", "Liu Laoshi" };
+
+    public override string GetChat()
+    {
+        LastGreetingClip = null;
+        if (Main.dedServ)
+            return "";
+        Greeting? greeting = Greetings.Pick(ChineseTerraria.TeacherGreetings, Main.dayTime, Rng);
+        LearnerPlayer? me = LearnerPlayer.Local;
+        string progress = me == null ? "" : ProgressLine(me);
+        if (greeting == null)
+            return progress;
+        LastGreetingClip = greeting.Clip;
+        Voice.Say(greeting.Clip);
+        return $"{greeting.Hanzi}\n{Glyphs.Fit(greeting.Pinyin)}\n\"{greeting.English}\"\n\n{progress}";
+    }
+
+    private static string ProgressLine(LearnerPlayer me)
+    {
+        Progress p = me.Progress;
+        int met = p.SeenKeys.Count;
+        if (met < QuizBuilder.MinSeen)
+            return "Go and mine, build and fight. I will name what you do, and then I can quiz you.";
+        return $"You have met {met} phrases and words and mastered {p.MasteredCount}. Your rank: {p.Rank}. "
+            + "Ask me for a question whenever you like; nothing is lost if you get it wrong.";
+    }
+
+    public override void SetChatButtons(ref string button, ref string button2)
+    {
+        button = "Quiz me";
+        button2 = "Shop";
+    }
+
+    public override void OnChatButtonClicked(bool firstButton, ref string shopName)
+    {
+        if (!firstButton)
+        {
+            shopName = ShopName;
+            return;
+        }
+        // The question is drawn where the conversation was, so the conversation closes first.
+        Main.CloseNPCChatOrSign();
+        QuizSystem.StartPractice();
+    }
+
+    public override void AddShops()
+    {
+        new NPCShop(Type, ShopName)
+            .Add<PocketDictionary>()
+            .Add<QuizBell>()
+            .Add<PraiseScroll>()
+            .Register();
+    }
+
+    public override void TownNPCAttackStrength(ref int damage, ref float knockback)
+    {
+        damage = 16;
+        knockback = 4f;
+    }
+
+    public override void TownNPCAttackCooldown(ref int cooldown, ref int randExtraCooldown)
+    {
+        cooldown = 30;
+        randExtraCooldown = 30;
+    }
+
+    public override void TownNPCAttackProj(ref int projType, ref int attackDelay)
+    {
+        projType = ProjectileID.Shuriken;
+        attackDelay = 1;
+    }
+
+    public override void TownNPCAttackProjSpeed(ref float multiplier, ref float gravityCorrection, ref float randomOffset)
+    {
+        multiplier = 11f;
+        randomOffset = 1.5f;
+    }
+}

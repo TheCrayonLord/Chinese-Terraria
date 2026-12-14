@@ -10,6 +10,50 @@ Buffs: {
 	}
 }
 
+NPCs: {
+	Laoshi: {
+		DisplayName: Teacher
+
+		TownNPCMood: {
+			Content: I am content. There is always something new to learn.
+			NoHome: A teacher needs a classroom. Even a small one.
+			LoveSpace: So quiet here. Perfect for study.
+			FarFromHome: I am too far from my books.
+			DislikeCrowded: It is hard to hear the tones with so many neighbours.
+			HateCrowded: Nobody can study in this noise!
+			LikeBiome: I like {BiomeName}. Fresh air is good for the memory.
+			LoveBiome: I love {BiomeName}.
+			DislikeBiome: I do not like {BiomeName}. The damp ruins my paper.
+			HateBiome: I hate {BiomeName}.
+			LikeNPC: I like {NPCName}. A good student, and a better listener.
+			LoveNPC: I love {NPCName}.
+			DislikeNPC: I do not like {NPCName}. Always tinkering, never listening.
+			HateNPC: I hate {NPCName}.
+			LikeNPC_Princess: "{NPCName} is a delight. She practises her tones every day."
+			Princess_LovesNPC: "{NPCName} teaches me a new word every day!"
+		}
+	}
+}
+
+Bestiary.Laoshi: A patient scholar who moves in once you have met ten phrases. She greets you in Mandarin, asks a practice question whenever you like, and sells a few things for study.
+
+Items: {
+	PocketDictionary: {
+		DisplayName: Pocket Dictionary
+		Tooltip: Opens your Chinese dictionary
+	}
+
+	QuizBell: {
+		DisplayName: Quiz Bell
+		Tooltip: Rings for a practice question. Nothing is won or lost
+	}
+
+	PraiseScroll: {
+		DisplayName: Praise Scroll
+		Tooltip: A kind note from the teacher. Gives Teacher's Praise for two minutes
+	}
+}
+
 Keybinds: {
 	OpenDictionary.DisplayName: Open Chinese dictionary
 	PracticeNow.DisplayName: Practise a Chinese question now

@@ -70,6 +70,8 @@ def wanted_clips():
         "Phrases": phrases,
         "Words": {"w_" + "_".join("%04X" % ord(c) for c in w): w for w in words},
         "Sentences": sentences,
+        # What the teacher says when spoken to: name, when, Chinese, pinyin, English.
+        "Greetings": {"g_" + row[0]: row[2] for row in rows("greetings.tsv")},
     }
 
 

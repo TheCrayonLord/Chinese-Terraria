@@ -145,13 +145,67 @@ public class PhraseDataTests
             Assert.True(book.WordByHanzi(c.ToString()) is { Group: "number" }, $"{c} is not a number word");
     }
 
-    private static readonly string[] Folders = { "Phrases", "Words", "Sentences" };
+    private static readonly string[] Folders = { "Phrases", "Words", "Sentences", "Greetings" };
+
+    private static List<Greeting> TeacherGreetings()
+    {
+        List<Greeting> greetings = Greetings.Parse(File.ReadAllText(Path.Combine(ModFolder, "Data", "greetings.tsv")), out var problems);
+        Assert.Empty(problems);
+        return greetings;
+    }
+
+    /// <summary>The teacher's greetings: one pinyin syllable per character, and something to say by day and by night.</summary>
+    [Fact]
+    public void TheGreetingsAreWellFormed()
+    {
+        List<Greeting> greetings = TeacherGreetings();
+        Assert.True(greetings.Count >= 8);
+        Assert.NotNull(Book().Find(ActionKind.Talk, Targets.Teacher));
+        const string vowels = "aeiouü";
+        foreach (Greeting g in greetings)
+        {
+            int characters = g.Hanzi.Count(c => c >= 0x4E00 && c <= 0x9FFF);
+            Assert.Equal(g.Hanzi.Length - 1, characters); // exactly one punctuation mark, at the end
+            // Count syllables as runs of vowels in the toneless pinyin.
+            string plain = Pinyin.Plain(g.Pinyin).ToLowerInvariant();
+            int syllables = 0;
+            for (int i = 0; i < plain.Length; i++)
+            {
+                if (vowels.Contains(plain[i]) && (i == 0 || !vowels.Contains(plain[i - 1])))
+                    syllables++;
+            }
+            Assert.True(syllables == characters, $"{g.Hanzi}: {characters} characters but {syllables} syllables in {g.Pinyin}");
+            Assert.False(g.English.Contains('[') || g.Hanzi.Contains('['));
+        }
+        var rng = new Random(1);
+        for (int i = 0; i < 200; i++)
+        {
+            Assert.NotEqual("night", Greetings.Pick(greetings, day: true, rng)!.When);
+            Assert.NotEqual("day", Greetings.Pick(greetings, day: false, rng)!.When);
+        }
+        Assert.Null(Greetings.Pick(new List<Greeting>(), true, rng));
+    }
+
+    [Fact]
+    public void BadGreetingLinesAreReported()
+    {
+        List<Greeting> good = Greetings.Parse("\uFEFF# comment\r\nhello\tany\t你好！\tnǐ hǎo!\tHello!\r\n\r\n", out var none);
+        Assert.Empty(none);
+        Assert.Equal("Greetings/g_hello", Assert.Single(good).Clip);
+        Greetings.Parse("hello\tany\t你好！\tnǐ hǎo!\n" +            // too few fields
+                        "Hello World\tany\t你好！\tnǐ hǎo!\tHello!\n" + // a bad name
+                        "hi\tnoon\t你好！\tnǐ hǎo!\tHello!\n" +         // a bad time
+                        "ok\tany\t你好！\tnǐ hǎo!\tHello!\n" +
+                        "ok\tday\t你好！\tnǐ hǎo!\tHello!\n", out var problems); // a repeat
+        Assert.Equal(4, problems.Count);
+    }
 
     /// <summary>Everything should have a recording, and there should be no recordings left over from removed lines.</summary>
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
     [InlineData(2)]
+    [InlineData(3)]
     public void EveryClipExistsAndNoneIsLeftOver(int which)
     {
         PhraseBook book = Book();
@@ -159,6 +213,7 @@ public class PhraseDataTests
         {
             0 => book.All.Select(p => p.ClipName),
             1 => book.Words.Select(w => w.Clip.Substring("Words/".Length)),
+            3 => TeacherGreetings().Select(g => g.Clip.Substring("Greetings/".Length)),
             _ => book.All.Where(Sentences.CanMake).Select(p => p.ClipName),
         };
         string folder = Path.Combine(ModFolder, "Sounds", Folders[which]);
@@ -198,7 +253,8 @@ public class PhraseDataTests
             ActionKind.Mine or ActionKind.Place => Has(tiles, p.Target),
             ActionKind.Craft or ActionKind.Pickup or ActionKind.Use or ActionKind.Wear => Has(items, p.Target),
             ActionKind.Ride => Targets.Mounts.Contains(p.Target) && Has(mounts, p.Target),
-            ActionKind.Kill or ActionKind.Talk => Has(npcs, p.Target),
+            ActionKind.Kill => Has(npcs, p.Target),
+            ActionKind.Talk => p.Target == Targets.Teacher || Has(npcs, p.Target),
             ActionKind.Fish or ActionKind.Buy or ActionKind.Sell => p.Target == Targets.Any || Has(items, p.Target),
             ActionKind.Enter => Targets.Places.Contains(p.Target),
             ActionKind.Event => Targets.Events.Contains(p.Target),

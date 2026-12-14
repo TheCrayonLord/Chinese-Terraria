@@ -25,6 +25,8 @@ public enum PacketId : byte
     QuizResult = 6,
     /// <summary>Server to everyone: the answering player left, forget the question.</summary>
     QuizCancel = 7,
+    /// <summary>Client to server: I have met enough phrases for the teacher to move in.</summary>
+    TeacherUnlock = 8,
 }
 
 public static class Packets
@@ -80,6 +82,8 @@ public static class Packets
 
     public static void SendCancel() => Begin(PacketId.QuizCancel).Send();
 
+    public static void SendTeacherUnlock() => Begin(PacketId.TeacherUnlock).Send();
+
     // ---- receiving ----
 
     public static void Handle(BinaryReader reader, int whoAmI)
@@ -90,6 +94,10 @@ public static class Packets
         {
             case PacketId.QuizRequest when !server:
                 QuizSystem.ClientAsked();
+                break;
+
+            case PacketId.TeacherUnlock when server:
+                TeacherSystem.Unlocked = true;
                 break;
 
             case PacketId.QuizDecline when server:

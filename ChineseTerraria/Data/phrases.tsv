@@ -391,6 +391,7 @@ talk	TaxCollector	问税务官	wèn shuìwùguān	ask the tax collector
 talk	WitchDoctor	问巫医	wèn wūyī	ask the witch doctor
 talk	TownCat	摸猫	mō māo	pet the cat
 talk	TownDog	摸狗	mō gǒu	pet the dog
+talk	Teacher	问老师	wèn lǎoshī	ask the teacher
 
 # Going places
 enter	Forest	进入森林	jìnrù sēnlín	enter the forest

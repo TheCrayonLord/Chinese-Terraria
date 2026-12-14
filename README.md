@@ -29,7 +29,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 - **Narration.** The teacher names what you do: mining, placing, crafting, picking things up, killing enemies,
   talking to townspeople, fishing, eating and drinking, buying and selling, putting on armour and accessories,
   getting on a mount, walking into a new kind of place (jungle, desert, the Underworld...), and things that
-  happen (night falls, it rains, you die). 499 phrases, built from 515 words, from the first copper pickaxe to
+  happen (night falls, it rains, you die). 500 phrases, built from 516 words, from the first copper pickaxe to
   hardmode bars, souls and the invasion bosses.
 - **Counting.** Pick up or craft several things at once and the teacher counts them, with the counter word
   (measure word) that Mandarin puts between a number and a thing: 捡三块石头 (jiǎn sān kuài shítou, "pick up
@@ -72,6 +72,11 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   weakest first or newest first, with how well you know each item, your rank, your streak, your overall accuracy and a bar showing
   how far the next rank is. Click the search box and type English ("stone"), pinyin without tones ("shitou") or
   Chinese to find something. Progress is saved with the character.
+- **The teacher in town.** Once you have met ten phrases, 老师 (lǎoshī, the teacher) moves into a free house,
+  like any other townsperson. Talk to her and she greets you in Mandarin, aloud, and tells you how far you have
+  come. *Quiz me* gives a practice question; her shop sells a Pocket Dictionary (opens the dictionary), a Quiz
+  Bell (rings for a practice question) and Praise Scrolls (two minutes of Teacher's Praise without a question).
+  In multiplayer she arrives when any player has met ten phrases.
 - **Fair timing.** The teacher needs you to have met at least 3 things, and never asks while a boss is alive,
   an enemy is near you, or you have the map, a menu, the chat or an NPC conversation open.
 
@@ -231,14 +236,14 @@ silent until you generate its clip (see below). A bad line is skipped and report
 
 ### The voice
 
-The voice is synthetic: 1,505 clips (every phrase, every word, and an "I did it" sentence for every action
-phrase) made with the open-source Kokoro text-to-speech model (Apache License 2.0), run locally, and stored in
+The voice is synthetic: 1,518 clips (every phrase, every word, an "I did it" sentence for every action
+phrase, and the teacher's ten greetings) made with the open-source Kokoro text-to-speech model (Apache License 2.0), run locally, and stored in
 `ChineseTerraria/Sounds`. The other sentence patterns are shown but not spoken, and a counted phrase is spoken
 word by word from the word clips. The clips are compressed harder than before (about a quarter smaller each;
 a clip this short is mostly file header, so there is little more to gain), which keeps the download at about
 14 MB even with 245 more clips.
 
-To check them, every clip was decoded with the game's own audio library (all 1,505 play) and fed back through
+To check them, every clip was decoded with the game's own audio library (all 1,518 play) and fed back through
 a speech recogniser: 483 of the 491 sentences, 474 of the 499 phrases and 384 of the 515 single words came back as
 the right syllables. Most misses are near-homophones, and a recogniser has little to go on with a one-syllable
 word, so the word figure says more about the recogniser than the voice; still, single words are where a strange
@@ -282,6 +287,10 @@ Things to try in the game, since they could not be tried while writing the mod:
 - [ ] In the dictionary, clicking the search box and typing filters the list; letters typed there do not close
       the dictionary or trigger other keys; Escape, Enter or a click elsewhere leaves the box.
 - [ ] From Apprentice, a Counter question (一 ? 石头) appears for a word answered right once.
+- [ ] After ten phrases the teacher arrives (with a free house) and walks, stands, sits and fights with a
+      sensible-looking sprite; her head shows on the map and in the housing menu.
+- [ ] Talking to her shows a greeting in characters, pinyin and English, spoken aloud. *Quiz me* closes the
+      conversation and opens a practice question. *Shop* sells three items, and each does what it says.
 - [ ] K opens the dictionary; the tabs and sort buttons work; the mouse wheel scrolls it; clicking a row says
       it; K or Close shuts it.
 - [ ] The pinyin in the dictionary and with quiz answers is coloured by tone, with the pieces lined up properly.
@@ -313,13 +322,14 @@ ChineseTerraria/            the mod
   Systems/                  when to ask, the multiplayer referee, drawing
   UI/                       narration line, quiz panel, dictionary
   Net/                      the multiplayer messages
-  Data/                     phrases.tsv and words.tsv
+  Data/                     phrases.tsv, words.tsv and the teacher's greetings.tsv
   Images/                   the panel frame and the teacher's portrait
-  Sounds/                   voice clips: Phrases, Words, Sentences
+  Sounds/                   voice clips: Phrases, Words, Sentences, Greetings
 tests/ChineseTerraria.Tests unit tests for Core and for the word and phrase lists
 scripts/voice/              how the voice clips are generated
 docs/superpowers/           the design and the build plan
-docs/teacher-designs/       three sketches for a teacher NPC that is not built yet
+docs/teacher-designs/       the three sketches for the teacher, and the sprite sheet that was built from sketch A
+scripts/art/                how the teacher's sprites are drawn
 ```
 
 To build and test outside the game (Linux or macOS, with the .NET 8 SDK, `curl` and `unzip`):

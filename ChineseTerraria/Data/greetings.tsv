@@ -1,0 +1,12 @@
+# What the teacher says when you talk to her (Mandarin). Tab separated: a short name (used for the voice clip),
+# when it is said (any, day or night), Chinese, pinyin, English. Lines starting with # are ignored.
+hello	any	你好！	nǐ hǎo!	Hello!
+howareyou	any	你好吗？	nǐ hǎo ma?	How are you?
+welcome	any	欢迎！	huānyíng!	Welcome!
+gladtoseeyou	any	很高兴见到你。	hěn gāoxìng jiàndào nǐ.	Very glad to see you.
+learntoday	any	今天学什么？	jīntiān xué shénme?	What shall we learn today?
+together	any	我们一起学中文吧！	wǒmen yìqǐ xué Zhōngwén ba!	Let's learn Chinese together!
+keepitup	any	加油！	jiāyóu!	Keep it up!
+takeyourtime	any	慢慢来。	mànmàn lái.	Take your time.
+morning	day	早上好！	zǎoshang hǎo!	Good morning!
+evening	night	晚上好！	wǎnshang hǎo!	Good evening!
