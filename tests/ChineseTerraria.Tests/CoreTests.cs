@@ -917,6 +917,37 @@ public class CharacterAndLessonTests
     }
 
     [Fact]
+    public void AnItemThatCannotBeAskedAboutIsLeftOutUnscored()
+    {
+        var lesson = new Lesson(new[] { "a", "b", "c" });
+        lesson.Record(true);
+        lesson.Skip();
+        Assert.Equal((2, 1, "c"), (lesson.Total, lesson.Asked, lesson.NextKey));
+        lesson.Record(true);
+        Assert.True(lesson.Finished);
+        Assert.Equal(LessonReward.PraiseAndScroll, lesson.Reward);
+        lesson.Skip(); // nothing left to skip
+        Assert.Equal(2, lesson.Total);
+
+        var empty = new Lesson(new[] { "a" });
+        empty.Skip();
+        Assert.True(empty.Finished);
+        Assert.Equal(LessonReward.Encouragement, empty.Reward);
+    }
+
+    /// <summary>Pairs that are also accepted ways of writing the same word must never be offered as wrong.</summary>
+    [Theory]
+    [InlineData('做', '作')]
+    [InlineData('鱼', '渔')]
+    [InlineData('鲨', '沙')]
+    [InlineData('砂', '沙')]
+    [InlineData('荧', '萤')]
+    [InlineData('熔', '溶')]
+    [InlineData('你', '您')]
+    public void AcceptedSpellingsAreNotLookAlikes(char character, char other) =>
+        Assert.DoesNotContain(other, LookAlikes.For(character));
+
+    [Fact]
     public void DaysAreToldApart()
     {
         Assert.Equal(20261214, Lesson.DayNumber(new DateTime(2026, 12, 14, 23, 59, 0)));

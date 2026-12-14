@@ -132,7 +132,7 @@ public static class Packets
                 var kind = (QuizKind)reader.ReadByte();
                 string itemKey = Wire.ReadText(reader);
                 int variant = reader.ReadByte();
-                QuizSystem.ShowResult(answerer, chosen, correct, kind, itemKey, variant);
+                QuizSystem.ClientResult(answerer, chosen, correct, kind, itemKey, variant);
                 break;
             }
 

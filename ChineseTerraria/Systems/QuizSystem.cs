@@ -213,7 +213,8 @@ public class QuizSystem : ModSystem
         _lesson = Lesson.Plan(ChineseTerraria.Book, me.Progress, StudyConfig.For(me.Progress, Voice.Enabled, Voice.Has));
         if (_lesson == null)
         {
-            Main.NewText($"老师: meet at least {Lesson.Length} things first, and then I can give you a lesson.", Color.LightGray);
+            // Too little met for a lesson yet: one question instead.
+            StartPractice();
             return;
         }
         Main.NewText($"老师: today's lesson is {_lesson.Total} questions on what you know least well. Nothing is lost for a mistake.", Draw2.Gold);
@@ -237,7 +238,7 @@ public class QuizSystem : ModSystem
             View? view = quiz == null ? null : MakeView(Main.myPlayer, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options, 0);
             if (view == null)
             {
-                lesson.Record(false); // cannot be asked about; move on
+                lesson.Skip(); // cannot be asked about; leave it out
                 continue;
             }
             view.Practice = true;
@@ -314,7 +315,13 @@ public class QuizSystem : ModSystem
         if (Current is { Practice: true })
         {
             _myQuiz = null; // a real question takes the place of a practice one
-            if (_lesson != null)
+            if (_lesson is { Finished: true } done)
+            {
+                // The last answer was already in; only its result was still on screen.
+                _lesson = null;
+                LearnerPlayer.Local?.FinishLesson(done);
+            }
+            else if (_lesson != null)
             {
                 _lesson = null;
                 Main.NewText("老师: the lesson stops here for a real question. Ask me again afterwards.", Color.LightGray);
@@ -325,7 +332,8 @@ public class QuizSystem : ModSystem
 
     public static void ClientCancel()
     {
-        if (Current == null)
+        // A practice question on screen means this player never saw the question being cancelled.
+        if (Current == null || Current.Practice)
             return;
         Current = null;
         _myQuiz = null;
@@ -337,6 +345,16 @@ public class QuizSystem : ModSystem
     {
         if (Current is { Correct: < 0 } view)
             Voice.Say(view.QuestionClip);
+    }
+
+    /// <summary>The server says how a question ended.</summary>
+    public static void ClientResult(int answerer, int chosen, int correctIndex, QuizKind kind, string itemKey, int variant)
+    {
+        // A real question replaces a practice one on screen. If a practice question is still there, this player
+        // joined in the middle of the real one and never saw it: its result is not theirs.
+        if (Current is { Practice: true })
+            return;
+        ShowResult(answerer, chosen, correctIndex, kind, itemKey, variant);
     }
 
     /// <summary>The answer is in. Rewards are shared by every player on this world; so are penalties, unless the server softens them.</summary>
@@ -388,6 +406,10 @@ public class QuizSystem : ModSystem
 
     public override void UpdateUI(GameTime gameTime)
     {
+        // The lesson goes on once the last result has left the screen and nothing else is open.
+        if (_lesson != null && Current == null && !ScreenBusy())
+            NextLessonQuestion();
+
         if (LessonAfterChat)
         {
             LessonAfterChat = false;
@@ -422,11 +444,7 @@ public class QuizSystem : ModSystem
         if (view.Correct >= 0)
         {
             if (--view.ResultTicks <= 0)
-            {
                 Current = null;
-                if (view.LessonLabel.Length > 0 && _lesson != null)
-                    NextLessonQuestion();
-            }
             return;
         }
         if (view.TicksLeft > 0)

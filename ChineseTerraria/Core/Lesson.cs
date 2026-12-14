@@ -36,9 +36,17 @@ public sealed class Lesson
             Right++;
     }
 
+    /// <summary>Leaves out the next item without scoring it, when no question can be made about it.</summary>
+    public void Skip()
+    {
+        if (!Finished)
+            _keys.RemoveAt(Asked);
+    }
+
     /// <summary>All right earns praise and a scroll; one slip still earns praise.</summary>
     public LessonReward Reward =>
-        Right >= Total ? LessonReward.PraiseAndScroll : Right >= Total - 1 ? LessonReward.Praise : LessonReward.Encouragement;
+        Total == 0 ? LessonReward.Encouragement
+        : Right >= Total ? LessonReward.PraiseAndScroll : Right >= Total - 1 ? LessonReward.Praise : LessonReward.Encouragement;
 
     /// <summary>A lesson on the learner's weakest items, or null when they have not met enough yet.</summary>
     public static Lesson? Plan(PhraseBook book, Progress progress, QuizSettings settings)

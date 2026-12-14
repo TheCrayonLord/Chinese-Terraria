@@ -108,7 +108,8 @@ public static class QuizPanel
 
             string label = $"[{i + 1}]  {Glyphs.Fit(view.Options[i])}";
             Utils.DrawBorderString(spriteBatch, label, new Vector2(row.X + 12, row.Center.Y + 3), Color.White,
-                Draw2.Fit(label, 0.95f, row.Width - 24), 0f, 0.5f);
+                // Look-alike characters are drawn larger, so the differences can be seen.
+                Draw2.Fit(label, view.Kind == QuizKind.Character ? 1.3f : 0.95f, row.Width - 24), 0f, 0.5f);
 
             if (hover && Mouse.Clicked)
                 QuizSystem.Answer(i);

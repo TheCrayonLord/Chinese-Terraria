@@ -391,6 +391,10 @@ public class LearnerPlayer : ModPlayer
     /// <summary>The teacher has a lesson for this player today.</summary>
     public bool LessonAvailable => LessonDay != Lesson.DayNumber(DateTime.Now);
 
+    /// <summary>There is a lesson today and the player has met enough for one.</summary>
+    public bool LessonReady =>
+        LessonAvailable && Lesson.Plan(ChineseTerraria.Book, Progress, StudyConfig.For(Progress, false, _ => false)) != null;
+
     /// <summary>The lesson is over: remember the day and hand out the reward.</summary>
     public void FinishLesson(Lesson lesson)
     {

@@ -116,8 +116,8 @@ public sealed class Progress
     public Rank Rank => Ranks.For(EverMasteredCount);
 
     /// <summary>
-    /// The items known least well, weakest first: the lowest box, then the most wrong answers, then the
-    /// longest since it was met.
+    /// The items known least well, weakest first: the lowest box, then the most wrong answers over right
+    /// ones, then the longest since it was met.
     /// </summary>
     public List<string> Weakest(int count, Func<string, bool> eligible) =>
         _order.Where(eligible)

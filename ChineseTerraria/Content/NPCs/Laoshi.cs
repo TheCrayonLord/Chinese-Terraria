@@ -98,14 +98,16 @@ public class Laoshi : ModNPC
         if (met < QuizBuilder.MinSeen)
             return "Go and mine, build and fight. I will name what you do, and then I can quiz you.";
         return $"You have met {met} phrases and words and mastered {p.MasteredCount}. Your rank: {p.Rank}. "
-            + (me.LessonAvailable
+            + (me.LessonReady
                 ? $"I have today's lesson ready: {Lesson.Length} questions on what you know least well."
-                : "You have had today's lesson. Ask me for a question whenever you like; nothing is lost if you get it wrong.");
+                : me.LessonAvailable
+                    ? "Ask me for a question whenever you like; nothing is lost if you get it wrong."
+                    : "You have had today's lesson. Ask me for a question whenever you like; nothing is lost if you get it wrong.");
     }
 
     public override void SetChatButtons(ref string button, ref string button2)
     {
-        button = LearnerPlayer.Local is { LessonAvailable: true } ? "Today's lesson" : "Quiz me";
+        button = LearnerPlayer.Local is { LessonReady: true } ? "Today's lesson" : "Quiz me";
         button2 = "Shop";
     }
 
@@ -118,7 +120,7 @@ public class Laoshi : ModNPC
         }
         // The game is still drawing the conversation when this runs, so it is closed on the next update,
         // and the question opens then.
-        if (LearnerPlayer.Local is { LessonAvailable: true })
+        if (LearnerPlayer.Local is { LessonReady: true })
             QuizSystem.LessonAfterChat = true;
         else
             QuizSystem.PracticeAfterChat = true;
