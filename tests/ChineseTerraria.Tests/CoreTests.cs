@@ -458,7 +458,8 @@ public class QuizTests
             Assert.Equal(quiz.Options.Count, quiz.Options.Distinct().Count());
             Assert.Equal(quiz.CorrectIndex, QuizFacts.Check(book, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options));
         }
-        Assert.Equal(6, kinds.Count);
+        Assert.Equal(7, kinds.Count); // every kind but the counter question: this small book has no counter words
+        Assert.DoesNotContain(QuizKind.Measure, kinds);
     }
 
     [Fact]
@@ -795,5 +796,131 @@ public class CountingTests
         Assert.True(QuizFacts.CountersOverlap("根", "条"));
         Assert.False(QuizFacts.CountersOverlap("根", "扇"));
         Assert.True(asked > 0, "the counter question was never asked");
+    }
+}
+
+public class CharacterAndLessonTests
+{
+    [Fact]
+    public void TheLookAlikeTableIsSound()
+    {
+        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+        var common = System.Text.Encoding.GetEncoding("gb2312", new System.Text.EncoderExceptionFallback(), new System.Text.DecoderExceptionFallback());
+        int entries = 0;
+        foreach (var (character, alikes) in LookAlikes.All)
+        {
+            entries++;
+            Assert.True(alikes.Length >= 2, $"{character} has fewer than two look-alikes");
+            Assert.DoesNotContain(character, alikes);
+            Assert.Equal(alikes.Length, alikes.Distinct().Count());
+            foreach (char c in alikes)
+            {
+                Assert.InRange(c, (char)0x4E00, (char)0x9FFF);
+                common.GetBytes(c.ToString()); // throws for a character too rare for the game's font
+            }
+        }
+        Assert.True(entries > 400);
+        Assert.Equal("", LookAlikes.For('X'));
+        Assert.Contains("右头", LookAlikes.Miswritten("石头"));
+        Assert.Contains("石买", LookAlikes.Miswritten("石头"));
+        Assert.DoesNotContain("石头", LookAlikes.Miswritten("石头"));
+        Assert.Empty(LookAlikes.Miswritten(""));
+    }
+
+    [Fact]
+    public void TheCharacterQuestionOffersLookAlikes()
+    {
+        PhraseBook book = Sample.Book();
+        QuizFace face = QuizFacts.Face(book, QuizKind.Character, "word:石头", 0)!;
+        Assert.Equal("stone", face.Main);
+        Assert.Equal("shítou", face.Sub);
+        Assert.Equal("石头", face.Answer);
+        Assert.Null(QuizFacts.Face(book, QuizKind.Character, "mine:Stone", 0)); // words only
+        Assert.Null(QuizFacts.Face(book, QuizKind.Character, "word:石头", 1));
+
+        var seen = new Progress();
+        foreach (Word w in book.Words)
+            seen.MarkSeen(w.Key);
+        Progress progress = Progress.Import(seen.Export().Select(r => (r.Key, 2, 0, 2, 0, false)).ToList(), 0, 0, 0, book);
+        int asked = 0;
+        for (int seed = 0; seed < 400; seed++)
+        {
+            Quiz quiz = QuizBuilder.Build(book, progress, new QuizSettings(Rank.Scholar), new Random(seed))!;
+            if (quiz.Kind != QuizKind.Character)
+                continue;
+            asked++;
+            Word word = (Word)book.Item(quiz.ItemKey)!;
+            Assert.Equal(word.Hanzi, quiz.Options[quiz.CorrectIndex]);
+            Assert.Equal(quiz.CorrectIndex, QuizFacts.Check(book, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options));
+            Assert.Equal(quiz.Options.Count, quiz.Options.Distinct().Count());
+            Assert.All(quiz.Options, o => Assert.Equal(word.Hanzi.Length, o.Length));
+            // Each wrong choice differs from the right one in exactly one character.
+            Assert.All(quiz.Options.Where(o => o != word.Hanzi), o => Assert.Equal(1, o.Where((c, i) => c != word.Hanzi[i]).Count()));
+        }
+        Assert.True(asked > 0, "the character question was never asked");
+        // Not before Scholar.
+        for (int seed = 0; seed < 200; seed++)
+            Assert.NotEqual(QuizKind.Character, QuizBuilder.Build(book, progress, new QuizSettings(Rank.Apprentice), new Random(seed))!.Kind);
+    }
+
+    [Fact]
+    public void ALessonAsksAboutTheWeakestThings()
+    {
+        PhraseBook book = Sample.Book();
+        var progress = new Progress();
+        Assert.Null(Lesson.Plan(book, progress, new QuizSettings(Rank.Beginner)));
+        foreach (Phrase p in book.All)
+            progress.MarkSeen(p.Key);
+        // Know two of them well, and get one wrong repeatedly.
+        progress.Record("mine:Stone", true);
+        progress.Record("mine:Stone", true);
+        progress.Record("mine:Dirt", true);
+        progress.Record("kill:Zombie", false);
+        progress.Record("kill:Zombie", false);
+
+        List<string> weakest = progress.Weakest(3, _ => true);
+        Assert.Equal("kill:Zombie", weakest[0]);
+        Assert.DoesNotContain("mine:Stone", weakest);
+        Assert.DoesNotContain("mine:Dirt", weakest);
+        Assert.Empty(progress.Weakest(3, _ => false));
+
+        Lesson lesson = Lesson.Plan(book, progress, new QuizSettings(Rank.Beginner))!;
+        Assert.Equal(Lesson.Length, lesson.Total);
+        Assert.Equal("kill:Zombie", lesson.NextKey);
+        var rng = new Random(3);
+        while (!lesson.Finished)
+        {
+            Quiz quiz = QuizBuilder.BuildAbout(book, progress, new QuizSettings(Rank.Master), rng, lesson.NextKey!)!;
+            Assert.Equal(lesson.NextKey, quiz.ItemKey);
+            Assert.Equal(quiz.CorrectIndex, QuizFacts.Check(book, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options));
+            lesson.Record(true);
+        }
+        Assert.Null(lesson.NextKey);
+        Assert.Equal(LessonReward.PraiseAndScroll, lesson.Reward);
+        lesson.Record(true); // nothing more to record
+        Assert.Equal(Lesson.Length, lesson.Asked);
+        Assert.Null(QuizBuilder.BuildAbout(book, progress, new QuizSettings(Rank.Master), rng, "mine:NoSuchThing"));
+    }
+
+    [Theory]
+    [InlineData(5, LessonReward.PraiseAndScroll)]
+    [InlineData(4, LessonReward.Praise)]
+    [InlineData(3, LessonReward.Encouragement)]
+    [InlineData(0, LessonReward.Encouragement)]
+    public void TheRewardFollowsTheScore(int right, LessonReward expected)
+    {
+        var lesson = new Lesson(new[] { "a", "b", "c", "d", "e" });
+        for (int i = 0; i < 5; i++)
+            lesson.Record(i < right);
+        Assert.Equal((right, 5, true), (lesson.Right, lesson.Asked, lesson.Finished));
+        Assert.Equal(expected, lesson.Reward);
+    }
+
+    [Fact]
+    public void DaysAreToldApart()
+    {
+        Assert.Equal(20261214, Lesson.DayNumber(new DateTime(2026, 12, 14, 23, 59, 0)));
+        Assert.NotEqual(Lesson.DayNumber(new DateTime(2026, 12, 14)), Lesson.DayNumber(new DateTime(2026, 12, 15)));
+        Assert.NotEqual(Lesson.DayNumber(new DateTime(2026, 1, 21)), Lesson.DayNumber(new DateTime(2026, 12, 1)));
     }
 }

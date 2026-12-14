@@ -43,10 +43,12 @@ public class QuizSystem : ModSystem
         public bool Spoken;
         /// <summary>The player asked for this question themselves: it is theirs alone, with no reward or penalty.</summary>
         public bool Practice;
+        /// <summary>"Lesson 2 of 5" for a question in the teacher's lesson; empty otherwise.</summary>
+        public string LessonLabel = "";
 
         /// <summary>The clip the player may hear before answering, or null when hearing it would give the answer away.</summary>
         public string? QuestionClip =>
-            Kind is QuizKind.Meaning or QuizKind.Listening or QuizKind.Sentence ? Face.Clip : null;
+            Kind is QuizKind.Meaning or QuizKind.Listening or QuizKind.Sentence or QuizKind.Character ? Face.Clip : null;
 
         /// <summary>The pinyin is part of the answer, so it stays hidden until the result is in.</summary>
         public bool PinyinHidden => Correct < 0 && Kind is QuizKind.Meaning or QuizKind.Sentence;
@@ -116,11 +118,13 @@ public class QuizSystem : ModSystem
     public override void OnWorldUnload()
     {
         PracticeAfterChat = false;
+        LessonAfterChat = false;
         Reset();
     }
 
     private static void Reset()
     {
+        _lesson = null;
         Current = null;
         _myQuiz = null;
         _ticksSinceQuiz = 0;
@@ -194,6 +198,58 @@ public class QuizSystem : ModSystem
     /// <summary>Set by the teacher's "Quiz me" button: close the conversation, then ask.</summary>
     public static bool PracticeAfterChat { get; set; }
 
+    /// <summary>Set by the teacher's "Today's lesson" button: close the conversation, then begin.</summary>
+    public static bool LessonAfterChat { get; set; }
+
+    /// <summary>The teacher's lesson in progress, if any.</summary>
+    private static Lesson? _lesson;
+
+    /// <summary>Begins the teacher's lesson: a few practice questions in a row on what the player knows least well.</summary>
+    public static void StartLesson()
+    {
+        LearnerPlayer? me = LearnerPlayer.Local;
+        if (me == null || Current != null || ScreenBusy())
+            return;
+        _lesson = Lesson.Plan(ChineseTerraria.Book, me.Progress, StudyConfig.For(me.Progress, Voice.Enabled, Voice.Has));
+        if (_lesson == null)
+        {
+            Main.NewText($"老师: meet at least {Lesson.Length} things first, and then I can give you a lesson.", Color.LightGray);
+            return;
+        }
+        Main.NewText($"老师: today's lesson is {_lesson.Total} questions on what you know least well. Nothing is lost for a mistake.", Draw2.Gold);
+        NextLessonQuestion();
+    }
+
+    /// <summary>Asks the lesson's next question, or ends the lesson when there are none left.</summary>
+    private static void NextLessonQuestion()
+    {
+        LearnerPlayer? me = LearnerPlayer.Local;
+        Lesson? lesson = _lesson;
+        if (me == null || lesson == null)
+        {
+            _lesson = null;
+            return;
+        }
+        while (!lesson.Finished)
+        {
+            Quiz? quiz = QuizBuilder.BuildAbout(ChineseTerraria.Book, me.Progress,
+                StudyConfig.For(me.Progress, Voice.Enabled, Voice.Has), Rng, lesson.NextKey!);
+            View? view = quiz == null ? null : MakeView(Main.myPlayer, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options, 0);
+            if (view == null)
+            {
+                lesson.Record(false); // cannot be asked about; move on
+                continue;
+            }
+            view.Practice = true;
+            view.LessonLabel = $"lesson, question {lesson.Asked + 1} of {lesson.Total}";
+            _myQuiz = quiz;
+            Current = view;
+            return;
+        }
+        _lesson = null;
+        me.FinishLesson(lesson);
+    }
+
     public static void StartPractice()
     {
         LearnerPlayer? me = LearnerPlayer.Local;
@@ -228,6 +284,8 @@ public class QuizSystem : ModSystem
         {
             // Nobody else is involved: the answer is checked here.
             Quiz quiz = _myQuiz!;
+            if (Current.LessonLabel.Length > 0)
+                _lesson?.Record(choice == quiz.CorrectIndex);
             ShowResult(Main.myPlayer, choice, quiz.CorrectIndex, quiz.Kind, quiz.ItemKey, quiz.Variant);
         }
         else
@@ -254,7 +312,14 @@ public class QuizSystem : ModSystem
     {
         // Null only if this game's book differs from the server's, which the game does not allow for this mod.
         if (Current is { Practice: true })
+        {
             _myQuiz = null; // a real question takes the place of a practice one
+            if (_lesson != null)
+            {
+                _lesson = null;
+                Main.NewText("老师: the lesson stops here for a real question. Ask me again afterwards.", Color.LightGray);
+            }
+        }
         Current = MakeView(answerer, kind, itemKey, variant, options, Math.Max(1, seconds));
     }
 
@@ -323,6 +388,12 @@ public class QuizSystem : ModSystem
 
     public override void UpdateUI(GameTime gameTime)
     {
+        if (LessonAfterChat)
+        {
+            LessonAfterChat = false;
+            Main.CloseNPCChatOrSign();
+            StartLesson();
+        }
         if (PracticeAfterChat)
         {
             PracticeAfterChat = false;
@@ -351,7 +422,11 @@ public class QuizSystem : ModSystem
         if (view.Correct >= 0)
         {
             if (--view.ResultTicks <= 0)
+            {
                 Current = null;
+                if (view.LessonLabel.Length > 0 && _lesson != null)
+                    NextLessonQuestion();
+            }
             return;
         }
         if (view.TicksLeft > 0)

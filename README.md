@@ -41,7 +41,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   sentence: 我挖了石头 (wǒ wā le shítou, "I mined stone").
 - **Voice.** The teacher says each phrase, word and sentence when it appears, reads quiz questions aloud, and
   says the answer again afterwards. Click a row in the dictionary, or *Hear it again* in a quiz, to replay it.
-- **Seven kinds of question**, opening up as you learn (see [Ranks](#ranks)):
+- **Eight kinds of question**, opening up as you learn (see [Ranks](#ranks)):
   1. *Meaning*: Chinese shown, pick the English.
   2. *Listening*: Chinese heard but not shown, pick the English.
   3. *Reverse*: English shown, pick the Chinese.
@@ -49,7 +49,9 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
      counters in everyday speech, is never offered as a wrong answer.
   5. *Pinyin*: characters shown, pick the pinyin with the right tones.
   6. *Tone*: which of the four tones does this syllable have?
-  7. *Sentence*: a full sentence built around a phrase you know, such as 我想挖石头 ("I want to mine stone") or
+  7. *Character*: the meaning and pinyin are shown; pick the word written correctly among look-alikes
+     (石头, 右头, 后头, 石买). Trains the eye to tell similar characters apart.
+  8. *Sentence*: a full sentence built around a phrase you know, such as 我想挖石头 ("I want to mine stone") or
      别挖石头! ("Don't mine stone!"). Pick the English.
 
   Click an answer or press its number key. With the answer you see the pinyin, the meaning and the words the
@@ -77,6 +79,9 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   come. *Quiz me* gives a practice question; her shop sells a Pocket Dictionary (opens the dictionary), a Quiz
   Bell (rings for a practice question) and Praise Scrolls (two minutes of Teacher's Praise without a question).
   In multiplayer she arrives when any player has met ten phrases.
+- **A daily lesson.** Once a day (by your computer's calendar) the teacher's first button reads *Today's
+  lesson*: five questions in a row on the things you know least well. Nothing is lost for a mistake. Four right
+  earns five minutes of Teacher's Praise; all five earns a Praise Scroll as well.
 - **Fair timing.** The teacher needs you to have met at least 3 things, and never asks while a boss is alive,
   an enemy is near you, or you have the map, a menu, the chat or an NPC conversation open.
 
@@ -86,7 +91,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 |---|---|---|
 | 初学者 Beginner | 0 | Meaning, three choices |
 | 学徒 Apprentice | 8 | adds Listening, Reverse and Counter, four choices |
-| 学者 Scholar | 25 | adds Pinyin, Tone and Sentence |
+| 学者 Scholar | 25 | adds Pinyin, Tone, Character and Sentence |
 | 大师 Master | 80 | the same questions; the title is the reward |
 
 You can fix the difficulty instead of following your rank; see [Settings](#settings).
@@ -291,6 +296,9 @@ Things to try in the game, since they could not be tried while writing the mod:
       sensible-looking sprite; her head shows on the map and in the housing menu.
 - [ ] Talking to her shows a greeting in characters, pinyin and English, spoken aloud. *Quiz me* closes the
       conversation and opens a practice question. *Shop* sells three items, and each does what it says.
+- [ ] *Today's lesson* asks five questions one after another, shows "lesson, question 2 of 5" in the title, and
+      ends with a score in chat and the reward. Afterwards the button reads *Quiz me* until the next day.
+- [ ] At Scholar, a Character question shows four look-alike spellings, all drawn properly (no boxes).
 - [ ] K opens the dictionary; the tabs and sort buttons work; the mouse wheel scrolls it; clicking a row says
       it; K or Close shuts it.
 - [ ] The pinyin in the dictionary and with quiz answers is coloured by tone, with the pieces lined up properly.

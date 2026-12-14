@@ -116,6 +116,16 @@ public sealed class Progress
     public Rank Rank => Ranks.For(EverMasteredCount);
 
     /// <summary>
+    /// The items known least well, weakest first: the lowest box, then the most wrong answers, then the
+    /// longest since it was met.
+    /// </summary>
+    public List<string> Weakest(int count, Func<string, bool> eligible) =>
+        _order.Where(eligible)
+            .Select((key, index) => (key, index, entry: _entries[key]))
+            .OrderBy(x => x.entry.Box).ThenByDescending(x => x.entry.Wrong - x.entry.Right).ThenBy(x => x.index)
+            .Take(count).Select(x => x.key).ToList();
+
+    /// <summary>
     /// The item to ask about next. Items whose review is due come first, the most overdue before the rest;
     /// when nothing is due, one still being learned, weakest most likely.
     /// </summary>

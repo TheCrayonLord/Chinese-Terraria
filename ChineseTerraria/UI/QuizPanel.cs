@@ -41,7 +41,7 @@ public static class QuizPanel
         int y = panel.Y + Pad;
         Draw2.Teacher(spriteBatch, new Vector2(panel.X + Pad, y));
         float textX = panel.X + Pad + Portrait + 10;
-        string title = view.Practice ? "老师: practice" : multiplayer ? $"老师 asks {name}" : "老师 asks";
+        string title = view.LessonLabel.Length > 0 ? "老师: " + view.LessonLabel : view.Practice ? "老师: practice" : multiplayer ? $"老师 asks {name}" : "老师 asks";
         Utils.DrawBorderString(spriteBatch, title, new Vector2(textX, y + 2), Draw2.Gold, 0.9f);
         Utils.DrawBorderString(spriteBatch, face.Question, new Vector2(textX, y + 26), Color.White,
             Draw2.Fit(face.Question, 0.9f, inner - Portrait - 10));
@@ -50,7 +50,7 @@ public static class QuizPanel
         // The thing asked about. A listening question shows nothing until it is answered.
         bool listening = view.Kind == QuizKind.Listening && !resultIn;
         string main = listening ? "?  ?  ?" : resultIn ? face.RevealHanzi : face.Main;
-        float mainScale = Draw2.Fit(main, view.Kind == QuizKind.Reverse && !resultIn ? 1.3f : 1.9f, inner);
+        float mainScale = Draw2.Fit(main, view.Kind is QuizKind.Reverse or QuizKind.Character && !resultIn ? 1.3f : 1.9f, inner);
         Utils.DrawBorderString(spriteBatch, main, new Vector2(panel.Center.X, y + 30), Color.White, mainScale, 0.5f, 0.5f);
         y += 60;
 

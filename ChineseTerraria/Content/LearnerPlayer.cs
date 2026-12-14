@@ -384,8 +384,39 @@ public class LearnerPlayer : ModPlayer
 
     // ------------------------------------------------------------------ saving
 
+    /// <summary>The calendar day of the last finished lesson (see <see cref="Lesson.DayNumber"/>), and how many were finished.</summary>
+    public int LessonDay { get; private set; }
+    public int LessonsDone { get; private set; }
+
+    /// <summary>The teacher has a lesson for this player today.</summary>
+    public bool LessonAvailable => LessonDay != Lesson.DayNumber(DateTime.Now);
+
+    /// <summary>The lesson is over: remember the day and hand out the reward.</summary>
+    public void FinishLesson(Lesson lesson)
+    {
+        bool first = LessonAvailable;
+        LessonDay = Lesson.DayNumber(DateTime.Now);
+        LessonsDone++;
+        string score = $"{lesson.Right} of {lesson.Total} right.";
+        // The reward is for the first lesson of the day only.
+        LessonReward reward = first ? lesson.Reward : LessonReward.Encouragement;
+        if (reward >= LessonReward.Praise)
+            Player.AddBuff(ModContent.BuffType<TeachersPraise>(), TeachersPraise.DurationFor(100), quiet: false);
+        if (reward == LessonReward.PraiseAndScroll)
+            Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ModContent.ItemType<Items.PraiseScroll>());
+        string words = reward switch
+        {
+            LessonReward.PraiseAndScroll => "很好! (hěn hǎo, very good!) Take this scroll, and my praise.",
+            LessonReward.Praise => "很好! (hěn hǎo, very good!) You have my praise.",
+            _ => "加油! (jiāyóu, keep it up!) Come back tomorrow for another lesson.",
+        };
+        Main.NewText($"老师: lesson over. {score} {Glyphs.Fit(words)}", Draw2.Gold);
+    }
+
     public override void SaveData(TagCompound tag)
     {
+        tag["lessonDay"] = LessonDay;
+        tag["lessonsDone"] = LessonsDone;
         var rows = Progress.Export().ToList();
         tag["keys"] = rows.Select(r => r.Key).ToList();
         tag["right"] = rows.Select(r => r.Right).ToList();
@@ -401,6 +432,8 @@ public class LearnerPlayer : ModPlayer
     public override void LoadData(TagCompound tag)
     {
         Progress = new Progress();
+        LessonDay = tag.ContainsKey("lessonDay") ? tag.GetInt("lessonDay") : 0;
+        LessonsDone = tag.ContainsKey("lessonsDone") ? tag.GetInt("lessonsDone") : 0;
         if (!tag.ContainsKey("keys") || !tag.ContainsKey("right") || !tag.ContainsKey("wrong"))
             return;
         IList<string> keys = tag.GetList<string>("keys");

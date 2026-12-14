@@ -21,6 +21,8 @@ public enum QuizKind
     Sentence,
     /// <summary>Pick the counter word (measure word) that goes with a thing.</summary>
     Measure,
+    /// <summary>Meaning and pinyin shown, pick the word written with the right characters among look-alikes.</summary>
+    Character,
 }
 
 /// <summary>
@@ -91,6 +93,9 @@ public static class QuizFacts
                     item.Hanzi, item.Pinyin, item.English);
             case QuizKind.Reverse when variant == 0:
                 return new QuizFace("How do you say this in Chinese?", item.English, "", item.Hanzi, null,
+                    item.Hanzi, item.Pinyin, item.English);
+            case QuizKind.Character when variant == 0 && item is Word && LookAlikes.Miswritten(item.Hanzi).Count >= MaxOptions - 1:
+                return new QuizFace("Which one is written correctly?", item.English, item.Pinyin, item.Hanzi, item.Clip,
                     item.Hanzi, item.Pinyin, item.English);
             case QuizKind.Listening when variant == 0:
                 return new QuizFace("Listen. What does it mean?", "", "", item.English, item.Clip,
@@ -179,9 +184,14 @@ public static class QuizBuilder
         if (progress.SeenKeys.Count(Eligible) < MinSeen)
             return null;
         string? key = progress.Next(Eligible, rng);
-        if (key == null)
+        return key == null ? null : BuildAbout(book, progress, settings, rng, key);
+    }
+
+    /// <summary>Builds a question about one particular item, or null when the book has no such item.</summary>
+    public static Quiz? BuildAbout(PhraseBook book, Progress progress, QuizSettings settings, Random rng, string key)
+    {
+        if (book.Item(key) is not { } asked)
             return null;
-        ILearnItem asked = book.Item(key)!;
 
         List<QuizKind> kinds = KindsFor(asked, progress, settings);
         // Try the kinds in a random order; a kind can fail when the book is too small to offer wrong answers.
@@ -218,6 +228,8 @@ public static class QuizBuilder
                 kinds.Add(QuizKind.Pinyin);
             if (item.Syllables.Any(s => Pinyin.Tone(s) != 0))
                 kinds.Add(QuizKind.Tone);
+            if (item is Word && LookAlikes.Miswritten(item.Hanzi).Count >= QuizFacts.MaxOptions - 1)
+                kinds.Add(QuizKind.Character);
         }
         if (settings.Rank >= Rank.Scholar && settings.Sentences && box >= 1 && item is Phrase phrase && Sentences.CanMake(phrase))
         {
@@ -245,6 +257,13 @@ public static class QuizBuilder
             case QuizKind.Pinyin:
                 wrong = Pick(ToneMixUps(asked, rng), asked.Pinyin, count - 1);
                 break;
+            case QuizKind.Character:
+            {
+                List<string> miswritten = LookAlikes.Miswritten(asked.Hanzi);
+                Shuffle(miswritten, rng);
+                wrong = Pick(miswritten, asked.Hanzi, count - 1);
+                break;
+            }
             case QuizKind.Measure:
             {
                 if (asked is not Word { Measure: { } measure })

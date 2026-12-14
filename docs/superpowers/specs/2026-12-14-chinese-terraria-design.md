@@ -171,3 +171,15 @@ new message, with nothing in it) and the world remembers. She greets the player 
 `Data/greetings.tsv`, spoken aloud; her first button gives a practice question, her second opens a shop with a
 Pocket Dictionary, a Quiz Bell and Praise Scrolls. Talking to her is itself a phrase (问老师). Her art is drawn
 by a script in the same blocky style as the sketches; it follows the Merchant's 25-frame layout.
+
+## Addendum: version 0.7 (character recognition and the daily lesson)
+
+Chosen by the user from the next list, because both can be tested without the game.
+
+- **Character question.** `Core/LookAlikes.cs` lists, for about 500 of the characters the mod teaches, a few
+  common characters they are easily mistaken for. The eighth quiz kind shows a word's meaning and pinyin and
+  offers the word with one character swapped for a look-alike. Words only, from Scholar, and only where three
+  wrong spellings can be made, so there are always four choices.
+- **Daily lesson.** `Core/Lesson.cs` plans five questions on the learner's weakest items (lowest box, then most
+  wrong answers). The teacher offers it once per calendar day; it runs as a chain of practice questions, so
+  it is private in multiplayer and costs nothing. Four right earns praise, five a Praise Scroll too.
