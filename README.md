@@ -76,9 +76,17 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   Chinese to find something. Progress is saved with the character.
 - **The teacher in town.** Once you have met ten phrases, 老师 (lǎoshī, the teacher) moves into a free house,
   like any other townsperson. Talk to her and she greets you in Mandarin, aloud, and tells you how far you have
-  come. *Quiz me* gives a practice question; her shop sells a Pocket Dictionary (opens the dictionary), a Quiz
+  come. Her first button is *Today's lesson* when one is ready and *Chat in Chinese* otherwise; her shop sells a Pocket Dictionary (opens the dictionary), a Quiz
   Bell (rings for a practice question) and Praise Scrolls (two minutes of Teacher's Praise without a question).
   In multiplayer she arrives when any player has met ten phrases.
+- **Conversations.** *Chat in Chinese* starts a short exchange: the teacher says something (你好吗? "How are
+  you?") and you pick what to say back from four replies written in characters and pinyin (我很好，谢谢。).
+  Both sides are spoken aloud. Sixteen exchanges, nothing won or lost. Afterwards the chat tells you what
+  your reply meant if it was the wrong one.
+- **A path to follow.** Twelve goals, five things each, from "First steps" (dig dirt, chop a tree, make a
+  workbench) to "Dangers" (a blood moon, the Corruption or Crimson). The teacher tells you the next thing to
+  try, the *Path* button in the dictionary shows the goal you are on, and each goal finished earns a Praise
+  Scroll. Goals are done in order; where worlds differ (copper or tin), either counts.
 - **A daily lesson.** Once a day (by your computer's calendar) the teacher's first button reads *Today's
   lesson*: five questions in a row on the things you know least well. Nothing is lost for a mistake. Four right
   earns five minutes of Teacher's Praise; all five earns a Praise Scroll as well.
@@ -241,14 +249,14 @@ silent until you generate its clip (see below). A bad line is skipped and report
 
 ### The voice
 
-The voice is synthetic: 1,518 clips (every phrase, every word, an "I did it" sentence for every action
-phrase, and the teacher's ten greetings) made with the open-source Kokoro text-to-speech model (Apache License 2.0), run locally, and stored in
+The voice is synthetic: 1,552 clips (every phrase, every word, an "I did it" sentence for every action
+phrase, the teacher's ten greetings and the 34 lines of her conversations) made with the open-source Kokoro text-to-speech model (Apache License 2.0), run locally, and stored in
 `ChineseTerraria/Sounds`. The other sentence patterns are shown but not spoken, and a counted phrase is spoken
 word by word from the word clips. The clips are compressed harder than before (about a quarter smaller each;
 a clip this short is mostly file header, so there is little more to gain), which keeps the download at about
 14 MB even with 245 more clips.
 
-To check them, every clip was decoded with the game's own audio library (all 1,518 play) and fed back through
+To check them, every clip was decoded with the game's own audio library (all 1,552 play) and fed back through
 a speech recogniser: 483 of the 491 sentences, 474 of the 499 phrases and 384 of the 515 single words came back as
 the right syllables. Most misses are near-homophones, and a recogniser has little to go on with a one-syllable
 word, so the word figure says more about the recogniser than the voice; still, single words are where a strange
@@ -299,6 +307,10 @@ Things to try in the game, since they could not be tried while writing the mod:
 - [ ] *Today's lesson* asks five questions one after another, shows "lesson, question 2 of 5" in the title, and
       ends with a score in chat and the reward. Afterwards the button reads *Quiz me* until the next day.
 - [ ] At Scholar, a Character question shows four look-alike spellings, all drawn properly (no boxes).
+- [ ] *Chat in Chinese* closes the conversation window and shows the teacher's line with four replies; both the
+      line and the right reply are spoken; the scores in the dictionary do not change.
+- [ ] The *Path* button in the dictionary shows the current goal with "done" and "to do" rows; finishing a goal
+      gives a chat line and a Praise Scroll. An old character with much already met gets several at once.
 - [ ] K opens the dictionary; the tabs and sort buttons work; the mouse wheel scrolls it; clicking a row says
       it; K or Close shuts it.
 - [ ] The pinyin in the dictionary and with quiz answers is coloured by tone, with the pieces lined up properly.
@@ -330,9 +342,9 @@ ChineseTerraria/            the mod
   Systems/                  when to ask, the multiplayer referee, drawing
   UI/                       narration line, quiz panel, dictionary
   Net/                      the multiplayer messages
-  Data/                     phrases.tsv, words.tsv and the teacher's greetings.tsv
+  Data/                     phrases.tsv, words.tsv, and the teacher's greetings.tsv, dialogues.tsv and goals.tsv
   Images/                   the panel frame and the teacher's portrait
-  Sounds/                   voice clips: Phrases, Words, Sentences, Greetings
+  Sounds/                   voice clips: Phrases, Words, Sentences, Greetings, Dialogues
 tests/ChineseTerraria.Tests unit tests for Core and for the word and phrase lists
 scripts/voice/              how the voice clips are generated
 docs/superpowers/           the design and the build plan

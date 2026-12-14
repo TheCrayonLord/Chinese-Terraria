@@ -27,6 +27,7 @@ public static class DictionaryPanel
     private static List<ILearnItem> _rows = new();
     private static int _scroll;
     private static bool _words;
+    private static bool _path;
     private static Sort _sort;
     private static int _seenWhenBuilt = -1;
     private static string _search = "";
@@ -203,10 +204,22 @@ public static class DictionaryPanel
             Utils.DrawBorderString(spriteBatch, found, new Vector2(searchBox.Right + 90, searchBox.Center.Y + 4), Color.LightGray, 0.8f, 0f, 0.5f);
         }
 
+        // The teacher's path of goals takes the place of the list.
+        int pathDone = GoalPath.Completed(ChineseTerraria.Path, progress);
+        if (Draw2.Button(spriteBatch, new Rectangle(panel.Right - Pad - 180, by + 34, 180, 28),
+                $"Path ({pathDone} of {ChineseTerraria.Path.Count})", selected: _path))
+            (_path, _searching) = (!_path, false);
+
         if (changed)
             Refresh();
 
         int top = panel.Y + Pad + HeaderHeight;
+        if (_path)
+        {
+            DrawPath(spriteBatch, panel, top, progress, pathDone);
+            return;
+        }
+
         int visibleRows = (panel.Bottom - Pad - 22 - top) / RowHeight;
         int maxScroll = Math.Max(0, _rows.Count - visibleRows);
         if (over)
@@ -255,6 +268,52 @@ public static class DictionaryPanel
         string more = maxScroll > 0 ? $" Scroll for more ({_scroll + 1} to {Math.Min(_rows.Count, _scroll + visibleRows)} of {_rows.Count})." : "";
         string practiceKey = ChineseTerraria.PracticeKey?.GetAssignedKeys().FirstOrDefault() ?? "the practice key";
         string footer = $"Click a row to hear it.{more} Squares: how well you know it. Press {practiceKey} to practise.";
+        Utils.DrawBorderString(spriteBatch, footer, new Vector2(panel.Center.X, panel.Bottom - Pad - 6), new Color(200, 200, 200),
+            Draw2.Fit(footer, 0.75f, Width - Pad * 2), 0.5f, 0.5f);
+    }
+
+    /// <summary>The stage of the teacher's path the player is on: what to do, and what is already done.</summary>
+    private static void DrawPath(SpriteBatch spriteBatch, Rectangle panel, int top, Progress progress, int done)
+    {
+        IReadOnlyList<GoalStage> path = ChineseTerraria.Path;
+        if (done >= path.Count)
+        {
+            Utils.DrawBorderString(spriteBatch, "You have walked the whole path. 很好!", new Vector2(panel.Center.X, panel.Center.Y + 30),
+                Draw2.Gold, 0.95f, 0.5f, 0.5f);
+            return;
+        }
+        GoalStage stage = path[done];
+        string title = $"Goal {done + 1} of {path.Count}: {stage.Title}   ({stage.DoneCount(progress)} of {stage.Goals.Count} done)";
+        Utils.DrawBorderString(spriteBatch, title, new Vector2(panel.X + Pad, top), Draw2.Gold, Draw2.Fit(title, 0.95f, Width - Pad * 2));
+
+        const int statusX = 0, hanziX = 70, pinyinX = 250, englishX = 440, rowHeight = 34;
+        for (int i = 0; i < stage.Goals.Count; i++)
+        {
+            Goal goal = stage.Goals[i];
+            if (ChineseTerraria.Book.Item(goal.Shown(progress)) is not Phrase phrase)
+                continue;
+            bool isDone = goal.Done(progress);
+            float y = top + 40 + i * rowHeight;
+            var row = new Rectangle(panel.X + Pad - 4, (int)y - 4, Width - Pad * 2 + 8, rowHeight - 2);
+            if (Mouse.Over(row))
+            {
+                Utils.DrawInvBG(spriteBatch, row, new Color(70, 90, 160) * 0.6f);
+                if (Mouse.Clicked)
+                    Voice.Say(phrase);
+            }
+            Utils.DrawBorderString(spriteBatch, isDone ? "done" : "to do", new Vector2(panel.X + Pad + statusX, y),
+                isDone ? new Color(120, 230, 140) : new Color(170, 170, 185), 0.8f);
+            Color ink = isDone ? new Color(170, 170, 185) : Color.White;
+            Utils.DrawBorderString(spriteBatch, phrase.Hanzi, new Vector2(panel.X + Pad + hanziX, y), ink,
+                Draw2.Fit(phrase.Hanzi, 0.95f, pinyinX - hanziX - 8));
+            Draw2.Pinyin(spriteBatch, phrase.Pinyin, phrase.Syllables, new Vector2(panel.X + Pad + pinyinX, y), Draw2.PinyinBlue,
+                0.85f, englishX - pinyinX - 8, 0f, 0f);
+            string english = phrase.English + (goal.Keys.Count > 1 && !isDone ? " (or something like it)" : "");
+            Utils.DrawBorderString(spriteBatch, english, new Vector2(panel.X + Pad + englishX, y), ink,
+                Draw2.Fit(english, 0.85f, Width - Pad * 2 - englishX));
+        }
+
+        string footer = "Do these in the world and the teacher will name them. Each goal finished earns a Praise Scroll. Click a row to hear it.";
         Utils.DrawBorderString(spriteBatch, footer, new Vector2(panel.Center.X, panel.Bottom - Pad - 6), new Color(200, 200, 200),
             Draw2.Fit(footer, 0.75f, Width - Pad * 2), 0.5f, 0.5f);
     }

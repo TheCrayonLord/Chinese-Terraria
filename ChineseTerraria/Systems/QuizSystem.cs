@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using ChineseTerraria.Content;
 using ChineseTerraria.Core;
@@ -45,10 +46,12 @@ public class QuizSystem : ModSystem
         public bool Practice;
         /// <summary>"Lesson 2 of 5" for a question in the teacher's lesson; empty otherwise.</summary>
         public string LessonLabel = "";
+        /// <summary>For a conversation with the teacher: the exchange, whose reply is said aloud with the result.</summary>
+        public Dialogue? Dialogue;
 
         /// <summary>The clip the player may hear before answering, or null when hearing it would give the answer away.</summary>
         public string? QuestionClip =>
-            Kind is QuizKind.Meaning or QuizKind.Listening or QuizKind.Sentence or QuizKind.Character ? Face.Clip : null;
+            Kind is QuizKind.Meaning or QuizKind.Listening or QuizKind.Sentence or QuizKind.Character or QuizKind.Dialogue ? Face.Clip : null;
 
         /// <summary>The pinyin is part of the answer, so it stays hidden until the result is in.</summary>
         public bool PinyinHidden => Correct < 0 && Kind is QuizKind.Meaning or QuizKind.Sentence;
@@ -119,6 +122,7 @@ public class QuizSystem : ModSystem
     {
         PracticeAfterChat = false;
         LessonAfterChat = false;
+        DialogueAfterChat = false;
         Reset();
     }
 
@@ -200,6 +204,39 @@ public class QuizSystem : ModSystem
 
     /// <summary>Set by the teacher's "Today's lesson" button: close the conversation, then begin.</summary>
     public static bool LessonAfterChat { get; set; }
+
+    /// <summary>Set by the teacher's "Chat in Chinese" button: close the conversation window, then begin.</summary>
+    public static bool DialogueAfterChat { get; set; }
+
+    private static string? _lastDialogue;
+
+    /// <summary>
+    /// A short exchange with the teacher: she says something and the player picks what to say back.
+    /// The player's own, like a practice question, and it does not count for or against any word.
+    /// </summary>
+    public static void StartDialogue()
+    {
+        if (LearnerPlayer.Local == null || Current != null || ScreenBusy())
+            return;
+        Dialogue? dialogue = Dialogues.Pick(ChineseTerraria.TeacherDialogues, _lastDialogue, Rng);
+        if (dialogue == null)
+            return;
+        _lastDialogue = dialogue.Ask.Name;
+        (List<string> options, int correct) = Dialogues.Choices(dialogue, Rng);
+        _myQuiz = new Quiz(QuizKind.Dialogue, "dialogue:" + dialogue.Ask.Name, 0, options, correct);
+        Current = new View
+        {
+            Answerer = Main.myPlayer,
+            Kind = QuizKind.Dialogue,
+            ItemKey = _myQuiz.ItemKey,
+            Face = Dialogues.Face(dialogue),
+            Options = options,
+            CanAnswer = true,
+            Practice = true,
+            LessonLabel = "a conversation",
+            Dialogue = dialogue,
+        };
+    }
 
     /// <summary>The teacher's lesson in progress, if any.</summary>
     private static Lesson? _lesson;
@@ -379,13 +416,19 @@ public class QuizSystem : ModSystem
             Current.ResultTicks = ResultShownTicks;
         }
 
-        // Say the right answer: the sentence if it has a recording, otherwise the phrase or word itself.
-        Voice.Say(Voice.Has(face?.Clip) ? face!.Clip : ChineseTerraria.Book.Item(itemKey)?.Clip);
+        // Say the right answer: the reply in a conversation; otherwise the sentence if it has a recording,
+        // or else the phrase or word itself.
+        Dialogue? dialogue = practice ? Current?.Dialogue : null;
+        if (dialogue != null)
+            Voice.Say(dialogue.ReplyClip);
+        else
+            Voice.Say(Voice.Has(face?.Clip) ? face!.Clip : ChineseTerraria.Book.Item(itemKey)?.Clip);
 
         LearnerPlayer? me = LearnerPlayer.Local;
         if (me != null)
         {
-            if (mine && _myQuiz != null)
+            // A conversation is not about any one word, so it leaves the scores alone.
+            if (mine && _myQuiz != null && _myQuiz.Kind != QuizKind.Dialogue)
                 me.RecordAnswer(_myQuiz.ItemKey, correct);
             // Someone who joined in the middle never saw the question, and is left out of its result.
             if (!practice && (mine || sawQuestion))
@@ -401,6 +444,10 @@ public class QuizSystem : ModSystem
         string verdict = correct ? "answered right" : timedOut ? "ran out of time" : "answered wrong";
         string fate = practice ? " (Practice: no reward or penalty.)" : alone ? "" : correct ? " Everyone is praised." : softened ? "" : " Everyone is scolded.";
         string reveal = face == null ? "" : $" {face.RevealHanzi} ({Glyphs.Fit(face.RevealPinyin)}) = {face.RevealEnglish}.";
+        // In a conversation, also say what the reply the player picked would have meant.
+        if (dialogue != null && !correct && chosen >= 0 && Current != null && chosen < Current.Options.Count
+            && dialogue.Wrong.FirstOrDefault(w => Core.Dialogue.Option(w) == Current.Options[chosen]) is { } picked)
+            reveal += $" You said: {picked.Hanzi} = {picked.English}";
         Main.NewText($"老师: {who} {verdict}.{reveal}{fate}", correct ? new Color(120, 230, 140) : new Color(240, 120, 110));
     }
 
@@ -410,6 +457,12 @@ public class QuizSystem : ModSystem
         if (_lesson != null && Current == null && !ScreenBusy())
             NextLessonQuestion();
 
+        if (DialogueAfterChat)
+        {
+            DialogueAfterChat = false;
+            Main.CloseNPCChatOrSign();
+            StartDialogue();
+        }
         if (LessonAfterChat)
         {
             LessonAfterChat = false;

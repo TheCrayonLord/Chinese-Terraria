@@ -1,0 +1,15 @@
+# The teacher's path: goals to work through in order. Tab separated: a short name, a title, then the things to do.
+# Each thing is a phrase written as action:target (as in phrases.tsv); alternatives are separated by |, and any one
+# of them counts (worlds differ: copper or tin, corruption or crimson). Lines starting with # are ignored.
+firststeps	First steps	mine:Dirt	mine:Trees	pickup:Wood	craft:WorkBench	place:WorkBenches
+light	Light and shelter	craft:Torch	place:Torches	place:WoodBlock	craft:WoodenDoor	place:ClosedDoor
+tools	A sword and a first fight	craft:WoodenSword	kill:BlueSlime	pickup:Gel	mine:Stone	pickup:StoneBlock
+neighbours	Day and night	talk:Guide	event:Night	kill:Zombie	event:Day	craft:WoodenChair
+underground	Underground	enter:Caverns	mine:Copper|mine:Tin	mine:Iron|mine:Lead	kill:CaveBat|kill:Skeleton	craft:Furnace
+workshop	A workshop	place:Furnaces	place:Anvils	craft:Chest	place:Containers	place:Tables
+town	A town	talk:Merchant	buy:Any	sell:Any	talk:Teacher	talk:Nurse
+food	Food and drink	fish:Any	use:LesserHealingPotion	use:Mushroom|use:Apple|use:CookedFish	pickup:Mushroom	event:Sleep|place:Beds
+explorer	Explorer	enter:Desert	enter:Snow	enter:Jungle	enter:Ocean	pickup:FallenStar
+armour	Dressed for it	wear:CopperHelmet|wear:IronHelmet|wear:SilverHelmet|wear:GoldHelmet|wear:WoodHelmet|wear:MiningHelmet	wear:WoodBreastplate|wear:CopperChainmail|wear:IronChainmail|wear:SilverChainmail|wear:GoldChainmail	wear:WoodGreaves|wear:CopperGreaves|wear:IronGreaves|wear:SilverGreaves|wear:GoldGreaves	ride:Minecart|ride:Bunny|ride:Slime|ride:PaintedHorse	use:LifeCrystal
+deeper	Deeper	mine:Gold|mine:Platinum	mine:Obsidian	enter:Underworld	mine:Hellstone	kill:Demon|kill:FireImp
+dangers	Dangers	event:BloodMoon	event:Rain	kill:DemonEye	enter:Corruption|enter:Crimson	mine:Demonite|mine:Crimtane

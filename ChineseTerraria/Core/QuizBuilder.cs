@@ -23,6 +23,11 @@ public enum QuizKind
     Measure,
     /// <summary>Meaning and pinyin shown, pick the word written with the right characters among look-alikes.</summary>
     Character,
+    /// <summary>
+    /// The teacher says something and the player picks the reply. Always the player's own practice, never sent
+    /// between players: its item is a dialogue, not something in the book.
+    /// </summary>
+    Dialogue,
 }
 
 /// <summary>

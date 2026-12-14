@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using ChineseTerraria.Core;
 using ChineseTerraria.Net;
@@ -15,6 +16,12 @@ public class ChineseTerraria : Mod
     /// <summary>What the teacher says when spoken to.</summary>
     public static IReadOnlyList<Greeting> TeacherGreetings { get; private set; } = System.Array.Empty<Greeting>();
 
+    /// <summary>The teacher's path of goals, in order.</summary>
+    public static IReadOnlyList<GoalStage> Path { get; private set; } = System.Array.Empty<GoalStage>();
+
+    /// <summary>The short exchanges the teacher can have with the player.</summary>
+    public static IReadOnlyList<Dialogue> TeacherDialogues { get; private set; } = System.Array.Empty<Dialogue>();
+
     public static ModKeybind? DictionaryKey { get; private set; }
 
     public static ModKeybind? PracticeKey { get; private set; }
@@ -28,6 +35,10 @@ public class ChineseTerraria : Mod
             Logger.Warn(problem);
         TeacherGreetings = Greetings.Parse(Encoding.UTF8.GetString(GetFileBytes("Data/greetings.tsv")), out List<string> greetingProblems);
         foreach (string problem in greetingProblems)
+            Logger.Warn(problem);
+        Path = GoalPath.Parse(Encoding.UTF8.GetString(GetFileBytes("Data/goals.tsv")), Book, out List<string> goalProblems);
+        TeacherDialogues = Dialogues.Parse(Encoding.UTF8.GetString(GetFileBytes("Data/dialogues.tsv")), out _, out List<string> dialogueProblems);
+        foreach (string problem in goalProblems.Concat(dialogueProblems))
             Logger.Warn(problem);
         Logger.Info($"{Book.All.Count} phrases and {Book.Words.Count} words loaded");
 
@@ -44,6 +55,8 @@ public class ChineseTerraria : Mod
         PracticeKey = null;
         Book = PhraseBook.Empty;
         TeacherGreetings = System.Array.Empty<Greeting>();
+        Path = System.Array.Empty<GoalStage>();
+        TeacherDialogues = System.Array.Empty<Dialogue>();
     }
 
     public override void HandlePacket(BinaryReader reader, int whoAmI) => Packets.Handle(reader, whoAmI);

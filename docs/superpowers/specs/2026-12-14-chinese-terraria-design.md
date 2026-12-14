@@ -183,3 +183,17 @@ Chosen by the user from the next list, because both can be tested without the ga
 - **Daily lesson.** `Core/Lesson.cs` plans five questions on the learner's weakest items (lowest box, then most
   wrong answers). The teacher offers it once per calendar day; it runs as a chain of practice questions, so
   it is private in multiplayer and costs nothing. Four right earns praise, five a Praise Scroll too.
+
+## Addendum: version 0.8 (a path and conversations)
+
+Chosen by the user from the next list.
+
+- **The teacher's path.** `Data/goals.tsv` lists twelve stages of about five phrases each, in the order a
+  normal game meets them, with alternatives where worlds differ. A stage is done when each of its phrases has
+  been met, so it needs no state of its own beyond how many stages have been rewarded (`Core/Goals.cs`). The
+  teacher names the next thing to try; the dictionary has a Path view; each stage earns a Praise Scroll.
+- **Conversations.** `Data/dialogues.tsv` holds replies the player can give and lines the teacher says, each
+  naming its fitting reply and three that do not fit. A conversation is shown in the quiz panel as the player's
+  own practice question (`QuizKind.Dialogue`, never sent between players) and does not touch any word's score.
+  It replaces "Quiz me" on the teacher's first button; a practice question is still on the practice key and the
+  Quiz Bell.

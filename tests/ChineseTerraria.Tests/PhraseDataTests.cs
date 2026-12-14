@@ -145,7 +145,138 @@ public class PhraseDataTests
             Assert.True(book.WordByHanzi(c.ToString()) is { Group: "number" }, $"{c} is not a number word");
     }
 
-    private static readonly string[] Folders = { "Phrases", "Words", "Sentences", "Greetings" };
+    private static readonly string[] Folders = { "Phrases", "Words", "Sentences", "Greetings", "Dialogues" };
+
+    private static List<Dialogue> TeacherDialogues(out List<Line> replies)
+    {
+        List<Dialogue> dialogues = Dialogues.Parse(File.ReadAllText(Path.Combine(ModFolder, "Data", "dialogues.tsv")), out replies, out var problems);
+        Assert.Empty(problems);
+        return dialogues;
+    }
+
+    private static int Syllables(string pinyin)
+    {
+        const string vowels = "aeiouü";
+        string plain = Pinyin.Plain(pinyin).ToLowerInvariant();
+        int count = 0;
+        for (int i = 0; i < plain.Length; i++)
+        {
+            if (vowels.Contains(plain[i]) && (i == 0 || !vowels.Contains(plain[i - 1])))
+                count++;
+        }
+        return count;
+    }
+
+    /// <summary>The teacher's path: every goal is a real phrase, used once, and a new character starts at the start.</summary>
+    [Fact]
+    public void TheGoalPathIsWellFormed()
+    {
+        PhraseBook book = Book();
+        List<GoalStage> path = GoalPath.Parse(File.ReadAllText(Path.Combine(ModFolder, "Data", "goals.tsv")), book, out var problems);
+        Assert.Empty(problems);
+        Assert.True(path.Count >= 10);
+        Assert.All(path, s => Assert.InRange(s.Goals.Count, 3, 6));
+        Assert.Equal(path.Count, path.Select(s => s.Title).Distinct().Count());
+
+        var progress = new Progress();
+        Assert.Equal(0, GoalPath.Completed(path, progress));
+        // Doing the last alternative of everything in stage one finishes it, and only it.
+        foreach (Goal goal in path[0].Goals)
+        {
+            Assert.False(goal.Done(progress));
+            progress.MarkSeen(goal.Keys[^1]);
+            Assert.True(goal.Done(progress));
+            Assert.Equal(goal.Keys[^1], goal.Shown(progress));
+        }
+        Assert.Equal(1, GoalPath.Completed(path, progress));
+        // A later stage done out of order does not count until the ones before it are done.
+        foreach (Goal goal in path[2].Goals)
+            progress.MarkSeen(goal.Keys[0]);
+        Assert.Equal(1, GoalPath.Completed(path, progress));
+        Assert.Equal(path[1].Goals[0].Keys[0], path[1].Goals[0].Shown(progress));
+        foreach (GoalStage stage in path)
+        {
+            foreach (Goal goal in stage.Goals)
+                progress.MarkSeen(goal.Keys[0]);
+        }
+        Assert.Equal(path.Count, GoalPath.Completed(path, progress));
+    }
+
+    [Fact]
+    public void BadGoalLinesAreReported()
+    {
+        PhraseBook book = Book();
+        List<GoalStage> good = GoalPath.Parse("# c\r\nfirst\tFirst\tmine:Dirt\tmine:Copper|mine:Tin\r\n", book, out var none);
+        Assert.Empty(none);
+        Assert.Equal(new[] { "mine:Copper", "mine:Tin" }, Assert.Single(good).Goals[1].Keys);
+        GoalPath.Parse("a\tTitle\n" +                         // nothing to do
+                       "b\tTitle\tmine:NoSuchThing\n" +       // not a phrase
+                       "c\tTitle\tmine:Dirt\n" +
+                       "c\tTitle\tmine:Stone\n" +             // the name again
+                       "d\tTitle\tmine:Dirt\n", book, out var problems); // the phrase again
+        Assert.Equal(4, problems.Count);
+    }
+
+    /// <summary>The conversations: one syllable per character, replies that differ, and choices that work.</summary>
+    [Fact]
+    public void TheDialoguesAreWellFormed()
+    {
+        List<Dialogue> dialogues = TeacherDialogues(out List<Line> replies);
+        Assert.True(dialogues.Count >= 12);
+        foreach (Line line in replies.Concat(dialogues.Select(d => d.Ask)))
+        {
+            int characters = line.Hanzi.Count(c => c >= 0x4E00 && c <= 0x9FFF);
+            // 哪儿 is two characters said as one syllable.
+            int expected = characters - (line.Hanzi.Contains("哪儿") ? 1 : 0);
+            Assert.True(Syllables(line.Pinyin) == expected, $"{line.Hanzi}: {expected} syllables expected in {line.Pinyin}");
+            Assert.DoesNotContain('[', line.Hanzi + line.Pinyin + line.English);
+            Assert.True(Dialogue.Option(line).Length <= Wire.MaxText);
+        }
+        // Every reply is used somewhere, as a right answer or a wrong one.
+        Assert.Empty(replies.Where(r => !dialogues.Any(d => d.Right == r || d.Wrong.Contains(r))).Select(r => r.Name));
+
+        var rng = new Random(4);
+        string? last = null;
+        var met = new HashSet<string>();
+        for (int i = 0; i < 400; i++)
+        {
+            Dialogue d = Dialogues.Pick(dialogues, last, rng)!;
+            Assert.NotEqual(last, d.Ask.Name);
+            last = d.Ask.Name;
+            met.Add(last);
+            (List<string> options, int correct) = Dialogues.Choices(d, rng);
+            Assert.Equal(4, options.Count);
+            Assert.Equal(4, options.Distinct().Count());
+            QuizFace face = Dialogues.Face(d);
+            Assert.Equal(face.Answer, options[correct]);
+            Assert.Equal(d.Right.Hanzi, face.RevealHanzi);
+            Assert.Equal(d.Ask.Hanzi, face.Main);
+            if (d.Right.Hanzi != d.Ask.Hanzi) // unless the reply is the same words back, its meaning is not given away
+                Assert.DoesNotContain(d.Right.English, face.Sub);
+        }
+        Assert.Equal(dialogues.Count, met.Count);
+        Assert.Null(Dialogues.Pick(new List<Dialogue>(), null, rng));
+        Assert.Equal(dialogues[0], Dialogues.Pick(new[] { dialogues[0] }, dialogues[0].Ask.Name, rng));
+        // The server never accepts a conversation as a team question.
+        Assert.Null(QuizFacts.Face(Book(), QuizKind.Dialogue, "dialogue:hello", 0));
+    }
+
+    [Fact]
+    public void BadDialogueLinesAreReported()
+    {
+        const string replies = "reply\ta\t你好！\tnǐ hǎo!\tHello!\nreply\tb\t再见！\tzàijiàn!\tBye!\n" +
+                               "reply\tc\t谢谢！\txièxie!\tThanks!\nreply\td\t晚安！\twǎn'ān!\tNight!\n";
+        Assert.Single(Dialogues.Parse(replies + "ask\thi\t你好！\tnǐ hǎo!\tHello!\ta\tb,c,d\n", out _, out var none));
+        Assert.Empty(none);
+        Dialogues.Parse(replies +
+            "reply\ta\t你好！\tnǐ hǎo!\tHello!\n" +                         // the reply again
+            "ask\tone\t你好！\tnǐ hǎo!\tHello!\ta\tb,c\n" +                // too few wrong replies
+            "ask\ttwo\t你好！\tnǐ hǎo!\tHello!\ta\ta,b,c\n" +              // the right reply among the wrong
+            "ask\tthree\t你好！\tnǐ hǎo!\tHello!\tz\tb,c,d\n" +            // an unknown reply
+            "ask\tfour\t你好！\tnǐ hǎo!\tHello!\ta\n" +                     // too few fields
+            "say\tfive\t你好！\tnǐ hǎo!\tHello!\n", out _, out var problems); // not a kind of line
+        Assert.Equal(6, problems.Count);
+    }
 
     private static List<Greeting> TeacherGreetings()
     {
@@ -206,6 +337,7 @@ public class PhraseDataTests
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]
+    [InlineData(4)]
     public void EveryClipExistsAndNoneIsLeftOver(int which)
     {
         PhraseBook book = Book();
@@ -214,6 +346,7 @@ public class PhraseDataTests
             0 => book.All.Select(p => p.ClipName),
             1 => book.Words.Select(w => w.Clip.Substring("Words/".Length)),
             3 => TeacherGreetings().Select(g => g.Clip.Substring("Greetings/".Length)),
+            4 => TeacherDialogues(out List<Line> replies).Select(d => "a_" + d.Ask.Name).Concat(replies.Select(r => "r_" + r.Name)),
             _ => book.All.Where(Sentences.CanMake).Select(p => p.ClipName),
         };
         string folder = Path.Combine(ModFolder, "Sounds", Folders[which]);

@@ -72,6 +72,8 @@ def wanted_clips():
         "Sentences": sentences,
         # What the teacher says when spoken to: name, when, Chinese, pinyin, English.
         "Greetings": {"g_" + row[0]: row[2] for row in rows("greetings.tsv")},
+        # Conversations with the teacher: what she asks (a_) and what the player can say back (r_).
+        "Dialogues": {("a_" if row[0] == "ask" else "r_") + row[1]: row[2] for row in rows("dialogues.tsv")},
     }
 
 

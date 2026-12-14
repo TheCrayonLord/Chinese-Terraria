@@ -219,6 +219,9 @@ public class LearnerPlayer : ModPlayer
             _placeSeen = now;
         }
 
+        if (Main.GameUpdateCount % 120 == 7)
+            CheckGoals();
+
         // The teacher moves in once someone has met enough phrases. The world remembers.
         if (!_teacherAsked && Main.GameUpdateCount % 60 == 0
             && Progress.SeenKeys.Count(k => !k.StartsWith("word:")) >= TeacherSystem.PhrasesToArrive)
@@ -384,6 +387,28 @@ public class LearnerPlayer : ModPlayer
 
     // ------------------------------------------------------------------ saving
 
+    /// <summary>How many stages of the teacher's path this character has been rewarded for.</summary>
+    public int GoalsClaimed { get; private set; }
+
+    /// <summary>Rewards each stage of the path the first time it is found complete.</summary>
+    private void CheckGoals()
+    {
+        IReadOnlyList<GoalStage> path = ChineseTerraria.Path;
+        int done = GoalPath.Completed(path, Progress);
+        while (GoalsClaimed < done)
+        {
+            GoalStage stage = path[GoalsClaimed];
+            GoalsClaimed++;
+            Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ModContent.ItemType<Items.PraiseScroll>());
+            string next = GoalsClaimed < path.Count
+                ? $"Next: \"{path[GoalsClaimed].Title}\". The dictionary shows what to do."
+                : "That was the last one. You have walked the whole path!";
+            Main.NewText($"老师: goal {GoalsClaimed} of {path.Count} done: \"{stage.Title}\". A scroll for you. {next}", Draw2.Gold);
+        }
+        // A character from before the path existed, or a shorter path than when it was saved.
+        GoalsClaimed = Math.Min(GoalsClaimed, path.Count);
+    }
+
     /// <summary>The calendar day of the last finished lesson (see <see cref="Lesson.DayNumber"/>), and how many were finished.</summary>
     public int LessonDay { get; private set; }
     public int LessonsDone { get; private set; }
@@ -419,6 +444,7 @@ public class LearnerPlayer : ModPlayer
 
     public override void SaveData(TagCompound tag)
     {
+        tag["goalsClaimed"] = GoalsClaimed;
         tag["lessonDay"] = LessonDay;
         tag["lessonsDone"] = LessonsDone;
         var rows = Progress.Export().ToList();
@@ -436,6 +462,7 @@ public class LearnerPlayer : ModPlayer
     public override void LoadData(TagCompound tag)
     {
         Progress = new Progress();
+        GoalsClaimed = tag.ContainsKey("goalsClaimed") ? tag.GetInt("goalsClaimed") : 0;
         LessonDay = tag.ContainsKey("lessonDay") ? tag.GetInt("lessonDay") : 0;
         LessonsDone = tag.ContainsKey("lessonsDone") ? tag.GetInt("lessonsDone") : 0;
         if (!tag.ContainsKey("keys") || !tag.ContainsKey("right") || !tag.ContainsKey("wrong"))

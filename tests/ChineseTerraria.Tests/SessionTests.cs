@@ -214,7 +214,9 @@ public class SessionTests
         Assert.True(most - fewest <= most / 5, $"turns were uneven: {fewest} to {most}");
 
         // Every kind of question came up, with three and with four choices, and learning happened.
-        Assert.Equal(Enum.GetValues<QuizKind>().Length, kindsShown.Count);
+        // (All but the conversation, which is never a team question.)
+        Assert.Equal(Enum.GetValues<QuizKind>().Length - 1, kindsShown.Count);
+        Assert.DoesNotContain(QuizKind.Dialogue, kindsShown);
         Assert.Equal(new[] { 3, 4 }, optionCounts.OrderBy(c => c));
         Assert.Equal(Rank.Master, learners[0].Progress.Rank);
         Assert.True(learners[3].Progress.Rank >= Rank.Apprentice, "the weakest player never left Beginner");

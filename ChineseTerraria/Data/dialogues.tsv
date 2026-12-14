@@ -1,0 +1,38 @@
+# Short exchanges with the teacher (Mandarin). Two kinds of line, tab separated. Lines starting with # are ignored.
+#   reply  name  Chinese  pinyin  English                    something the player can say
+#   ask    name  Chinese  pinyin  English  right  wrong      something the teacher says; "right" is the name of the
+#                                                            fitting reply, "wrong" three reply names separated by commas
+reply	hello	你好！	nǐ hǎo!	Hello!
+reply	fine	我很好，谢谢。	wǒ hěn hǎo, xièxie.	I am fine, thank you.
+reply	welcome	不客气。	bú kèqi.	You are welcome.
+reply	nevermind	没关系。	méi guānxi.	It does not matter.
+reply	bye	再见！	zàijiàn!	Goodbye!
+reply	sorry	对不起。	duìbuqǐ.	I am sorry.
+reply	thanks	谢谢！	xièxie!	Thank you!
+reply	morning	早上好！	zǎoshang hǎo!	Good morning!
+reply	evening	晚上好！	wǎnshang hǎo!	Good evening!
+reply	night	晚安，老师。	wǎn'ān, lǎoshī.	Good night, teacher.
+reply	nottired	我不累。	wǒ bú lèi.	I am not tired.
+reply	understood	我明白了。	wǒ míngbai le.	I understand now.
+reply	student	是，我是学生。	shì, wǒ shì xuésheng.	Yes, I am a student.
+reply	likeit	我很喜欢。	wǒ hěn xǐhuan.	I like it very much.
+reply	hungry	我很饿。	wǒ hěn è.	I am very hungry.
+reply	thanksteacher	谢谢老师！	xièxie lǎoshī!	Thank you, teacher!
+reply	ok	好的！	hǎo de!	All right!
+reply	mining	我去挖矿。	wǒ qù wā kuàng.	I am going mining.
+ask	hello	你好！	nǐ hǎo!	Hello!	hello	bye,welcome,sorry
+ask	howareyou	你好吗？	nǐ hǎo ma?	How are you?	fine	welcome,bye,nevermind
+ask	thanks	谢谢你！	xièxie nǐ!	Thank you!	welcome	sorry,hello,night
+ask	sorry	对不起。	duìbuqǐ.	I am sorry.	nevermind	welcome,thanks,morning
+ask	bye	再见！	zàijiàn!	Goodbye!	bye	hello,nevermind,welcome
+ask	morning	早上好！	zǎoshang hǎo!	Good morning!	morning	evening,night,bye
+ask	evening	晚上好！	wǎnshang hǎo!	Good evening!	evening	morning,thanks,welcome
+ask	night	祝你晚安。	zhù nǐ wǎn'ān.	I wish you a good night.	night	morning,fine,welcome
+ask	tired	你累吗？	nǐ lèi ma?	Are you tired?	nottired	welcome,bye,student
+ask	understand	你明白吗？	nǐ míngbai ma?	Do you understand?	understood	nevermind,welcome,night
+ask	student	你是学生吗？	nǐ shì xuésheng ma?	Are you a student?	student	welcome,fine,bye
+ask	likechinese	你喜欢中文吗？	nǐ xǐhuan Zhōngwén ma?	Do you like Chinese?	likeit	nottired,nevermind,morning
+ask	hungry	你饿吗？	nǐ è ma?	Are you hungry?	hungry	understood,welcome,bye
+ask	welldone	你做得很好！	nǐ zuò de hěn hǎo!	You did very well!	thanksteacher	sorry,nevermind,bye
+ask	begin	我们开始吧？	wǒmen kāishǐ ba?	Shall we begin?	ok	bye,night,welcome
+ask	where	你去哪儿？	nǐ qù nǎr?	Where are you going?	mining	fine,student,welcome

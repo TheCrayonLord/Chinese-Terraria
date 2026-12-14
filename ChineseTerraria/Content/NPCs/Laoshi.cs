@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using ChineseTerraria.Content.Items;
 using ChineseTerraria.Core;
 using ChineseTerraria.Systems;
@@ -97,7 +98,18 @@ public class Laoshi : ModNPC
         int met = p.SeenKeys.Count;
         if (met < QuizBuilder.MinSeen)
             return "Go and mine, build and fight. I will name what you do, and then I can quiz you.";
-        return $"You have met {met} phrases and words and mastered {p.MasteredCount}. Your rank: {p.Rank}. "
+        string path = "";
+        int done = GoalPath.Completed(ChineseTerraria.Path, p);
+        if (done < ChineseTerraria.Path.Count)
+        {
+            GoalStage stage = ChineseTerraria.Path[done];
+            Goal? next = stage.Goals.FirstOrDefault(g => !g.Done(p));
+            Phrase? phrase = next == null ? null : ChineseTerraria.Book.Item(next.Keys[0]) as Phrase;
+            if (phrase != null)
+                path = $"Your goal now: \"{stage.Title}\" ({stage.DoneCount(p)} of {stage.Goals.Count} done). "
+                    + $"Next, try this: {phrase.Hanzi} ({Glyphs.Fit(phrase.Pinyin)}), {phrase.English}. The dictionary shows the whole path.\n\n";
+        }
+        return path + $"You have met {met} phrases and words and mastered {p.MasteredCount}. Your rank: {p.Rank}. "
             + (me.LessonReady
                 ? $"I have today's lesson ready: {Lesson.Length} questions on what you know least well."
                 : me.LessonAvailable
@@ -107,7 +119,7 @@ public class Laoshi : ModNPC
 
     public override void SetChatButtons(ref string button, ref string button2)
     {
-        button = LearnerPlayer.Local is { LessonReady: true } ? "Today's lesson" : "Quiz me";
+        button = LearnerPlayer.Local is { LessonReady: true } ? "Today's lesson" : "Chat in Chinese";
         button2 = "Shop";
     }
 
@@ -123,7 +135,7 @@ public class Laoshi : ModNPC
         if (LearnerPlayer.Local is { LessonReady: true })
             QuizSystem.LessonAfterChat = true;
         else
-            QuizSystem.PracticeAfterChat = true;
+            QuizSystem.DialogueAfterChat = true;
     }
 
     public override void AddShops()
