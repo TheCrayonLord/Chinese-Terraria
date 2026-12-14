@@ -30,7 +30,14 @@ public sealed record Quiz(QuizKind Kind, string ItemKey, int Variant, IReadOnlyL
 /// <summary>What a question shows on screen and what its right answer is.</summary>
 public sealed record QuizFace(
     string Question, string Main, string Sub, string Answer, string? Clip,
-    string RevealHanzi, string RevealPinyin, string RevealEnglish);
+    string RevealHanzi, string RevealPinyin, string RevealEnglish)
+{
+    /// <summary>The syllables of <see cref="RevealPinyin"/>, when it is a single word or phrase; null for a sentence.</summary>
+    public IReadOnlyList<string>? RevealSyllables { get; init; }
+
+    /// <summary>The words the answer is made of, for the explanation shown with the result. Empty for a single word.</summary>
+    public IReadOnlyList<Word> Parts { get; init; } = System.Array.Empty<Word>();
+}
 
 /// <summary>What the player allows and has reached. Decides the kinds of question they get.</summary>
 /// <param name="HasClip">Says whether a recording exists for a clip path. Null means every clip exists.</param>
@@ -53,6 +60,16 @@ public static class QuizFacts
     };
 
     public static QuizFace? Face(PhraseBook book, QuizKind kind, string itemKey, int variant)
+    {
+        QuizFace? face = Bare(book, kind, itemKey, variant);
+        if (face == null)
+            return null;
+        ILearnItem item = book.Item(itemKey)!;
+        IReadOnlyList<Word> parts = item is Phrase { Words.Count: > 1 } phrase ? phrase.Words : System.Array.Empty<Word>();
+        return face with { RevealSyllables = kind == QuizKind.Sentence ? null : item.Syllables, Parts = parts };
+    }
+
+    private static QuizFace? Bare(PhraseBook book, QuizKind kind, string itemKey, int variant)
     {
         ILearnItem? item = book.Item(itemKey);
         if (item == null)

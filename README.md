@@ -45,7 +45,8 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   6. *Sentence*: a full sentence built around a phrase you know, such as 我想挖石头 ("I want to mine stone") or
      别挖石头! ("Don't mine stone!"). Pick the English.
 
-  Click an answer or press its number key. Wrong answers are taken from the same family as the right one
+  Click an answer or press its number key. With the answer you see the pinyin, the meaning and the words the
+  phrase is made of. Wrong answers are taken from the same family as the right one
   (verbs for a verb, monsters for a monster), so you cannot guess by elimination.
 - **Review that adapts.** Each right answer makes an item come back later (after 2, 4, 10, 30, then 90
   quizzes); a wrong answer brings it back soon. Three right answers in a row *master* an item; slip on a
@@ -56,8 +57,12 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
     in a row adds 20 seconds, up to 5 minutes, and the teacher cheers at 3, 5, 10 and 20 in a row.
   - Wrong: *Teacher's Scolding* for 1 minute: you are slower and have less defense.
   - Harsh mode (off by default): a wrong answer also costs a quarter of your maximum life. It never kills you.
+- **Practice.** Press **L** for a question whenever you like. Nothing is won or lost, but the answer counts
+  towards what you know. In multiplayer a practice question is yours alone.
+- **Tone colours.** In the dictionary and with quiz answers, each pinyin syllable is coloured by its tone:
+  1st red, 2nd orange, 3rd green, 4th blue, neutral grey.
 - **Dictionary.** Press **K** for everything your character has met: a Phrases tab and a Words tab, sorted A to Z,
-  weakest first or newest first, with how well you know each item, your rank, your streak and a bar showing
+  weakest first or newest first, with how well you know each item, your rank, your streak, your overall accuracy and a bar showing
   how far the next rank is. Progress is saved with the character.
 - **Fair timing.** The teacher needs you to have met at least 3 things, and never asks while a boss is alive,
   an enemy is near you, or you have the map, a menu, the chat or an NPC conversation open.
@@ -138,6 +143,8 @@ Each player has their own **Chinese Terraria Study** settings:
 | Ask about single words | on | Quiz the words inside phrases, not only whole phrases |
 | Ask about whole sentences | on | Sentence questions (from Scholar) |
 | Narrate in whole sentences | on | "I mined stone" instead of "mine stone" once you know the phrase |
+| Colour pinyin by tone | on | Colour each syllable by its tone in the dictionary and with quiz answers |
+| Hide English for mastered phrases | off | Mastered phrases are narrated in Chinese only, so you recall the meaning |
 
 and their own **Chinese Terraria Voice** settings:
 
@@ -146,7 +153,7 @@ and their own **Chinese Terraria Voice** settings:
 | Teacher speaks | on | Play the spoken Chinese |
 | Voice volume | 80 | How loud the teacher is, on top of the game's sound volume |
 
-The dictionary key can be changed in **Settings → Controls → Keybindings**, under Chinese Terraria.
+The dictionary and practice keys can be changed in **Settings → Controls → Keybindings**, under Chinese Terraria.
 
 ## What it does not do
 
@@ -256,6 +263,9 @@ Things to try in the game, since they could not be tried while writing the mod:
 - [ ] After a right answer, repeating that action is narrated as a sentence (我挖了土 · I dug dirt).
 - [ ] K opens the dictionary; the tabs and sort buttons work; the mouse wheel scrolls it; clicking a row says
       it; K or Close shuts it.
+- [ ] The pinyin in the dictionary and with quiz answers is coloured by tone, with the pieces lined up properly.
+- [ ] L opens a practice question; answering it gives no buff or debuff.
+- [ ] A new character gets the two welcome lines in chat.
 - [ ] After saving and re-entering the world, the dictionary still has your phrases, levels and streak.
 - [ ] Setting Difficulty to Scholar brings pinyin, tone and sentence questions (for items answered right once),
       with four choices and keys 1 to 4.
@@ -269,6 +279,7 @@ Things to try in the game, since they could not be tried while writing the mod:
 - [ ] With *Wrong answers in multiplayer* set to Softened, only the answering player is scolded.
 - [ ] Letting the timer run out counts as wrong.
 - [ ] The next quiz goes to the other player.
+- [ ] A practice question (L) shows only on your own screen and does not stop the game.
 - [ ] If the chosen player leaves mid-question, the question disappears and nobody is punished.
 
 ## For developers
@@ -302,6 +313,11 @@ dotnet test tests/ChineseTerraria.Tests
 ```bash
 (cd ChineseTerraria && dotnet build)
 ```
+
+The tests include a simulated session (`SessionTests.cs`): pretend players meet phrases from the real lists
+while the multiplayer referee takes turns asking them, with every message passing through the real message
+format and some players cheating, stalling or leaving. It is the closest thing to playing that runs without the
+game.
 
 The setup script downloads tModLoader from its official GitHub releases into `.tml/`. The build writes
 `ChineseTerraria.tmod` into tModLoader's `Mods` folder.

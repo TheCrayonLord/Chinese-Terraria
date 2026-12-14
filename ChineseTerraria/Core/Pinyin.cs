@@ -70,6 +70,37 @@ public static class Pinyin
     }
 
     /// <summary>
+    /// Cuts pinyin text into pieces by syllable, each with its tone (0 for neutral, and for the spaces and
+    /// apostrophes between syllables). Null when the text is not spelled by exactly these syllables.
+    /// </summary>
+    public static List<(string Text, int Tone)>? Runs(string text, IReadOnlyList<string> syllables)
+    {
+        var runs = new List<(string, int)>();
+        int i = 0;
+        foreach (string syllable in syllables)
+        {
+            int start = i;
+            while (i < text.Length && !char.IsLetter(text[i]))
+                i++;
+            if (i > start)
+                runs.Add((text.Substring(start, i - start), 0));
+            if (i + syllable.Length > text.Length
+                || string.Compare(text, i, syllable, 0, syllable.Length, CultureInfo.InvariantCulture, CompareOptions.IgnoreCase) != 0)
+                return null;
+            runs.Add((text.Substring(i, syllable.Length), Tone(syllable)));
+            i += syllable.Length;
+        }
+        for (int k = i; k < text.Length; k++)
+        {
+            if (char.IsLetter(text[k]))
+                return null;
+        }
+        if (i < text.Length)
+            runs.Add((text.Substring(i), 0));
+        return runs;
+    }
+
+    /// <summary>
     /// Rewrites pinyin text with other syllables in place of the originals, keeping its spaces and capitals.
     /// Null when the text is not spelled by exactly these syllables.
     /// </summary>

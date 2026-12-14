@@ -32,6 +32,12 @@ public class StudyConfig : ModConfig
     [DefaultValue(true)]
     public bool NarrateSentences;
 
+    [DefaultValue(true)]
+    public bool ColourTones;
+
+    [DefaultValue(false)]
+    public bool HideEnglishWhenMastered;
+
     /// <summary>The settings as the quiz builder wants them.</summary>
     public static QuizSettings For(Progress progress, bool canListen, System.Func<string, bool> hasClip)
     {

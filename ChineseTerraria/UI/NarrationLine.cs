@@ -18,9 +18,10 @@ public static class NarrationLine
     private static int _ticksLeft;
 
     /// <param name="withWords">Also show the phrase word by word, for a phrase met for the first time.</param>
-    public static void Show(Phrase phrase, bool withWords)
+    /// <param name="hideEnglish">Leave the English out, for a learner who wants to recall it themselves.</param>
+    public static void Show(Phrase phrase, bool withWords, bool hideEnglish = false)
     {
-        _text = $"{phrase.Hanzi}  ·  {Glyphs.Fit(phrase.Pinyin)}  ·  {phrase.English}";
+        _text = $"{phrase.Hanzi}  ·  {Glyphs.Fit(phrase.Pinyin)}" + (hideEnglish ? "" : $"  ·  {phrase.English}");
         _words = withWords && phrase.Words.Count > 1
             ? string.Join("   +   ", phrase.Words.Select(w => $"{w.Hanzi} {Glyphs.Fit(w.Pinyin)}: {w.English}"))
             : "";
@@ -28,9 +29,9 @@ public static class NarrationLine
         Voice.Say(phrase);
     }
 
-    public static void Show(Sentence sentence, string clip)
+    public static void Show(Sentence sentence, string clip, bool hideEnglish = false)
     {
-        _text = $"{sentence.Hanzi}  ·  {Glyphs.Fit(sentence.Pinyin)}  ·  {sentence.English}";
+        _text = $"{sentence.Hanzi}  ·  {Glyphs.Fit(sentence.Pinyin)}" + (hideEnglish ? "" : $"  ·  {sentence.English}");
         _words = "";
         _ticksLeft = ShownTicks;
         Voice.Say(clip);

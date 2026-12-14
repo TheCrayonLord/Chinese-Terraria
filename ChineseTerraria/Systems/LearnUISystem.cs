@@ -19,6 +19,8 @@ public class LearnUISystem : ModSystem
         bool typing = Main.drawingPlayerChat || Main.editSign || Main.editChest || Main.blockInput;
         if (!Main.gameMenu && !typing && ChineseTerraria.DictionaryKey?.JustPressed == true)
             DictionaryPanel.Toggle();
+        if (!Main.gameMenu && !typing && ChineseTerraria.PracticeKey?.JustPressed == true)
+            QuizSystem.StartPractice();
     }
 
     public override void OnWorldUnload()

@@ -41,6 +41,8 @@ public class QuizSystem : ModSystem
         public int GraceTicks = 30;
         /// <summary>The teacher has read the question aloud.</summary>
         public bool Spoken;
+        /// <summary>The player asked for this question themselves: it is theirs alone, with no reward or penalty.</summary>
+        public bool Practice;
 
         /// <summary>The clip the player may hear before answering, or null when hearing it would give the answer away.</summary>
         public string? QuestionClip =>
@@ -68,7 +70,7 @@ public class QuizSystem : ModSystem
     }
 
     private const int ResultShownTicks = 60 * 4;
-    private const int RetryTicks = 60 * 10;
+    private const int RetryTicks = Referee.RetryTicks;
     private const int HostileRangeTiles = 60;
 
     private static readonly Random Rng = new();
@@ -118,9 +120,7 @@ public class QuizSystem : ModSystem
         Current = null;
         _myQuiz = null;
         _ticksSinceQuiz = 0;
-        _phase = Phase.Idle;
-        _askedThisRound.Clear();
-        _turns = new TurnOrder();
+        _referee = null;
         _swallowNumberKeys = false;
     }
 
@@ -186,6 +186,24 @@ public class QuizSystem : ModSystem
         Current = view;
     }
 
+    /// <summary>The player asks for a question now. Nothing is won or lost, but the answer counts towards what they know.</summary>
+    public static void StartPractice()
+    {
+        LearnerPlayer? me = LearnerPlayer.Local;
+        if (me == null || Current != null || ScreenBusy())
+            return;
+        Quiz? quiz = BuildFor(me);
+        View? view = quiz == null ? null : MakeView(Main.myPlayer, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options, 0);
+        if (view == null)
+        {
+            Main.NewText($"老师: there is nothing to practise yet. Meet at least {QuizBuilder.MinSeen} things first.", Color.LightGray);
+            return;
+        }
+        view.Practice = true;
+        _myQuiz = quiz;
+        Current = view;
+    }
+
     private static Quiz? BuildFor(LearnerPlayer me) =>
         QuizBuilder.Build(ChineseTerraria.Book, me.Progress, StudyConfig.For(me.Progress, Voice.Enabled, Voice.Has), Rng);
 
@@ -199,8 +217,9 @@ public class QuizSystem : ModSystem
         Current.Chosen = choice;
         _swallowNumberKeys = true;
 
-        if (Main.netMode == NetmodeID.SinglePlayer)
+        if (Main.netMode == NetmodeID.SinglePlayer || Current.Practice)
         {
+            // Nobody else is involved: the answer is checked here.
             Quiz quiz = _myQuiz!;
             ShowResult(Main.myPlayer, choice, quiz.CorrectIndex, quiz.Kind, quiz.ItemKey, quiz.Variant);
         }
@@ -227,6 +246,8 @@ public class QuizSystem : ModSystem
     public static void ClientShow(int answerer, QuizKind kind, string itemKey, int variant, string[] options, int seconds)
     {
         // Null only if this game's book differs from the server's, which the game does not allow for this mod.
+        if (Current is { Practice: true })
+            _myQuiz = null; // a real question takes the place of a practice one
         Current = MakeView(answerer, kind, itemKey, variant, options, Math.Max(1, seconds));
     }
 
@@ -255,6 +276,9 @@ public class QuizSystem : ModSystem
 
         // Normally the question is on screen. Someone who joined in the middle of it has only the result.
         bool sawQuestion = Current != null;
+        // A practice question is this player's own. A result from the server always belongs to a real question,
+        // which would have replaced a practice one on screen.
+        bool practice = Current is { Practice: true };
         QuizFace? face = Current?.Face ?? QuizFacts.Face(ChineseTerraria.Book, kind, itemKey, variant);
         if (Current != null)
         {
@@ -274,17 +298,18 @@ public class QuizSystem : ModSystem
             if (mine && _myQuiz != null)
                 me.RecordAnswer(_myQuiz.ItemKey, correct);
             // Someone who joined in the middle never saw the question, and is left out of its result.
-            if (mine || sawQuestion)
+            if (!practice && (mine || sawQuestion))
                 me.ApplyResult(correct, mine);
         }
         _myQuiz = null;
-        _ticksSinceQuiz = 0;
+        if (!practice)
+            _ticksSinceQuiz = 0;
 
-        bool alone = Main.netMode == NetmodeID.SinglePlayer;
+        bool alone = Main.netMode == NetmodeID.SinglePlayer || practice;
         bool softened = ModContent.GetInstance<LearnConfig>().SharedPenalty == SharedPenalty.Softened;
         string who = alone || answerer < 0 || answerer >= Main.maxPlayers ? "You" : Main.player[answerer].name;
         string verdict = correct ? "answered right" : timedOut ? "ran out of time" : "answered wrong";
-        string fate = alone ? "" : correct ? " Everyone is praised." : softened ? "" : " Everyone is scolded.";
+        string fate = practice ? " (Practice: no reward or penalty.)" : alone ? "" : correct ? " Everyone is praised." : softened ? "" : " Everyone is scolded.";
         string reveal = face == null ? "" : $" {face.RevealHanzi} ({Glyphs.Fit(face.RevealPinyin)}) = {face.RevealEnglish}.";
         Main.NewText($"老师: {who} {verdict}.{reveal}{fate}", correct ? new Color(120, 230, 140) : new Color(240, 120, 110));
     }
@@ -336,126 +361,45 @@ public class QuizSystem : ModSystem
 
     // ------------------------------------------------------------------ server
 
-    private enum Phase { Idle, Asking, Running }
-
-    private const int AskTimeoutTicks = 60 * 3;
-
-    private static Phase _phase;
-    private static TurnOrder _turns = new();
-    private static readonly HashSet<int> _askedThisRound = new();
-    private static int _phasePlayer;
-    private static int _phaseTicks;
-    private static QuizKind _kind;
-    private static string _itemKey = "";
-    private static int _variant, _optionCount, _correctIndex;
-
-    private static void UpdateServer()
+    /// <summary>The referee's view of the game. The rules themselves are in Core/Referee.cs.</summary>
+    private sealed class Host : IRefereeHost
     {
-        switch (_phase)
+        public IReadOnlyList<int> PlayersWhoCanBeAsked()
         {
-            case Phase.Idle:
-                if (++_ticksSinceQuiz < IntervalTicks)
-                    return;
-                if (BossAlive())
-                {
-                    _ticksSinceQuiz = Math.Max(0, IntervalTicks - RetryTicks);
-                    return;
-                }
-                _askedThisRound.Clear();
-                AskNextPlayer();
-                break;
-
-            case Phase.Asking:
-                if (--_phaseTicks <= 0 || !Main.player[_phasePlayer].active)
-                    AskNextPlayer();
-                break;
-
-            case Phase.Running:
-                if (!Main.player[_phasePlayer].active)
-                {
-                    Packets.SendCancel();
-                    EndRound(0);
-                }
-                else if (--_phaseTicks <= 0)
-                {
-                    FinishRunning(byte.MaxValue);
-                }
-                break;
-        }
-    }
-
-    /// <summary>Ask the next player in turn who has not been asked this round; give up for a while when nobody is left.</summary>
-    private static void AskNextPlayer()
-    {
-        var candidates = new List<int>();
-        for (int i = 0; i < Main.maxPlayers; i++)
-        {
-            Player player = Main.player[i];
-            if (player.active && !player.dead && !_askedThisRound.Contains(i))
-                candidates.Add(i);
+            var players = new List<int>();
+            for (int i = 0; i < Main.maxPlayers; i++)
+            {
+                if (Main.player[i].active && !Main.player[i].dead)
+                    players.Add(i);
+            }
+            return players;
         }
 
-        int? next = _turns.Next(candidates);
-        if (next == null)
-        {
-            EndRound(Math.Max(0, IntervalTicks - RetryTicks));
-            return;
-        }
+        public bool IsPresent(int player) => player >= 0 && player < Main.maxPlayers && Main.player[player].active;
 
-        _askedThisRound.Add(next.Value);
-        _phase = Phase.Asking;
-        _phasePlayer = next.Value;
-        _phaseTicks = AskTimeoutTicks;
-        Packets.SendRequest(next.Value);
+        public bool BossAlive => QuizSystem.BossAlive();
+
+        public void SendRequest(int toPlayer) => Packets.SendRequest(toPlayer);
+
+        public void SendShow(int answerer, QuizKind kind, string itemKey, int variant, IReadOnlyList<string> options, int seconds) =>
+            Packets.SendShow(answerer, kind, itemKey, variant, options, seconds);
+
+        public void SendResult(int answerer, int chosen, int correctIndex, QuizKind kind, string itemKey, int variant) =>
+            Packets.SendResult(answerer, chosen, correctIndex, kind, itemKey, variant);
+
+        public void SendCancel() => Packets.SendCancel();
     }
 
-    private static void EndRound(int ticksAlreadyWaited)
-    {
-        _phase = Phase.Idle;
-        _ticksSinceQuiz = ticksAlreadyWaited;
-        _askedThisRound.Clear();
-    }
+    private static Referee? _referee;
 
-    public static void ServerDeclined(int from)
-    {
-        if (_phase == Phase.Asking && from == _phasePlayer)
-            AskNextPlayer();
-    }
+    private static Referee Server => _referee ??= new Referee(ChineseTerraria.Book, new Host());
 
-    public static void ServerOffered(int from, QuizKind kind, string itemKey, int variant, string[] options)
-    {
-        if (_phase != Phase.Asking || from != _phasePlayer)
-            return;
+    private static void UpdateServer() => Server.Tick(IntervalTicks, AnswerSeconds);
 
-        // The server works out the right answer itself, from its own copy of the book.
-        // A question it could not have asked is treated as "cannot be asked right now".
-        int correctIndex = QuizFacts.Check(ChineseTerraria.Book, kind, itemKey, variant, options);
-        if (correctIndex < 0)
-        {
-            AskNextPlayer();
-            return;
-        }
+    public static void ServerDeclined(int from) => Server.Declined(from);
 
-        int seconds = AnswerSeconds;
-        _phase = Phase.Running;
-        _phaseTicks = seconds * 60;
-        _kind = kind;
-        _itemKey = itemKey;
-        _variant = variant;
-        _optionCount = options.Length;
-        _correctIndex = correctIndex;
-        Packets.SendShow(from, kind, itemKey, variant, options, seconds);
-    }
+    public static void ServerOffered(int from, QuizKind kind, string itemKey, int variant, string[] options) =>
+        Server.Offered(from, kind, itemKey, variant, options);
 
-    public static void ServerAnswered(int from, int choice)
-    {
-        if (_phase == Phase.Running && from == _phasePlayer && choice >= 0 && choice < _optionCount)
-            FinishRunning(choice);
-    }
-
-    private static void FinishRunning(int chosen)
-    {
-        Packets.SendResult(_phasePlayer, chosen, _correctIndex, _kind, _itemKey, _variant);
-        EndRound(0);
-    }
+    public static void ServerAnswered(int from, int choice) => Server.Answered(from, choice);
 }

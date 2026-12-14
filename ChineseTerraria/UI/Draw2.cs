@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using ChineseTerraria.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -26,6 +28,51 @@ public static class Draw2
             return scale;
         float natural = FontAssets.MouseText.Value.MeasureString(text).X;
         return natural * scale <= width || natural <= 0 ? scale : Math.Max(0.45f, width / natural);
+    }
+
+    private static readonly Color[] ToneColours =
+    {
+        new(205, 205, 205), // neutral
+        new(255, 120, 120), // 1st: high and level
+        new(255, 195, 95),  // 2nd: rising
+        new(125, 225, 135), // 3rd: dipping
+        new(125, 175, 255), // 4th: falling
+    };
+
+    /// <summary>
+    /// Draws pinyin, each syllable in the colour of its tone when the player wants that and the syllables are known;
+    /// otherwise in one colour. The text shrinks to fit the width.
+    /// </summary>
+    public static void Pinyin(SpriteBatch spriteBatch, string pinyin, IReadOnlyList<string>? syllables, Vector2 position, Color plain,
+        float maxScale, float width, float anchorX, float anchorY)
+    {
+        string whole = Glyphs.Fit(pinyin);
+        float scale = Fit(whole, maxScale, width);
+        List<(string Text, int Tone)>? runs = syllables != null && ModContent.GetInstance<StudyConfig>().ColourTones
+            ? Core.Pinyin.Runs(pinyin, syllables)
+            : null;
+        if (runs == null)
+        {
+            Utils.DrawBorderString(spriteBatch, whole, position, plain, scale, anchorX, anchorY);
+            return;
+        }
+
+        var pieces = new List<(string Text, float Width, int Tone)>();
+        float total = 0;
+        foreach ((string text, int tone) in runs)
+        {
+            string fitted = Glyphs.Fit(text);
+            float w = FontAssets.MouseText.Value.MeasureString(fitted).X * scale;
+            pieces.Add((fitted, w, tone));
+            total += w;
+        }
+        float x = position.X - total * anchorX;
+        foreach ((string text, float w, int tone) in pieces)
+        {
+            if (text.Trim().Length > 0)
+                Utils.DrawBorderString(spriteBatch, text, new Vector2(x, position.Y), ToneColours[Math.Clamp(tone, 0, 4)], scale, 0f, anchorY);
+            x += w;
+        }
     }
 
     /// <summary>A framed panel. Falls back to the game's plain box if the mod's picture is missing.</summary>

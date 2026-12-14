@@ -101,8 +101,11 @@ public static class DictionaryPanel
         // Title, rank and streak.
         (string rankHanzi, _, string rankEnglish) = Ranks.Title(progress.Rank);
         Utils.DrawBorderString(spriteBatch, "词典 Dictionary", new Vector2(panel.X + Pad, panel.Y + Pad), Draw2.Gold, 0.95f);
-        string standing = $"Rank: {rankHanzi} {rankEnglish}     Streak: {progress.Streak} (best {progress.BestStreak})";
-        Utils.DrawBorderString(spriteBatch, standing, new Vector2(panel.X + Pad + 170, panel.Y + Pad + 2), Color.White, 0.8f);
+        (int allRight, int allWrong) = progress.Totals;
+        string accuracy = allRight + allWrong > 0 ? $"     Right: {100 * allRight / (allRight + allWrong)}%" : "";
+        string standing = $"Rank: {rankHanzi} {rankEnglish}     Streak: {progress.Streak} (best {progress.BestStreak}){accuracy}";
+        Utils.DrawBorderString(spriteBatch, standing, new Vector2(panel.X + Pad + 170, panel.Y + Pad + 2), Color.White,
+            Draw2.Fit(standing, 0.8f, Width - Pad * 2 - 170 - 80));
         if (Draw2.Button(spriteBatch, new Rectangle(panel.Right - Pad - 70, panel.Y + Pad - 4, 70, 26), "Close"))
         {
             Visible = false;
@@ -170,9 +173,9 @@ public static class DictionaryPanel
                 if (Mouse.Clicked)
                     Voice.Say(item);
             }
-            string pinyin = Glyphs.Fit(item.Pinyin);
             Utils.DrawBorderString(spriteBatch, item.Hanzi, new Vector2(panel.X + Pad, y), Color.White, Draw2.Fit(item.Hanzi, 0.9f, pinyinX - 8));
-            Utils.DrawBorderString(spriteBatch, pinyin, new Vector2(panel.X + Pad + pinyinX, y), Draw2.PinyinBlue, Draw2.Fit(pinyin, 0.8f, englishX - pinyinX - 8));
+            Draw2.Pinyin(spriteBatch, item.Pinyin, item.Syllables, new Vector2(panel.X + Pad + pinyinX, y), Draw2.PinyinBlue,
+                0.8f, englishX - pinyinX - 8, 0f, 0f);
             Utils.DrawBorderString(spriteBatch, item.English, new Vector2(panel.X + Pad + englishX, y), new Color(225, 225, 225),
                 Draw2.Fit(item.English, 0.8f, Width - Pad * 2 - englishX - levelX - 70));
 
@@ -188,7 +191,8 @@ public static class DictionaryPanel
         }
 
         string more = maxScroll > 0 ? $" Scroll for more ({_scroll + 1} to {Math.Min(_rows.Count, _scroll + visibleRows)} of {_rows.Count})." : "";
-        string footer = $"Click a row to hear it.{more} Squares: how well you know it. Green: right. Red: wrong.";
+        string practiceKey = ChineseTerraria.PracticeKey?.GetAssignedKeys().FirstOrDefault() ?? "the practice key";
+        string footer = $"Click a row to hear it.{more} Squares: how well you know it. Press {practiceKey} to practise.";
         Utils.DrawBorderString(spriteBatch, footer, new Vector2(panel.Center.X, panel.Bottom - Pad - 6), new Color(200, 200, 200),
             Draw2.Fit(footer, 0.75f, Width - Pad * 2), 0.5f, 0.5f);
     }

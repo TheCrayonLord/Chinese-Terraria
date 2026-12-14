@@ -150,6 +150,17 @@ public class PinyinTests
         Assert.Equal(expected, Pinyin.WithTone(syllable, tone));
 
     [Fact]
+    public void CutsPinyinIntoSyllablesWithTheirTones()
+    {
+        var runs = Pinyin.Runs("wā shítou", new[] { "wā", "shí", "tou" })!;
+        Assert.Equal(new[] { ("wā", 1), (" ", 0), ("shí", 2), ("tou", 0) }, runs);
+        Assert.Equal("Nǚ'ér", string.Concat(Pinyin.Runs("Nǚ'ér", new[] { "nǚ", "ér" })!.Select(r => r.Text)));
+        Assert.Equal(new[] { 3, 0, 2 }, Pinyin.Runs("Nǚ'ér", new[] { "nǚ", "ér" })!.Select(r => r.Tone));
+        Assert.Null(Pinyin.Runs("wā shítou", new[] { "wā", "shí" }));
+        Assert.Null(Pinyin.Runs("wā", new[] { "fàng" }));
+    }
+
+    [Fact]
     public void ReplacesSyllablesKeepingSpacesAndCapitals()
     {
         Assert.Equal("wà shitóu", Pinyin.Replace("wā shítou", new[] { "wā", "shí", "tou" }, new[] { "wà", "shi", "tóu" }));
@@ -223,6 +234,7 @@ public class ProgressTests
         Assert.Equal(0, progress.Streak);
         Assert.Equal(3, progress.BestStreak);
         Assert.Equal((3, 1), progress.Score("mine:Stone"));
+        Assert.Equal((3, 1), progress.Totals);
         Assert.Equal(4, progress.Sequence);
     }
 
@@ -554,6 +566,19 @@ public class QuizTests
         QuizFace sentence = QuizFacts.Face(book, QuizKind.Sentence, "mine:Stone", 0)!;
         Assert.Equal(("我挖了石头", "I mined stone", "Sentences/mine_Stone"), (sentence.Main, sentence.Answer, sentence.Clip));
         Assert.Null(QuizFacts.Face(book, QuizKind.Sentence, "mine:Stone", 2)!.Clip);
+    }
+
+    [Fact]
+    public void TheAnswerComesWithItsWordsAndSyllables()
+    {
+        PhraseBook book = Sample.Book();
+        QuizFace phrase = QuizFacts.Face(book, QuizKind.Meaning, "mine:Stone", 0)!;
+        Assert.Equal(new[] { "挖", "石头" }, phrase.Parts.Select(w => w.Hanzi));
+        Assert.Equal(new[] { "wā", "shí", "tou" }, phrase.RevealSyllables);
+        Assert.Empty(QuizFacts.Face(book, QuizKind.Meaning, "word:石头", 0)!.Parts);
+        QuizFace sentence = QuizFacts.Face(book, QuizKind.Sentence, "mine:Stone", 0)!;
+        Assert.Null(sentence.RevealSyllables); // the sentence adds words of its own
+        Assert.Equal(2, sentence.Parts.Count);
     }
 
     [Fact]

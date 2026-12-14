@@ -14,6 +14,8 @@ public class ChineseTerraria : Mod
 
     public static ModKeybind? DictionaryKey { get; private set; }
 
+    public static ModKeybind? PracticeKey { get; private set; }
+
     public override void Load()
     {
         string phrases = Encoding.UTF8.GetString(GetFileBytes("Data/phrases.tsv"));
@@ -24,12 +26,16 @@ public class ChineseTerraria : Mod
         Logger.Info($"{Book.All.Count} phrases and {Book.Words.Count} words loaded");
 
         if (!Terraria.Main.dedServ)
+        {
             DictionaryKey = KeybindLoader.RegisterKeybind(this, "OpenDictionary", "K");
+            PracticeKey = KeybindLoader.RegisterKeybind(this, "PracticeNow", "L");
+        }
     }
 
     public override void Unload()
     {
         DictionaryKey = null;
+        PracticeKey = null;
         Book = PhraseBook.Empty;
     }
 

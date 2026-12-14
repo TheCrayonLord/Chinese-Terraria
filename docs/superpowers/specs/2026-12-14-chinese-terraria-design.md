@@ -133,3 +133,13 @@ for every item that needs no playtesting or outside person to be done. What chan
 Still open, because they need a person: playing it, a native speaker's review of text and voice, and publishing
 on the Steam Workshop. Decided against: a town NPC (a large feature of its own) and typed search in the
 dictionary (sorting and tabs cover the need without text input handling that cannot be tested here).
+
+## Addendum: version 0.4 (second improvement round)
+
+The user asked for a second list of improvements to be drawn up and done, ending with a test that everything
+works. Added: a practice key (a private question with no stakes), an explanation with every answer (meaning and
+word breakdown), pinyin coloured by tone, an option to hide English for mastered phrases, a welcome message,
+overall accuracy in the dictionary, and a stricter "cut grass" fallback. The multiplayer referee and the message
+format moved into `Core` (`Referee.cs`, `Wire.cs`) so they run in tests, and `SessionTests.cs` plays a long
+simulated multiplayer session over the real data. That test found that the referee kept passing the turn after
+a boss appeared mid-round; it now stops.

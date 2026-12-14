@@ -21,8 +21,8 @@ public class ActionTiles : GlobalTile
             // Every kind of tree counts as a tree, every kind of cuttable plant as grass.
             if (Main.tileAxe[type] && type != TileID.Cactus)
                 name = "Trees";
-            else if (Main.tileCut[type])
-                name = "Plants";
+            else if (Main.tileCut[type] && !TileID.Sets.TouchDamageDestroyTile[type] && type != TileID.Pots)
+                name = "Plants"; // not thorns, which hurt to touch, and not pots
         }
         LearnerPlayer.Notice(ActionKind.Mine, name);
     }

@@ -29,48 +29,11 @@ public enum PacketId : byte
 
 public static class Packets
 {
-    private const int MaxText = 120;
-
     private static ModPacket Begin(PacketId id)
     {
         ModPacket packet = ModContent.GetInstance<ChineseTerraria>().GetPacket();
         packet.Write((byte)id);
         return packet;
-    }
-
-    private static string ReadText(BinaryReader reader)
-    {
-        string text = reader.ReadString();
-        return text.Length > MaxText ? text.Substring(0, MaxText) : text;
-    }
-
-    // A question travels as its kind, the item it is about, a variant, and the options to choose from.
-    // What it shows and which option is right are worked out from the book at each end.
-    private static void WriteQuestion(BinaryWriter writer, QuizKind kind, string itemKey, int variant, IReadOnlyList<string> options)
-    {
-        writer.Write((byte)kind);
-        writer.Write(itemKey);
-        writer.Write((byte)variant);
-        writer.Write((byte)options.Count);
-        foreach (string option in options)
-            writer.Write(option);
-    }
-
-    private static (QuizKind Kind, string ItemKey, int Variant, string[] Options) ReadQuestion(BinaryReader reader)
-    {
-        var kind = (QuizKind)reader.ReadByte();
-        string itemKey = ReadText(reader);
-        int variant = reader.ReadByte();
-        int count = reader.ReadByte();
-        // Read what was sent, but never keep more than a question can have.
-        var options = new List<string>();
-        for (int i = 0; i < count; i++)
-        {
-            string option = ReadText(reader);
-            if (i <= QuizFacts.MaxOptions)
-                options.Add(option);
-        }
-        return (kind, itemKey, variant, options.ToArray());
     }
 
     // ---- sending ----
@@ -82,7 +45,7 @@ public static class Packets
     public static void SendOffer(Quiz quiz)
     {
         ModPacket packet = Begin(PacketId.QuizOffer);
-        WriteQuestion(packet, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options);
+        Wire.WriteQuestion(packet, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options);
         packet.Send();
     }
 
@@ -90,7 +53,7 @@ public static class Packets
     {
         ModPacket packet = Begin(PacketId.QuizShow);
         packet.Write((byte)answerer);
-        WriteQuestion(packet, kind, itemKey, variant, options);
+        Wire.WriteQuestion(packet, kind, itemKey, variant, options);
         packet.Write((byte)seconds);
         packet.Send();
     }
@@ -135,7 +98,7 @@ public static class Packets
 
             case PacketId.QuizOffer when server:
             {
-                (QuizKind kind, string itemKey, int variant, string[] options) = ReadQuestion(reader);
+                (QuizKind kind, string itemKey, int variant, string[] options) = Wire.ReadQuestion(reader);
                 QuizSystem.ServerOffered(whoAmI, kind, itemKey, variant, options);
                 break;
             }
@@ -143,7 +106,7 @@ public static class Packets
             case PacketId.QuizShow when !server:
             {
                 int answerer = reader.ReadByte();
-                (QuizKind kind, string itemKey, int variant, string[] options) = ReadQuestion(reader);
+                (QuizKind kind, string itemKey, int variant, string[] options) = Wire.ReadQuestion(reader);
                 int seconds = reader.ReadByte();
                 QuizSystem.ClientShow(answerer, kind, itemKey, variant, options, seconds);
                 break;
@@ -159,7 +122,7 @@ public static class Packets
                 int chosen = reader.ReadByte();
                 int correct = reader.ReadByte();
                 var kind = (QuizKind)reader.ReadByte();
-                string itemKey = ReadText(reader);
+                string itemKey = Wire.ReadText(reader);
                 int variant = reader.ReadByte();
                 QuizSystem.ShowResult(answerer, chosen, correct, kind, itemKey, variant);
                 break;

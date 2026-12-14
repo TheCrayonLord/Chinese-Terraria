@@ -10,7 +10,10 @@ Buffs: {
 	}
 }
 
-Keybinds.OpenDictionary.DisplayName: Open Chinese dictionary
+Keybinds: {
+	OpenDictionary.DisplayName: Open Chinese dictionary
+	PracticeNow.DisplayName: Practise a Chinese question now
+}
 
 Configs: {
 	LearnConfig: {
@@ -53,6 +56,16 @@ Configs: {
 		SentenceQuizzes: {
 			Label: Ask about whole sentences
 			Tooltip: From Scholar rank the teacher builds sentences around the phrases you know, such as "I want to mine stone"
+		}
+
+		ColourTones: {
+			Label: Colour pinyin by tone
+			Tooltip: In the dictionary and with quiz answers - 1st tone red, 2nd orange, 3rd green, 4th blue, neutral grey
+		}
+
+		HideEnglishWhenMastered: {
+			Label: Hide English for mastered phrases
+			Tooltip: Once you have mastered a phrase, the teacher names it in Chinese only, so you recall the meaning yourself
 		}
 
 		NarrateSentences: {

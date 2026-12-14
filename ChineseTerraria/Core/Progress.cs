@@ -101,6 +101,9 @@ public sealed class Progress
 
     public (int Right, int Wrong) Score(string key) => _entries.TryGetValue(key, out Entry? e) ? (e.Right, e.Wrong) : (0, 0);
 
+    /// <summary>All answers given so far.</summary>
+    public (int Right, int Wrong) Totals => (_entries.Values.Sum(e => e.Right), _entries.Values.Sum(e => e.Wrong));
+
     public int Box(string key) => _entries.TryGetValue(key, out Entry? e) ? e.Box : 0;
 
     public bool IsMastered(string key) => Box(key) >= MasteredBox;

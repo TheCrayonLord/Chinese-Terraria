@@ -49,8 +49,10 @@ public class LearnerPlayer : ModPlayer
             return;
 
         // Once a phrase has been answered right, the teacher says it as a whole sentence: "I mined stone".
+        StudyConfig study = ModContent.GetInstance<StudyConfig>();
+        bool hideEnglish = study.HideEnglishWhenMastered && me.Progress.IsMastered(phrase.Key);
         Sentence? sentence = null;
-        if (!first && me.Progress.Box(phrase.Key) >= 1 && ModContent.GetInstance<StudyConfig>().NarrateSentences)
+        if (!first && me.Progress.Box(phrase.Key) >= 1 && study.NarrateSentences)
             sentence = Sentences.Make(phrase, Sentences.Past);
         if (sentence != null)
         {
@@ -59,11 +61,11 @@ public class LearnerPlayer : ModPlayer
                 if (ChineseTerraria.Book.WordByHanzi(grammar) is { } word)
                     me.Progress.MarkSeen(word.Key);
             }
-            NarrationLine.Show(sentence, "Sentences/" + phrase.ClipName);
+            NarrationLine.Show(sentence, "Sentences/" + phrase.ClipName, hideEnglish);
         }
         else
         {
-            NarrationLine.Show(phrase, withWords: first);
+            NarrationLine.Show(phrase, withWords: first, hideEnglish);
         }
     }
 
@@ -128,6 +130,14 @@ public class LearnerPlayer : ModPlayer
         _talkingTo = -1;
         _place = _placeSeen = null;
         _worldKnown = false;
+
+        if (Player.whoAmI == Main.myPlayer && Progress.SeenKeys.Count == 0)
+        {
+            string dictionary = ChineseTerraria.DictionaryKey?.GetAssignedKeys().FirstOrDefault() ?? "K";
+            string practice = ChineseTerraria.PracticeKey?.GetAssignedKeys().FirstOrDefault() ?? "L";
+            Main.NewText("老师 (lǎoshī, teacher): 你好! I will name what you do in Mandarin. Mine, build, craft or fight to begin.", new Color(255, 225, 120));
+            Main.NewText($"老师: press {dictionary} for your dictionary and {practice} to practise. Every few minutes I will ask you a question.", new Color(255, 225, 120));
+        }
     }
 
     public override void PostUpdate()
