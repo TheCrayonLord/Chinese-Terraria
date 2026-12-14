@@ -22,6 +22,9 @@ public class ChineseTerraria : Mod
     /// <summary>The short exchanges the teacher can have with the player.</summary>
     public static IReadOnlyList<Dialogue> TeacherDialogues { get; private set; } = System.Array.Empty<Dialogue>();
 
+    /// <summary>Which recordings the audio audit found fit for which use.</summary>
+    public static ClipAudit Audit { get; private set; } = ClipAudit.Clean;
+
     public static ModKeybind? DictionaryKey { get; private set; }
 
     public static ModKeybind? PracticeKey { get; private set; }
@@ -38,7 +41,8 @@ public class ChineseTerraria : Mod
             Logger.Warn(problem);
         Path = GoalPath.Parse(Encoding.UTF8.GetString(GetFileBytes("Data/goals.tsv")), Book, out List<string> goalProblems);
         TeacherDialogues = Dialogues.Parse(Encoding.UTF8.GetString(GetFileBytes("Data/dialogues.tsv")), out _, out List<string> dialogueProblems);
-        foreach (string problem in goalProblems.Concat(dialogueProblems))
+        Audit = ClipAudit.Parse(Encoding.UTF8.GetString(GetFileBytes("Data/clip-audit.tsv")), out List<string> auditProblems);
+        foreach (string problem in goalProblems.Concat(dialogueProblems).Concat(auditProblems))
             Logger.Warn(problem);
         Logger.Info($"{Book.All.Count} phrases and {Book.Words.Count} words loaded");
 
@@ -57,6 +61,7 @@ public class ChineseTerraria : Mod
         TeacherGreetings = System.Array.Empty<Greeting>();
         Path = System.Array.Empty<GoalStage>();
         TeacherDialogues = System.Array.Empty<Dialogue>();
+        Audit = ClipAudit.Clean;
     }
 
     public override void HandlePacket(BinaryReader reader, int whoAmI) => Packets.Handle(reader, whoAmI);

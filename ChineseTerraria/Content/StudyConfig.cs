@@ -52,6 +52,6 @@ public class StudyConfig : ModConfig
             Difficulty.Scholar => Rank.Scholar,
             _ => progress.Rank,
         };
-        return new QuizSettings(rank, config.WordQuizzes, config.SentenceQuizzes, canListen, hasClip);
+        return new QuizSettings(rank, config.WordQuizzes, config.SentenceQuizzes, canListen, hasClip, ChineseTerraria.Audit);
     }
 }

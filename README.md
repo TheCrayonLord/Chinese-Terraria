@@ -199,15 +199,21 @@ The dictionary and practice keys can be changed in **Settings → Controls → K
 ## About the Chinese
 
 Everything is Mandarin: Simplified characters and tone-marked Hanyu Pinyin, written for this mod. It was **not
-reviewed by a native speaker**, and names of Terraria-specific things (ores, monsters, bosses) are our own
-choices and may differ from the official Chinese version of the game. If you spot a mistake, fix the line in
-`ChineseTerraria/Data/phrases.tsv` or `words.tsv`.
+reviewed by a native speaker**. It has been checked by machine against open-source references: every word
+against the CC-CEDICT dictionary, all pinyin against a second source, every character for being Simplified, and
+every game thing against the game's own Chinese name ([docs/audit](docs/audit/README.md) has what was found and
+what was changed). Names of Terraria-specific things are often our own everyday words where the official
+Chinese version uses a game term (石头 for the game's 石块, 兔子 for 兔兔). If you spot a mistake, fix the line
+in `ChineseTerraria/Data/phrases.tsv` or `words.tsv`.
 
 Two things to know about the tones:
 
 - Pinyin is written with each syllable's own tone. In speech some tones shift next to each other (two third
   tones in a row, as in *huǒbǎ*, are said second-then-third). The voice does this; the spelling does not, which
   is the normal way to write pinyin. A Tone question always asks for the written tone.
+- 一 and 不 are the exception: inside a word or phrase they are written the way they are said (*yìqǐ*,
+  *yí kuài*, *bú kèqi*), as most textbooks do, so what you read is what you hear. On their own they are *yī*
+  and *bù*.
 - The sentence patterns are simple textbook grammar (我…了, 我在…, 我想…, 我不想…, 我会…, 我喜欢…, 别…!,
   我们一起…吧, 你想…吗?). Applied mechanically to 400 phrases, a few sentences will sound odd ("I like killing
   the Wall of Flesh"), and their English can be slightly unnatural.
@@ -261,13 +267,25 @@ word by word from the word clips. The clips are compressed harder than before (a
 a clip this short is mostly file header, so there is little more to gain), which keeps the download at about
 14 MB even with 245 more clips.
 
-To check them, every clip was decoded with the game's own audio library (all 1,597 play) and fed back through
-a speech recogniser: 496 of the 504 sentences, 487 of the 512 phrases and 396 of the 528 single words came back as
-the right syllables. Most misses are near-homophones, and a recogniser has little to go on with a one-syllable
-word, so the word figure says more about the recogniser than the voice; still, single words are where a strange
-reading is most likely. Tones were checked against the voice's pronunciation dictionary, and the readings it got wrong are
-corrected in `scripts/voice/pronunciation-overrides.txt`. But nobody has listened to the clips, so expect the
-odd flat or strange reading.
+To check them, every clip was decoded with the game's own audio library (all 1,597 play), and the whole
+set went through a full audit ([docs/audit](docs/audit/README.md)): how the voice engine reads each line was
+compared with the written pinyin (every line now agrees; 19 words it read with the wrong tone were corrected in
+`scripts/voice/pronunciation-overrides.txt`), and every clip was played back to three open-source speech
+recognisers, one of which hears tones.
+
+What that found, plainly: **sentences, conversations and phrases come out well; short single words do not.**
+Two or more recognisers heard exactly the written syllables in 98% of the sentences and 96% of the phrases, but
+in only 76% of the two-syllable words and 25% of the one-syllable words, where this voice tends to add a sound
+before or after the word and let the tone fall. A control run with a different voice showed the recognisers
+cope with single words perfectly well, so the fault is in the clips. The mod therefore uses the result
+(`Data/clip-audit.tsv`):
+
+- 30 one- and two-syllable word clips nobody could make out are not played at all;
+- a clip that fewer than two recognisers heard correctly is never used for a listening question;
+- the tone-listening question only uses clips whose tones the tone recogniser confirmed.
+
+You still hear every one of those words inside its phrases, which are clear. No person has listened to the
+clips yet; a native speaker's ear is still the missing check.
 
 To add clips for new phrases, or to fix a word the voice reads wrongly, see the notes at the top of
 `scripts/voice/generate.py`.
@@ -311,6 +329,9 @@ Things to try in the game, since they could not be tried while writing the mod:
       conversation and opens a practice question. *Shop* sells three items, and each does what it says.
 - [ ] *Today's lesson* asks five questions one after another, shows "lesson, question 2 of 5" in the title, and
       ends with a score in chat and the reward. Afterwards the button reads *Quiz me* until the next day.
+- [ ] In the dictionary, 挖 and 水 are silent when clicked (their single-word clips failed the audit) while
+      挖石头 and 喝水 are spoken. 东西 inside 买东西 sounds like *dōngxi*, with a light second syllable.
+- [ ] The counter question's answer reads *yí kuài shítou* (not *yī*), and 一起 is shown as *yìqǐ*.
 - [ ] At Scholar, a Tone listening question shows "? ? ?", plays the word, and offers four pinyin spellings that
       differ in one tone mark only.
 - [ ] Killing a variant zombie (bald, raincoat, torch) narrates 杀僵尸, and tin, lead, tungsten or platinum armour

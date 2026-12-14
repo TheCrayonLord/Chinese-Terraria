@@ -52,7 +52,15 @@ public sealed record QuizFace(
 
 /// <summary>What the player allows and has reached. Decides the kinds of question they get.</summary>
 /// <param name="HasClip">Says whether a recording exists for a clip path. Null means every clip exists.</param>
-public sealed record QuizSettings(Rank Rank, bool Words = true, bool Sentences = true, bool CanListen = true, Func<string, bool>? HasClip = null);
+/// <param name="Audit">Which recordings are fit for listening questions. Null means all of them.</param>
+public sealed record QuizSettings(Rank Rank, bool Words = true, bool Sentences = true, bool CanListen = true,
+    Func<string, bool>? HasClip = null, ClipAudit? Audit = null)
+{
+    /// <summary>There is a recording of this, and it is clear enough to be asked about by ear.</summary>
+    public bool CanAskByEar(string clip, bool tones = false) =>
+        CanListen && (HasClip == null || HasClip(clip))
+        && (Audit == null || (tones ? Audit.TonesClear(clip) : Audit.Clear(clip)));
+}
 
 /// <summary>
 /// Works out a question's text and right answer from the book alone. In multiplayer the server does this itself,
@@ -81,7 +89,7 @@ public static class QuizFacts
         if (kind == QuizKind.Measure && item is Word { Measure: { } measure } && book.WordByHanzi("一") is { } one)
         {
             // The answer shown is 一 + counter + thing, so its syllables and parts are those three words'.
-            syllables = one.Syllables.Concat(measure.Syllables).Concat(item.Syllables).ToList();
+            syllables = new[] { OneBefore(measure) }.Concat(measure.Syllables).Concat(item.Syllables).ToList();
             parts = new[] { one, measure, (Word)item };
         }
         return face with { RevealSyllables = syllables, Parts = parts };
@@ -128,7 +136,7 @@ public static class QuizFacts
             case QuizKind.Measure when variant == 0 && item is Word { Measure: { } measure } thing && book.WordByHanzi("一") is { } one:
                 return new QuizFace($"Which counter word goes with {thing.Hanzi} ({thing.English})?", $"一 ? {thing.Hanzi}",
                     $"{one.Pinyin} ? {thing.Pinyin}", MeasureOption(measure), null,
-                    one.Hanzi + measure.Hanzi + thing.Hanzi, $"{one.Pinyin} {measure.Pinyin} {thing.Pinyin}", $"one {thing.English}");
+                    one.Hanzi + measure.Hanzi + thing.Hanzi, $"{OneBefore(measure)} {measure.Pinyin} {thing.Pinyin}", $"one {thing.English}");
             case QuizKind.Sentence when item is Phrase phrase:
             {
                 Sentence? s = Sentences.Make(phrase, variant);
@@ -173,6 +181,15 @@ public static class QuizFacts
 
     public static bool CountersOverlap(string a, string b) =>
         OverlappingCounters.Any(set => set.Contains(a) && set.Contains(b));
+
+    /// <summary>
+    /// 一 as it is said before a counter word: yí before a fourth tone (and before 个), yì before the others.
+    /// </summary>
+    public static string OneBefore(Word measure)
+    {
+        int next = measure.Syllables.Count > 0 ? Pinyin.Tone(measure.Syllables[0]) : 0;
+        return next == 4 || next == 0 ? "yí" : "yì";
+    }
 
     /// <summary>How a counter word is written as a choice: 块 kuài.</summary>
     public static string MeasureOption(Word measure) => $"{measure.Hanzi}  {measure.Pinyin}";
@@ -248,7 +265,7 @@ public static class QuizBuilder
         if (settings.Rank >= Rank.Apprentice)
         {
             kinds.Add(QuizKind.Reverse);
-            if (settings.CanListen && (settings.HasClip == null || settings.HasClip(item.Clip)))
+            if (settings.CanAskByEar(item.Clip))
                 kinds.Add(QuizKind.Listening);
             if (box >= 1 && item is Word { Measure: not null })
                 kinds.Add(QuizKind.Measure);
@@ -261,7 +278,7 @@ public static class QuizBuilder
                 kinds.Add(QuizKind.Pinyin);
             if (item.Syllables.Any(s => Pinyin.Tone(s) != 0))
                 kinds.Add(QuizKind.Tone);
-            if (settings.CanListen && QuizFacts.CanHearTones(item) && (settings.HasClip == null || settings.HasClip(item.Clip)))
+            if (QuizFacts.CanHearTones(item) && settings.CanAskByEar(item.Clip, tones: true))
                 kinds.Add(QuizKind.HearTones);
             if (item is Word && LookAlikes.Miswritten(item.Hanzi).Count >= QuizFacts.MaxOptions - 1)
                 kinds.Add(QuizKind.Character);

@@ -7,7 +7,7 @@
 草地	cǎodì	cǎo dì	grass	mine	块
 砍	kǎn	kǎn	chop; cut down	verb
 树	shù	shù	tree	mine	棵
-沙子	shāzi	shā zi	sand	mine	块
+沙子	shāzi	shā zi	sand	mine	把
 黏土	niántǔ	nián tǔ	clay	mine	块
 泥	ní	ní	mud	mine	块
 雪	xuě	xuě	snow	mine	块
@@ -149,14 +149,14 @@
 矿车	kuàngchē	kuàng chē	minecart	craft	辆
 捡	jiǎn	jiǎn	pick up	verb
 雪块	xuěkuài	xuě kuài	snow	pickup	块
-橡子	xiàngzi	xiàng zi	acorn	pickup	颗
+橡子	xiàngzǐ	xiàng zǐ	acorn	pickup	颗
 蘑菇	mógu	mó gu	mushroom	pickup	朵
 发光蘑菇	fāguāng mógu	fā guāng mó gu	glowing mushroom	pickup	朵
 凝胶	níngjiāo	níng jiāo	gel	pickup	块
 铜币	tóngbì	tóng bì	copper coin	pickup	枚
 银币	yínbì	yín bì	silver coin	pickup	枚
 金币	jīnbì	jīn bì	gold coin	pickup	枚
-一颗心	yī kē xīn	yī kē xīn	a heart (one heart)	pickup
+一颗心	yì kē xīn	yì kē xīn	a heart (one heart)	pickup
 星星	xīngxing	xīng xing	star	pickup	颗
 坠落之星	zhuìluò zhī xīng	zhuì luò zhī xīng	fallen star	pickup	颗
 晶状体	jīngzhuàngtǐ	jīng zhuàng tǐ	lens	pickup	个
@@ -410,7 +410,7 @@
 喜欢	xǐhuan	xǐ huan	like	grammar
 别	bié	bié	don't	grammar
 我们	wǒmen	wǒ men	we; us	grammar
-一起	yīqǐ	yī qǐ	together	grammar
+一起	yìqǐ	yì qǐ	together	grammar
 吧	ba	ba	(makes a suggestion)	grammar
 吗	ma	ma	(turns a sentence into a question)	grammar
 戴	dài	dài	wear (on the head or hands)	verb
@@ -445,7 +445,7 @@
 小龙虾	xiǎolóngxiā	xiǎo lóng xiā	crawdad	kill	只
 蝾螈	róngyuán	róng yuán	salamander	kill	条
 花岗岩巨人	huāgāngyán jùrén	huā gāng yán jù rén	granite golem	kill	个
-黑寡妇蜘蛛	hēi guǎfu zhīzhū	hēi guǎ fu zhī zhū	black recluse	kill	只
+黑寡妇蜘蛛	hēi guǎfu zhīzhū	hēi guǎ fu zhī zhū	black widow spider	kill	只
 巨型蝙蝠	jùxíng biānfú	jù xíng biān fú	giant bat	kill	只
 熔岩蝙蝠	róngyán biānfú	róng yán biān fú	lava bat	kill	只
 红魔鬼	hóng móguǐ	hóng mó guǐ	red devil	kill	个

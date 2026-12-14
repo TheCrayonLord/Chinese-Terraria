@@ -1,0 +1,1598 @@
+# recording	Chinese	written	SenseVoice heard	Paraformer heard	tone recogniser heard
+Phrases/mine_Dirt	挖土	wa1 tu3	挖土	挖土	wa1 tu2
+Phrases/mine_Stone	挖石头	wa1 shi2 tou5	挖石头	挖石头	wa1 shi2 tou5
+Phrases/mine_Grass	挖草地	wa1 cao3 di4	挖草地	挖草地	wa1 cao3 di4
+Phrases/mine_Trees	砍树	kan3 shu4	看树	看树	kan4 shu4
+Phrases/mine_Sand	挖沙子	wa1 sha1 zi5	挖啥子	袜煞子	wa4 xia4 zi5
+Phrases/mine_ClayBlock	挖黏土	wa1 nian2 tu3	挖黏土	挖粘土	wa1 nian2 tu2
+Phrases/mine_Mud	挖泥	wa1 ni2	哇你	哇你	wa4 ni3
+Phrases/mine_SnowBlock	挖雪	wa1 xue3	挖雪	挖掘	wa1 xue2
+Phrases/mine_IceBlock	凿冰	zao2 bing1	造病	凿病	zao3 bing3
+Phrases/mine_Copper	挖铜矿	wa1 tong2 kuang4	挖铜矿	挖铜矿	wa1 tong2 kuang4
+Phrases/mine_Tin	挖锡矿	wa1 xi1 kuang4	哇西矿	袜西矿	wa4 xi1 kuang4
+Phrases/mine_Iron	挖铁矿	wa1 tie3 kuang4	挖铁矿	挖铁矿	wa2 tie3 kuang4
+Phrases/mine_Lead	挖铅矿	wa1 qian1 kuang4	挖铅矿	挖铅矿	wa1 qian1 kuang1
+Phrases/mine_Silver	挖银矿	wa1 yin2 kuang4	挖银矿	挖银矿	wa1 yin2 kuang4
+Phrases/mine_Tungsten	挖钨矿	wa1 wu1 kuang4	挖物矿	挖物矿里	wa1 wu3 kuang4 ni3
+Phrases/mine_Gold	挖金矿	wa1 jin1 kuang4	挖井矿	挖镜框	wai4 jin3 kuang4
+Phrases/mine_Platinum	挖铂金矿	wa1 bo2 jin1 kuang4	挖掘金矿	挖铂金矿	wa1 bo2 jing1 kuang4
+Phrases/mine_Demonite	挖魔矿	wa1 mo2 kuang4	挖煤矿	挖磨矿野	wa1 mo2 kuang4 yi4
+Phrases/mine_Crimtane	挖猩红矿	wa1 xing1 hong2 kuang4	挖星红矿	挖新红框	wa4 xing1 hong2 kuang4
+Phrases/mine_Meteorite	挖陨石	wa1 yun3 shi2	挖陨石	挖陨石	wa1 yun4 shi2
+Phrases/mine_Hellstone	挖狱石	wa1 yu4 shi2	挖玉石	挖玉石	wa1 yu4 shi2
+Phrases/mine_Obsidian	挖黑曜石	wa1 hei1 yao4 shi2	挖黑曜石	挖黑曜石	wa1 hei1 yao4 shi2
+Phrases/mine_Ash	挖灰烬	wa1 hui1 jin4	挖会进	挖会尽	wa1 hui4 jin4
+Phrases/mine_Cobweb	清除蜘蛛网	qing1 chu2 zhi1 zhu1 wang3	清除蜘蛛网	清除蜘蛛网	qing1 chu2 zhi4 zhu1 wang3
+Phrases/mine_Pots	打碎罐子	da3 sui4 guan4 zi5	打碎罐子	打碎罐子	da4 sui4 guan4 zi5
+Phrases/mine_Plants	割草	ge1 cao3	割草	割槽	ge1 cao3
+Phrases/mine_Heart	打碎生命水晶	da3 sui4 sheng1 ming4 shui3 jing1	大碎生命水晶	打碎生命水晶	da3 sui4 sheng1 ming4 shui3 jing1
+Phrases/mine_Sapphire	挖蓝宝石	wa1 lan2 bao3 shi2	挖蓝宝石	挖蓝宝石	wa1 lan2 bao3 shi2
+Phrases/mine_Ruby	挖红宝石	wa1 hong2 bao3 shi2	挖红宝石	挖红宝石	wa1 hong2 bao3 shi2
+Phrases/mine_Emerald	挖绿宝石	wa1 lv4 bao3 shi2	挖绿宝石	挖绿宝石	wa1 lv4 bao3 shi2
+Phrases/mine_Topaz	挖黄玉	wa1 huang2 yu4	挖黄玉	挖黄玉	wa1 huang2 yu4
+Phrases/mine_Amethyst	挖紫水晶	wa1 zi3 shui3 jing1	瓜子水晶	瓜子水晶	wa1 zi3 shui3 jing4
+Phrases/mine_Diamond	挖钻石	wa1 zuan4 shi2	挖钻石	挖钻石	wa1 zuan4 shi2
+Phrases/mine_Silt	挖淤泥	wa1 yu1 ni2	挖淤泥	挖玉泥	wa1 yu4 ni3
+Phrases/mine_Sandstone	挖砂岩	wa1 sha1 yan2	挖煞岩	挖煞盐	wa3 xia4 yan2
+Phrases/mine_Granite	挖花岗岩	wa1 hua1 gang1 yan2	挖化钢沿	挖化肛炎	wa1 hua4 gang1 yan2
+Phrases/mine_Marble	挖大理石	wa1 da4 li3 shi2	挖大理石	挖大理石	wa1 da4 li4 shi2
+Phrases/mine_Cactus	砍仙人掌	kan3 xian1 ren2 zhang3	看仙人掌	看仙人掌	kan4 xian1 ren2 zhang3
+Phrases/mine_Ebonstone	挖黑檀石	wa1 hei1 tan2 shi2	挖黑潭石	挖黑痰石	wa4 hei1 tan2 shi2
+Phrases/mine_Crimstone	挖猩红石	wa1 xing1 hong2 shi2	哇星红石	万兴红石	wa4 xing1 hong2 shi2
+Phrases/mine_JungleGrass	挖丛林草	wa1 cong2 lin2 cao3	蛙丛林草	挖丛林草	wa1 cong2 lin2 cao3
+Phrases/mine_Hive	挖蜂巢	wa1 feng1 chao2	挖风巢	挖风潮	wai4 feng1 chao2
+Phrases/mine_ShadowOrbs	打碎暗影珠	da3 sui4 an4 ying3 zhu1	打碎暗影珠	打碎暗影珠	da4 sui4 an4 ying3 zhu1
+Phrases/mine_Cloud	挖云	wa1 yun2	挖云	挖云	wa1 yun2
+Phrases/mine_Vines	砍藤蔓	kan3 teng2 wan4	看藤蔓	看藤湾	kan4 teng2 wan4
+Phrases/mine_Sunflower	摘向日葵	zhai1 xiang4 ri4 kui2	摘向日葵	摘向日葵	zhai1 xiang4 ri4 kui2
+Phrases/mine_Pumpkins	摘南瓜	zhai1 nan2 gua1	斋难瓜	摘难过啊	zhai1 nan2 gua1
+Phrases/mine_Cobalt	挖钴矿	wa1 gu3 kuang4	挖骨矿意	挖谷矿意	wa3 gu3 kuang4 yi4
+Phrases/mine_Mythril	挖秘银矿	wa1 mi4 yin2 kuang4	挖密银矿	挖蜜银矿	wan1 mi4 yin2 kuang4
+Phrases/mine_Adamantite	挖精金矿	wa1 jing1 jin1 kuang4	挖经近况	挖金进矿	wa4 jing1 jin4 kuang4
+Phrases/mine_Chlorophyte	挖叶绿矿	wa1 ye4 lv4 kuang4	挖叶绿矿	挖叶绿矿	wa1 ye4 lv4 kuang1
+Phrases/place_Torches	插火把	cha1 huo3 ba3	插火把	插火把	cha1 huo3 ba3
+Phrases/place_WoodBlock	放木头	fang4 mu4 tou5	放木头	放木头	fang4 mu4 tou5
+Phrases/place_Stone	放石头	fang4 shi2 tou5	放石头	放石头	fang4 shi2 tou5
+Phrases/place_Dirt	放土块	fang4 tu3 kuai4	放土块	放土块	fang4 tu3 kuai4
+Phrases/place_Sand	放沙子	fang4 sha1 zi5	放沙子	放沙子	fang4 sha1 zi5
+Phrases/place_WorkBenches	放工作台	fang4 gong1 zuo4 tai2	放工作台	放工作台	fang4 gong1 zuo4 tai2
+Phrases/place_Furnaces	放熔炉	fang4 rong2 lu2	放荣炉	放熔炉	fang4 rong2 lu2
+Phrases/place_Anvils	放铁砧	fang4 tie3 zhen1	放铁针	放铁镇	fang4 tie3 zhen4
+Phrases/place_Chairs	放椅子	fang4 yi3 zi5	放椅子	放椅子	fang4 yi4 zi5
+Phrases/place_Tables	放桌子	fang4 zhuo1 zi5	放桌子	放桌子	fang4 zhuo1 zi5
+Phrases/place_ClosedDoor	装门	zhuang1 men2	装门	装门	zhuang1 men2
+Phrases/place_Containers	放箱子	fang4 xiang1 zi5	放箱子	放箱子	fang4 xiang1 zi5
+Phrases/place_Platforms	搭平台	da1 ping2 tai2	搭平台	大平台	da4 ping2 tai2
+Phrases/place_Beds	放床	fang4 chuang2	放床	放床	fang4 chuang2
+Phrases/place_Campfire	生营火	sheng1 ying2 huo3	生萤火	生萤火	sheng1 ying2 huo3
+Phrases/place_Rope	挂绳子	gua4 sheng2 zi5	挂绳子	挂绳子	gua4 sheng2 zi5
+Phrases/place_GrayBrick	砌砖	qi4 zhuan1	记传了	记赚了	ji4 zhuan3 le5
+Phrases/place_Glass	装玻璃	zhuang1 bo1 li5	撞玻璃	撞玻璃	zhuang4 bo1 li2
+Phrases/place_Saplings	种树	zhong4 shu4	种树	种树	zhong4 shu4
+Phrases/place_Signs	立牌子	li4 pai2 zi5	立牌子	立牌子	li4 pai2 zi5
+Phrases/place_Bookcases	放书架	fang4 shu1 jia4	放暑假	放书架	fang4 shu1 jia4
+Phrases/place_Sawmill	放锯木机	fang4 ju4 mu4 ji1	放剧木鸡	放锯目机	fang4 ju4 mu4 ji1
+Phrases/place_Loom	放织布机	fang4 zhi1 bu4 ji1	放织布机	放之不羁	fang4 zhi1 bu4 ji1
+Phrases/place_Bottles	放瓶子	fang4 ping2 zi5	放瓶子	放瓶子	fang4 ping2 zi5
+Phrases/place_CookingPots	放锅	fang4 guo1	放过	放过	fang4 guo4
+Phrases/place_Kegs	放酒桶	fang4 jiu3 tong3	放酒桶	放酒桶	fang4 jiu3 tong3
+Phrases/place_Candles	点蜡烛	dian3 la4 zhu2	点蜡烛	点蜡烛	dian3 la4 zhu2
+Phrases/place_Sunflower	种向日葵	zhong4 xiang4 ri4 kui2	种向日葵	众向日葵	zhong4 xiang4 ri4 kui2
+Phrases/place_Banners	挂旗子	gua4 qi2 zi5	挂旗子	挂旗子	gua4 qi2 zi5
+Phrases/place_Statues	放雕像	fang4 diao1 xiang4	放雕像	放雕像	fang4 diao1 xiang4
+Phrases/place_MinecartTrack	铺轨道	pu1 gui3 dao4	普轨道	铺轨道	pu3 gui3 dao4
+Phrases/place_Lever	装拉杆	zhuang1 la1 gan3	装拉杆	装拉杆	zhuang1 la1 gan3
+Phrases/place_PiggyBank	放存钱罐	fang4 cun2 qian2 guan4	放存钱罐	放存钱罐	fang4 cun2 qian2 guan4
+Phrases/place_Bathtubs	放浴缸	fang4 yu4 gang1	放玉刚	放浴缸	fang4 yu4 gang1
+Phrases/place_Pianos	放钢琴	fang4 gang1 qin2	放钢琴	放钢琴	fang4 gang1 qin2
+Phrases/place_Dressers	放梳妆台	fang4 shu1 zhuang1 tai2	放梳妆台	放梳妆台	fang4 shu1 zhuang1 tai2
+Phrases/place_Sinks	放水槽	fang4 shui3 cao2	放水槽	放水槽	fang4 shui3 cao2
+Phrases/place_Lamps	放灯	fang4 deng1	放灯	放灯	fang4 deng1
+Phrases/craft_Torch	做火把	zuo4 huo3 ba3	做火把	做火把	zuo4 huo3 ba3
+Phrases/craft_WorkBench	做工作台	zuo4 gong1 zuo4 tai2	做工作台	做工作台	zuo4 gong1 zuo4 tai2
+Phrases/craft_Furnace	做熔炉	zuo4 rong2 lu2	做熔炉	做熔炉	zuo4 rong2 lu2
+Phrases/craft_IronAnvil	做铁砧	zuo4 tie3 zhen1	坐铁证	坐铁镇	zuo4 tie3 zhen4
+Phrases/craft_WoodenSword	做木剑	zuo4 mu4 jian4	做木舰	坐木剑	zuo4 mu4 jian4
+Phrases/craft_WoodenBow	做木弓	zuo4 mu4 gong1	做木功	做母工	zuo4 mu3 gong1
+Phrases/craft_WoodenArrow	做木箭	zuo4 mu4 jian4	做木舰	坐木剑	zuo4 mu4 jian4
+Phrases/craft_WoodenHammer	做木锤	zuo4 mu4 chui2	做木锤	做木锤	zuo4 mu4 chui2
+Phrases/craft_CopperPickaxe	做铜镐	zuo4 tong2 gao3	做同稿	做统稿	zuo4 tong2 gao3
+Phrases/craft_CopperAxe	做铜斧	zuo4 tong2 fu3	做同服	做同府	zuo4 tong2 fu2
+Phrases/craft_CopperShortsword	做铜短剑	zuo4 tong2 duan3 jian4	做同短见	做同短见	zuo4 tong3 duan3 jian4
+Phrases/craft_IronPickaxe	做铁镐	zuo4 tie3 gao3	做铁稿	做铁镐	zuo4 tie3 gao3
+Phrases/craft_IronBroadsword	做铁剑	zuo4 tie3 jian4	做铁剑	做铁剑	zuo4 tie3 jian4
+Phrases/craft_GoldPickaxe	做金镐	zuo4 jin1 gao3	做金稿	做金稿	zuo4 jin1 gao3
+Phrases/craft_WoodenDoor	做木门	zuo4 mu4 men2	做木门	做木门	zuo4 mu4 men2
+Phrases/craft_WoodenChair	做木椅	zuo4 mu4 yi3	坐木椅	坐木椅	zuo4 mu4 yi3
+Phrases/craft_WoodenTable	做木桌	zuo4 mu4 zhuo1	做母桌	做母做	zuo4 mu3 zhuo1
+Phrases/craft_Chest	做箱子	zuo4 xiang1 zi5	做巷子	做巷子	zuo4 xiang4 zi5
+Phrases/craft_WoodPlatform	做木平台	zuo4 mu4 ping2 tai2	做木平台	做目平台	zuo4 mu4 ping2 tai2
+Phrases/craft_Bed	做床	zuo4 chuang2	坐床	坐床	zuo4 chuang2
+Phrases/craft_Campfire	做营火	zuo4 ying2 huo3	做萤火	做萤火	zuo4 ying2 huo3
+Phrases/craft_CopperBar	炼铜锭	lian4 tong2 ding4	链铜定	恋同定	lian4 tong2 ding4
+Phrases/craft_IronBar	炼铁锭	lian4 tie3 ding4	炼铁锭	练铁定了	lian4 tie3 ding4 le5
+Phrases/craft_SilverBar	炼银锭	lian4 yin2 ding4	练银锭	练银定	lian4 yin2 ding4 le5
+Phrases/craft_GoldBar	炼金锭	lian4 jin1 ding4	练紧定	链锦钉	lian4 jin3 diao4
+Phrases/craft_Glass	烧玻璃	shao1 bo1 li5	烧玻璃	烧玻璃	shao1 bo4 li2
+Phrases/craft_GrayBrick	烧砖	shao1 zhuan1	稍传	少转	shao4 zhuan4
+Phrases/craft_Bottle	做瓶子	zuo4 ping2 zi5	做瓶子	做瓶子	zuo4 ping2 zi5
+Phrases/craft_LesserHealingPotion	做治疗药水	zuo4 zhi4 liao2 yao4 shui3	做治疗药水	做治疗药水	zuo4 zhi4 liao2 yao4 shui3
+Phrases/craft_WoodHelmet	做木头盔	zuo4 mu4 tou2 kui1	做木头盔	做木头盔	zuo4 mu4 tou5 kui4
+Phrases/craft_Silk	织丝绸	zhi1 si1 chou2	致丝绸	织丝绸	zhi4 si1 chou2
+Phrases/craft_Sawmill	做锯木机	zuo4 ju4 mu4 ji1	做剧目机	做锯目机	zuo4 ju4 mu4 ji1
+Phrases/craft_Loom	做织布机	zuo4 zhi1 bu4 ji1	坐之不羁	坐之不羁	zuo4 zhi1 bu4 ji1
+Phrases/craft_Bowl	做碗	zuo4 wan3	做完	做完	zuo4 wan3
+Phrases/craft_BowlofSoup	煮汤	zhu3 tang1	注汤	煮烫	zhu4 tang4
+Phrases/craft_CookedFish	煮鱼	zhu3 yu2	助语	注鱼	zhu4 yu2
+Phrases/craft_Book	做书	zuo4 shu1	做书	做书文	zuo4 shu1
+Phrases/craft_Bookcase	做书架	zuo4 shu1 jia4	做书架	做书架	zuo4 shu1 jia4
+Phrases/craft_Sign	做牌子	zuo4 pai2 zi5	做牌子	做牌子	zuo4 pai2 zi5
+Phrases/craft_Chain	做铁链	zuo4 tie3 lian4	做铁链	做铁链	zuo4 tie3 lian4
+Phrases/craft_EmptyBucket	做水桶	zuo4 shui3 tong3	做水桶	做水桶	zuo4 shui3 tong3
+Phrases/craft_GrapplingHook	做抓钩	zuo4 zhua1 gou1	做抓钩	做抓钩	zuo4 zhua1 gou3
+Phrases/craft_Barrel	做木桶	zuo4 mu4 tong3	做木童	做牧童	zuo4 mu4 tong2
+Phrases/craft_WoodWall	做木墙	zuo4 mu4 qiang2	做幕墙	做幕墙	zuo4 mu4 qiang2
+Phrases/craft_ManaCrystal	做魔力水晶	zuo4 mo2 li4 shui3 jing1	做魔立水晶	做膜粒水晶	zuo4 mo2 li4 shui3 jing4
+Phrases/craft_SuspiciousLookingEye	做可疑的眼球	zuo4 ke3 yi2 de5 yan3 qiu2	做可疑的眼球	做可疑的眼球	zuo4 ke3 yi2 dai4 yan3 qiu2
+Phrases/craft_GoldCrown	做金王冠	zuo4 jin1 wang2 guan1	坐金王冠	做金王冠	zuo4 jin1 wang2 guan1
+Phrases/craft_Sunglasses	做墨镜	zuo4 mo4 jing4	做墨镜	做墨镜	zuo4 mo4 jing4
+Phrases/craft_FlamingArrow	做火焰箭	zuo4 huo3 yan4 jian4	做火焰箭	做火焰箭	zuo4 huo3 yan4 jian4
+Phrases/craft_Keg	做酒桶	zuo4 jiu3 tong3	做酒桶	做酒桶	zuo4 jiu3 tong3
+Phrases/craft_Ale	酿啤酒	niang4 pi2 jiu3	酿啤酒	酿啤酒	niang4 pi2 jiu3
+Phrases/craft_Candle	做蜡烛	zuo4 la4 zhu2	做蜡烛	做蜡烛	zuo4 la4 zhu2
+Phrases/craft_Minecart	做矿车	zuo4 kuang4 che1	做矿车	坐矿车	zuo4 kuang4 che4
+Phrases/pickup_Wood	捡木头	jian3 mu4 tou5	捡木头	剪木头	jian4 mu4 tou5
+Phrases/pickup_StoneBlock	捡石头	jian3 shi2 tou5	捡石头	建石头	jian4 shi2 tou5
+Phrases/pickup_DirtBlock	捡土块	jian3 tu3 kuai4	捡土块	捡土块	jian3 tu3 kuai4
+Phrases/pickup_SandBlock	捡沙子	jian3 sha1 zi5	见沙子	建沙子	jian4 sha1 zi5
+Phrases/pickup_SnowBlock	捡雪块	jian3 xue3 kuai4	捡血块	捡血块	jian3 xue3 kuai4
+Phrases/pickup_ClayBlock	捡黏土	jian3 nian2 tu3	建黏土	建粘土	jian4 nian2 tu2
+Phrases/pickup_Acorn	捡橡子	jian3 xiang4 zi3	简巷子	见巷子	jian3 xiang4 zi5
+Phrases/pickup_Mushroom	捡蘑菇	jian3 mo2 gu5	建蘑菇	见蘑菇	jian4 mo2 gu1
+Phrases/pickup_GlowingMushroom	捡发光蘑菇	jian3 fa1 guang1 mo2 gu5	见发光蘑菇	渐发光蘑菇	jian4 fa1 guang1 mo2 gu1
+Phrases/pickup_Gel	捡凝胶	jian3 ning2 jiao1	建宁叫	建宁叫	jian4 ning2 jiao4
+Phrases/pickup_CopperCoin	捡铜币	jian3 tong2 bi4	箭同币	见同璧	jian3 tong2 bi4
+Phrases/pickup_SilverCoin	捡银币	jian3 yin2 bi4	贱银必有	建银币呀	jian4 yin2 bi4 yao4
+Phrases/pickup_GoldCoin	捡金币	jian3 jin1 bi4	见今必有	见金必有	jian4 xin1 bi4 yao4
+Phrases/pickup_Heart	捡一颗心	jian3 yi4 ke1 xin1	简易颗心	简易颗心	jian3 yi4 ke1 xin1
+Phrases/pickup_Star	捡星星	jian3 xing1 xing5	建星行	剑星行	jian4 xing1 xiong2
+Phrases/pickup_FallenStar	捡坠落之星	jian3 zhui4 luo4 zhi1 xing1	减缀落之行	减坠落直行	jian3 zhui4 luo4 zhi1 xing2
+Phrases/pickup_Lens	捡晶状体	jian3 jing1 zhuang4 ti3	见精状体	见经状体	jian4 jing1 zhuang4 ti3
+Phrases/pickup_Cobweb	捡蜘蛛网	jian3 zhi1 zhu1 wang3	见蜘蛛王	见蜘蛛王	jian4 zhi1 zhu1 wang2
+Phrases/pickup_CopperOre	捡铜矿	jian3 tong2 kuang4	建铜框	见同框	jian3 tong2 kuang4
+Phrases/pickup_IronOre	捡铁矿	jian3 tie3 kuang4	捡铁矿	剪铁矿	jian3 tie3 kuang4
+Phrases/pickup_GoldOre	捡金矿	jian3 jin1 kuang4	建金矿	见金矿	jian4 jin1 kuang4
+Phrases/pickup_Obsidian	捡黑曜石	jian3 hei1 yao4 shi2	见黑曜石	建黑曜石	jian4 hei1 yao4 shi2
+Phrases/pickup_Daybloom	采太阳花	cai3 tai4 yang2 hua1	采太阳花	彩太阳花	cai3 tai4 yang2 hua1
+Phrases/pickup_Bone	捡骨头	jian3 gu3 tou5	剪骨头	剪骨头	jian3 gu3 tou2
+Phrases/pickup_Feather	捡羽毛	jian3 yu3 mao2	剪羽毛	剪羽毛	jian3 yu3 mao2
+Phrases/pickup_Stinger	捡毒刺	jian3 du2 ci4	监督册	见毒册	jian4 du2 ce4
+Phrases/pickup_Vine	捡藤蔓	jian3 teng2 wan4	见藤蔓	建腾万	jian3 teng2 wan4
+Phrases/pickup_Diamond	捡钻石	jian3 zuan4 shi2	捡钻石	捡钻石	jian3 suan4 shi2
+Phrases/pickup_Ruby	捡红宝石	jian3 hong2 bao3 shi2	捡红宝石	见红宝石	jian4 hong2 bao3 shi2
+Phrases/pickup_LifeCrystal	捡生命水晶	jian3 sheng1 ming4 shui3 jing1	见生命水晶	见生命水晶	jian4 shang1 ming4 shui3 jing1
+Phrases/pickup_Bomb	捡炸弹	jian3 zha4 dan4	捡炸弹	捡炸弹	jian3 zha4 dan4
+Phrases/pickup_Rope	捡绳子	jian3 sheng2 zi5	箭绳子	箭绳子	jian4 sheng2 zi5
+Phrases/pickup_Cactus	捡仙人掌	jian3 xian1 ren2 zhang3	见仙人掌	见仙人掌	jian4 xian1 ren2 zhang3
+Phrases/pickup_Pumpkin	捡南瓜	jian3 nan2 gua1	见南瓜	见南瓜	jian4 nan2 gua4
+Phrases/pickup_Seashell	捡贝壳	jian3 bei4 ke2	捡贝壳	捡贝壳	jian3 bei4 ke2
+Phrases/pickup_Starfish	捡海星	jian3 hai3 xing1	简海星	捡海星	jian3 hai3 xing1
+Phrases/pickup_Coral	捡珊瑚	jian3 shan1 hu2	剑山湖	剑山湖	jian4 shan1 hu2
+Phrases/pickup_SharkFin	捡鲨鱼鳍	jian3 sha1 yu2 qi2	见鲨鱼鳍	见鲨鱼鳍	jian4 sha1 yu2 qi2
+Phrases/pickup_Leather	捡皮革	jian3 pi2 ge2	健皮革	健脾革	jian4 pi2 ge2
+Phrases/pickup_Apple	捡苹果	jian3 ping2 guo3	见苹果	见苹果	jian4 ping2 guo3
+Phrases/pickup_Lemon	捡柠檬	jian3 ning2 meng2	见柠檬	见柠檬	jian4 ning2 meng2
+Phrases/pickup_Peach	捡桃子	jian3 tao2 zi5	见桃子	见桃子	jian4 tao2 zi5
+Phrases/pickup_Banana	捡香蕉	jian3 xiang1 jiao1	见香交	见相交	jian4 xiang1 jiao3
+Phrases/pickup_Coconut	捡椰子	jian3 ye1 zi5	建椰子	见椰子	jian4 ye1 zi5
+Phrases/pickup_RottenChunk	捡腐肉	jian3 fu3 rou4	减脯肉	减斧肉	jian3 fu3 rou4
+Phrases/pickup_Shuriken	捡手里剑	jian3 shou3 li3 jian4	肩手里箭	兼手里剑	ji4 ran2 shou3 li3 jian4
+Phrases/pickup_GoldenKey	捡金钥匙	jian3 jin1 yao4 shi5	建金钥匙	现金钥匙	jian4 jin1 yao4 shi4
+Phrases/pickup_Hay	捡干草	jian3 gan1 cao3	健甘草	见肝草	jian4 gan1 cao3
+Phrases/pickup_Torch	捡火把	jian3 huo3 ba3	建火把	建火把	jian4 huo3 ba3
+Phrases/pickup_WoodenArrow	捡木箭	jian3 mu4 jian4	捡木剑	见目见	jian4 mu4 jian4
+Phrases/kill_BlueSlime	杀史莱姆	sha1 shi3 lai2 mu3	杀士莱姆	莎史莱姆	sha1 shi4 lai2 mu3
+Phrases/kill_IceSlime	杀冰史莱姆	sha1 bing1 shi3 lai2 mu3	沙兵史莱姆	杀兵史莱姆	sha1 bing1 shi4 lai2 mu3
+Phrases/kill_LavaSlime	杀熔岩史莱姆	sha1 rong2 yan2 shi3 lai2 mu3	沙溶岩是莱姆	沙溶岩是莱姆	sha1 rong2 yan2 shi4 lai2 mu3
+Phrases/kill_Zombie	杀僵尸	sha1 jiang1 shi1	沙匠士	杀酱士	sha1 jiang4 shi4
+Phrases/kill_DemonEye	杀恶魔眼	sha1 e4 mo2 yan3	杀恶魔眼	杀恶魔眼	sha1 e4 mo2 yan2
+Phrases/kill_Skeleton	杀骷髅	sha1 ku1 lou2	沙库髅	杀骷髅	sha1 ku4 lou2
+Phrases/kill_CaveBat	杀蝙蝠	sha1 bian1 fu2	沙蝙蝠	纱蝙蝠	sha4 bian1 fu2
+Phrases/kill_Bunny	杀兔子	sha1 tu4 zi5	杀兔子	杀兔子	sha1 tu4 zi5
+Phrases/kill_Bird	杀小鸟	sha1 xiao3 niao3	杀小鸟	杀小鸟	sha1 xiao3 niao3
+Phrases/kill_Squirrel	杀松鼠	sha1 song1 shu3	杀松鼠	沙松鼠	sha1 song1 shu3
+Phrases/kill_Goldfish	杀金鱼	sha1 jin1 yu2	杀金鱼	沙金鱼	sha1 jian1 yu2
+Phrases/kill_Hornet	杀黄蜂	sha1 huang2 feng1	杀黄凤	杀黄凤	sha1 huang2 feng4
+Phrases/kill_Vulture	杀秃鹫	sha1 tu1 jiu4	沙图救	沙突就	sha1 tu2 jiu4
+Phrases/kill_Antlion	杀蚁狮	sha1 yi3 shi1	沙蚁是	沙蚁是	sha1 yi4 shi4
+Phrases/kill_Harpy	杀鹰身女妖	sha1 ying1 shen1 nv3 yao1	沙鹰身女腰	杀鹰深女妖	sha1 ying1 shen1 nv3 yao1
+Phrases/kill_EaterofSouls	杀噬魂怪	sha1 shi4 hun2 guai4	杀士魂怪	沙市魂怪	sha1 shi4 hun2 guai4
+Phrases/kill_Demon	杀恶魔	sha1 e4 mo2	杀恶魔	杀恶魔	sha1 e4 mo2
+Phrases/kill_FireImp	杀火焰小鬼	sha1 huo3 yan4 xiao3 gui3	杀火焰小鬼	杀火焰小鬼	sha1 huo3 yan4 xiao3 gui3
+Phrases/kill_Piranha	杀食人鱼	sha1 shi2 ren2 yu2	杀食人鱼	杀食人鱼	sha1 shi2 ren2 yu2
+Phrases/kill_Shark	杀鲨鱼	sha1 sha1 yu2	鲨鲨鱼	鲨鲨鱼	sha1 sha1 yu2
+Phrases/kill_Crab	杀螃蟹	sha1 pang2 xie4	杀螃蟹	杀螃蟹	sha1 pang2 xie4
+Phrases/kill_PinkJellyfish	杀水母	sha1 shui3 mu3	杀水母	沙水母	sha1 shui3 mu3
+Phrases/kill_Mimic	杀宝箱怪	sha1 bao3 xiang1 guai4	沙宝相怪	沙宝香怪	sha1 bao3 xiang1 guai4
+Phrases/kill_Werewolf	杀狼人	sha1 lang2 ren2	杀狼人	杀狼人	sha1 lang2 ren2
+Phrases/kill_Unicorn	杀独角兽	sha1 du2 jiao3 shou4	杀独角兽	杀毒角兽	sha1 du3 jiao3 shou4
+Phrases/kill_Mummy	杀木乃伊	sha1 mu4 nai3 yi1	杀木乃伊	沙木乃伊	sha1 mo4 nai3 yi4
+Phrases/kill_Ghost	杀鬼	sha1 gui3	杀鬼	杀鬼	sha1 gui3
+Phrases/kill_Wraith	杀幽灵	sha1 you1 ling2	杀幼灵	杀幼灵	sha1 you4 ling2
+Phrases/kill_Pixie	杀小妖精	sha1 xiao3 yao1 jing5	杀小妖精	杀小妖精	sha1 xiao3 yao1 jing3
+Phrases/kill_Penguin	杀企鹅	sha1 qi3 e2	杀企恶	杀企恶	sha1 qi4 e4
+Phrases/kill_Duck	杀鸭子	sha1 ya1 zi5	沙亚子	傻亚子	sha3 ya4 zi5
+Phrases/kill_Frog	杀青蛙	sha1 qing1 wa1	夏青瓦	啥青蛙	sha4 qing1 wa1
+Phrases/kill_Mouse	杀老鼠	sha1 lao3 shu3	杀老鼠	杀老鼠	sha1 lao3 shu3
+Phrases/kill_Snail	杀蜗牛	sha1 wo1 niu2	杀蜗牛	杀蜗牛	sha1 wo4 niu2
+Phrases/kill_Scorpion	杀蝎子	sha1 xie1 zi5	沙蟹子	杀蟹子	sha1 xie4 zi5
+Phrases/kill_Worm	杀虫子	sha1 chong2 zi5	杀虫子	杀虫子	sha1 chong2 zi5
+Phrases/kill_Butterfly	杀蝴蝶	sha1 hu2 die2	杀蝴蝶	杀蝴蝶	sha1 hu2 die2
+Phrases/kill_Raven	杀乌鸦	sha1 wu1 ya1	沙五亚	沙五亚	sha1 wu3 ya4
+Phrases/kill_GoblinScout	杀哥布林	sha1 ge1 bu4 lin2	杀哥布林	沙哥布林	sha1 ge1 bu4 lin2
+Phrases/kill_Medusa	杀美杜莎	sha1 mei3 du4 sha1	沙美杜莎	杀美杜莎	sha1 mei3 du4 sha1
+Phrases/kill_WallCreeper	杀蜘蛛	sha1 zhi1 zhu1	刹制柱	煞志柱	sha4 zhi4 zhu4
+Phrases/kill_ManEater	杀食人花	sha1 shi2 ren2 hua1	沙石人化	沙石人画	sha1 shi2 ren2 hua4
+Phrases/kill_KingSlime	打败史莱姆王	da3 bai4 shi3 lai2 mu3 wang2	大拜使莱姆王	大白石莱姆王	da4 bai1 shi3 lai2 mu3 wang2
+Phrases/kill_EyeofCthulhu	打败克苏鲁之眼	da3 bai4 ke4 su1 lu3 zhi1 yan3	打拜客苏鲁之言	打拜客苏鲁之眼	da3 bai4 ke4 su1 lu3 zhi1 yan2
+Phrases/kill_SkeletronHead	打败骷髅王	da3 bai4 ku1 lou2 wang2	打败骷髅王	打败骷髅王	da3 bai4 ku1 lou2 wang2
+Phrases/kill_QueenBee	打败蜂王	da3 bai4 feng1 wang2	打败蜂王	打败蜂王	da3 bai4 feng1 wang2
+Phrases/kill_WallofFlesh	打败血肉墙	da3 bai4 xue4 rou4 qiang2	打败薛肉强	打败薛肉强	da3 bai4 xue4 rou4 qiang2
+Phrases/mine_Palladium	挖钯金矿	wa1 ba3 jin1 kuang4	挖把金矿	挖把金矿	wa1 ba3 jing1 kuang4
+Phrases/mine_Orichalcum	挖山铜矿	wa1 shan1 tong2 kuang4	挖山铜矿	挖山铜矿	wa4 shan1 tong2 kuang4
+Phrases/mine_Titanium	挖钛金矿	wa1 tai4 jin1 kuang4	挖钛金矿	挖太金矿	wa1 tai4 jin1 kuang4
+Phrases/mine_Pearlstone	挖珍珠石	wa1 zhen1 zhu1 shi2	哇阵筑石	挖镇助食	wa4 zhen4 zhu4 shi2
+Phrases/mine_DesertFossil	挖化石	wa1 hua4 shi2	挖化石	挖化石	wa1 hua4 shi2
+Phrases/mine_DemonAltar	打碎祭坛	da3 sui4 ji4 tan2	打碎祭坛	打碎地坛	da4 sui4 ji4 tan2
+Phrases/mine_LifeFruit	摘生命果	zhai1 sheng1 ming4 guo3	再生命国	摘生命国	zhai4 sheng1 ming4 guo3
+Phrases/mine_Bamboo	砍竹子	kan3 zhu2 zi5	看竹子	看竹子	kan4 zhu2 zi5
+Phrases/place_Painting3X3	挂画	gua4 hua4	挂画	挂画也	gua4 hua4
+Phrases/place_GrandfatherClocks	放钟	fang4 zhong1	放中	放中	fang4 zhong1
+Phrases/place_Toilets	放马桶	fang4 ma3 tong3	方马桶	方马桶	fang1 ma3 tong3
+Phrases/place_Fireplace	放壁炉	fang4 bi4 lu2	放壁炉	放壁炉	fang4 bi4 lu2
+Phrases/place_Benches	放长凳	fang4 chang2 deng4	放长凳	放长凳	fang4 chang2 deng4
+Phrases/place_Chandeliers	挂吊灯	gua4 diao4 deng1	挂吊灯	挂掉灯	gua4 diao4 deng4
+Phrases/place_HangingLanterns	挂灯笼	gua4 deng1 long5	挂灯笼	挂灯笼	gua4 deng1 long2
+Phrases/place_Switches	装开关	zhuang1 kai1 guan1	装开关	装开关	zhuang1 kai1 guan4
+Phrases/place_Explosives	放炸药	fang4 zha4 yao4	放炸药	放炸药	fang4 zha4 yao4
+Phrases/craft_MoltenPickaxe	做熔岩镐	zuo4 rong2 yan2 gao3	做容演稿	坐容演稿	zuo4 rong2 yan2 gao3
+Phrases/craft_IronHelmet	做铁头盔	zuo4 tie3 tou2 kui1	做铁头盔	做铁头盔	zuo4 tie3 tou2 kui1
+Phrases/craft_IronChainmail	做铁甲	zuo4 tie3 jia3	做铁甲	做铁甲	zuo4 tie3 jia3
+Phrases/craft_GoldBroadsword	做金剑	zuo4 jin1 jian4	做金剑	做金剑	zuo4 jin1 jian4
+Phrases/craft_SilverBroadsword	做银剑	zuo4 yin2 jian4	做银件	做银件	zuo4 yin2 jian4
+Phrases/craft_WoodenBoomerang	做回旋镖	zuo4 hui2 xuan2 biao1	做回选标	做回旋镖	zuo4 hui2 xuan2 biao1
+Phrases/craft_IronskinPotion	做铁皮药水	zuo4 tie3 pi2 yao4 shui3	做铁皮药水	做铁皮药水	zuo4 tie3 pi2 yao4 shui3
+Phrases/craft_SwiftnessPotion	做敏捷药水	zuo4 min3 jie2 yao4 shui3	做敏捷药水	做敏洁药水	zuo4 min3 jie2 yao4 shui3
+Phrases/craft_PumpkinPie	做南瓜派	zuo4 nan2 gua1 pai4	做南瓜派	做南瓜派	zuo4 nan2 gua1 pai4
+Phrases/craft_GoldWatch	做金表	zuo4 jin1 biao3	做金表	做金表	zuo4 jin1 biao3
+Phrases/craft_Throne	做王座	zuo4 wang2 zuo4	做王座	做王做	zuo4 wang2 zuo4
+Phrases/craft_Piano	做钢琴	zuo4 gang1 qin2	做钢琴	做钢琴	zuo4 gang1 qin2
+Phrases/craft_Bathtub	做浴缸	zuo4 yu4 gang1	做雨刚	坐雨缸	zuo4 yu3 gang1
+Phrases/craft_WoodFishingPole	做鱼竿	zuo4 yu2 gan1	做鱼竿	做鱼干	zuo4 yu2 gan4
+Phrases/craft_CopperHelmet	做铜头盔	zuo4 tong2 tou2 kui1	做铜头盔	做铜头盔	zuo4 tong2 tou2 kui1
+Phrases/craft_Goggles	做护目镜	zuo4 hu4 mu4 jing4	做护目镜	做护目镜	zuo4 hu4 mu3 jing4
+Phrases/pickup_Amethyst	捡紫水晶	jian3 zi3 shui3 jing1	剑子水晶	电子水晶	jian3 ze2 shui3 jing4
+Phrases/pickup_Emerald	捡绿宝石	jian3 lv4 bao3 shi2	捡绿宝石	简绿宝石	jian3 lv4 bao3 shi2
+Phrases/pickup_Sapphire	捡蓝宝石	jian3 lan2 bao3 shi2	捡蓝宝石	捡蓝宝石	jian4 lan2 bao3 shi2
+Phrases/pickup_Topaz	捡黄玉	jian3 huang2 yu4	见黄玉	见黄玉	jian4 huang2 yu4
+Phrases/pickup_Amber	捡琥珀	jian3 hu3 po4	捡琥珀	捡琥珀	jian3 hu3 po4
+Phrases/pickup_SilverOre	捡银矿	jian3 yin2 kuang4	建银矿	见银矿	jian4 yin2 kuang4
+Phrases/pickup_TinOre	捡锡矿	jian3 xi1 kuang4	见隙矿	剑西矿	jian4 xi1 kuang4
+Phrases/pickup_LeadOre	捡铅矿	jian3 qian1 kuang4	见先框	见千旷了	jian3 xian1 kuang2
+Phrases/pickup_DemoniteOre	捡魔矿	jian3 mo2 kuang4	建模矿	建模矿	jian4 mo2 kuang4
+Phrases/pickup_Hellstone	捡狱石	jian3 yu4 shi2	监狱时	检狱时	jian3 yu4 shi2
+Phrases/pickup_Meteorite	捡陨石	jian3 yun3 shi2	减允时	剪陨石	jian3 yun3 shi2
+Phrases/pickup_IceBlock	捡冰块	jian3 bing1 kuai4	建冰块	煎冰块	jian4 bing1 kuai4
+Phrases/pickup_MudBlock	捡泥块	jian3 ni2 kuai4	见你块	见你快	jian4 ni3 kuai4
+Phrases/pickup_Cloud	捡云	jian3 yun2	剑云	建云	jian4 yun2
+Phrases/pickup_Blinkroot	采闪耀根	cai3 shan3 yao4 gen1	财闪腰根	财闪腰根	cai3 shan3 yao1 gen1
+Phrases/pickup_Moonglow	采月光草	cai3 yue4 guang1 cao3	采月光草	采月光草	cai4 yue4 guang1 cao3
+Phrases/pickup_Waterleaf	采水叶草	cai3 shui3 ye4 cao3	踩水叶草	彩水叶草	cai3 shui3 ye2 cao3
+Phrases/pickup_Fireblossom	采火焰花	cai3 huo3 yan4 hua1	柴火焰花	柴火焰花	cai3 huo3 yan4 hua1
+Phrases/pickup_Deathweed	采死亡草	cai3 si3 wang2 cao3	踩死王朝	踩死王朝	cai3 si3 wang2 cao3
+Phrases/pickup_Glowstick	捡荧光棒	jian3 ying2 guang1 bang4	见荧光棒	建荧光棒	jian4 ying2 guang1 bang4
+Phrases/pickup_Grenade	捡手榴弹	jian3 shou3 liu2 dan4	减手榴弹	减手榴弹	jian3 shou3 liu2 dan4
+Phrases/pickup_ThrowingKnife	捡飞刀	jian3 fei1 dao1	剑飞刀	剑飞刀	jian4 fei1 dao4
+Phrases/pickup_JungleSpores	捡丛林孢子	jian3 cong2 lin2 bao1 zi3	建从林包子	建从林包子	jian4 cong2 lin2 bao1 zi5
+Phrases/pickup_BeeWax	捡蜂蜡	jian3 feng1 la4	剑峰啦	见疯啦	jian4 feng1 le5
+Phrases/pickup_SoulofLight	捡光明之魂	jian3 guang1 ming2 zhi1 hun2	见光明之魂	见光明之魂	jian4 guang1 ming2 zhi1 hun2
+Phrases/pickup_SoulofNight	捡暗夜之魂	jian3 an4 ye4 zhi1 hun2	剑暗夜之魂	剪暗夜之魂	jian3 an4 ye4 zhi1 hun2
+Phrases/pickup_PixieDust	捡妖精尘	jian3 yao1 jing5 chen2	见妖敬沉	见妖精沉	jian3 yao1 jing4 chen2
+Phrases/pickup_UnicornHorn	捡独角兽角	jian3 du2 jiao3 shou4 jiao3	监督脚瘦脚	监督脚受脚	jian3 du2 jiao3 shou4 jiao3
+Phrases/pickup_Cherry	捡樱桃	jian3 ying1 tao5	见樱桃	见樱桃	jian4 ying1 tou2
+Phrases/pickup_Mango	捡芒果	jian3 mang2 guo3	见芒果	见芒果	jian4 mang2 guo3
+Phrases/pickup_Pineapple	捡菠萝	jian3 bo1 luo2	见菠萝	剑菠萝	jian4 bo1 luo2
+Phrases/pickup_Grapes	捡葡萄	jian3 pu2 tao5	见葡萄	建葡萄	jian4 pu2 tao2
+Phrases/kill_FaceMonster	杀脸怪	sha1 lian3 guai4	杀脸怪	杀脸怪	sha1 lian3 guai4
+Phrases/kill_Hellbat	杀地狱蝙蝠	sha1 di4 yu4 bian1 fu2	沙地御蝙蝠	沙地玉蝙蝠	sha1 di4 yu4 bian1 fu2
+Phrases/kill_IceBat	杀冰蝙蝠	sha1 bing1 bian1 fu2	煞并蝙蝠	杀病蝙蝠	sha1 bing4 bian1 fu2
+Phrases/kill_JungleBat	杀丛林蝙蝠	sha1 cong2 lin2 bian1 fu2	沙虫林蝙蝠	杀从林边蝠	sha1 cong2 lin2 bian1 fu2
+Phrases/kill_AngryBones	杀愤怒骷髅	sha1 fen4 nu4 ku1 lou2	沙粪怒骷楼	沙份怒骷髅	sha1 fen4 nu4 ku1 lou2
+Phrases/kill_DarkCaster	杀黑暗法师	sha1 hei1 an4 fa3 shi1	杀黑暗法师	杀黑暗法师	sha1 hei1 an4 fa3 shi4
+Phrases/kill_CursedSkull	杀诅咒骷髅头	sha1 zu3 zhou4 ku1 lou2 tou2	杀祖皱骷髅头	杀诅咒骷髅头	sha1 zu3 zhou4 ku1 lou2 tou2
+Phrases/kill_UndeadMiner	杀亡灵矿工	sha1 wang2 ling2 kuang4 gong1	沙王临矿工	沙王林矿工	sha1 wang2 ling2 kuang4 gong1
+Phrases/kill_GoblinWarrior	杀哥布林战士	sha1 ge1 bu4 lin2 zhan4 shi4	沙哥布林战士	沙哥布林战士	sha1 ge1 bu4 lin2 zhan4 shi4
+Phrases/kill_GoblinArcher	杀哥布林弓箭手	sha1 ge1 bu4 lin2 gong1 jian4 shou3	沙哥布林弓箭手	沙哥布林弓箭手	sha1 ge4 bu4 ling2 gong1 jian4 shou3
+Phrases/kill_GoblinSorcerer	杀哥布林巫师	sha1 ge1 bu4 lin2 wu1 shi1	杀哥布灵悟时	沙哥布林屋时	sha1 ge1 bu4 lin2 wu4 shi2
+Phrases/kill_Wolf	杀狼	sha1 lang2	沙狼	沙狼	sha1 lang2
+Phrases/kill_Clown	杀小丑	sha1 xiao3 chou3	杀小丑	杀小丑	sha1 xiao3 chou3
+Phrases/kill_Parrot	杀鹦鹉	sha1 ying1 wu3	杀鹦鹉	杀鹦鹉	sha1 ying1 wu3
+Phrases/kill_PirateDeckhand	杀海盗	sha1 hai3 dao4	杀海盗	杀海盗	sha1 hai3 dao4
+Phrases/kill_GiantTortoise	杀巨龟	sha1 ju4 gui1	杀举贵	纱举柜	sha1 ju4 gui4
+Phrases/kill_Bee	杀蜜蜂	sha1 mi4 feng1	沙蜜蜂	沙蜜蜂	sha1 mi4 feng1
+Phrases/kill_Squid	杀乌贼	sha1 wu1 zei2	杀务贼	杀物贼	sha1 wu4 zei2
+Phrases/kill_Seagull	杀海鸥	sha1 hai3 ou1	沙海鸥	沙海鸥	sha1 hai3 ou1
+Phrases/kill_Owl	杀猫头鹰	sha1 mao1 tou2 ying1	煞猫头硬	煞猫头鹰	sha4 mao1 tou2 ying1
+Phrases/kill_Turtle	杀乌龟	sha1 wu1 gui1	沙物柜	杀无贵	sha1 wu2 gui4
+Phrases/kill_Grasshopper	杀蚱蜢	sha1 zha4 meng3	沙炸蒙	沙渣萌	sha1 zha4 meng2
+Phrases/kill_LadyBug	杀瓢虫	sha1 piao2 chong2	沙瓢虫	杀瓢虫	sha1 piao2 chong2
+Phrases/kill_Firefly	杀萤火虫	sha1 ying2 huo3 chong2	杀萤火虫	杀蝇火虫	sha1 ying2 huo3 chong2
+Phrases/kill_Seahorse	杀海马	sha1 hai3 ma3	杀海马	杀海马	sha1 hai2 ma3
+Phrases/kill_BrainofCthulhu	打败克苏鲁之脑	da3 bai4 ke4 su1 lu3 zhi1 nao3	打败客苏鲁之脑	打败客苏鲁之脑	da3 bai4 ke4 su1 lu3 zhi1 nao3
+Phrases/kill_EaterofWorldsHead	打败世界吞噬者	da3 bai4 shi4 jie4 tun1 shi4 zhe3	打败世界吞噬者	打败世界吞噬者	da3 bai4 shi4 jie4 tun1 shi4 zhe3
+Phrases/kill_QueenSlimeBoss	打败史莱姆皇后	da3 bai4 shi3 lai2 mu3 huang2 hou4	大败使莱母皇后	打败使莱姆皇后	da4 bai4 shi2 lai2 mu3 huang2 hou4
+Phrases/kill_Deerclops	打败独眼巨鹿	da3 bai4 du2 yan3 ju4 lu4	打败毒演剧录	打败毒演剧录	da3 bai4 du2 yan3 ju4 lu4
+Phrases/kill_TheDestroyer	打败毁灭者	da3 bai4 hui3 mie4 zhe3	打败毁灭者	打败毁灭者	da4 bai4 hui3 mie4 zhe3
+Phrases/kill_SkeletronPrime	打败机械骷髅王	da3 bai4 ji1 xie4 ku1 lou2 wang2	打败机械骷髅王	打败机械骷髅王	da4 bai4 ji1 xie4 ku1 lou2 wang2
+Phrases/kill_Retinazer	打败双子魔眼	da3 bai4 shuang1 zi3 mo2 yan3	大败双子魔眼	打败双子魔眼	da4 bai4 shuang1 zi5 mo2 yan2
+Phrases/kill_Plantera	打败世纪之花	da3 bai4 shi4 ji4 zhi1 hua1	打败士季之华	打败是季之华	da3 bai4 shi4 ji4 zhi1 hua2
+Phrases/kill_Golem	打败石巨人	da3 bai4 shi2 ju4 ren2	打败石巨人	打败石具人	da4 bai4 shi2 ju4 ren2
+Phrases/kill_DukeFishron	打败猪鲨公爵	da3 bai4 zhu1 sha1 gong1 jue2	大败猪杀公爵	打败猪杀公爵	da3 bai4 zhu1 sha1 gong1 jue2
+Phrases/kill_HallowBoss	打败光之女皇	da3 bai4 guang1 zhi1 nv3 huang2	大败光织女皇	打败光之女皇	da4 bai4 guang1 zhi1 nv3 huang2
+Phrases/kill_CultistBoss	打败邪教徒	da3 bai4 xie2 jiao4 tu2	打败邪教徒	打败邪教徒	da3 bai4 xie2 jiao4 tu2
+Phrases/kill_MoonLordCore	打败月亮领主	da3 bai4 yue4 liang5 ling3 zhu3	打败月亮领主	打败月亮领主	da3 bai4 yue4 liang4 lin2 zhu3
+Phrases/talk_Guide	问向导	wen4 xiang4 dao3	问向导	问向导	wen4 xiang4 dao3
+Phrases/talk_Merchant	问商人	wen4 shang1 ren2	问商人	问商人	wen4 shang1 ren2
+Phrases/talk_Nurse	问护士	wen4 hu4 shi5	问户时	问户和时	wan4 hu4 shi2
+Phrases/talk_Demolitionist	问爆破专家	wen4 bao4 po4 zhuan1 jia1	问爆破专家	问报破专家	wen4 bao4 po4 zhuan1 jia1
+Phrases/talk_Dryad	问树妖	wen4 shu4 yao1	问树腰	问数腰	wen4 shu4 yao1
+Phrases/talk_ArmsDealer	问军火商	wen4 jun1 huo3 shang1	问君火商	问君火伤	wen4 jun1 huo3 shang4
+Phrases/talk_Angler	问渔夫	wen4 yu2 fu1	问渔夫	问渔夫	wan4 yu2 fu4
+Phrases/talk_Painter	问油漆工	wen4 you2 qi1 gong1	问由气功	问游气功	wan4 you2 qi4 gong1
+Phrases/talk_DyeTrader	问染料商	wen4 ran3 liao4 shang1	温染疗伤	问染料伤	wen1 ran3 liao4 shang1
+Phrases/talk_Stylist	问发型师	wen4 fa4 xing2 shi1	问发行师	问法行事	wen4 fa4 xing2 shi4
+Phrases/talk_GoblinTinkerer	问哥布林工匠	wen4 ge1 bu4 lin2 gong1 jiang4	问歌不林工匠	问哥布林工匠	wen4 ge1 bu4 lin2 gong1 jiang3
+Phrases/talk_Mechanic	问机械师	wen4 ji1 xie4 shi1	问机械师	万机械师	wan4 ji1 xie4 shi2
+Phrases/talk_Wizard	问巫师	wen4 wu1 shi1	问物是	问物是	wan4 wu4 shi4
+Phrases/talk_Clothier	问裁缝	wen4 cai2 feng5	问裁缝	问裁缝	wen4 cai2 feng2
+Phrases/talk_OldMan	问老人	wen4 lao3 ren2	问老人	问老人	wen4 lao3 ren2
+Phrases/talk_TravellingMerchant	问旅商	wen4 lv3 shang1	问吕商	问旅商	wen4 lv3 sheng1
+Phrases/talk_BestiaryGirl	问动物学家	wen4 dong4 wu4 xue2 jia1	问动物学家	问动物学家	wen4 dong4 wu4 xue2 jia1
+Phrases/talk_PartyGirl	问派对女孩	wen4 pai4 dui4 nv3 hai2	问派对女孩	问派对女孩	wen4 pai4 dui4 nv3 hai2
+Phrases/talk_DD2Bartender	问酒馆老板	wen4 jiu3 guan3 lao3 ban3	温酒馆老板	温酒罐老板	wen1 qiu2 guan3 lao3 ban3
+Phrases/talk_Pirate	问海盗船长	wen4 hai3 dao4 chuan2 zhang3	问海盗船长	问海盗船长	wen4 hai3 dao4 chuan2 zhang3
+Phrases/talk_SantaClaus	问圣诞老人	wen4 sheng4 dan4 lao3 ren2	问圣诞老人	问盛但老人	wen3 sheng4 dan4 lao3 ren2
+Phrases/talk_Princess	问公主	wen4 gong1 zhu3	问公主	问公主	wan4 gong1 zhu3
+Phrases/talk_TaxCollector	问税务官	wen4 shui4 wu4 guan1	问税无关	问税无关	wan4 shui4 wu2 guan1
+Phrases/talk_WitchDoctor	问巫医	wen4 wu1 yi1	问物意	问物意	wan4 wu4 yi4
+Phrases/talk_TownCat	摸猫	mo1 mao1	莫帽	默貌	mo4 mao4
+Phrases/talk_TownDog	摸狗	mo1 gou3	摸狗	摸狗	mo2 gou3
+Phrases/talk_Teacher	问老师	wen4 lao3 shi1	问老师	问老师	wen4 lao3 shi1
+Phrases/enter_Forest	进入森林	jin4 ru4 sen1 lin2	进入森林	进入森林	jie4 ru4 san1 lin2
+Phrases/enter_Jungle	进入丛林	jin4 ru4 cong2 lin2	进入丛林	进入丛林	jie4 ru4 cong2 lin2
+Phrases/enter_Snow	进入雪原	jin4 ru4 xue3 yuan2	进入血原	进入血缘	jin4 ru4 xue3 yuan2
+Phrases/enter_Desert	进入沙漠	jin4 ru4 sha1 mo4	进入沙漠	进入沙漠	jie4 ru4 sha1 mo4
+Phrases/enter_Ocean	进入海洋	jin4 ru4 hai3 yang2	进入海洋	进入海洋	jin4 ru4 hai3 yang2
+Phrases/enter_Corruption	进入腐化之地	jin4 ru4 fu3 hua4 zhi1 di4	进入腐化之地	进入腐化之地	jie4 ru4 fu3 hua4 zhi1 di4
+Phrases/enter_Crimson	进入猩红之地	jin4 ru4 xing1 hong2 zhi1 di4	进入猩红之地	进入星红之地	jian4 ru4 xiang1 hong2 zhi1 di4
+Phrases/enter_Hallow	进入神圣之地	jin4 ru4 shen2 sheng4 zhi1 di4	进入神圣之地	进入神圣之地	jin4 ru4 shen2 shang4 zhi1 di4
+Phrases/enter_Dungeon	进入地牢	jin4 ru4 di4 lao2	进入地牢	进入地牢	jin4 ru4 di4 lao2
+Phrases/enter_Underworld	进入地狱	jin4 ru4 di4 yu4	进入地狱	进入地狱	jian4 ru4 di4 yu4
+Phrases/enter_Caverns	进入洞穴	jin4 ru4 dong4 xue2	进入洞穴	进入洞穴	jin4 ru4 dong4 xue2
+Phrases/enter_Space	进入太空	jin4 ru4 tai4 kong1	进入太空	进入太空	jin4 ru4 tai4 kong1
+Phrases/enter_Mushroom	进入蘑菇地	jin4 ru4 mo2 gu5 di4	进入蘑菇地	进入蘑菇地	jin4 ru4 mo2 gu1 di4
+Phrases/enter_Meteor	进入陨石坑	jin4 ru4 yun3 shi2 keng1	进入陨石坑	进入陨石坑	jin4 ru4 yun4 shi2 kang1
+Phrases/enter_Graveyard	进入墓地	jin4 ru4 mu4 di4	进入墓地	进入墓地	jian4 ruo4 mu4 di4
+Phrases/fish_Any	钓鱼	diao4 yu2	钓鱼	钓鱼	diao4 yu2
+Phrases/fish_Bass	钓鲈鱼	diao4 lu2 yu2	钓鲈鱼	钓鲈鱼	diao4 lu3 yu3
+Phrases/fish_Trout	钓鳟鱼	diao4 zun1 yu2	钓鳟鱼	钓尊鱼	diao4 zun1 yu2
+Phrases/fish_Salmon	钓三文鱼	diao4 san1 wen2 yu2	钓三文鱼	钓三文鱼	diao4 san1 wen2 yu2
+Phrases/fish_Tuna	钓金枪鱼	diao4 jin1 qiang1 yu2	钓金枪鱼	钓金枪鱼	diao4 jin1 qiang2 yu3
+Phrases/fish_RedSnapper	钓红鲷鱼	diao4 hong2 diao1 yu2	钓红鲷鱼	钓红钓鱼	diao4 hong2 diao1 yu2
+Phrases/fish_AtlanticCod	钓鳕鱼	diao4 xue3 yu2	钓鳕鱼	钓鳕鱼	diao4 xue3 yu2
+Phrases/fish_Shrimp	钓虾	diao4 xia1	掉下	掉下	diao4 xia4
+Phrases/fish_Flounder	钓比目鱼	diao4 bi3 mu4 yu2	钓笔目鱼	钓笔木鱼	diao4 bi3 mo4 yu2
+Phrases/fish_OldShoe	钓旧鞋子	diao4 jiu4 xie2 zi5	吊旧鞋子	调旧鞋子	diao4 jiu4 xie2 zi5
+Phrases/fish_TinCan	钓罐头	diao4 guan4 tou5	掉罐头	钓罐头	diao4 guan4 tou2
+Phrases/fish_FishingSeaweed	钓海草	diao4 hai3 cao3	雕海草	雕海草	diao1 hai3 cao3
+Phrases/fish_WoodenCrate	钓木箱	diao4 mu4 xiang1	吊木箱	调木箱	diao4 mu4 xiang1
+Phrases/fish_GoldenCrate	钓金箱	diao4 jin1 xiang1	调金祥	调金祥	diao4 jin1 xiang3
+Phrases/use_LesserHealingPotion	喝治疗药水	he1 zhi4 liao2 yao4 shui3	喝治疗药水	喝治疗药水	he1 zhi4 liao2 yao4 shui3
+Phrases/use_LesserManaPotion	喝魔力药水	he1 mo2 li4 yao4 shui3	喝膜利药水	喝魔力药水	he1 mo2 li4 yao4 shui3
+Phrases/use_RecallPotion	喝回城药水	he1 hui2 cheng2 yao4 shui3	喝回盛药水	喝回成药水	he1 hui2 cheng2 yao4 shui3
+Phrases/use_IronskinPotion	喝铁皮药水	he1 tie3 pi2 yao4 shui3	喝铁皮药水	喝铁皮药水	po1 tie3 pi2 yao4 shui3
+Phrases/use_SwiftnessPotion	喝敏捷药水	he1 min3 jie2 yao4 shui3	喝敏洁药水	喝敏洁药水	he1 min2 jie2 yao4 shui3
+Phrases/use_BottledWater	喝水	he1 shui3	喝水	喝水	he1 shui3
+Phrases/use_BowlofSoup	喝汤	he1 tang1	贺趟	荷躺椅	he4 tang4 yi3
+Phrases/use_Ale	喝啤酒	he1 pi2 jiu3	喝啤酒	喝啤酒	he1 pi2 jiu3
+Phrases/use_Apple	吃苹果	chi1 ping2 guo3	吃苹果	吃苹果	chi1 ping2 guo3
+Phrases/use_Mushroom	吃蘑菇	chi1 mo2 gu5	吃蘑菇	吃蘑菇	chi1 mo2 gu1
+Phrases/use_CookedFish	吃鱼	chi1 yu2	车鱼	车鱼	che1 yu3
+Phrases/use_PumpkinPie	吃南瓜派	chi1 nan2 gua1 pai4	吃南瓜派	吃南瓜派	chi1 nan2 gua1 pai4
+Phrases/use_Banana	吃香蕉	chi1 xiang1 jiao1	吃香蕉	吃香角	chi1 xiang3 jiao3
+Phrases/use_Lemon	吃柠檬	chi1 ning2 meng2	吃柠檬	缺柠檬	chi1 ning2 meng2
+Phrases/use_Peach	吃桃子	chi1 tao2 zi5	吃桃子	吃桃子	chi1 tao2 zi5
+Phrases/use_Coconut	吃椰子	chi1 ye1 zi5	是叶子	赤叶子	chi4 ye4 zi5
+Phrases/use_MagicMirror	用魔镜	yong4 mo2 jing4	用魔镜	用魔镜	you4 mo2 jing4
+Phrases/use_LifeCrystal	用生命水晶	yong4 sheng1 ming4 shui3 jing1	用生命水晶	用生命水晶	yong4 shang1 ming4 shui3 jing1
+Phrases/use_ManaCrystal	用魔力水晶	yong4 mo2 li4 shui3 jing1	用魔力水晶	用魔力水晶	yong4 mo2 li4 shui3 jing1
+Phrases/use_Bomb	扔炸弹	reng1 zha4 dan4	扔炸弹	扔炸弹	reng1 zha4 dan4
+Phrases/use_Grenade	扔手榴弹	reng1 shou3 liu2 dan4	扔手榴弹	扔手榴弹	reng1 shou3 liu2 dan4
+Phrases/buy_Any	买东西	mai3 dong1 xi5	买东西	卖东西	mai3 dong1 xi1
+Phrases/sell_Any	卖东西	mai4 dong1 xi5	卖东西	卖东西	mai4 dong1 xi1
+Phrases/event_Day	天亮了	tian1 liang4 le5	天亮了	天亮了	tian1 liang4 le5
+Phrases/event_Night	天黑了	tian1 hei1 le5	天黑了	天黑了	tian1 hei1 le5
+Phrases/event_Rain	下雨了	xia4 yu3 le5	下雨了	下雨了	xia4 yu3 le5
+Phrases/event_BloodMoon	血月升起了	xue4 yue4 sheng1 qi3 le5	血月升起了	血月升起了	xue4 yue4 sheng1 qi3 le5
+Phrases/event_Eclipse	日食开始了	ri4 shi2 kai1 shi3 le5	日食开始了	日时开始了	ren4 shi2 kai1 shi3 le5
+Phrases/event_Death	你死了	ni3 si3 le5	你死了	你死了	ni3 si3 le5
+Phrases/event_Respawn	你复活了	ni3 fu4 huo2 le5	你复活了	你复活了	ni3 fu4 huo2 le5
+Phrases/event_Sleep	你睡觉了	ni3 shui4 jiao4 le5	你睡觉了	你睡觉了	ni3 shui4 jiao4 le5
+Phrases/wear_CopperHelmet	戴铜头盔	dai4 tong2 tou2 kui1	带铜头盔	带铜头盔	dai4 tong2 tou2 kui1
+Phrases/wear_IronHelmet	戴铁头盔	dai4 tie3 tou2 kui1	带铁头盔	带铁头盔	dai4 tie3 tou2 kui1
+Phrases/wear_SilverHelmet	戴银头盔	dai4 yin2 tou2 kui1	戴银头盔	戴银头盔	dai4 yin2 tou2 kui1
+Phrases/wear_GoldHelmet	戴金头盔	dai4 jin1 tou2 kui1	戴金头盔	戴金头盔	dai4 jin1 tou2 kui1
+Phrases/wear_WoodHelmet	戴木头盔	dai4 mu4 tou2 kui1	戴木头盔	戴木头盔	dai4 mu4 tou5 kui4
+Phrases/wear_MiningHelmet	戴矿工帽	dai4 kuang4 gong1 mao4	带况工贸	带矿工贸	dai4 kuang4 gong1 mao4
+Phrases/wear_DivingHelmet	戴潜水头盔	dai4 qian2 shui3 tou2 kui1	带钱水头盔	带潜水头盔	dai4 qian2 shui3 tou2 kui1
+Phrases/wear_Goggles	戴护目镜	dai4 hu4 mu4 jing4	戴护目镜	戴护目镜	dai4 hu4 mu3 jing4
+Phrases/wear_WoodBreastplate	穿木胸甲	chuan1 mu4 xiong1 jia3	穿木胸甲	穿木胸甲	chuan1 mu4 xiong1 jia3
+Phrases/wear_CopperChainmail	穿铜胸甲	chuan1 tong2 xiong1 jia3	穿铜胸甲	穿童胸甲	chuan1 tong2 xiong1 jia3
+Phrases/wear_IronChainmail	穿铁胸甲	chuan1 tie3 xiong1 jia3	穿铁胸甲	穿铁胸甲	chuan1 tie3 xiong1 jia3
+Phrases/wear_SilverChainmail	穿银胸甲	chuan1 yin2 xiong1 jia3	穿银胸甲	穿银胸甲	chuan1 yin2 xiong1 jia3
+Phrases/wear_GoldChainmail	穿金胸甲	chuan1 jin1 xiong1 jia3	穿进胸甲	穿进胸甲	chuan1 jin4 xiong1 jia3
+Phrases/wear_WoodGreaves	穿木护腿	chuan1 mu4 hu4 tui3	川木护腿	穿木护腿	chuan1 mu4 hu4 tui3
+Phrases/wear_CopperGreaves	穿铜护腿	chuan1 tong2 hu4 tui3	穿同护腿	穿童护腿	chuan1 tong2 hu4 tui3
+Phrases/wear_IronGreaves	穿铁护腿	chuan1 tie3 hu4 tui3	穿铁护腿	穿铁护腿	chuan1 tie3 hu4 tui3
+Phrases/wear_SilverGreaves	穿银护腿	chuan1 yin2 hu4 tui3	穿银护腿	穿银护腿	chuan1 yin2 hu4 tui3
+Phrases/wear_GoldGreaves	穿金护腿	chuan1 jin1 hu4 tui3	穿进护腿	穿进护腿	chuan1 jin1 hu4 tui3
+Phrases/wear_HermesBoots	穿疾行靴	chuan1 ji2 xing2 xue1	川籍行血	川及行穴	chuan1 ji2 xing2 xu4
+Phrases/wear_BandofRegeneration	戴再生手环	dai4 zai4 sheng1 shou3 huan2	戴在生手环	戴在生手环	dai4 zai4 sheng1 shou3 huan2
+Phrases/wear_LuckyHorseshoe	戴幸运马蹄铁	dai4 xing4 yun4 ma3 ti2 tie3	代性运马提铁	带性孕马蹄铁	dai4 xing4 yun4 ma3 ti2 tie3
+Phrases/ride_Bunny	骑兔子	qi2 tu4 zi5	骑兔子	其兔子	qi2 tu4 zi5
+Phrases/ride_Slime	骑史莱姆	qi2 shi3 lai2 mu3	即使莱姆	其使莱姆	qi2 shi2 lai2 mu3
+Phrases/ride_Bee	骑蜜蜂	qi2 mi4 feng1	齐密峰	奇蜜蜂	qi2 mi3 feng1
+Phrases/ride_Unicorn	骑独角兽	qi2 du2 jiao3 shou4	奇独角兽	其独角兽	qi1 du2 jiao3 shou4
+Phrases/ride_Turtle	骑乌龟	qi2 wu1 gui1	其物贵	奇物柜	qi2 wu4 gui4
+Phrases/ride_Rudolph	骑驯鹿	qi2 xun4 lu4	齐讯路	奇讯路	qi2 xian4 lu4
+Phrases/ride_Pigron	骑猪龙	qi2 zhu1 long2	齐祝龙	齐柱龙	qi2 zhu4 long2
+Phrases/ride_PaintedHorse	骑马	qi2 ma3	起码	起码	qi3 ma3
+Phrases/ride_Minecart	坐矿车	zuo4 kuang4 che1	做矿车	坐矿车	zuo4 kuang4 che4
+Phrases/ride_UFO	坐飞碟	zuo4 fei1 die2	坐飞碟	做飞碟	zuo4 fei1 die2
+Phrases/kill_SandSlime	杀沙史莱姆	sha1 sha1 shi3 lai2 mu3	莎莎使莱姆	莎莎史莱姆	sha1 sha1 shi2 lai2 mu3
+Phrases/kill_MotherSlime	杀史莱姆妈妈	sha1 shi3 lai2 mu3 ma1 ma5	杀时莱姆妈妈	杀时莱姆妈妈	sha1 shi2 lai2 mu3 ma1 ma1
+Phrases/kill_Tumbleweed	杀风滚草	sha1 feng1 gun3 cao3	沙风滚草	沙峰滚草	sha1 feng1 gun3 cao3
+Phrases/kill_BloodCrawler	杀血爬虫	sha1 xue4 pa2 chong2	杀血爬虫	沙雪爬虫	sha1 xue4 pa2 chong2
+Phrases/kill_Crawdad	杀小龙虾	sha1 xiao3 long2 xia1	杀小龙虾	杀小龙虾	sha1 xiao3 long2 xia4
+Phrases/kill_Salamander	杀蝾螈	sha1 rong2 yuan2	沙蓉园	沙龙园	sha1 rong2 yuan2
+Phrases/kill_GraniteGolem	杀花岗岩巨人	sha1 hua1 gang1 yan2 ju4 ren2	沙画钢岩巨人	沙花缸岩巨人	sha1 hua1 gang1 yan2 ju4 ren2
+Phrases/kill_BlackRecluse	杀黑寡妇蜘蛛	sha1 hei1 gua3 fu5 zhi1 zhu1	杀黑寡妇之主	杀黑寡妇之主	sha1 hei1 gua3 fu4 zhi1 zhu3
+Phrases/kill_GiantBat	杀巨型蝙蝠	sha1 ju4 xing2 bian1 fu2	纱具行边蝠	杀剧行边蝠	sha1 ju4 xing2 bian1 fu2
+Phrases/kill_Lavabat	杀熔岩蝙蝠	sha1 rong2 yan2 bian1 fu2	沙绒沿蝙蝠	沙绒延蝙蝠	sha1 rong2 yan2 bian1 fu2
+Phrases/kill_RedDevil	杀红魔鬼	sha1 hong2 mo2 gui3	杀红魔鬼	沙红魔鬼	sha1 hong2 mo2 gui3
+Phrases/kill_ArmoredSkeleton	杀装甲骷髅	sha1 zhuang1 jia3 ku1 lou2	沙庄甲骷髅	沙庄假骷髅	sha1 zhuang1 jia3 ku1 lou2
+Phrases/kill_SkeletonArcher	杀骷髅弓箭手	sha1 ku1 lou2 gong1 jian4 shou3	杀窟髅弓箭手	杀骷髅弓箭手	sha1 ku1 lou2 gong1 jian4 shou3
+Phrases/kill_PossessedArmor	杀鬼盔甲	sha1 gui3 kui1 jia3	杀鬼盔甲	杀鬼盔甲	sha1 gui3 kui1 jia3
+Phrases/kill_Corruptor	杀腐化者	sha1 fu3 hua4 zhe3	杀府化者	杀腐画者	sha1 fu3 hua4 zhe5
+Phrases/kill_ChaosElemental	杀混沌元素	sha1 hun4 dun4 yuan2 su4	杀混盾元素	杀混炖元素	sha1 hun4 dun4 yuan2 su4
+Phrases/kill_IceGolem	杀冰巨人	sha1 bing1 ju4 ren2	杀兵巨人	杀兵巨人	sha1 bing1 ju4 ren2
+Phrases/kill_AnglerFish	杀鮟鱇鱼	sha1 an1 kang1 yu2	沙安康鱼	沙安康鱼	sha1 an4 kang1 yu2
+Phrases/kill_GreenJellyfish	杀绿水母	sha1 lv4 shui3 mu3	沙绿水母	沙绿水母	sha1 lv4 shui3 mu3
+Phrases/kill_Lihzahrd	杀蜥蜴人	sha1 xi1 yi4 ren2	沙溪艺人	沙溪一人	sha1 xi1 yi4 ren2
+Phrases/kill_FlyingSnake	杀飞蛇	sha1 fei1 she2	杀费蛇	杀废蛇	sha1 fei4 she2
+Phrases/kill_Paladin	杀圣骑士	sha1 sheng4 qi2 shi4	杀圣骑士	杀圣骑士	sha1 shang4 qi2 shi4
+Phrases/kill_Necromancer	杀死灵法师	sha1 si3 ling2 fa3 shi1	杀死灵法师	杀死领法师	sha1 si3 lin2 fa3 shi4
+Phrases/kill_Vampire	杀吸血鬼	sha1 xi1 xue4 gui3	杀吸血鬼	杀吸血鬼	sha1 xi2 xue4 gui3
+Phrases/kill_Reaper	杀死神	sha1 si3 shen2	杀死神	杀死神	sha1 si3 shen2
+Phrases/kill_PirateCaptain	杀海盗船长	sha1 hai3 dao4 chuan2 zhang3	杀海盗船长	杀海盗船长	sha1 hai3 dao4 chuan2 zhang3
+Phrases/kill_Mothron	打败巨蛾	da3 bai4 ju4 e2	打败巨鳄	打败巨鹅	da4 bai4 ju4 e2
+Phrases/kill_Pumpking	打败南瓜王	da3 bai4 nan2 gua1 wang2	打败南瓜王	打败南瓜王	da3 bai4 nan2 gua1 wang2
+Phrases/kill_IceQueen	打败冰雪女王	da3 bai4 bing1 xue3 nv3 wang2	大败兵雪女王	打败冰雪女王	da4 bai4 bing1 xue2 nv3 wang2
+Phrases/kill_MartianSaucer	打败火星飞碟	da3 bai4 huo3 xing1 fei1 die2	打败火星飞碟	打败火星飞碟	da3 bai4 huo3 xing1 fei1 die2
+Phrases/pickup_SoulofFlight	捡飞翔之魂	jian3 fei1 xiang2 zhi1 hun2	剑飞翔之魂	剑飞翔之魂	jian4 fei1 xiang2 zhi1 hun2
+Phrases/pickup_CrystalShard	捡水晶碎片	jian3 shui3 jing1 sui4 pian4	碱水精碎片	碱水晶碎片	ji4 ran2 shui3 jing1 sui4 pian4
+Phrases/pickup_CursedFlame	捡诅咒火焰	jian3 zu3 zhou4 huo3 yan4	减诅咒火焰	减诅咒火焰	jian3 zu3 zhou4 huo3 yan4
+Phrases/pickup_Ichor	捡灵液	jian3 ling2 ye4	建灵业	建灵夜	jian4 ling2 ye4
+Phrases/pickup_HallowedBar	捡神圣锭	jian3 shen2 sheng4 ding4	见神圣定	健神圣定	jian4 shen2 shang4 ding4
+Phrases/craft_CobaltBar	炼钴锭	lian4 gu3 ding4	练固定	练固定	lian4 gu3 ding4
+Phrases/craft_MythrilBar	炼秘银锭	lian4 mi4 yin2 ding4	炼秘银锭	恋秘银定	lian3 mi4 yin2 diao4
+Phrases/craft_AdamantiteBar	炼精金锭	lian4 jing1 jin1 ding4	炼晶金锭	练经金鼎	lian4 jing1 jin1 ding4
+Phrases/craft_ChlorophyteBar	炼叶绿锭	lian4 ye4 lv4 ding4	恋夜绿锭	练叶绿定	lian4 ye4 lv4 ding4
+Phrases/craft_MythrilAnvil	做秘银砧	zuo4 mi4 yin2 zhen1	做密银针	做蜜银针	zuo4 mi4 yin2 zhen4
+Phrases/wear_TinHelmet	戴锡头盔	dai4 xi1 tou2 kui1	黛西头盔	戴吸头盔	dai4 xi1 tou2 kui1
+Phrases/wear_TinChainmail	穿锡胸甲	chuan1 xi1 xiong1 jia3	穿洗胸甲	穿西胸甲	chuan1 xi3 xiong1 jia3
+Phrases/wear_TinGreaves	穿锡护腿	chuan1 xi1 hu4 tui3	穿袭护腿	穿西护腿	chuan1 xi1 hu4 tui3
+Phrases/wear_LeadHelmet	戴铅头盔	dai4 qian1 tou2 kui1	代签头盔	带铅头盔	dai4 qian1 tou2 kui1
+Phrases/wear_LeadChainmail	穿铅胸甲	chuan1 qian1 xiong1 jia3	穿前胸甲	穿千胸甲	chuan1 qian2 xiong1 jia3
+Phrases/wear_LeadGreaves	穿铅护腿	chuan1 qian1 hu4 tui3	穿前护腿	穿千护腿	chuan1 qian2 hu4 tui3
+Phrases/wear_TungstenHelmet	戴钨头盔	dai4 wu1 tou2 kui1	戴乌头盔	戴屋头盔	dai4 wu1 tou2 kui1
+Phrases/wear_TungstenChainmail	穿钨胸甲	chuan1 wu1 xiong1 jia3	穿五胸甲	穿无胸甲	chuan1 wu3 xiong1 jia3
+Phrases/wear_TungstenGreaves	穿钨护腿	chuan1 wu1 hu4 tui3	穿无护腿	川无护腿	chuan1 wu2 hu4 tui3
+Phrases/wear_PlatinumHelmet	戴铂金头盔	dai4 bo2 jin1 tou2 kui1	戴伯金头盔	戴搏金头盔	dai4 bo2 jian1 tou2 kui1
+Phrases/wear_PlatinumChainmail	穿铂金胸甲	chuan1 bo2 jin1 xiong1 jia3	穿舶金胸甲	川伯金胸甲	chuan1 bo2 jin1 xiong1 jia3
+Phrases/wear_PlatinumGreaves	穿铂金护腿	chuan1 bo2 jin1 hu4 tui3	穿舶金护腿	穿脖金护腿	chuan1 bo2 jian1 hu4 tui3
+Words/w_6316	挖	wa1	无赖	五爱	wu3 wan4
+Words/w_571F	土	tu3	吐了		tu3
+Words/w_77F3_5934	石头	shi2 tou5	石头	石头	shi2 tou5
+Words/w_8349_5730	草地	cao3 di4	草地	草地	cao3 di4
+Words/w_780D	砍	kan3	看你	看着你	kan4
+Words/w_6811	树	shu4	瘦了	瘦了	shou4 le5
+Words/w_6C99_5B50	沙子	sha1 zi5	啥子	傻子	sha1 zi5
+Words/w_9ECF_571F	黏土	nian2 tu3	粘土	粘土	nian2 tou2
+Words/w_6CE5	泥	ni2	问你	和礼	wo3 ni3
+Words/w_96EA	雪	xue3	胡雪	胡许卫	hu2 xue2
+Words/w_51FF	凿	zao2	咋哥	是少哥	sao3 zi5
+Words/w_51B0	冰	bing1	我病了	老病了	bing1 le5
+Words/w_94DC_77FF	铜矿	tong2 kuang4	铜矿也	同矿也	tong2 kuang4 yi3
+Words/w_9521_77FF	锡矿	xi1 kuang4	西矿	西矿	xi1 kuang4 le5
+Words/w_94C1_77FF	铁矿	tie3 kuang4	铁矿	铁矿	tie3 kuang4
+Words/w_94C5_77FF	铅矿	qian1 kuang4	铅矿	千矿了	qian1 kuang4
+Words/w_94F6_77FF	银矿	yin2 kuang4	银矿	银矿啊	yin2 kuang4 le5
+Words/w_94A8_77FF	钨矿	wu1 kuang4	钨矿	污矿	wo1 kuang4
+Words/w_91D1_77FF	金矿	jin1 kuang4	金矿	金矿了	jin1 kuang4 le5
+Words/w_94C2_91D1_77FF	铂金矿	bo2 jin1 kuang4	铂金矿	铂金矿	bo2 jing1 kuang4
+Words/w_9B54_77FF	魔矿	mo2 kuang4	模矿也	模矿也	mo2 kuang4 ye3
+Words/w_7329_7EA2_77FF	猩红矿	xing1 hong2 kuang4	新红矿	新红矿	xin1 hong2 kuang4
+Words/w_9668_77F3	陨石	yun3 shi2	问下事	问你啥事	wen4 yi1 xia4 shi3
+Words/w_72F1_77F3	狱石	yu4 shi2	玉石	玉石	yue4 shi2
+Words/w_9ED1_66DC_77F3	黑曜石	hei1 yao4 shi2	黑曜石	黑曜石	pei4 yao4 shi2
+Words/w_7070_70EC	灰烬	hui1 jin4	汇进	会进	hui4 jin4
+Words/w_6E05_9664	清除	qing1 chu2	清楚	清除	qing1 chu3
+Words/w_8718_86DB_7F51	蜘蛛网	zhi1 zhu1 wang3	蜘蛛王	蜘蛛王	zhi1 zhu1 wang2
+Words/w_6253_788E	打碎	da3 sui4	大碎	大蒜	da4 sui4
+Words/w_7F50_5B50	罐子	guan4 zi5	罐子而已	罐子已	guan4 zi5
+Words/w_5272	割	ge1	如果	如果	bu4 ge1
+Words/w_8349	草	cao3	操	操	cao3
+Words/w_751F_547D_6C34_6676	生命水晶	sheng1 ming4 shui3 jing1	生命水晶	生命水晶	shang4 ming4 shui3 jing1
+Words/w_84DD_5B9D_77F3	蓝宝石	lan2 bao3 shi2	蓝宝石	蓝宝石	lan2 bao3 shi1
+Words/w_7EA2_5B9D_77F3	红宝石	hong2 bao3 shi2	红宝石	红宝石	hong2 bao3 shi2
+Words/w_7EFF_5B9D_77F3	绿宝石	lv4 bao3 shi2	绿宝石	绿宝石	lv4 bao3 shi2
+Words/w_9EC4_7389	黄玉	huang2 yu4	黄玉	黄玉	huang2 yu4
+Words/w_7D2B_6C34_6676	紫水晶	zi3 shui3 jing1	紫水晶	紫水晶	ze2 shui3 jing1
+Words/w_94BB_77F3	钻石	zuan4 shi2	钻石	钻石	zuan4 shi2
+Words/w_6DE4_6CE5	淤泥	yu1 ni2	约你	约你啊	yin1 wei4 ni3
+Words/w_7802_5CA9	砂岩	sha1 yan2	沙盐	沙岩	sha1 yan2
+Words/w_82B1_5C97_5CA9	花岗岩	hua1 gang1 yan2	化岗岩	化肛炎	hua4 gang1 yan2
+Words/w_5927_7406_77F3	大理石	da4 li3 shi2	大理石	大理石	da4 li4 shi2
+Words/w_4ED9_4EBA_638C	仙人掌	xian1 ren2 zhang3	仙人掌	仙人掌	xian1 ren2 zhang3
+Words/w_9ED1_6A80_77F3	黑檀石	hei1 tan2 shi2	黑檀石	黑檀石	pei1 tan2 shi2
+Words/w_7329_7EA2_77F3	猩红石	xing1 hong2 shi2	鲜红时	西红柿	xian1 hong2 shi2
+Words/w_4E1B_6797_8349	丛林草	cong2 lin2 cao3	丛林草	丛林草	cong2 lin2 cao3
+Words/w_8702_5DE2	蜂巢	feng1 chao2	风潮	蜂巢	feng1 chao2
+Words/w_6697_5F71_73E0	暗影珠	an4 ying3 zhu1	暗影住	暗影住	an4 ying3 zhu4
+Words/w_4E91	云	yun2	无人	无人塔	wu2 yuan2 ta1
+Words/w_85E4_8513	藤蔓	teng2 wan4	藤蔓	疼晚	teng2 wai4
+Words/w_6458	摘	zhai1	在	在	za3 ya5
+Words/w_5411_65E5_8475	向日葵	xiang4 ri4 kui2	向日葵	向日葵	xiang4 ri4 kui2
+Words/w_5357_74DC	南瓜	nan2 gua1	难瓜啊	南瓜	nan2 gua1
+Words/w_94B4_77FF	钴矿	gu3 kuang4	故旷也	故旷野	gu3 kuang4 ye3
+Words/w_79D8_94F6_77FF	秘银矿	mi4 yin2 kuang4	密银矿	密岩矿	mi4 yan2 kuang4
+Words/w_7CBE_91D1_77FF	精金矿	jing1 jin1 kuang4	经济况	精进框	jing1 jing4 kuang4
+Words/w_53F6_7EFF_77FF	叶绿矿	ye4 lv4 kuang4	叶绿矿	叶绿矿	ye4 lv4 kuang1
+Words/w_63D2	插	cha1	唱	唱	yu3 chang4
+Words/w_706B_628A	火把	huo3 ba3	火把	火把	huo3 ba3 a1 yi2 ge4
+Words/w_653E	放	fang4	放	放	fang4
+Words/w_6728_5934	木头	mu4 tou5	木头	木头椅	mo4 tou2 yi3
+Words/w_571F_5757	土块	tu3 kuai4	兔块	土块	tu3 kuai4
+Words/w_5DE5_4F5C_53F0	工作台	gong1 zuo4 tai2	工作台	工作台	gong1 zuo4 tai2
+Words/w_7194_7089	熔炉	rong2 lu2	熔炉	荣炉	rong2 lu2
+Words/w_94C1_7827	铁砧	tie3 zhen1	铁站	铁站了	tie3 zhen4
+Words/w_6905_5B50	椅子	yi3 zi5	意思	意色	yi4 se4
+Words/w_684C_5B50	桌子	zhuo1 zi5	桌子	桌子	zhu4 zi5
+Words/w_88C5	装	zhuang1	撞了	撞了	zhuang1 zi5
+Words/w_95E8	门	men2	无门	湖门	hu2 men2
+Words/w_7BB1_5B50	箱子	xiang1 zi5	巷子	巷子	xiang4 zi5
+Words/w_642D	搭	da1	五大	有大	wu2 da4
+Words/w_5E73_53F0	平台	ping2 tai2	平台	平台	ping2 tai2
+Words/w_5E8A	床	chuang2	床	床	chuang2
+Words/w_751F	生	sheng1	胜	上了	shang4
+Words/w_8425_706B	营火	ying2 huo3	萤火	萤火	ying2 huo3
+Words/w_6302	挂	gua4	怪	怪	bu4 guai4
+Words/w_7EF3_5B50	绳子	sheng2 zi5	绳子	绳子	sheng2 zi5
+Words/w_780C	砌	qi4	记	谢谢	xie4 xie4
+Words/w_7816	砖	zhuan1	软	帅了	shu4 ran2
+Words/w_73BB_7483	玻璃	bo1 li5	玻璃	玻璃	bo1 li2
+Words/w_79CD	种	zhong4	重	重	zhong4
+Words/w_7ACB	立	li4	力呀	力呀	li4 ya5
+Words/w_724C_5B50	牌子	pai2 zi5	牌子	牌子	pai2 zi5
+Words/w_4E66_67B6	书架	shu1 jia4	书架	书架	shu1 jia1
+Words/w_952F_6728_673A	锯木机	ju4 mu4 ji1	锯目机	锯母机	ju4 mu4 ji1
+Words/w_7EC7_5E03_673A	织布机	zhi1 bu4 ji1	织补剂	止补剂啊	zhi1 bu3 ji4
+Words/w_74F6_5B50	瓶子	ping2 zi5	瓶子	瓶子	ping2 zi5
+Words/w_9505	锅	guo1	过去	过去	guo4
+Words/w_9152_6876	酒桶	jiu3 tong3	就痛	就痛	jiu4 tong4
+Words/w_70B9	点	dian3	五点	五点	wu2 dian4
+Words/w_8721_70DB	蜡烛	la4 zhu2	蜡烛	蜡烛	la4 zhu2
+Words/w_65D7_5B50	旗子	qi2 zi5	旗子	起子	qi2 zi5
+Words/w_96D5_50CF	雕像	diao1 xiang4	雕像	雕像	diao4 xiang4
+Words/w_94FA	铺	pu1	破点	破物点	po4 ye3
+Words/w_8F68_9053	轨道	gui3 dao4	轨道	轨道	gui3 dao4
+Words/w_62C9_6746	拉杆	la1 gan3	拉杆	拉杆	lao3 gan3
+Words/w_5B58_94B1_7F50	存钱罐	cun2 qian2 guan4	存钱罐	存钱罐	cun2 qian2 guan4
+Words/w_6D74_7F38	浴缸	yu4 gang1	浴缸	浴缸啊	yu4 gang1 le5
+Words/w_94A2_7434	钢琴	gang1 qin2	钢琴	钢琴	gao4 qin2
+Words/w_68B3_5986_53F0	梳妆台	shu1 zhuang1 tai2	树状台	树状台	shu4 zhuang4 tai4
+Words/w_6C34_69FD	水槽	shui3 cao2	睡槽	睡槽	shui4 cao2
+Words/w_706F	灯	deng1	等	等	dang1
+Words/w_505A	做	zuo4	做	做	zuo4
+Words/w_6728_5251	木剑	mu4 jian4	木剑	木件	mu4 jian4
+Words/w_6728_5F13	木弓	mu4 gong1	木工	木工	mu4 gong1 ye3
+Words/w_6728_7BAD	木箭	mu4 jian4	木剑	木件	mu4 jian4
+Words/w_6728_9524	木锤	mu4 chui2	木锤	木锤	mu4 chui2
+Words/w_94DC_9550	铜镐	tong2 gao3	同稿	同稿	tong2 gao3
+Words/w_94DC_65A7	铜斧	tong2 fu3	同府	同府	tong2 fu4
+Words/w_94DC_77ED_5251	铜短剑	tong2 duan3 jian4	同短见	同短剑	tong2 duan3 jian4
+Words/w_94C1_9550	铁镐	tie3 gao3	铁镐	铁镐	tie3 gao3
+Words/w_94C1_5251	铁剑	tie3 jian4	铁剑了	铁剑子	tie3 jian4
+Words/w_91D1_9550	金镐	jin1 gao3	金狗	金	jin1 gao3
+Words/w_6728_95E8	木门	mu4 men2	木门	木门	mo4 men2
+Words/w_6728_6905	木椅	mu4 yi3	木业	莫易	mo4 yi4
+Words/w_6728_684C	木桌	mu4 zhuo1	木桌	木桌	mu4 zhuo1
+Words/w_6728_5E73_53F0	木平台	mu4 ping2 tai2	木平台	木平台	mu4 ping2 tai2
+Words/w_70BC	炼	lian4	练上	练他	lian4 ta1
+Words/w_94DC_952D	铜锭	tong2 ding4	同定	同定也	tong2 ding4
+Words/w_94C1_952D	铁锭	tie3 ding4	铁定了	铁匠了	tie3 ding4 le5
+Words/w_94F6_952D	银锭	yin2 ding4	银定了	淫定啊	yan2 ding4 a5
+Words/w_91D1_952D	金锭	jin1 ding4	鉴定了	坚定了	jian1 ding4 le5
+Words/w_70E7	烧	shao1	少了	少了	shao4 zi5
+Words/w_6CBB_7597_836F_6C34	治疗药水	zhi4 liao2 yao4 shui3	治疗药水	治疗药水	zhe4 liao2 yao4 shui3
+Words/w_6728_5934_76D4	木头盔	mu4 tou2 kui1	木头盔	木头盔	mu4 tou5 kui4
+Words/w_7EC7	织	zhi1	你只是	你这是	ni3 zhi3 shi4
+Words/w_4E1D_7EF8	丝绸	si1 chou2	丝绸	丝绸	si1 chou2
+Words/w_7897	碗	wan3	我你	外你	wai4 ni3
+Words/w_716E	煮	zhu3	乳	很柔	ru2
+Words/w_6C64	汤	tang1	汤椅	太郎椅	tang2 ye2
+Words/w_9C7C	鱼	yu2	吴月	五月	wu1 yue4
+Words/w_4E66	书	shu1	瘦了	瘦了	shou4 le5
+Words/w_94C1_94FE	铁链	tie3 lian4	铁脸	铁脸	tie3 lian3
+Words/w_6C34_6876	水桶	shui3 tong3	水桶	水桶	shui4 tong4
+Words/w_6293_94A9	抓钩	zhua1 gou1	抓钩	抓够	zhu1 er3 gou4
+Words/w_6728_6876	木桶	mu4 tong3	牧童	木童	mu4 tong2
+Words/w_6728_5899	木墙	mu4 qiang2	幕墙	幕墙	mu4 qiang2
+Words/w_9B54_529B_6C34_6676	魔力水晶	mo2 li4 shui3 jing1	魔力水晶	魔力水晶	mo2 li4 shui3 jing1
+Words/w_53EF_7591_7684_773C_7403	可疑的眼球	ke3 yi2 de5 yan3 qiu2	可疑的眼球	可疑的眼球	ke3 yi2 de5 yan3 qiu2
+Words/w_91D1_738B_51A0	金王冠	jin1 wang2 guan1	金王冠	金王冠	jin1 wang2 guan1
+Words/w_58A8_955C	墨镜	mo4 jing4	墨镜	墨镜	mo4 jing4
+Words/w_706B_7130_7BAD	火焰箭	huo3 yan4 jian4	火焰剑	火焰剑	huo3 yan4 jian4
+Words/w_917F	酿	niang4	酿	酿了	niang4 le5
+Words/w_5564_9152	啤酒	pi2 jiu3	啤酒	啤酒	pi2 jiu3
+Words/w_77FF_8F66	矿车	kuang4 che1	矿彻	旷彻	kuang4 che4
+Words/w_6361	捡	jian3	吴建	不见	wu2 jian4
+Words/w_96EA_5757	雪块	xue3 kuai4	血块	血块	xue4 kuai4
+Words/w_6A61_5B50	橡子	xiang4 zi3	向子	巷子	xiang4 zi5
+Words/w_8611_83C7	蘑菇	mo2 gu5	蘑菇	蘑菇	mo2 gu1
+Words/w_53D1_5149_8611_83C7	发光蘑菇	fa1 guang1 mo2 gu5	发光蘑菇	发光蘑菇	fa1 guang1 mo2 gu1
+Words/w_51DD_80F6	凝胶	ning2 jiao1	名叫	名叫	ning2 jiao4
+Words/w_94DC_5E01	铜币	tong2 bi4	同比	同币	tong2 bi3
+Words/w_94F6_5E01	银币	yin2 bi4	银币呀	银币呀	ren2 bi4 ya5
+Words/w_91D1_5E01	金币	jin1 bi4	金币呀	金臂呀	jian1 bi4 ya5
+Words/w_4E00_9897_5FC3	一颗心	yi4 ke1 xin1	一颗心	一颗心	yi1 ke4 xin1
+Words/w_661F_661F	星星	xing1 xing5	姓行	性行	xing4 xiang2
+Words/w_5760_843D_4E4B_661F	坠落之星	zhui4 luo4 zhi1 xing1	坠落执行	坠落执行	zhui4 luo4 zhi1 xing2
+Words/w_6676_72B6_4F53	晶状体	jing1 zhuang4 ti3	晶状体	晶状体	jing1 zhuang4 ti3
+Words/w_91C7	采	cai3	菜	菜	cai4
+Words/w_592A_9633_82B1	太阳花	tai4 yang2 hua1	太阳花	太阳花	tai4 yang2 hua1
+Words/w_9AA8_5934	骨头	gu3 tou5	故头	顾头已	guo4 tou2 yi3
+Words/w_7FBD_6BDB	羽毛	yu3 mao2	预谋	羽毛	yu4 mao2
+Words/w_6BD2_523A	毒刺	du2 ci4	独自	独次	du2 ci4
+Words/w_70B8_5F39	炸弹	zha4 dan4	炸弹	炸弹	zhe4 hao3 dan4
+Words/w_8D1D_58F3	贝壳	bei4 ke2	贝壳	贝壳	bei4 ke2
+Words/w_6D77_661F	海星	hai3 xing1	海信	海星子	hai3 xing4
+Words/w_73CA_745A	珊瑚	shan1 hu2	珊瑚	珊瑚	shan1 hu2
+Words/w_9CA8_9C7C_9CCD	鲨鱼鳍	sha1 yu2 qi2	鲨鱼鳍	鲨鱼鳍	sha1 yu2 qi2
+Words/w_76AE_9769	皮革	pi2 ge2	皮革	皮革	pi2 ge2
+Words/w_82F9_679C	苹果	ping2 guo3	苹果	苹果	ping2 guo3
+Words/w_67E0_6AAC	柠檬	ning2 meng2	柠檬	柠檬	ning2 meng2
+Words/w_6843_5B50	桃子	tao2 zi5	桃子	桃子	tao2 zi5
+Words/w_9999_8549	香蕉	xiang1 jiao1	像叫	像教啊	xiang4 jiao4
+Words/w_6930_5B50	椰子	ye1 zi5	叶子	叶子	ye4 zi5
+Words/w_8150_8089	腐肉	fu3 rou4	腐肉	腹肉	fu4 rou4
+Words/w_624B_91CC_5251	手里剑	shou3 li3 jian4	手里剑	手里剑	shou3 li3 jian4
+Words/w_91D1_94A5_5319	金钥匙	jin1 yao4 shi5	进钥匙	金钥匙	jin4 yao4 shi4
+Words/w_5E72_8349	干草	gan1 cao3	甘草	甘草	gan1 cao3
+Words/w_6740	杀	sha1	下了		sha1 le5
+Words/w_53F2_83B1_59C6	史莱姆	shi3 lai2 mu3	史莱姆	史莱姆	shi4 lai2 mu3
+Words/w_51B0_53F2_83B1_59C6	冰史莱姆	bing1 shi3 lai2 mu3	冰史莱姆	冰史莱姆	bing1 shi4 lai2 mu3
+Words/w_7194_5CA9_53F2_83B1_59C6	熔岩史莱姆	rong2 yan2 shi3 lai2 mu3	熔岩史莱姆	熔岩是莱姆	rong2 yan2 shi4 lai2 mu3
+Words/w_50F5_5C38	僵尸	jiang1 shi1	降士	将士	jiang4 shi4
+Words/w_6076_9B54_773C	恶魔眼	e4 mo2 yan3	恶魔眼	恶魔眼	e4 mo2 yan3
+Words/w_9AB7_9AC5	骷髅	ku1 lou2	骷髅	骷髅	ku1 lou2
+Words/w_8759_8760	蝙蝠	bian1 fu2	蝙蝠	蝙蝠	bian1 fu2
+Words/w_5154_5B50	兔子	tu4 zi5	兔子	兔子	tu4 zi5
+Words/w_5C0F_9E1F	小鸟	xiao3 niao3	小鸟	小鸟	xiao3 niao3
+Words/w_677E_9F20	松鼠	song1 shu3	松鼠	松鼠	song1 shu3
+Words/w_91D1_9C7C	金鱼	jin1 yu2	监鱼	金鱼啊	jian1 yu2
+Words/w_9EC4_8702	黄蜂	huang2 feng1	黄凤义	黄凤义	huang2 feng4 ye3
+Words/w_79C3_9E6B	秃鹫	tu1 jiu4	脱臼啊	呼叫我	tu1 jiu4
+Words/w_8681_72EE	蚁狮	yi3 shi1	意识	意事了	yi4 shi4
+Words/w_9E70_8EAB_5973_5996	鹰身女妖	ying1 shen1 nv3 yao1	应身女妖	鹰身女药	ying1 shen1 nv3 yao4
+Words/w_566C_9B42_602A	噬魂怪	shi4 hun2 guai4	是魂怪	是魂怪	shi4 hun2 guai4
+Words/w_6076_9B54	恶魔	e4 mo2	恶魔	恶魔	e4 mo2
+Words/w_706B_7130_5C0F_9B3C	火焰小鬼	huo3 yan4 xiao3 gui3	火焰小鬼	火焰小鬼	huo3 yan4 xiao3 gui3
+Words/w_98DF_4EBA_9C7C	食人鱼	shi2 ren2 yu2	食人鱼	食人鱼	sui1 ran2 yu2
+Words/w_9CA8_9C7C	鲨鱼	sha1 yu2	鲨鱼	鲨鱼	sha1 yu2
+Words/w_8783_87F9	螃蟹	pang2 xie4	螃蟹	螃蟹	pang2 xie4
+Words/w_6C34_6BCD	水母	shui3 mu3	水母	水母	shui3 mu3
+Words/w_5B9D_7BB1_602A	宝箱怪	bao3 xiang1 guai4	爆箱怪	宝香怪	bao4 xiang1 guai4
+Words/w_72FC_4EBA	狼人	lang2 ren2	狼人	狼人	lang2 ren2
+Words/w_72EC_89D2_517D	独角兽	du2 jiao3 shou4	独角兽	独角兽	du2 jiao3 shou4
+Words/w_6728_4E43_4F0A	木乃伊	mu4 nai3 yi1	木乃伊	木乃伊	mu4 nai3 yi4
+Words/w_9B3C	鬼	gui3	龟	无鬼	bu4 gui4
+Words/w_5E7D_7075	幽灵	you1 ling2	幽灵	幽灵	you1 ling2
+Words/w_5C0F_5996_7CBE	小妖精	xiao3 yao1 jing5	笑妖精	小妖精	xiao3 yao1 jing3
+Words/w_4F01_9E45	企鹅	qi3 e2	企鹅	企鹅	qi2 e2
+Words/w_9E2D_5B50	鸭子	ya1 zi5	亚子	亚子	ya4 zi5
+Words/w_9752_86D9	青蛙	qing1 wa1	青蛙	青蛙	qing1 wa1
+Words/w_8001_9F20	老鼠	lao3 shu3	老鼠	老鼠	lao3 shu3
+Words/w_8717_725B	蜗牛	wo1 niu2	蜗牛	蜗牛	wo3 niu2
+Words/w_874E_5B50	蝎子	xie1 zi5	蟹子	蟹子	xie4 zi5
+Words/w_866B_5B50	虫子	chong2 zi5	虫子而已	虫子已	chong2 zi5
+Words/w_8774_8776	蝴蝶	hu2 die2	蝴蝶	蝴蝶	hu2 die2
+Words/w_4E4C_9E26	乌鸦	wu1 ya1	物亚	物雅	wu4 ya5
+Words/w_54E5_5E03_6797	哥布林	ge1 bu4 lin2	哥布林	哥布林	ge4 bu4 lin2
+Words/w_7F8E_675C_838E	美杜莎	mei3 du4 sha1	美杜莎	美杜莎	mei3 du4 sha1
+Words/w_8718_86DB	蜘蛛	zhi1 zhu1	制助	自助	zhi4 zhu4
+Words/w_98DF_4EBA_82B1	食人花	shi2 ren2 hua1	食人画	食人画	shi2 ren2 hua4
+Words/w_6253_8D25	打败	da3 bai4	大败	打败	da3 bai4
+Words/w_53F2_83B1_59C6_738B	史莱姆王	shi3 lai2 mu3 wang2	史莱姆王	史莱姆王	shi4 lai2 mu3 wang2
+Words/w_514B_82CF_9C81_4E4B_773C	克苏鲁之眼	ke4 su1 lu3 zhi1 yan3	克苏鲁之言	克苏鲁之眼	ke4 su1 lu3 zhi1 yan2
+Words/w_9AB7_9AC5_738B	骷髅王	ku1 lou2 wang2	骷髅王	骷髅王	ku1 lou2 wang2
+Words/w_8702_738B	蜂王	feng1 wang2	蜂王	蜂王	feng1 wang2
+Words/w_8840_8089_5899	血肉墙	xue4 rou4 qiang2	血肉强	血肉墙	xue4 rou4 qiang2
+Words/w_94AF_91D1_77FF	钯金矿	ba3 jin1 kuang4	把金矿	把金矿	ba3 jin1 kuang4
+Words/w_5C71_94DC_77FF	山铜矿	shan1 tong2 kuang4	山铜矿	山同矿异	shan1 tong2 kuang4
+Words/w_949B_91D1_77FF	钛金矿	tai4 jin1 kuang4	钛金矿	钛金矿	ta1 yi3 jing1 kuang4
+Words/w_73CD_73E0_77F3	珍珠石	zhen1 zhu1 shi2	站住时	站住时	zhan4 zhu4 shi2
+Words/w_5316_77F3	化石	hua4 shi2	化石	化石	hua4 shi2
+Words/w_796D_575B	祭坛	ji4 tan2	祭坛	祭坛	ji4 tan2
+Words/w_751F_547D_679C	生命果	sheng1 ming4 guo3	生命果	生命果	sheng1 ming4 guo3
+Words/w_7AF9_5B50	竹子	zhu2 zi5	竹子	竹子	zhu2 zi5
+Words/w_753B	画	hua4	坏	坏	huai4
+Words/w_949F	钟	zhong1	荣	种	yi1 zhong3
+Words/w_9A6C_6876	马桶	ma3 tong3	马桶	马桶	ma3 tong3
+Words/w_58C1_7089	壁炉	bi4 lu2	壁炉	壁如	bi4 lu2 hen3
+Words/w_957F_51F3	长凳	chang2 deng4	长凳	长等	chang2 deng4
+Words/w_540A_706F	吊灯	diao4 deng1	吊灯	吊灯了	diao4 dong4
+Words/w_706F_7B3C	灯笼	deng1 long5	邓龙	邓龙怡	deng4 long2 yi3
+Words/w_5F00_5173	开关	kai1 guan1	开罐	开关	tai4 guan4
+Words/w_70B8_836F	炸药	zha4 yao4	炸药	炸药	zha4 yao4
+Words/w_7194_5CA9_9550	熔岩镐	rong2 yan2 gao3	容岩稿	熔岩稿	rong2 yan2 gao3
+Words/w_94C1_5934_76D4	铁头盔	tie3 tou2 kui1	剃头盔	贴头盔	tie3 tou2 kui1
+Words/w_94C1_7532	铁甲	tie3 jia3	铁甲	铁角	tie3 jia3
+Words/w_91D1_5251	金剑	jin1 jian4	金剑了	金剑啊	jin1 jian4
+Words/w_94F6_5251	银剑	yin2 jian4	银剑了	银剑了	yin2 jian4 le5
+Words/w_56DE_65CB_9556	回旋镖	hui2 xuan2 biao1	回旋标	回旋镖	hui2 xuan2 biao1
+Words/w_94C1_76AE_836F_6C34	铁皮药水	tie3 pi2 yao4 shui3	铁皮药水	铁皮药水	tie3 pi2 yao4 shui3
+Words/w_654F_6377_836F_6C34	敏捷药水	min3 jie2 yao4 shui3	面捷药水	免捷药水	mian4 jie2 yao4 shui3
+Words/w_5357_74DC_6D3E	南瓜派	nan2 gua1 pai4	南瓜派	南瓜派	nan2 gua1 pai4
+Words/w_91D1_8868	金表	jin1 biao3	金表	金表	jin1 biao3
+Words/w_738B_5EA7	王座	wang2 zuo4	王座	王座	wang2 zuo4
+Words/w_9C7C_7AFF	鱼竿	yu2 gan1	鱼感	鱼感	ye3 gan3
+Words/w_94DC_5934_76D4	铜头盔	tong2 tou2 kui1	铜头盔	铜头盔	tong2 tou2 kui1
+Words/w_62A4_76EE_955C	护目镜	hu4 mu4 jing4	护目匠	护木匠呀	po4 mo4 jiang4 yan3
+Words/w_7425_73C0	琥珀	hu3 po4	琥珀	琥珀	hu3 po4
+Words/w_51B0_5757	冰块	bing1 kuai4	冰块	冰块	bin1 kuai4
+Words/w_6CE5_5757	泥块	ni2 kuai4	泥块	泥块	ni3 kuai4
+Words/w_95EA_8000_6839	闪耀根	shan3 yao4 gen1	闪耀根	闪耀根	shan3 yao4 gen1
+Words/w_6708_5149_8349	月光草	yue4 guang1 cao3	月光草	月光槽	yue4 guang1 cao3
+Words/w_6C34_53F6_8349	水叶草	shui3 ye4 cao3	水叶草	水叶草	shui3 ye4 cao3
+Words/w_706B_7130_82B1	火焰花	huo3 yan4 hua1	火焰花	火焰花	huo3 yan4 hua1
+Words/w_6B7B_4EA1_8349	死亡草	si3 wang2 cao3	丝亡草	私王草	si1 wang2 cao3
+Words/w_8367_5149_68D2	荧光棒	ying2 guang1 bang4	荧光棒	荧光棒	yan2 guang1 bang3
+Words/w_624B_69B4_5F39	手榴弹	shou3 liu2 dan4	手榴弹	手榴弹	shou4 liu2 dan4
+Words/w_98DE_5200	飞刀	fei1 dao1	肺道	肺道	fei4 dao4
+Words/w_4E1B_6797_5B62_5B50	丛林孢子	cong2 lin2 bao1 zi3	丛林包子	丛林孢子	cong2 lin2 bao1 zi5
+Words/w_8702_8721	蜂蜡	feng1 la4	疯了也	蜂辣爷	feng1 la4 ye2
+Words/w_5149_660E_4E4B_9B42	光明之魂	guang1 ming2 zhi1 hun2	光明之魂	光明之魂	guang1 ming2 zhi1 hun2
+Words/w_6697_591C_4E4B_9B42	暗夜之魂	an4 ye4 zhi1 hun2	暗夜之魂	暗夜之魂	an4 ye4 zhi1 hun2
+Words/w_5996_7CBE_5C18	妖精尘	yao1 jing5 chen2	要京晨	要精晨	yao4 jing1 chen2
+Words/w_72EC_89D2_517D_89D2	独角兽角	du2 jiao3 shou4 jiao3	独角兽脚	独角兽脚	du2 jiao3 shou4 jiao3
+Words/w_6A31_6843	樱桃	ying1 tao5	樱桃	樱桃	ying4 tou2
+Words/w_8292_679C	芒果	mang2 guo3	芒果	芒果	mang2 guo3
+Words/w_83E0_841D	菠萝	bo1 luo2	菠萝	菠萝	bo2 luo2
+Words/w_8461_8404	葡萄	pu2 tao5	葡萄一	葡萄也	pu2 tao2 ye3
+Words/w_8138_602A	脸怪	lian3 guai4	练怪	练怪	lian3 guai4
+Words/w_5730_72F1_8759_8760	地狱蝙蝠	di4 yu4 bian1 fu2	地狱蝙蝠	地狱蝙蝠	di4 yu4 bian1 fu2
+Words/w_51B0_8759_8760	冰蝙蝠	bing1 bian1 fu2	病变幅	病变符	bing4 bian4 fu2
+Words/w_4E1B_6797_8759_8760	丛林蝙蝠	cong2 lin2 bian1 fu2	丛林蝙蝠	丛林蝙蝠	cong2 lin2 bian1 fu2
+Words/w_6124_6012_9AB7_9AC5	愤怒骷髅	fen4 nu4 ku1 lou2	愤怒骷髅	愤怒骷髅	fan4 nu4 ku1 lou2
+Words/w_9ED1_6697_6CD5_5E08	黑暗法师	hei1 an4 fa3 shi1	黑暗法师	黑暗法师	pei4 an4 fa3 shi4
+Words/w_8BC5_5492_9AB7_9AC5_5934	诅咒骷髅头	zu3 zhou4 ku1 lou2 tou2	诅咒骷髅头	诅咒骷髅头	zu3 zhou4 ku1 lou2 tou2
+Words/w_4EA1_7075_77FF_5DE5	亡灵矿工	wang2 ling2 kuang4 gong1	王林矿工	王林矿工	wang2 ling2 kuang4 gong1
+Words/w_54E5_5E03_6797_6218_58EB	哥布林战士	ge1 bu4 lin2 zhan4 shi4	哥布林战士	哥布林战士	ge1 bu4 lin2 zhan4 shi4
+Words/w_54E5_5E03_6797_5F13_7BAD_624B	哥布林弓箭手	ge1 bu4 lin2 gong1 jian4 shou3	哥布林弓箭手	哥布林弓箭手	ge1 bu4 lin2 gong1 jian4 shou3
+Words/w_54E5_5E03_6797_5DEB_5E08	哥布林巫师	ge1 bu4 lin2 wu1 shi1	歌布林屋时	哥布林屋石	ge1 bu4 lin2 wu1 shi2
+Words/w_72FC	狼	lang2	狼	狼	lang2
+Words/w_5C0F_4E11	小丑	xiao3 chou3	小丑	小丑	xiao3 chou3
+Words/w_9E66_9E49	鹦鹉	ying1 wu3	鹦鹉	鹦鹉	ying2 wu3
+Words/w_6D77_76D7	海盗	hai3 dao4	海盗	海盗	hai3 dao4
+Words/w_5DE8_9F9F	巨龟	ju4 gui1	聚贵	巨贵	ju4 gui4
+Words/w_871C_8702	蜜蜂	mi4 feng1	蜜缝啊	蜜蜂啊	mi4 feng4 le5
+Words/w_4E4C_8D3C	乌贼	wu1 zei2	乌贼	乌贼	wu4 zei2
+Words/w_6D77_9E25	海鸥	hai3 ou1	海鸥	海肉	hai3 lou4
+Words/w_732B_5934_9E70	猫头鹰	mao1 tou2 ying1	猫头鹰	猫头鹰	mao1 tou2 ying1
+Words/w_4E4C_9F9F	乌龟	wu1 gui1	物柜	物柜	wo3 gui4
+Words/w_86B1_8722	蚱蜢	zha4 meng3	蚱蜢	加盟	zha4 meng4
+Words/w_74E2_866B	瓢虫	piao2 chong2	瓢虫	瓢虫	piao2 chong2
+Words/w_8424_706B_866B	萤火虫	ying2 huo3 chong2	萤火虫	萤火虫	yin3 huo3 chong2
+Words/w_6D77_9A6C	海马	hai3 ma3	海马	海马	hai3 ma3
+Words/w_514B_82CF_9C81_4E4B_8111	克苏鲁之脑	ke4 su1 lu3 zhi1 nao3	克苏鲁之脑	克苏鲁之脑	ke4 su1 lu3 zhi1 nao3
+Words/w_4E16_754C_541E_566C_8005	世界吞噬者	shi4 jie4 tun1 shi4 zhe3	世界吞噬者	世界吞噬者	shi4 jie4 tun1 shi4 zhe3
+Words/w_53F2_83B1_59C6_7687_540E	史莱姆皇后	shi3 lai2 mu3 huang2 hou4	史莱姆皇后	史莱姆皇后	shi4 lai2 mu3 huang2 hou4
+Words/w_72EC_773C_5DE8_9E7F	独眼巨鹿	du2 yan3 ju4 lu4	独演巨录	独眼记录	du2 yan3 ju4 lu4
+Words/w_6BC1_706D_8005	毁灭者	hui3 mie4 zhe3	毁灭者	毁灭者	hui3 mie4 zhe3
+Words/w_673A_68B0_9AB7_9AC5_738B	机械骷髅王	ji1 xie4 ku1 lou2 wang2	机械骷髅王	机械骷髅王	ji1 xie4 ku1 lou2 wang2
+Words/w_53CC_5B50_9B54_773C	双子魔眼	shuang1 zi3 mo2 yan3	双子磨眼	双子魔眼	shuang1 zi5 mo2 yan2
+Words/w_4E16_7EAA_4E4B_82B1	世纪之花	shi4 ji4 zhi1 hua1	世纪之华	世纪之华	shi4 ji4 zhi1 hua2
+Words/w_77F3_5DE8_4EBA	石巨人	shi2 ju4 ren2	石巨人	十巨人	shi2 ju4 ren2
+Words/w_732A_9CA8_516C_7235	猪鲨公爵	zhu1 sha1 gong1 jue2	注煞共爵	驻煞共爵	zhu4 sha1 gong4 jue2
+Words/w_5149_4E4B_5973_7687	光之女皇	guang1 zhi1 nv3 huang2	光之女皇	光之女皇	guang3 zhi2 nv3 huang2
+Words/w_90AA_6559_5F92	邪教徒	xie2 jiao4 tu2	邪教徒	邪教图	xie2 jiao4 tu2
+Words/w_6708_4EAE_9886_4E3B	月亮领主	yue4 liang5 ling3 zhu3	月亮领主	月亮领主	yue4 liang4 ling3 zhu3
+Words/w_95EE	问	wen4	问	问	hu2 wen4
+Words/w_5411_5BFC	向导	xiang4 dao3	香导	香岛	xiang1 dao3
+Words/w_5546_4EBA	商人	shang1 ren2	商人	商人	shang1 ren2
+Words/w_62A4_58EB	护士	hu4 shi5	护士	护士	hu4 shi4
+Words/w_7206_7834_4E13_5BB6	爆破专家	bao4 po4 zhuan1 jia1	爆破专家	爆破专家	bao4 po4 zhuan1 jia1
+Words/w_6811_5996	树妖	shu4 yao1	束腰	束腰	shu4 yao4
+Words/w_519B_706B_5546	军火商	jun1 huo3 shang1	军火上	军火上	jun1 huo3 shang4
+Words/w_6E14_592B	渔夫	yu2 fu1	渔否	与否	yue1 fu1
+Words/w_6CB9_6F06_5DE5	油漆工	you2 qi1 gong1	有其供	尤其供	you3 qi3 gong1
+Words/w_67D3_6599_5546	染料商	ran3 liao4 shang1	染料商	染料商	ran3 liao4 shang1
+Words/w_53D1_578B_5E08	发型师	fa4 xing2 shi1	发型是	发型是	fa1 xing2 shi4
+Words/w_54E5_5E03_6797_5DE5_5320	哥布林工匠	ge1 bu4 lin2 gong1 jiang4	歌布林工匠	哥布林工匠	ge1 bu4 lin2 gong1 jiang4
+Words/w_673A_68B0_5E08	机械师	ji1 xie4 shi1	机械是	机械式	ji1 xie4 shi4
+Words/w_5DEB_5E08	巫师	wu1 shi1	误是	勿视	wu4 shi4
+Words/w_88C1_7F1D	裁缝	cai2 feng5	裁缝	裁缝	cai3 fang3
+Words/w_8001_4EBA	老人	lao3 ren2	老人	老人	lao3 ren2
+Words/w_65C5_5546	旅商	lv3 shang1	旅上	捋上	lv3 shang4
+Words/w_52A8_7269_5B66_5BB6	动物学家	dong4 wu4 xue2 jia1	动物学家	动物学家	dong4 wu4 xue2 jia1
+Words/w_6D3E_5BF9_5973_5B69	派对女孩	pai4 dui4 nv3 hai2	派对女孩	派对女孩	pai4 dui4 nv3 hai2
+Words/w_9152_9986_8001_677F	酒馆老板	jiu3 guan3 lao3 ban3	酒馆老板	酒馆老板	jiu3 guan3 lao3 ban3
+Words/w_6D77_76D7_8239_957F	海盗船长	hai3 dao4 chuan2 zhang3	海盗船长	海盗船长	hai3 dao4 chuan2 zhang3
+Words/w_5723_8BDE_8001_4EBA	圣诞老人	sheng4 dan4 lao3 ren2	圣诞老人	圣诞老人	shang4 dan4 lao3 ren2
+Words/w_516C_4E3B	公主	gong1 zhu3	公主	公主	gong1 zhu3
+Words/w_7A0E_52A1_5B98	税务官	shui4 wu4 guan1	税务官	税务官	shui4 wu3 guan1
+Words/w_5DEB_533B	巫医	wu1 yi1	物意	物意	wu4 yi4
+Words/w_6478	摸	mo1	母	莫	wo3
+Words/w_732B	猫	mao1	某	猫	mao1
+Words/w_72D7	狗	gou3	够		gou4
+Words/w_8001_5E08	老师	lao3 shi1	闹事	老是	lao3 shi4
+Words/w_8FDB_5165	进入	jin4 ru4	进入	进入啊	jin4 ru4 a5
+Words/w_68EE_6797	森林	sen1 lin2	森林	森林	san1 lin2
+Words/w_4E1B_6797	丛林	cong2 lin2	丛林	丛林	cong2 lin2
+Words/w_96EA_539F	雪原	xue3 yuan2	血缘	血缘	xue4 yuan2
+Words/w_6C99_6F20	沙漠	sha1 mo4	沙漠	沙漠	sha1 mo4
+Words/w_6D77_6D0B	海洋	hai3 yang2	海洋	海洋	hai3 yang2
+Words/w_8150_5316_4E4B_5730	腐化之地	fu3 hua4 zhi1 di4	腐化之地	孵化之地	fu2 hua4 zhi1 di4
+Words/w_7329_7EA2_4E4B_5730	猩红之地	xing1 hong2 zhi1 di4	猩红之地	星红之地	xian1 hong2 zhi1 di4
+Words/w_795E_5723_4E4B_5730	神圣之地	shen2 sheng4 zhi1 di4	神圣之地	神圣之地	shen2 shang4 zhi1 di4
+Words/w_5730_7262	地牢	di4 lao2	地牢	地牢	di4 lao2
+Words/w_5730_72F1	地狱	di4 yu4	订阅啊	订阅啊	dian4 yue4
+Words/w_6D1E_7A74	洞穴	dong4 xue2	洞穴	洞穴	dong4 xue1
+Words/w_592A_7A7A	太空	tai4 kong1	太空	太空也	tai4 kong1
+Words/w_8611_83C7_5730	蘑菇地	mo2 gu5 di4	蘑菇地	蘑菇地	mo2 gu3 di4
+Words/w_9668_77F3_5751	陨石坑	yun3 shi2 keng1	运石控	运食控	yun4 shi2 keng1
+Words/w_5893_5730	墓地	mu4 di4	墓地	墓的	mu4 di4
+Words/w_9493	钓	diao4	一定要	一掉	yi2 ding4 yao4
+Words/w_9C88_9C7C	鲈鱼	lu2 yu2	鲁宇	卢语	luo2 yu3
+Words/w_9CDF_9C7C	鳟鱼	zun1 yu2	鳟鱼	钻鱼	zun1 yu3
+Words/w_4E09_6587_9C7C	三文鱼	san1 wen2 yu2	三文鱼	三文鱼	san1 wen2 yu2
+Words/w_91D1_67AA_9C7C	金枪鱼	jin1 qiang1 yu2	金枪鱼	金枪鱼	jian4 qiang4 yu2
+Words/w_7EA2_9CB7_9C7C	红鲷鱼	hong2 diao1 yu2	红钓鱼	红钓鱼	hong2 diao4 yu2
+Words/w_9CD5_9C7C	鳕鱼	xue3 yu2	下雨	下雨	xu1 yao4 yu3
+Words/w_867E	虾	xia1	想	想	xiang4
+Words/w_6BD4_76EE_9C7C	比目鱼	bi3 mu4 yu2	比墨语	笔墨雨	bi3 mo4 yu2
+Words/w_65E7_978B_5B50	旧鞋子	jiu4 xie2 zi5	旧鞋子	旧鞋子	jiu4 xie2 zi5
+Words/w_7F50_5934	罐头	guan4 tou5	罐头	罐头以	guan4 tou2 yi3
+Words/w_6D77_8349	海草	hai3 cao3	海草	海草	hai3 cao3
+Words/w_6728_7BB1	木箱	mu4 xiang1	木箱	木箱	mu4 xiang1
+Words/w_91D1_7BB1	金箱	jin1 xiang1	进像了	进像了	jin4 xiang4
+Words/w_559D	喝	he1	喝你	喝了你	he1 jie3
+Words/w_9B54_529B_836F_6C34	魔力药水	mo2 li4 yao4 shui3	魔力药水	魔力药水	mo2 li4 yao4 shui3
+Words/w_56DE_57CE_836F_6C34	回城药水	hui2 cheng2 yao4 shui3	回程药水	回城药水	hui2 cheng2 yao4 shui3
+Words/w_6C34	水	shui3	率影	率影	shuai4 ying3
+Words/w_5403	吃	chi1	啊吃	啊吃	chi1
+Words/w_7528	用	yong4	用了	用的	yong4 le5
+Words/w_9B54_955C	魔镜	mo2 jing4	魔镜	魔镜呀	mo2 jing4 ye3
+Words/w_6254	扔	reng1	扔	一张	yi1 zhang1
+Words/w_4E70	买	mai3	我买	妈呀	mai4 ye3
+Words/w_4E1C_897F	东西	dong1 xi5	洞鞋	动鞋	beng4 xie2
+Words/w_5356	卖	mai4	卖		mai4
+Words/w_5929	天	tian1	天鹅	天啊	tian1 le5
+Words/w_4EAE	亮	liang4	亮了	亮了	liang4 a5
+Words/w_9ED1	黑	hei1	我黑以	嘿	wo3 hai2 yi3
+Words/w_4E0B_96E8	下雨	xia4 yu3	下雨	下雨	xia4 yu3
+Words/w_8840_6708	血月	xue4 yue4	血月啊	血月	xue4 yue4 a5
+Words/w_5347_8D77	升起	sheng1 qi3	升起	升起	shang1 qi3
+Words/w_65E5_98DF	日食	ri4 shi2	日食	认识	ren4 shi2
+Words/w_5F00_59CB	开始	kai1 shi3	开始	开始	kai1 shi3
+Words/w_6B7B	死	si3	哇斯	啊是	si1
+Words/w_590D_6D3B	复活	fu4 huo2	复活	复活	fu4 huo2
+Words/w_7761_89C9	睡觉	shui4 jiao4	睡觉	睡觉	shui4 jiao4
+Words/w_4F60	你	ni3	我你	和你	wo3 ni3
+Words/w_4E86	了	le5	了	蓝	na4
+Words/w_6211	我	wo3	我	我	wo3
+Words/w_5728	在	zai4	在	在	zai4
+Words/w_60F3	想	xiang3	像	像	xiang4
+Words/w_4E0D	不	bu4	不	不	bu4
+Words/w_4F1A	会	hui4	会	会	hui4
+Words/w_559C_6B22	喜欢	xi3 huan5	喜欢	喜环	xie4 huan2
+Words/w_522B	别	bie2	别	无边啊	wu2 bie2 ha1
+Words/w_6211_4EEC	我们	wo3 men5	我们	我们	wo3 men5
+Words/w_4E00_8D77	一起	yi4 qi3	围起	位起	wo3 yi4 qi3
+Words/w_5427	吧	ba5	八瘾	八银	wo3 ba4 ye2
+Words/w_5417	吗	ma5	我妈	我的妈呀	wo3 ma3
+Words/w_6234	戴	dai4	带	等代	bu4 dai4
+Words/w_94F6_5934_76D4	银头盔	yin2 tou2 kui1	银头盔	银头盔	yin2 tou2 kui4
+Words/w_91D1_5934_76D4	金头盔	jin1 tou2 kui1	金头盔	金头盔	jian1 tou2 kui1
+Words/w_77FF_5DE5_5E3D	矿工帽	kuang4 gong1 mao4	矿工贸	矿工帽	kuang4 gong1 mao4
+Words/w_6F5C_6C34_5934_76D4	潜水头盔	qian2 shui3 tou2 kui1	潜水头盔	潜水头盔	qian2 shui3 tou2 kui1
+Words/w_7A7F	穿	chuan1	穿	穿	chu1 lai2
+Words/w_6728_80F8_7532	木胸甲	mu4 xiong1 jia3	木胸甲	木胸甲	mu4 xiong1 jia3
+Words/w_94DC_80F8_7532	铜胸甲	tong2 xiong1 jia3	同胸甲	同胸夹	tong2 xiong1 jia3
+Words/w_94C1_80F8_7532	铁胸甲	tie3 xiong1 jia3	铁胸甲	铁胸脚	tie3 xiong1 jia3
+Words/w_94F6_80F8_7532	银胸甲	yin2 xiong1 jia3	银胸甲	银胸甲	yan2 xiong1 jia3
+Words/w_91D1_80F8_7532	金胸甲	jin1 xiong1 jia3	进胸甲	进胸脚	jin4 xiong1 jia3
+Words/w_6728_62A4_817F	木护腿	mu4 hu4 tui3	没护腿	抹护腿	mo4 hu4 tui3
+Words/w_94DC_62A4_817F	铜护腿	tong2 hu4 tui3	同护腿	同护腿	tong2 hu4 tui3
+Words/w_94C1_62A4_817F	铁护腿	tie3 hu4 tui3	铁护腿	铁护腿	tie3 hu4 tui3
+Words/w_94F6_62A4_817F	银护腿	yin2 hu4 tui3	银护腿	银护腿	yin1 hu4 tui3
+Words/w_91D1_62A4_817F	金护腿	jin1 hu4 tui3	金护腿	金护腿	jian1 hu4 tui3
+Words/w_75BE_884C_9774	疾行靴	ji2 xing2 xue1	急行血	畸形穴	ji2 xing3 xue4
+Words/w_518D_751F_624B_73AF	再生手环	zai4 sheng1 shou3 huan2	再生手环	再生手环	zai4 sheng1 shou3 huan2
+Words/w_5E78_8FD0_9A6C_8E44_94C1	幸运马蹄铁	xing4 yun4 ma3 ti2 tie3	幸运马提铁	幸运马蹄铁	xing4 yun4 ma3 ti2 tie3
+Words/w_9A91	骑	qi2	你气	你去	qi1 ye2
+Words/w_9A6F_9E7F	驯鹿	xun4 lu4	驯路	驯路啊	xuan4 lu4
+Words/w_732A_9F99	猪龙	zhu1 long2	猪笼	猪笼	zhu1 long2
+Words/w_9A6C	马	ma3	你买	我妈的	ma1
+Words/w_5750	坐	zuo4	做	做	zuo4
+Words/w_98DE_789F	飞碟	fei1 die2	废碟	沸碟	fei4 die2
+Words/w_6C99_53F2_83B1_59C6	沙史莱姆	sha1 shi3 lai2 mu3	杀士莱姆	莎史莱姆	sha1 shi4 lai2 mu3
+Words/w_53F2_83B1_59C6_5988_5988	史莱姆妈妈	shi3 lai2 mu3 ma1 ma5	史莱姆妈妈	史莱姆妈妈	shi4 lai2 mu3 ma1 ma1
+Words/w_98CE_6EDA_8349	风滚草	feng1 gun3 cao3	风滚草	风滚草	feng1 gun3 cao3
+Words/w_8840_722C_866B	血爬虫	xue4 pa2 chong2	血爬虫	血爬虫	xue4 pa2 chong2
+Words/w_5C0F_9F99_867E	小龙虾	xiao3 long2 xia1	笑龙虾	笑龙虾	xiao4 long2 xia4
+Words/w_877E_8788	蝾螈	rong2 yuan2	容远	荣源	rong2 yuan2
+Words/w_82B1_5C97_5CA9_5DE8_4EBA	花岗岩巨人	hua1 gang1 yan2 ju4 ren2	花岗岩巨人	花岗岩巨人	hua1 gang1 yan2 ju4 ren2
+Words/w_9ED1_5BE1_5987_8718_86DB	黑寡妇蜘蛛	hei1 gua3 fu5 zhi1 zhu1	黑寡妇之主	黑寡妇之主	pei1 gua3 fu4 zhi1 zhu3
+Words/w_5DE8_578B_8759_8760	巨型蝙蝠	ju4 xing2 bian1 fu2	巨型蝙蝠	巨型蝙蝠	ju4 xing2 bian1 fu2
+Words/w_7194_5CA9_8759_8760	熔岩蝙蝠	rong2 yan2 bian1 fu2	熔岩蝙蝠	熔岩蝙蝠	rong2 yan2 bian1 fu2
+Words/w_7EA2_9B54_9B3C	红魔鬼	hong2 mo2 gui3	红魔鬼	红魔鬼	hong2 mo2 gui3
+Words/w_88C5_7532_9AB7_9AC5	装甲骷髅	zhuang1 jia3 ku1 lou2	庄稼骷髅	装甲骷髅	zhuang1 jia3 ku1 lou2
+Words/w_9AB7_9AC5_5F13_7BAD_624B	骷髅弓箭手	ku1 lou2 gong1 jian4 shou3	骷髅弓箭手	骷髅弓箭手	ku1 lou2 gong1 jian4 shou3
+Words/w_9B3C_76D4_7532	鬼盔甲	gui3 kui1 jia3	鬼盔甲	鬼盔甲	gui4 kui1 jia3
+Words/w_8150_5316_8005	腐化者	fu3 hua4 zhe3	腐化者	孵化者	fu2 hua4 zhe3
+Words/w_6DF7_6C8C_5143_7D20	混沌元素	hun4 dun4 yuan2 su4	混沌元素	混沌元素	huan4 dun4 yuan2 su4
+Words/w_51B0_5DE8_4EBA	冰巨人	bing1 ju4 ren2	冰巨人	冰巨人	bing1 ju4 ren2
+Words/w_9B9F_9C47_9C7C	鮟鱇鱼	an1 kang1 yu2	安康鱼	安康鱼	an4 kang4 yu3
+Words/w_7EFF_6C34_6BCD	绿水母	lv4 shui3 mu3	绿水母	绿水母	lv4 shui3 mu3
+Words/w_8725_8734_4EBA	蜥蜴人	xi1 yi4 ren2	蜥蜴人	心一人	xi1 yi4 ren2
+Words/w_98DE_86C7	飞蛇	fei1 she2	飞蛇	飞蛇	fei1 she2
+Words/w_5723_9A91_58EB	圣骑士	sheng4 qi2 shi4	圣骑士	上骑事儿	shang4 qi2 shi4
+Words/w_6B7B_7075_6CD5_5E08	死灵法师	si3 ling2 fa3 shi1	四零法是	四零法是	se4 ling3 fa3 shi4
+Words/w_5438_8840_9B3C	吸血鬼	xi1 xue4 gui3	吸血鬼	吸血鬼	xi1 xue4 gui3
+Words/w_6B7B_795E	死神	si3 shen2	四神	四神	si4 shen2
+Words/w_5DE8_86FE	巨蛾	ju4 e2	巨额	巨额	ju4 e2
+Words/w_5357_74DC_738B	南瓜王	nan2 gua1 wang2	南瓜网	南瓜网	nan2 gua4 wang3
+Words/w_51B0_96EA_5973_738B	冰雪女王	bing1 xue3 nv3 wang2	冰雪女王	冰雪女王	bing1 xue3 nv3 wang2
+Words/w_706B_661F_98DE_789F	火星飞碟	huo3 xing1 fei1 die2	火星飞碟	火星飞碟	po4 xing1 fei1 die2
+Words/w_98DE_7FD4_4E4B_9B42	飞翔之魂	fei1 xiang2 zhi1 hun2	飞翔之魂	飞翔之魂	fei1 xiang2 zhi1 hun2
+Words/w_6C34_6676_788E_7247	水晶碎片	shui3 jing1 sui4 pian4	水晶碎片	水晶碎片	shui3 jing1 sui4 pian4
+Words/w_8BC5_5492_706B_7130	诅咒火焰	zu3 zhou4 huo3 yan4	诅咒火焰	诅咒火焰	zu3 zhou4 huo3 yan4
+Words/w_7075_6DB2	灵液	ling2 ye4	灵业啊	林业啊	ling2 ye4
+Words/w_795E_5723_952D	神圣锭	shen2 sheng4 ding4	神圣定	神圣定	shen2 shang4 ding4
+Words/w_94B4_952D	钴锭	gu3 ding4	固定	固定	gu4 ding4
+Words/w_79D8_94F6_952D	秘银锭	mi4 yin2 ding4	密淫定了	蜜银掉了	mi4 yin3 diao4 le5
+Words/w_7CBE_91D1_952D	精金锭	jing1 jin1 ding4	经鉴定了	将近定了	jing1 jin3 ding4 le5
+Words/w_53F6_7EFF_952D	叶绿锭	ye4 lv4 ding4	叶绿定	叶绿定了	ye4 lv4 ding4 le5
+Words/w_79D8_94F6_7827	秘银砧	mi4 yin2 zhen1	密淫战	密营战	mi4 yin2 zhen4
+Words/w_4E2A	个	ge4	个	个	ge4
+Words/w_5757	块	kuai4	快	快饮	kuai4
+Words/w_6839	根	gen1	我感	好感	wo3 gan3
+Words/w_6761	条	tiao2	跳河	跳熬歌	tiao1 e2
+Words/w_53EA	只	zhi1	你只是	应该是这个	ni3 zhi3 shi4
+Words/w_628A	把	ba3	怎爸	爸	ba4
+Words/w_9897	颗	ke1	可	五科	wu2 ke4
+Words/w_74F6	瓶	ping2	平了	平安	ping2 le5
+Words/w_679A	枚	mei2	我美蚁	红蚂蚁	hu2 man3 yi3
+Words/w_6735	朵	duo3	对	对	duo1
+Words/w_5F20	张	zhang1	长	让	zhang1
+Words/w_4EF6	件	jian4	剑	火箭	jian4
+Words/w_9876	顶	ding3	额定	额定	wo3 ding3
+Words/w_68F5	棵	ke1	可	你课	wu2 ke4
+Words/w_6247	扇	shan4	扇子	扇子	shan4 zi5
+Words/w_76CF	盏	zhan3	然恶	扇子	ran2 le5
+Words/w_652F	支	zhi1	你只是	你只是个	ni3 zhi3 ren4 wei2
+Words/w_7247	片	pian4	骗了	骗子	pian4
+Words/w_53CC	双	shuang1	双子	双子	shuang1 ying2
+Words/w_4F4D	位	wei4	喂	喂	wei4
+Words/w_5339	匹	pi3	我屁	屁	wo3 men5 pei4
+Words/w_8F86	辆	liang4	亮了	亮了	liang4 a5
+Words/w_672C	本	ben3	我笨	我笨	wo3 ben3
+Words/w_9762	面	mian4	蔑他	灭了	mian4 zi5
+Words/w_4E00	一	yi1	累呀	对呀	suo3 yi3 a5
+Words/w_4E8C	二	er4	二	哈尔行	er4 xing1
+Words/w_4E24	两	liang3	两	凉	liang4
+Words/w_4E09	三	san1	三	三	san1
+Words/w_56DB	四	si4	好死	啊是	si1
+Words/w_4E94	五	wu3	饿了	嗯	wo3
+Words/w_516D	六	liu4	六	六	liu4
+Words/w_4E03	七	qi1	记	冷气	zhe4 yi4
+Words/w_516B	八	ba1	五八岁	五八十	wo3 ba4
+Words/w_4E5D	九	jiu3	依旧	一九	yi1 jiu3
+Words/w_5341	十	shi2	直接同	觉得他	zhi2 jie1 ta1
+Words/w_767E	百	bai3	五百	五百	wu3 bai3
+Words/w_5343	千	qian1	千了	钱呢	qian1
+Words/w_96F6	零	ling2	零	零	wu2 ling2
+Words/w_526F	副	fu4	富	负	fu4
+Words/w_53F0	台	tai2	太乙	他爱以	tai4 ye3
+Words/w_9521_5934_76D4	锡头盔	xi1 tou2 kui1	吸头盔	洗头盔	xi1 tou2 kui1
+Words/w_9521_80F8_7532	锡胸甲	xi1 xiong1 jia3	细胸甲	吸胸脚	xi1 xiong1 jia3
+Words/w_9521_62A4_817F	锡护腿	xi1 hu4 tui3	西护腿	西护腿	xi1 hu4 tui3
+Words/w_94C5_5934_76D4	铅头盔	qian1 tou2 kui1	牵头盔	牵头盔	qian2 tou2 kui1
+Words/w_94C5_80F8_7532	铅胸甲	qian1 xiong1 jia3	欠熊甲	欠熊脚	qian4 xiong2 jia3
+Words/w_94C5_62A4_817F	铅护腿	qian1 hu4 tui3	牵护腿	牵护腿	qian1 hu4 tui3
+Words/w_94A8_5934_76D4	钨头盔	wu1 tou2 kui1	乌头盔	雾头盔	wu1 tou2 kui1
+Words/w_94A8_80F8_7532	钨胸甲	wu1 xiong1 jia3	乌胸甲	捂胸夹	wo3 xiong1 jia3
+Words/w_94A8_62A4_817F	钨护腿	wu1 hu4 tui3	捂护腿	捂护腿	wu1 hu4 tui3
+Words/w_94C2_91D1_5934_76D4	铂金头盔	bo2 jin1 tou2 kui1	铂金头盔	铂金头盔	bo2 jin1 tou2 kui1
+Words/w_94C2_91D1_80F8_7532	铂金胸甲	bo2 jin1 xiong1 jia3	脖紧胸甲	铂金胸甲	bo2 jin4 xiong1 jia3
+Words/w_94C2_91D1_62A4_817F	铂金护腿	bo2 jin1 hu4 tui3	铂金护腿	铂金护腿	bo2 jin1 hu4 tui3
+Sentences/mine_Dirt	我挖了土	wo3 wa1 le5 tu3	我挖了土	我挖了土	wo3 wa1 le5 tu2
+Sentences/mine_Stone	我挖了石头	wo3 wa1 le5 shi2 tou5	我挖了石头	我挖了石头	wo3 wa1 le5 shi2 tou5
+Sentences/mine_Grass	我挖了草地	wo3 wa1 le5 cao3 di4	我挖了草地	我挖了草地	wo3 wa1 le5 cao3 di4
+Sentences/mine_Trees	我砍了树	wo3 kan3 le5 shu4	我砍了树	我砍了树	wo3 kan3 le5 shu4
+Sentences/mine_Sand	我挖了沙子	wo3 wa1 le5 sha1 zi5	我挖了沙子	我挖了沙子	wo3 wa1 le5 sha1 zi5
+Sentences/mine_ClayBlock	我挖了黏土	wo3 wa1 le5 nian2 tu3	我挖了粘土	我挖了粘土	wo3 wa1 le5 nian2 tu2
+Sentences/mine_Mud	我挖了泥	wo3 wa1 le5 ni2	我挖了你	我挖了泥	wo3 wa1 le5 ni3
+Sentences/mine_SnowBlock	我挖了雪	wo3 wa1 le5 xue3	我挖了雪	我挖了雪	wo3 wa1 le5 xue3
+Sentences/mine_IceBlock	我凿了冰	wo3 zao2 le5 bing1	我凿了冰	我凿了兵	wo3 zao3 le5 bing1
+Sentences/mine_Copper	我挖了铜矿	wo3 wa1 le5 tong2 kuang4	我挖了铜矿	我挖了铜矿	wo3 wa1 le5 tong2 kuang4
+Sentences/mine_Tin	我挖了锡矿	wo3 wa1 le5 xi1 kuang4	我挖了西矿	我挖了西矿	wo3 wa1 le5 xi1 kuang4
+Sentences/mine_Iron	我挖了铁矿	wo3 wa1 le5 tie3 kuang4	我挖了铁矿	我挖了铁矿	wo3 wa1 le5 tie3 kuang4
+Sentences/mine_Lead	我挖了铅矿	wo3 wa1 le5 qian1 kuang4	我挖了铅矿	我挖了铅矿	wo3 wa1 le5 qian1 kuang1
+Sentences/mine_Silver	我挖了银矿	wo3 wa1 le5 yin2 kuang4	我挖了银矿	我挖了银矿	wo3 wa1 le5 yin2 kuang4
+Sentences/mine_Tungsten	我挖了钨矿	wo3 wa1 le5 wu1 kuang4	我挖了屋矿	我挖了无矿	wo3 wa1 liao3 wu2 kuang4
+Sentences/mine_Gold	我挖了金矿	wo3 wa1 le5 jin1 kuang4	我挖了金矿	我挖了金矿	wo3 wa1 le5 jin1 kuang4
+Sentences/mine_Platinum	我挖了铂金矿	wo3 wa1 le5 bo2 jin1 kuang4	我挖了铂金矿	我挖了铂金矿	wo3 wa1 le5 bo2 jing1 kuang1
+Sentences/mine_Demonite	我挖了魔矿	wo3 wa1 le5 mo2 kuang4	我挖了魔矿	我挖了磨矿	wo3 wa1 le5 mo2 kuang4
+Sentences/mine_Crimtane	我挖了猩红矿	wo3 wa1 le5 xing1 hong2 kuang4	我挖了新红矿	我挖了新红矿	wo3 wa1 le5 xin1 hong2 kuang4
+Sentences/mine_Meteorite	我挖了陨石	wo3 wa1 le5 yun3 shi2	我挖了陨石	我挖了陨石	wo3 wa1 le5 yun3 shi2
+Sentences/mine_Hellstone	我挖了狱石	wo3 wa1 le5 yu4 shi2	我挖了玉石	我挖了玉石	wo3 wa1 le5 yu4 shi2
+Sentences/mine_Obsidian	我挖了黑曜石	wo3 wa1 le5 hei1 yao4 shi2	我挖了黑曜石	我挖了黑曜石	wo3 wa1 le5 hei1 yao4 shi2
+Sentences/mine_Ash	我挖了灰烬	wo3 wa1 le5 hui1 jin4	我挖了灰烬	我挖了灰烬	wo3 wa1 le5 hui1 jin4
+Sentences/mine_Cobweb	我清除了蜘蛛网	wo3 qing1 chu2 le5 zhi1 zhu1 wang3	我清除了蜘蛛网	我清除了蜘蛛网	wo3 qing1 chu2 le5 zhi1 zhu1 wang2
+Sentences/mine_Pots	我打碎了罐子	wo3 da3 sui4 le5 guan4 zi5	我打碎了罐子	我打碎了罐子	wo3 da3 sui4 le5 guan4 zi5
+Sentences/mine_Plants	我割了草	wo3 ge1 le5 cao3	我割了草	我割了槽	wo3 ge1 le5 cao3
+Sentences/mine_Heart	我打碎了生命水晶	wo3 da3 sui4 le5 sheng1 ming4 shui3 jing1	我打碎了生命水晶	我打碎了生命水晶	wo3 da3 sui4 le5 sheng1 ming4 shui3 jing1
+Sentences/mine_Sapphire	我挖了蓝宝石	wo3 wa1 le5 lan2 bao3 shi2	我挖了蓝宝石	我挖了蓝宝石	wo3 wa1 le5 lan2 bao3 shi2
+Sentences/mine_Ruby	我挖了红宝石	wo3 wa1 le5 hong2 bao3 shi2	我挖了红宝石	我挖了红宝石	wo3 wa1 le5 hong2 bao3 shi2
+Sentences/mine_Emerald	我挖了绿宝石	wo3 wa1 le5 lv4 bao3 shi2	我挖了绿宝石	我挖了绿宝石	wo3 wa1 le5 lv4 bao3 shi2
+Sentences/mine_Topaz	我挖了黄玉	wo3 wa1 le5 huang2 yu4	我挖了黄玉	我挖了黄玉	wo3 wa1 le5 huang2 yu4
+Sentences/mine_Amethyst	我挖了紫水晶	wo3 wa1 le5 zi3 shui3 jing1	我挖了紫水晶	我挖了紫水晶	wo3 wa1 le5 zi3 shui3 jing1
+Sentences/mine_Diamond	我挖了钻石	wo3 wa1 le5 zuan4 shi2	我挖了钻石	我挖了钻石	wo3 wa1 le5 zuan4 shi2
+Sentences/mine_Silt	我挖了淤泥	wo3 wa1 le5 yu1 ni2	我挖了淤泥	我挖了淤泥	wo3 wa1 le5 yu3 ni3
+Sentences/mine_Sandstone	我挖了砂岩	wo3 wa1 le5 sha1 yan2	我挖了沙岩	我挖了沙岩	wo3 wa1 le5 sha1 yan2
+Sentences/mine_Granite	我挖了花岗岩	wo3 wa1 le5 hua1 gang1 yan2	我挖了花岗岩	我挖了花岗岩	wo3 wa1 le5 hua1 gang1 yan2
+Sentences/mine_Marble	我挖了大理石	wo3 wa1 le5 da4 li3 shi2	我挖了大理石	我挖了大理石	wo3 wa1 le5 da4 li4 shi2
+Sentences/mine_Cactus	我砍了仙人掌	wo3 kan3 le5 xian1 ren2 zhang3	我砍了仙人掌	我砍了仙人掌	wo3 kan3 le5 xian1 ren2 zhang3
+Sentences/mine_Ebonstone	我挖了黑檀石	wo3 wa1 le5 hei1 tan2 shi2	我挖了黑檀石	我挖了黑檀石	wo3 wa1 le5 hei1 tan2 shi2
+Sentences/mine_Crimstone	我挖了猩红石	wo3 wa1 le5 xing1 hong2 shi2	我挖了猩红石	我挖了新红石	wo3 wa1 le5 xin1 hong2 shi2
+Sentences/mine_JungleGrass	我挖了丛林草	wo3 wa1 le5 cong2 lin2 cao3	我挖了丛林草	我挖了丛林草	wo3 wa1 le5 cong2 lin2 cao3
+Sentences/mine_Hive	我挖了蜂巢	wo3 wa1 le5 feng1 chao2	我挖了蜂巢	我挖了蜂巢	wo3 wa1 le5 feng1 chao2
+Sentences/mine_ShadowOrbs	我打碎了暗影珠	wo3 da3 sui4 le5 an4 ying3 zhu1	我打碎了暗影珠	我打碎了暗影珠	wo3 da3 sui4 le5 an4 ying3 zhu1
+Sentences/mine_Cloud	我挖了云	wo3 wa1 le5 yun2	我挖了云	我挖了云	wo3 wa1 le5 yun2
+Sentences/mine_Vines	我砍了藤蔓	wo3 kan3 le5 teng2 wan4	我砍了藤蔓	我砍了藤腕	wo3 kan3 le5 teng2 wai4
+Sentences/mine_Sunflower	我摘了向日葵	wo3 zhai1 le5 xiang4 ri4 kui2	我摘了向日葵	我摘了向日葵	wo3 zhai1 le5 xiang4 ri4 kui2
+Sentences/mine_Pumpkins	我摘了南瓜	wo3 zhai1 le5 nan2 gua1	我摘了南瓜	我摘了南瓜	wo3 zhai1 le5 nan2 gua1
+Sentences/mine_Cobalt	我挖了钴矿	wo3 wa1 le5 gu3 kuang4	我挖了古矿	我挖了谷矿	wo3 wa1 le5 gu3 kuang4
+Sentences/mine_Mythril	我挖了秘银矿	wo3 wa1 le5 mi4 yin2 kuang4	我挖了密银矿	我挖了密银矿	wo3 wa1 le5 mi4 yin2 kuang4
+Sentences/mine_Adamantite	我挖了精金矿	wo3 wa1 le5 jing1 jin1 kuang4	我挖了晶晶矿	我挖了金金矿	wo3 wa1 le5 jing1 jing1 kuang4
+Sentences/mine_Chlorophyte	我挖了叶绿矿	wo3 wa1 le5 ye4 lv4 kuang4	我挖了叶绿矿	我挖了叶绿矿	wo3 wa1 le5 ye4 lv4 kuang1
+Sentences/place_Torches	我插了火把	wo3 cha1 le5 huo3 ba3	我插了火把	我插了火把	wo3 cha1 le5 huo3 ba3
+Sentences/place_WoodBlock	我放了木头	wo3 fang4 le5 mu4 tou5	我放了木头	我放了木头	wo3 fang4 le5 mu4 tou5
+Sentences/place_Stone	我放了石头	wo3 fang4 le5 shi2 tou5	我放了石头	我放了石头	wo3 fang4 le5 shi2 tou5
+Sentences/place_Dirt	我放了土块	wo3 fang4 le5 tu3 kuai4	我放了土块	我放了土块	wo3 fang4 le5 tu3 kuai4
+Sentences/place_Sand	我放了沙子	wo3 fang4 le5 sha1 zi5	我放了沙子	我放了沙子	wo3 fang4 le5 sha1 zi5
+Sentences/place_WorkBenches	我放了工作台	wo3 fang4 le5 gong1 zuo4 tai2	我放了工作台	我放了工作台	wo3 fang4 le5 gong1 zuo4 tai2
+Sentences/place_Furnaces	我放了熔炉	wo3 fang4 le5 rong2 lu2	我放了熔炉	我放了熔炉	wo3 fang4 le5 rong2 lu2
+Sentences/place_Anvils	我放了铁砧	wo3 fang4 le5 tie3 zhen1	我放了铁针	我放了铁针	wo3 fang4 le5 tie3 zhen1
+Sentences/place_Chairs	我放了椅子	wo3 fang4 le5 yi3 zi5	我放了椅子	我放了椅子	wo3 fang4 le5 yi3 zi5
+Sentences/place_Tables	我放了桌子	wo3 fang4 le5 zhuo1 zi5	我放了桌子	我放了桌子	wo3 fang4 le5 zhuo1 zi5
+Sentences/place_ClosedDoor	我装了门	wo3 zhuang1 le5 men2	我装了门	我装了门	wo3 zhuang1 le5 men2
+Sentences/place_Containers	我放了箱子	wo3 fang4 le5 xiang1 zi5	我放了箱子	我放了箱子	wo3 fang4 le5 xiang1 zi5
+Sentences/place_Platforms	我搭了平台	wo3 da1 le5 ping2 tai2	我搭了平台	我搭了平台	wo3 da1 le5 ping2 tai2
+Sentences/place_Beds	我放了床	wo3 fang4 le5 chuang2	我放了床	我放了床	wo3 fang4 le5 chuang2
+Sentences/place_Campfire	我生了营火	wo3 sheng1 le5 ying2 huo3	我生了萤火	我生了萤火	wo3 sheng1 le5 ying2 huo2
+Sentences/place_Rope	我挂了绳子	wo3 gua4 le5 sheng2 zi5	我挂了绳子	我挂了绳子	wo3 gua4 le5 sheng2 zi5
+Sentences/place_GrayBrick	我砌了砖	wo3 qi4 le5 zhuan1	我砌了砖	我砌了砖	wo3 qi4 le5 zhuan1
+Sentences/place_Glass	我装了玻璃	wo3 zhuang1 le5 bo1 li5	我装了玻璃	我装了玻璃	wo3 zhuang1 le5 bo2 li3
+Sentences/place_Saplings	我种了树	wo3 zhong4 le5 shu4	我种了树	我种了树	wo3 zhong3 le5 shu4
+Sentences/place_Signs	我立了牌子	wo3 li4 le5 pai2 zi5	我立了牌子	我立了牌子	wo3 li4 le5 pai2 zi5
+Sentences/place_Bookcases	我放了书架	wo3 fang4 le5 shu1 jia4	我放了书架	我放了书架	wo3 fang4 le5 shu1 jia4
+Sentences/place_Sawmill	我放了锯木机	wo3 fang4 le5 ju4 mu4 ji1	我放了剧母机	我放了锯母机	wo3 fang4 le5 ju4 mu3 ji1
+Sentences/place_Loom	我放了织布机	wo3 fang4 le5 zhi1 bu4 ji1	我放了织布机	我放了织布机	wo3 fang4 le5 zhi1 bu4 ji1
+Sentences/place_Bottles	我放了瓶子	wo3 fang4 le5 ping2 zi5	我放了瓶子	我放了瓶子	wo3 fang4 le5 ping2 zi5
+Sentences/place_CookingPots	我放了锅	wo3 fang4 le5 guo1	我放了锅	我放了锅	wo3 fang4 le5 guo4
+Sentences/place_Kegs	我放了酒桶	wo3 fang4 le5 jiu3 tong3	我放了酒桶	我放了酒桶	wo3 fang4 le5 jiu3 tong3
+Sentences/place_Candles	我点了蜡烛	wo3 dian3 le5 la4 zhu2	我点了蜡烛	我点了蜡烛	wo3 dian3 le5 la4 zhu2
+Sentences/place_Sunflower	我种了向日葵	wo3 zhong4 le5 xiang4 ri4 kui2	我种了向日葵	我中了向日葵	wo3 zhong3 le5 xiang4 ri4 kui2
+Sentences/place_Banners	我挂了旗子	wo3 gua4 le5 qi2 zi5	我挂了旗子	我挂了旗子	wo3 gua4 le5 qi2 zi5
+Sentences/place_Statues	我放了雕像	wo3 fang4 le5 diao1 xiang4	我放了雕像	我放了雕像	wo3 fang4 le5 diao1 xiang4
+Sentences/place_MinecartTrack	我铺了轨道	wo3 pu1 le5 gui3 dao4	我铺了轨道	我铺了轨道	wo3 pu1 le5 gui3 dao4
+Sentences/place_Lever	我装了拉杆	wo3 zhuang1 le5 la1 gan3	我装了拉杆	我装了拉杆	wo3 zhuang1 le5 la1 gan3
+Sentences/place_PiggyBank	我放了存钱罐	wo3 fang4 le5 cun2 qian2 guan4	我放了存钱罐	我放了存钱罐	wo3 fang4 le5 cun2 qian2 guan4
+Sentences/place_Bathtubs	我放了浴缸	wo3 fang4 le5 yu4 gang1	我放了浴缸	我放了浴缸	wo3 fang4 le5 yu4 gang1
+Sentences/place_Pianos	我放了钢琴	wo3 fang4 le5 gang1 qin2	我放了钢琴	我放了钢琴	wo3 fang4 le5 gang1 qin2
+Sentences/place_Dressers	我放了梳妆台	wo3 fang4 le5 shu1 zhuang1 tai2	我放了梳妆台	我放了梳妆台	wo3 fang4 le5 shu1 zhuang1 tai2
+Sentences/place_Sinks	我放了水槽	wo3 fang4 le5 shui3 cao2	我放了水槽	我放了水槽	wo3 fang4 le5 shui3 cao2
+Sentences/place_Lamps	我放了灯	wo3 fang4 le5 deng1	我放了灯	我放了灯	wo3 fang4 le5 deng1
+Sentences/craft_Torch	我做了火把	wo3 zuo4 le5 huo3 ba3	我做了活把	我做了火把	wo3 zuo4 le5 huo3 ba3
+Sentences/craft_WorkBench	我做了工作台	wo3 zuo4 le5 gong1 zuo4 tai2	我做了工作台	我做了工作台	wo3 zuo4 le5 gong1 zuo4 tai2
+Sentences/craft_Furnace	我做了熔炉	wo3 zuo4 le5 rong2 lu2	我做了熔炉	我做了熔炉	wo3 zuo4 le5 rong2 lu2
+Sentences/craft_IronAnvil	我做了铁砧	wo3 zuo4 le5 tie3 zhen1	我做了铁针	我做了铁针	wo3 zuo4 le5 tie3 zhen1
+Sentences/craft_WoodenSword	我做了木剑	wo3 zuo4 le5 mu4 jian4	我做了木剑	我做了木剑	wo3 zuo4 le5 mu4 jian4
+Sentences/craft_WoodenBow	我做了木弓	wo3 zuo4 le5 mu4 gong1	我做了木工	我做了木工	wo3 zuo4 le5 mu4 gong1
+Sentences/craft_WoodenArrow	我做了木箭	wo3 zuo4 le5 mu4 jian4	我做了木剑	我做了木剑	wo3 zuo4 le5 mu4 jian4
+Sentences/craft_WoodenHammer	我做了木锤	wo3 zuo4 le5 mu4 chui2	我做了木锤	我做了木锤	wo3 zuo4 le5 mu4 chui2
+Sentences/craft_CopperPickaxe	我做了铜镐	wo3 zuo4 le5 tong2 gao3	我做了同稿	我做了同稿	wo3 zuo4 le5 tong2 gao3
+Sentences/craft_CopperAxe	我做了铜斧	wo3 zuo4 le5 tong2 fu3	我做了同服	我做了同福	wo3 zuo4 le5 tong2 fu2
+Sentences/craft_CopperShortsword	我做了铜短剑	wo3 zuo4 le5 tong2 duan3 jian4	我做了同短剑	我做了同短件	wo3 zuo4 le5 tong2 duan3 jian4
+Sentences/craft_IronPickaxe	我做了铁镐	wo3 zuo4 le5 tie3 gao3	我做了铁稿	我做了铁稿	wo3 zuo4 le5 tie3 gao3
+Sentences/craft_IronBroadsword	我做了铁剑	wo3 zuo4 le5 tie3 jian4	我做了铁剑	我做了铁剑	wo3 zuo4 le5 tie3 jian4
+Sentences/craft_GoldPickaxe	我做了金镐	wo3 zuo4 le5 jin1 gao3	我做了金稿	我做了金稿	wo3 zuo4 le5 jin1 gao3
+Sentences/craft_WoodenDoor	我做了木门	wo3 zuo4 le5 mu4 men2	我做了木门	我做了木门	wo3 zuo4 le5 mu4 men2
+Sentences/craft_WoodenChair	我做了木椅	wo3 zuo4 le5 mu4 yi3	我做了木椅	我做了木椅	wo3 zuo4 le5 mu4 yi3
+Sentences/craft_WoodenTable	我做了木桌	wo3 zuo4 le5 mu4 zhuo1	我做了木桌	我做了木桌	wo3 zuo4 le5 mu4 zhuo1
+Sentences/craft_Chest	我做了箱子	wo3 zuo4 le5 xiang1 zi5	我做了箱子	我做了箱子	wo3 zuo4 le5 xiang1 zi5
+Sentences/craft_WoodPlatform	我做了木平台	wo3 zuo4 le5 mu4 ping2 tai2	我做了木平台	我做了木平台	wo3 zuo4 le5 mu4 ping2 tai2
+Sentences/craft_Bed	我做了床	wo3 zuo4 le5 chuang2	我做了床	我坐了床	wo3 zuo4 le5 chuang2
+Sentences/craft_Campfire	我做了营火	wo3 zuo4 le5 ying2 huo3	我做了萤火	我做了萤火	wo3 zuo4 le5 ying2 huo3
+Sentences/craft_CopperBar	我炼了铜锭	wo3 lian4 le5 tong2 ding4	我练了铜定	我练了同定	wo3 lian4 le5 tong2 ding4
+Sentences/craft_IronBar	我炼了铁锭	wo3 lian4 le5 tie3 ding4	我练了铁锭	我练了铁定	wo3 lian4 le5 tie3 ding4
+Sentences/craft_SilverBar	我炼了银锭	wo3 lian4 le5 yin2 ding4	我练了银锭	我练了银锭	wo3 lian4 le5 yin2 ding4
+Sentences/craft_GoldBar	我炼了金锭	wo3 lian4 le5 jin1 ding4	我练了金锭	我练了金锭	wo3 lian4 le5 jin1 ding4
+Sentences/craft_Glass	我烧了玻璃	wo3 shao1 le5 bo1 li5	我烧了玻璃	我烧了玻璃	wo3 shao1 le5 bo2 li3
+Sentences/craft_GrayBrick	我烧了砖	wo3 shao1 le5 zhuan1	卧烧了砖	我烧了砖	wo3 shao1 le5 zhuan1
+Sentences/craft_Bottle	我做了瓶子	wo3 zuo4 le5 ping2 zi5	我做了瓶子	我做了瓶子	wo3 zuo4 le5 ping2 zi5
+Sentences/craft_LesserHealingPotion	我做了治疗药水	wo3 zuo4 le5 zhi4 liao2 yao4 shui3	我做了治疗药水	我做了治疗药水	wo3 zuo4 le5 zhi4 liao2 yao4 shui3
+Sentences/craft_WoodHelmet	我做了木头盔	wo3 zuo4 le5 mu4 tou2 kui1	我做了木头盔	我做了木头盔	wo3 zuo4 le5 mu4 tou5 kui1
+Sentences/craft_Silk	我织了丝绸	wo3 zhi1 le5 si1 chou2	我织了丝绸	我织了丝绸	wo3 zhi1 le5 si1 chou2
+Sentences/craft_Sawmill	我做了锯木机	wo3 zuo4 le5 ju4 mu4 ji1	我做了锯母机	我做了锯母机	wo3 zuo4 le5 ju4 mu3 ji1
+Sentences/craft_Loom	我做了织布机	wo3 zuo4 le5 zhi1 bu4 ji1	我做了织布机	我做了织布机	wo3 zuo4 le5 zhi1 bu4 ji1
+Sentences/craft_Bowl	我做了碗	wo3 zuo4 le5 wan3	我做了碗	我做了碗	wo3 zuo4 le5 wan3
+Sentences/craft_BowlofSoup	我煮了汤	wo3 zhu3 le5 tang1	我煮了汤	我煮了汤	wo3 zhu3 le5 tang4
+Sentences/craft_CookedFish	我煮了鱼	wo3 zhu3 le5 yu2	我煮了鱼	我煮了鱼	wo3 zhu3 le5 yu3
+Sentences/craft_Book	我做了书	wo3 zuo4 le5 shu1	我做了书	我做了书	wo3 zuo4 le5 shu1
+Sentences/craft_Bookcase	我做了书架	wo3 zuo4 le5 shu1 jia4	我做了书架	我做了书架	wo3 zuo4 le5 shu1 jia4
+Sentences/craft_Sign	我做了牌子	wo3 zuo4 le5 pai2 zi5	我做了牌子	我做了牌子	wo3 zuo4 le5 pai2 zi5
+Sentences/craft_Chain	我做了铁链	wo3 zuo4 le5 tie3 lian4	我做了铁链	我做了铁链	wo3 zuo4 le5 tie3 lian4
+Sentences/craft_EmptyBucket	我做了水桶	wo3 zuo4 le5 shui3 tong3	我做了水桶	我做了水桶	wo3 zuo4 le5 shui3 tong3
+Sentences/craft_GrapplingHook	我做了抓钩	wo3 zuo4 le5 zhua1 gou1	我做了抓钩	我做了抓钩	wo3 zuo4 lai2 zhua1 gou3
+Sentences/craft_Barrel	我做了木桶	wo3 zuo4 le5 mu4 tong3	我做了木桶	我做了牧童	wo3 zuo4 le5 mu4 tong2
+Sentences/craft_WoodWall	我做了木墙	wo3 zuo4 le5 mu4 qiang2	我做了幕墙	我做了幕墙	wo3 zuo4 le5 mu4 qiang2
+Sentences/craft_ManaCrystal	我做了魔力水晶	wo3 zuo4 le5 mo2 li4 shui3 jing1	我做了魔力水晶	我做了魔力水晶	wo3 zuo4 le5 mo2 li4 shui3 jing1
+Sentences/craft_SuspiciousLookingEye	我做了可疑的眼球	wo3 zuo4 le5 ke3 yi2 de5 yan3 qiu2	我做了可疑的眼球	我做了可疑的眼球	wo3 zuo4 le5 ke3 yi2 de5 yan3 qiu2
+Sentences/craft_GoldCrown	我做了金王冠	wo3 zuo4 le5 jin1 wang2 guan1	我做了金王冠	我做了金王冠	wo3 zuo4 le5 jin1 wang2 guan1
+Sentences/craft_Sunglasses	我做了墨镜	wo3 zuo4 le5 mo4 jing4	我做了墨镜	我做了墨镜	wo3 zuo4 le5 mo4 jing4
+Sentences/craft_FlamingArrow	我做了火焰箭	wo3 zuo4 le5 huo3 yan4 jian4	我做了火焰剑	我做了火焰剑	wo3 zuo4 le5 huo3 yan4 jian4
+Sentences/craft_Keg	我做了酒桶	wo3 zuo4 le5 jiu3 tong3	我做了酒桶	我做了酒桶	wo3 zuo4 le5 jiu3 tong3
+Sentences/craft_Ale	我酿了啤酒	wo3 niang4 le5 pi2 jiu3	我酿了啤酒	我酿了啤酒	wo3 niang4 le5 pi2 jiu3
+Sentences/craft_Candle	我做了蜡烛	wo3 zuo4 le5 la4 zhu2	我做了蜡烛	我做了蜡烛	wo3 zuo4 le5 la4 zhu2
+Sentences/craft_Minecart	我做了矿车	wo3 zuo4 le5 kuang4 che1	我坐了矿车	我坐了矿车	wo3 zuo4 le5 kuang4 che1
+Sentences/pickup_Wood	我捡了木头	wo3 jian3 le5 mu4 tou5	我捡了木头	我剪了木头	wo3 jian3 le5 mu4 tou5
+Sentences/pickup_StoneBlock	我捡了石头	wo3 jian3 le5 shi2 tou5	我捡了石头	我捡了石头	wo3 jian3 le5 shi2 tou5
+Sentences/pickup_DirtBlock	我捡了土块	wo3 jian3 le5 tu3 kuai4	我捡了土块	我捡了土块	wo3 jian3 le5 tu3 kuai4
+Sentences/pickup_SandBlock	我捡了沙子	wo3 jian3 le5 sha1 zi5	我捡了沙子	我捡了沙子	wo3 jian3 le5 sha1 zi5
+Sentences/pickup_SnowBlock	我捡了雪块	wo3 jian3 le5 xue3 kuai4	我捡了血块	我捡了血块	wo3 jian3 le5 xue3 kuai4
+Sentences/pickup_ClayBlock	我捡了黏土	wo3 jian3 le5 nian2 tu3	我剪了粘土	我剪了粘土	wo3 jian3 le5 nian2 tu2
+Sentences/pickup_Acorn	我捡了橡子	wo3 jian3 le5 xiang4 zi3	我捡了巷子	我剪了巷子	wo3 jian3 le5 xiang4 zi5
+Sentences/pickup_Mushroom	我捡了蘑菇	wo3 jian3 le5 mo2 gu5	我捡了蘑菇	我剪了蘑菇	wo3 jian3 le5 mo2 gu1
+Sentences/pickup_GlowingMushroom	我捡了发光蘑菇	wo3 jian3 le5 fa1 guang1 mo2 gu5	我捡了发光蘑菇	我剪了发光蘑菇	wo3 jie3 le5 fa1 guang1 mo2 gu1
+Sentences/pickup_Gel	我捡了凝胶	wo3 jian3 le5 ning2 jiao1	我减了凝胶	我剪了凝胶	wo3 jian3 le5 nin2 jiao4
+Sentences/pickup_CopperCoin	我捡了铜币	wo3 jian3 le5 tong2 bi4	我捡了铜币	我捡了铜币	wo3 jian3 le5 tong2 bi4
+Sentences/pickup_SilverCoin	我捡了银币	wo3 jian3 le5 yin2 bi4	我捡了银币	我捡了银币	wo3 jian3 le5 yin2 bi4
+Sentences/pickup_GoldCoin	我捡了金币	wo3 jian3 le5 jin1 bi4	我捡了金币	我捡了金币	wo3 jian3 le5 jin1 bi4
+Sentences/pickup_Heart	我捡了一颗心	wo3 jian3 le5 yi4 ke1 xin1	我捡了一颗心	我捡了一颗心	wo3 jian3 le5 yi1 ke1 xin1
+Sentences/pickup_Star	我捡了星星	wo3 jian3 le5 xing1 xing5	我捡了星星	我捡了星形	wo3 jian3 le5 xing1 xing1
+Sentences/pickup_FallenStar	我捡了坠落之星	wo3 jian3 le5 zhui4 luo4 zhi1 xing1	我捡了坠落之星	我减了坠落之星	wo3 jian3 le5 zhui4 luo4 zhi1 xing2
+Sentences/pickup_Lens	我捡了晶状体	wo3 jian3 le5 jing1 zhuang4 ti3	我剪了晶状体	我减了晶状体	wo3 jian3 le5 jing1 zhuang4 ti3
+Sentences/pickup_Cobweb	我捡了蜘蛛网	wo3 jian3 le5 zhi1 zhu1 wang3	我捡了蜘蛛网	我剪了蜘蛛网	wo3 jian3 le5 zhi1 zhu1 wang3
+Sentences/pickup_CopperOre	我捡了铜矿	wo3 jian3 le5 tong2 kuang4	我捡了铜框	我捡了铜框	wo3 jian3 le5 tong2 kuang4
+Sentences/pickup_IronOre	我捡了铁矿	wo3 jian3 le5 tie3 kuang4	我捡了铁矿	我捡了铁矿	wo3 jian3 le5 tie3 kuang4
+Sentences/pickup_GoldOre	我捡了金矿	wo3 jian3 le5 jin1 kuang4	我捡了金矿	我捡了金矿	wo3 jian3 le5 jin1 kuang4
+Sentences/pickup_Obsidian	我捡了黑曜石	wo3 jian3 le5 hei1 yao4 shi2	我捡了黑曜石	我捡了黑曜石	wo3 jian3 le5 hei1 yao4 shi2
+Sentences/pickup_Daybloom	我采了太阳花	wo3 cai3 le5 tai4 yang2 hua1	我采了太阳花	我采了太阳画	bo2 cai3 le5 tai4 yang2 hua4
+Sentences/pickup_Bone	我捡了骨头	wo3 jian3 le5 gu3 tou5	我剪了骨头	我剪了骨头	wo3 jian3 le5 gu3 tou2
+Sentences/pickup_Feather	我捡了羽毛	wo3 jian3 le5 yu3 mao2	我剪了羽毛	我剪了羽毛	wo3 jian3 le5 yu3 mao2
+Sentences/pickup_Stinger	我捡了毒刺	wo3 jian3 le5 du2 ci4	我剪了毒次	我减了毒刺	wo3 jian3 le5 du2 ci4
+Sentences/pickup_Vine	我捡了藤蔓	wo3 jian3 le5 teng2 wan4	我剪了藤蔓	我剪了藤腕	wo3 jian3 le5 teng2 wan4
+Sentences/pickup_Diamond	我捡了钻石	wo3 jian3 le5 zuan4 shi2	我捡了钻石	我捡了钻石	wo3 jian3 le5 zuan4 shi2
+Sentences/pickup_Ruby	我捡了红宝石	wo3 jian3 le5 hong2 bao3 shi2	我捡了红宝石	我捡了红宝石	wo3 jian3 le5 hong2 bao3 shi2
+Sentences/pickup_LifeCrystal	我捡了生命水晶	wo3 jian3 le5 sheng1 ming4 shui3 jing1	我捡了生命水晶	我捡了生命水晶	wo3 jian3 le5 sheng1 ming4 shui3 jing1
+Sentences/pickup_Bomb	我捡了炸弹	wo3 jian3 le5 zha4 dan4	我捡了炸弹	我捡了炸弹	wo3 jian3 le5 zha4 dan4
+Sentences/pickup_Rope	我捡了绳子	wo3 jian3 le5 sheng2 zi5	我捡了绳子	我剪了绳子	wo3 jian3 le5 sheng2 zi5
+Sentences/pickup_Cactus	我捡了仙人掌	wo3 jian3 le5 xian1 ren2 zhang3	我剪了仙人掌	我捡了仙人掌	wo3 jian3 le5 xian1 ren2 zhang3
+Sentences/pickup_Pumpkin	我捡了南瓜	wo3 jian3 le5 nan2 gua1	我捡了南瓜	我捡了南瓜	wo3 jian3 le5 nan2 gua1
+Sentences/pickup_Seashell	我捡了贝壳	wo3 jian3 le5 bei4 ke2	我捡了贝壳	我捡了贝壳	wo3 jian3 le5 bei4 ke2
+Sentences/pickup_Starfish	我捡了海星	wo3 jian3 le5 hai3 xing1	我捡了海星	我捡了海星	wo3 jian3 le5 hai3 xing1
+Sentences/pickup_Coral	我捡了珊瑚	wo3 jian3 le5 shan1 hu2	我剪了珊瑚	我剪了珊瑚	wo3 jian3 le5 shan1 hu2
+Sentences/pickup_SharkFin	我捡了鲨鱼鳍	wo3 jian3 le5 sha1 yu2 qi2	我捡了鲨鱼鳍	我剪了鲨鱼鳍	wo3 jian3 le5 sha1 yu2 qi2
+Sentences/pickup_Leather	我捡了皮革	wo3 jian3 le5 pi2 ge2	我剪了皮革	我剪了皮革	wo3 jian3 le5 pi2 ge2
+Sentences/pickup_Apple	我捡了苹果	wo3 jian3 le5 ping2 guo3	我捡了苹果	我捡了苹果	wo3 jian3 le5 ping2 guo3
+Sentences/pickup_Lemon	我捡了柠檬	wo3 jian3 le5 ning2 meng2	我捡了柠檬	我捡了柠檬	wo3 jian3 le5 ning2 meng2
+Sentences/pickup_Peach	我捡了桃子	wo3 jian3 le5 tao2 zi5	我捡了桃子	我捡了桃子	wo3 jian3 le5 tao2 zi5
+Sentences/pickup_Banana	我捡了香蕉	wo3 jian3 le5 xiang1 jiao1	我捡了香蕉	我捡了香蕉	wo3 jian3 le5 xiang1 jiao3
+Sentences/pickup_Coconut	我捡了椰子	wo3 jian3 le5 ye1 zi5	我剪了椰子	我捡了椰子	wo3 jian3 le5 ye4 zi5
+Sentences/pickup_RottenChunk	我捡了腐肉	wo3 jian3 le5 fu3 rou4	我捡了腐肉	我捡了斧肉	wo3 jian3 le5 fu3 rou4
+Sentences/pickup_Shuriken	我捡了手里剑	wo3 jian3 le5 shou3 li3 jian4	我剪了手里箭	我捡了手里剑	wo3 jian3 le5 shou3 li3 jian4
+Sentences/pickup_GoldenKey	我捡了金钥匙	wo3 jian3 le5 jin1 yao4 shi5	我捡了金钥匙	我捡了金钥匙	wo3 jian3 le5 jin1 yao4 shi4
+Sentences/pickup_Hay	我捡了干草	wo3 jian3 le5 gan1 cao3	我剪了甘草	我捡了干草	wo3 jian3 le5 gan1 cao3
+Sentences/pickup_Torch	我捡了火把	wo3 jian3 le5 huo3 ba3	我捡了火把	我捡了火把	wo3 jian3 le5 huo3 ba3
+Sentences/pickup_WoodenArrow	我捡了木箭	wo3 jian3 le5 mu4 jian4	我捡了木剑	我捡了木剑	wo3 jian3 le5 mu4 jian4
+Sentences/kill_BlueSlime	我杀了史莱姆	wo3 sha1 le5 shi3 lai2 mu3	我杀了史莱姆	我杀了史莱姆	wo3 sha1 le5 shi4 lai2 mu3
+Sentences/kill_IceSlime	我杀了冰史莱姆	wo3 sha1 le5 bing1 shi3 lai2 mu3	我杀了兵使莱姆	我杀了兵使莱姆	wo3 sha1 le5 bing1 shi3 lai2 mu3
+Sentences/kill_LavaSlime	我杀了熔岩史莱姆	wo3 sha1 le5 rong2 yan2 shi3 lai2 mu3	扼杀了熔岩史莱姆	我杀了熔岩史莱姆	wo3 sha1 le5 rong2 yan2 shi4 lai2 mu3
+Sentences/kill_Zombie	我杀了僵尸	wo3 sha1 le5 jiang1 shi1	我杀了僵石	我杀了僵石	wo3 sha1 le5 jiang1 shi2
+Sentences/kill_DemonEye	我杀了恶魔眼	wo3 sha1 le5 e4 mo2 yan3	我杀了恶魔眼	我杀了恶魔眼	wo3 sha1 le5 e4 mo2 yan2
+Sentences/kill_Skeleton	我杀了骷髅	wo3 sha1 le5 ku1 lou2	我杀了骷髅	我杀了骷髅	wo3 sha1 le5 ku1 lou2
+Sentences/kill_CaveBat	我杀了蝙蝠	wo3 sha1 le5 bian1 fu2	我杀了蝙蝠	我杀了蝙蝠	wo3 sha1 le5 bian1 fu2
+Sentences/kill_Bunny	我杀了兔子	wo3 sha1 le5 tu4 zi5	我杀了兔子	我杀了兔子	wo3 sha1 le5 tu4 zi5
+Sentences/kill_Bird	我杀了小鸟	wo3 sha1 le5 xiao3 niao3	我杀了小鸟	我杀了小鸟	wo3 sha1 le5 xiao3 niao3
+Sentences/kill_Squirrel	我杀了松鼠	wo3 sha1 le5 song1 shu3	我杀了松鼠	我杀了松鼠	wo3 sha1 le5 song1 shu3
+Sentences/kill_Goldfish	我杀了金鱼	wo3 sha1 le5 jin1 yu2	我杀了金鱼	我杀了金鱼	wo3 sha1 le5 jin1 yu2
+Sentences/kill_Hornet	我杀了黄蜂	wo3 sha1 le5 huang2 feng1	我杀了黄蜂	我杀了黄蜂	wo3 sha1 le5 huang2 feng1
+Sentences/kill_Vulture	我杀了秃鹫	wo3 sha1 le5 tu1 jiu4	我杀了秃鹫	我杀了突就	wo3 sha1 le5 tu1 jiu4
+Sentences/kill_Antlion	我杀了蚁狮	wo3 sha1 le5 yi3 shi1	我杀了一是	我杀了一世	wo3 sha1 le5 yi3 shi4
+Sentences/kill_Harpy	我杀了鹰身女妖	wo3 sha1 le5 ying1 shen1 nv3 yao1	我杀了应身女妖	我杀了鹰身女妖	wo3 sha1 le5 ying1 shen1 nv3 yao1
+Sentences/kill_EaterofSouls	我杀了噬魂怪	wo3 sha1 le5 shi4 hun2 guai4	我杀了是魂怪	我杀了是魂怪	wo3 sha1 le5 shi4 hun2 guai4
+Sentences/kill_Demon	我杀了恶魔	wo3 sha1 le5 e4 mo2	我杀了恶魔	我杀了恶魔	wo3 sha1 le5 e4 mo2
+Sentences/kill_FireImp	我杀了火焰小鬼	wo3 sha1 le5 huo3 yan4 xiao3 gui3	我杀了火焰小鬼	我杀了火焰小鬼	wo3 sha1 le5 huo3 yan4 xiao3 gui3
+Sentences/kill_Piranha	我杀了食人鱼	wo3 sha1 le5 shi2 ren2 yu2	我杀了食人鱼	我杀了十人鱼	wo3 sha1 le5 shi2 ren2 yu2
+Sentences/kill_Shark	我杀了鲨鱼	wo3 sha1 le5 sha1 yu2	我杀了鲨鱼	我杀了鲨鱼	wo3 sha1 le5 sha1 yu2
+Sentences/kill_Crab	我杀了螃蟹	wo3 sha1 le5 pang2 xie4	我杀了螃蟹	我杀了螃蟹	wo3 sha1 le5 pang2 xie4
+Sentences/kill_PinkJellyfish	我杀了水母	wo3 sha1 le5 shui3 mu3	卧杀了水母	我杀了水母	wo3 sha1 le5 shui3 mu3
+Sentences/kill_Mimic	我杀了宝箱怪	wo3 sha1 le5 bao3 xiang1 guai4	我杀了宝箱怪	我杀了宝箱怪	wo3 sha1 le5 bao3 xiang1 guai4
+Sentences/kill_Werewolf	我杀了狼人	wo3 sha1 le5 lang2 ren2	我杀了狼人	我杀了狼人	wo3 sha1 le5 lang2 ren2
+Sentences/kill_Unicorn	我杀了独角兽	wo3 sha1 le5 du2 jiao3 shou4	我杀了独角兽	我杀了独角兽	wo3 sha1 le5 du2 jiao3 shou4
+Sentences/kill_Mummy	我杀了木乃伊	wo3 sha1 le5 mu4 nai3 yi1	我杀了木乃伊	我杀了木乃伊	wo3 sha1 le5 mu4 nai3 yi1
+Sentences/kill_Ghost	我杀了鬼	wo3 sha1 le5 gui3	我杀了鬼	我杀了鬼	wo3 sha1 le5 gui3
+Sentences/kill_Wraith	我杀了幽灵	wo3 sha1 le5 you1 ling2	我杀了幽灵	我杀了幽灵	wo3 sha1 le5 you1 ling2
+Sentences/kill_Pixie	我杀了小妖精	wo3 sha1 le5 xiao3 yao1 jing5	我杀了小妖精	我杀了小妖精	wo3 sha1 le5 xiao3 yao1 jing3
+Sentences/kill_Penguin	我杀了企鹅	wo3 sha1 le5 qi3 e2	我杀了企鹅	我杀了企鹅	wo3 sha1 le5 qi3 e4
+Sentences/kill_Duck	我杀了鸭子	wo3 sha1 le5 ya1 zi5	我杀了鸭子	我杀了鸭子	wo3 sha1 le5 ya1 zi5
+Sentences/kill_Frog	我杀了青蛙	wo3 sha1 le5 qing1 wa1	我杀了青蛙	我杀了青蛙	wo3 sha1 le5 qing1 wa1
+Sentences/kill_Mouse	我杀了老鼠	wo3 sha1 le5 lao3 shu3	我杀了老鼠	我杀了老鼠	wo3 sha1 le5 lao3 shu3
+Sentences/kill_Snail	我杀了蜗牛	wo3 sha1 le5 wo1 niu2	我杀了蜗牛	我杀了蜗牛	wo3 sha1 le5 wo1 niu2
+Sentences/kill_Scorpion	我杀了蝎子	wo3 sha1 le5 xie1 zi5	我杀了蝎子	我杀了蝎子	wo3 sha1 le5 xie1 zi5
+Sentences/kill_Worm	我杀了虫子	wo3 sha1 le5 chong2 zi5	我杀了虫子	我杀了虫子	wo3 sha1 le5 chong2 zi5
+Sentences/kill_Butterfly	我杀了蝴蝶	wo3 sha1 le5 hu2 die2	我杀了蝴蝶	我杀了蝴蝶	wo3 sha1 le5 hu2 die2
+Sentences/kill_Raven	我杀了乌鸦	wo3 sha1 le5 wu1 ya1	我杀了乌鸦	我杀了乌鸦	wo3 sha1 le5 wu1 ya1
+Sentences/kill_GoblinScout	我杀了哥布林	wo3 sha1 le5 ge1 bu4 lin2	我杀了哥布林	我杀了哥布林	wo3 sha1 le5 ge1 bu4 lin2
+Sentences/kill_Medusa	我杀了美杜莎	wo3 sha1 le5 mei3 du4 sha1	我杀了美杜莎	我杀了美杜莎	wo3 sha1 le5 mei3 du4 sha1
+Sentences/kill_WallCreeper	我杀了蜘蛛	wo3 sha1 le5 zhi1 zhu1	我杀了知蛛	我杀了知蛛	wo3 sha1 le5 zhi1 zhu3
+Sentences/kill_ManEater	我杀了食人花	wo3 sha1 le5 shi2 ren2 hua1	我杀了食人花	我杀了食人花	wo3 sha1 le5 shi2 ren2 hua1
+Sentences/kill_KingSlime	我打败了史莱姆王	wo3 da3 bai4 le5 shi3 lai2 mu3 wang2	我打败了是莱姆王	我打败了是莱姆王	wo3 da3 bai4 le5 shi4 lai2 mu3 wang2
+Sentences/kill_EyeofCthulhu	我打败了克苏鲁之眼	wo3 da3 bai4 le5 ke4 su1 lu3 zhi1 yan3	我打败了克苏鲁之言	我打败了克苏鲁之眼	wo3 da3 bai4 le5 ke4 su1 lu3 zhi1 yan3
+Sentences/kill_SkeletronHead	我打败了骷髅王	wo3 da3 bai4 le5 ku1 lou2 wang2	我打败了骷髅王	我打败了骷髅王	wo3 da3 bai4 le5 ku1 lou2 wang2
+Sentences/kill_QueenBee	我打败了蜂王	wo3 da3 bai4 le5 feng1 wang2	我打败了蜂王	我打败了疯王	wo3 da3 bai4 le5 feng1 wang2
+Sentences/kill_WallofFlesh	我打败了血肉墙	wo3 da3 bai4 le5 xue4 rou4 qiang2	我打败了血肉强	我打败了血肉墙	wo3 da3 bai4 le5 xue4 rou4 qiang2
+Sentences/mine_Palladium	我挖了钯金矿	wo3 wa1 le5 ba3 jin1 kuang4	我挖了把金矿	我挖了把金矿	wo3 wa1 le5 ba3 jin1 kuang4
+Sentences/mine_Orichalcum	我挖了山铜矿	wo3 wa1 le5 shan1 tong2 kuang4	我挖了山铜矿	我挖了山铜矿	wo3 wa1 le5 shan1 tong2 kuang4
+Sentences/mine_Titanium	我挖了钛金矿	wo3 wa1 le5 tai4 jin1 kuang4	我挖了钛金矿	我挖了太金矿	wo3 wa1 le5 tai4 jin1 kuang4
+Sentences/mine_Pearlstone	我挖了珍珠石	wo3 wa1 le5 zhen1 zhu1 shi2	我挖了珍珠石	我挖了珍珠石	wo3 wa4 le5 zhen1 zhu1 shi2
+Sentences/mine_DesertFossil	我挖了化石	wo3 wa1 le5 hua4 shi2	我挖了化石	我挖了化石	wo3 wa1 le5 hua4 shi2
+Sentences/mine_DemonAltar	我打碎了祭坛	wo3 da3 sui4 le5 ji4 tan2	我打碎了祭坛	我打碎了祭坛	wo3 da3 sui4 le5 ji4 tan2
+Sentences/mine_LifeFruit	我摘了生命果	wo3 zhai1 le5 sheng1 ming4 guo3	我摘了生命果	我摘了生命果	wo3 zhai1 le5 sheng1 ming4 guo3
+Sentences/mine_Bamboo	我砍了竹子	wo3 kan3 le5 zhu2 zi5	我砍了竹子	我砍了竹子	wo3 kan3 le5 zhu2 zi5
+Sentences/place_Painting3X3	我挂了画	wo3 gua4 le5 hua4	我挂了话	我挂了话	wo3 guai4 le5 huai4
+Sentences/place_GrandfatherClocks	我放了钟	wo3 fang4 le5 zhong1	我放了中	我放了中	wo3 fang4 le5 zhong1
+Sentences/place_Toilets	我放了马桶	wo3 fang4 le5 ma3 tong3	我放了马桶	我放了马桶	wo3 fang4 le5 ma2 tong2
+Sentences/place_Fireplace	我放了壁炉	wo3 fang4 le5 bi4 lu2	我放了壁炉	我放了壁炉	wo3 fang4 le5 bi4 lu2
+Sentences/place_Benches	我放了长凳	wo3 fang4 le5 chang2 deng4	我放了长凳	我放了长凳	wo3 fang4 le5 chang2 deng4
+Sentences/place_Chandeliers	我挂了吊灯	wo3 gua4 le5 diao4 deng1	我挂了吊灯	我挂了吊灯	wo3 gua4 le5 diao4 deng1
+Sentences/place_HangingLanterns	我挂了灯笼	wo3 gua4 le5 deng1 long5	我挂了灯笼	我挂了灯笼	wo3 gua4 le5 deng1 long2
+Sentences/place_Switches	我装了开关	wo3 zhuang1 le5 kai1 guan1	我装了开关	我装了开关	wo3 zhuang1 le5 kai1 guan3
+Sentences/place_Explosives	我放了炸药	wo3 fang4 le5 zha4 yao4	我放了炸药	我放了炸药	wo3 fang4 le5 zha4 yao4
+Sentences/craft_MoltenPickaxe	我做了熔岩镐	wo3 zuo4 le5 rong2 yan2 gao3	我做了熔岩稿	我做了熔岩稿	wo3 zuo4 le5 rong2 yan2 gao3
+Sentences/craft_IronHelmet	我做了铁头盔	wo3 zuo4 le5 tie3 tou2 kui1	我做了铁头盔	我做了贴头盔	wo3 zuo4 le5 te4 tou2 kui1
+Sentences/craft_IronChainmail	我做了铁甲	wo3 zuo4 le5 tie3 jia3	我做了铁甲	我做了铁甲	wo3 zuo4 le5 tie3 jia3
+Sentences/craft_GoldBroadsword	我做了金剑	wo3 zuo4 le5 jin1 jian4	我做了金简	我做了金件	wo3 zuo4 le5 jin1 jian4
+Sentences/craft_SilverBroadsword	我做了银剑	wo3 zuo4 le5 yin2 jian4	我做了银剑	我做了银件	wo3 zuo4 le5 yin2 jian4
+Sentences/craft_WoodenBoomerang	我做了回旋镖	wo3 zuo4 le5 hui2 xuan2 biao1	我做了回旋标	我做了回旋镖	wo3 zuo4 le5 hui2 xuan2 biao1
+Sentences/craft_IronskinPotion	我做了铁皮药水	wo3 zuo4 le5 tie3 pi2 yao4 shui3	我做了铁皮药水	我做了铁皮药水	wo3 zuo4 le5 tie3 pi2 yao4 shui3
+Sentences/craft_SwiftnessPotion	我做了敏捷药水	wo3 zuo4 le5 min3 jie2 yao4 shui3	我做了敏捷药水	我做了敏捷药水	wo3 zuo4 le5 min3 jie2 yao4 shui3
+Sentences/craft_PumpkinPie	我做了南瓜派	wo3 zuo4 le5 nan2 gua1 pai4	我做了南瓜派	我做了南瓜派	wo3 zuo4 le5 nan2 gua1 pai4
+Sentences/craft_GoldWatch	我做了金表	wo3 zuo4 le5 jin1 biao3	我做了金表	我做了金表	wo3 zuo4 le5 jin1 biao3
+Sentences/craft_Throne	我做了王座	wo3 zuo4 le5 wang2 zuo4	我做了王座	我做了王座	wo3 zuo4 le5 wang2 zuo4
+Sentences/craft_Piano	我做了钢琴	wo3 zuo4 le5 gang1 qin2	我做了钢琴	我做了钢琴	wo3 zuo4 le5 gang1 qin2
+Sentences/craft_Bathtub	我做了浴缸	wo3 zuo4 le5 yu4 gang1	我做了浴缸	我做了浴缸	wo3 zuo4 le5 yu4 gang1
+Sentences/craft_WoodFishingPole	我做了鱼竿	wo3 zuo4 le5 yu2 gan1	我做了鱼竿	我做了鱼竿	wo3 zuo4 le5 yu2 gan4
+Sentences/craft_CopperHelmet	我做了铜头盔	wo3 zuo4 le5 tong2 tou2 kui1	我做了铜头盔	我做了铜头盔	wo3 zuo4 le5 tong2 tou2 kui1
+Sentences/craft_Goggles	我做了护目镜	wo3 zuo4 le5 hu4 mu4 jing4	我做了护目镜	我做了护目镜	wo3 zuo4 le5 hu4 mu3 jian4
+Sentences/pickup_Amethyst	我捡了紫水晶	wo3 jian3 le5 zi3 shui3 jing1	我捡了紫水晶	我捡了紫水晶	wo3 jian3 le5 zi3 shui3 jing1
+Sentences/pickup_Emerald	我捡了绿宝石	wo3 jian3 le5 lv4 bao3 shi2	我捡了绿宝石	我捡了绿宝石	wo3 jian3 le5 lv4 bao3 shi2
+Sentences/pickup_Sapphire	我捡了蓝宝石	wo3 jian3 le5 lan2 bao3 shi2	我捡了蓝宝石	我捡了蓝宝石	wo3 jian3 le5 lan2 bao3 shi2
+Sentences/pickup_Topaz	我捡了黄玉	wo3 jian3 le5 huang2 yu4	我捡了黄玉	我捡了黄玉	wo3 jian3 le5 huang2 yu4
+Sentences/pickup_Amber	我捡了琥珀	wo3 jian3 le5 hu3 po4	我捡了琥珀	我捡了琥珀	wo3 jian3 le5 hu3 po4
+Sentences/pickup_SilverOre	我捡了银矿	wo3 jian3 le5 yin2 kuang4	我捡了银矿	我捡了银矿	wo3 jian3 le5 ying2 kuang4
+Sentences/pickup_TinOre	我捡了锡矿	wo3 jian3 le5 xi1 kuang4	我捡了锡矿	我捡了西矿	wo3 jian3 le5 xi1 kuang4
+Sentences/pickup_LeadOre	我捡了铅矿	wo3 jian3 le5 qian1 kuang4	我捡了铅矿	我捡了千矿	wo3 jian3 le5 qian1 kuang4
+Sentences/pickup_DemoniteOre	我捡了魔矿	wo3 jian3 le5 mo2 kuang4	我捡了魔矿	我捡了模矿	wo3 jian3 le5 mo2 kuang4
+Sentences/pickup_Hellstone	我捡了狱石	wo3 jian3 le5 yu4 shi2	我捡了玉石	我捡了玉石	wo3 jian3 le5 yu4 shi2
+Sentences/pickup_Meteorite	我捡了陨石	wo3 jian3 le5 yun3 shi2	我捡了陨石	我减了陨石	wo3 jian3 le5 yun3 shi2
+Sentences/pickup_IceBlock	我捡了冰块	wo3 jian3 le5 bing1 kuai4	我捡了冰块	我捡了冰块	wo3 jian3 le5 bin1 kuai4
+Sentences/pickup_MudBlock	我捡了泥块	wo3 jian3 le5 ni2 kuai4	我捡了一块	我捡了一块	wo3 jian3 le5 ni3 yi1 kuai4
+Sentences/pickup_Cloud	我捡了云	wo3 jian3 le5 yun2	我剪了云	我剪了云	wo3 jian3 le5 yun2
+Sentences/pickup_Blinkroot	我采了闪耀根	wo3 cai3 le5 shan3 yao4 gen1	我踩了闪耀根	我踩了闪耀根	bo2 cai3 le5 shan3 yao4 gen1
+Sentences/pickup_Moonglow	我采了月光草	wo3 cai3 le5 yue4 guang1 cao3	我采了月光草	我采了月光草	wo3 cai3 le5 yue4 guang1 cao3
+Sentences/pickup_Waterleaf	我采了水叶草	wo3 cai3 le5 shui3 ye4 cao3	我采了水叶草	我采了水叶草	wo3 cai3 le5 shui3 ye4 cao3
+Sentences/pickup_Fireblossom	我采了火焰花	wo3 cai3 le5 huo3 yan4 hua1	我采了火焰花	我采了火焰花	wo3 cai3 le5 huo3 yan4 hua1
+Sentences/pickup_Deathweed	我采了死亡草	wo3 cai3 le5 si3 wang2 cao3	我采了四亡草	我采了四王草	wo3 cai3 le5 si3 wang2 cao3
+Sentences/pickup_Glowstick	我捡了荧光棒	wo3 jian3 le5 ying2 guang1 bang4	我剪了荧光棒	我剪了荧光棒	wo3 jian3 le5 ying2 guang1 bang4
+Sentences/pickup_Grenade	我捡了手榴弹	wo3 jian3 le5 shou3 liu2 dan4	我捡了手榴弹	我捡了手榴弹	wo3 jian3 le5 shou3 liu2 dan4
+Sentences/pickup_ThrowingKnife	我捡了飞刀	wo3 jian3 le5 fei1 dao1	我剪了飞刀	我捡了飞刀	wo3 jian3 le5 fei1 dao3
+Sentences/pickup_JungleSpores	我捡了丛林孢子	wo3 jian3 le5 cong2 lin2 bao1 zi3	我捡了从林包子	我捡了丛林包子	wo3 jian3 le5 cong2 lin2 bao1 zi5
+Sentences/pickup_BeeWax	我捡了蜂蜡	wo3 jian3 le5 feng1 la4	我捡了风蜡	我捡了风蜡	wo3 jian3 le5 feng1 la4
+Sentences/pickup_SoulofLight	我捡了光明之魂	wo3 jian3 le5 guang1 ming2 zhi1 hun2	我捡了光明之魂	我捡了光明之魂	wo3 jian3 le5 guang1 ming2 zhi1 hun2
+Sentences/pickup_SoulofNight	我捡了暗夜之魂	wo3 jian3 le5 an4 ye4 zhi1 hun2	我捡了暗夜之魂	我捡了暗夜之魂	wo3 jian3 le5 an4 ye4 zhi1 hun2
+Sentences/pickup_PixieDust	我捡了妖精尘	wo3 jian3 le5 yao1 jing5 chen2	我剪了妖精臣	我剪了妖精沉	wo3 jian3 le5 yao1 jing3 chen2
+Sentences/pickup_UnicornHorn	我捡了独角兽角	wo3 jian3 le5 du2 jiao3 shou4 jiao3	我减了毒叫瘦脚	我减了毒叫瘦脚	wo3 jian3 le5 du2 jiao4 shou4 jiao3
+Sentences/pickup_Cherry	我捡了樱桃	wo3 jian3 le5 ying1 tao5	我捡了樱桃	我剪了樱桃	wo3 jian3 le5 ying1 tao2
+Sentences/pickup_Mango	我捡了芒果	wo3 jian3 le5 mang2 guo3	我捡了芒果	我捡了芒果	wo3 jian3 le5 mang2 guo3
+Sentences/pickup_Pineapple	我捡了菠萝	wo3 jian3 le5 bo1 luo2	我捡了菠萝	我捡了菠萝	wo3 jian3 le5 bo1 luo2
+Sentences/pickup_Grapes	我捡了葡萄	wo3 jian3 le5 pu2 tao5	我捡了葡萄	我捡了葡萄	wo3 jian3 le5 pu2 tao2
+Sentences/kill_FaceMonster	我杀了脸怪	wo3 sha1 le5 lian3 guai4	我杀了脸怪	我杀了脸怪	wo3 sha1 le5 lian3 guai4
+Sentences/kill_Hellbat	我杀了地狱蝙蝠	wo3 sha1 le5 di4 yu4 bian1 fu2	我杀了地狱蝙蝠	我杀了地狱蝙蝠	wo3 sha1 le5 di4 yu4 bian1 fu2
+Sentences/kill_IceBat	我杀了冰蝙蝠	wo3 sha1 le5 bing1 bian1 fu2	我杀了冰蝙蝠	我杀了兵边蝠	wo3 sha1 le5 bing1 bian1 fu2
+Sentences/kill_JungleBat	我杀了丛林蝙蝠	wo3 sha1 le5 cong2 lin2 bian1 fu2	我杀了丛林蝙蝠	我杀了丛林蝙蝠	wo3 sha1 le5 cong2 lin2 bian1 fu2
+Sentences/kill_AngryBones	我杀了愤怒骷髅	wo3 sha1 le5 fen4 nu4 ku1 lou2	我杀了愤怒骷髅	我杀了愤怒骷髅	wo3 sha1 le5 fen4 nu4 ku1 lou2
+Sentences/kill_DarkCaster	我杀了黑暗法师	wo3 sha1 le5 hei1 an4 fa3 shi1	我杀了黑暗法师	我杀了黑暗法师	wo3 sha1 le5 hei1 an4 fa3 shi1
+Sentences/kill_CursedSkull	我杀了诅咒骷髅头	wo3 sha1 le5 zu3 zhou4 ku1 lou2 tou2	我杀了诅咒骷髅头	我杀了诅咒骷髅头	wo3 sha1 le5 zu3 zhou4 ku1 lou2 tou2
+Sentences/kill_UndeadMiner	我杀了亡灵矿工	wo3 sha1 le5 wang2 ling2 kuang4 gong1	我杀了王林矿工	我杀了亡灵矿工	wo3 sha1 le5 wang2 ling2 kuang4 gong1
+Sentences/kill_GoblinWarrior	我杀了哥布林战士	wo3 sha1 le5 ge1 bu4 lin2 zhan4 shi4	我杀了哥布林战士	我杀了哥布林战士	wo3 sha1 le5 ge1 bu4 lin2 zhan4 shi4
+Sentences/kill_GoblinArcher	我杀了哥布林弓箭手	wo3 sha1 le5 ge1 bu4 lin2 gong1 jian4 shou3	我杀了哥布零弓箭手	我杀了哥布林弓箭手	wo3 sha1 le5 ge1 bu4 lin2 gong1 jian4 shou3
+Sentences/kill_GoblinSorcerer	我杀了哥布林巫师	wo3 sha1 le5 ge1 bu4 lin2 wu1 shi1	我杀了哥布林巫时	我杀了哥布林屋时	wo3 sha1 le5 ge1 bu4 ling2 wu1 shi2
+Sentences/kill_Wolf	我杀了狼	wo3 sha1 le5 lang2	卧杀了狼	我杀了狼	wo3 sha1 le5 lang2
+Sentences/kill_Clown	我杀了小丑	wo3 sha1 le5 xiao3 chou3	我杀了小丑	我杀了小丑	wo3 sha1 le5 xiao3 chou3
+Sentences/kill_Parrot	我杀了鹦鹉	wo3 sha1 le5 ying1 wu3	我杀了鹦鹉	我杀了鹦鹉	wo3 sha1 le5 ying1 wu3
+Sentences/kill_PirateDeckhand	我杀了海盗	wo3 sha1 le5 hai3 dao4	我杀了海盗	我杀了海盗	wo3 sha1 le5 hai3 dao4
+Sentences/kill_GiantTortoise	我杀了巨龟	wo3 sha1 le5 ju4 gui1	我杀了巨鬼	我杀了巨桂	wo3 sha1 le5 ju4 gui4
+Sentences/kill_Bee	我杀了蜜蜂	wo3 sha1 le5 mi4 feng1	我杀了蜜蜂	我杀了蜜蜂	wo3 sha1 le5 mi4 feng1
+Sentences/kill_Squid	我杀了乌贼	wo3 sha1 le5 wu1 zei2	我杀了乌贼	我杀了乌贼	wo3 sha1 le5 wu1 zei2
+Sentences/kill_Seagull	我杀了海鸥	wo3 sha1 le5 hai3 ou1	我杀了海鸥	我杀了海鸥	wo3 sha1 le5 hai3 ou1
+Sentences/kill_Owl	我杀了猫头鹰	wo3 sha1 le5 mao1 tou2 ying1	我杀了猫头鹰	我杀了猫头鹰	wo3 sha1 le5 mao1 tou2 ying1
+Sentences/kill_Turtle	我杀了乌龟	wo3 sha1 le5 wu1 gui1	我杀了乌龟	我杀了乌鬼	wo3 sha1 le5 wu3 gui3
+Sentences/kill_Grasshopper	我杀了蚱蜢	wo3 sha1 le5 zha4 meng3	我杀了蚱蜢	我杀了炸蒙	wo3 sha1 le5 zha4 meng2
+Sentences/kill_LadyBug	我杀了瓢虫	wo3 sha1 le5 piao2 chong2	我杀了瓢虫	我杀了瓢虫	wo3 sha1 le5 piao2 chong2
+Sentences/kill_Firefly	我杀了萤火虫	wo3 sha1 le5 ying2 huo3 chong2	我杀了萤火虫	我杀了萤火虫	wo3 sha1 le5 ying2 huo3 chong2
+Sentences/kill_Seahorse	我杀了海马	wo3 sha1 le5 hai3 ma3	我杀了海马	我杀了海马	wo3 sha1 le5 hai3 ma3
+Sentences/kill_BrainofCthulhu	我打败了克苏鲁之脑	wo3 da3 bai4 le5 ke4 su1 lu3 zhi1 nao3	我打败了克苏鲁之脑	我打败了克苏鲁之挠	wo3 da3 bai4 le5 ke4 su1 lu3 zhi1 nao3
+Sentences/kill_EaterofWorldsHead	我打败了世界吞噬者	wo3 da3 bai4 le5 shi4 jie4 tun1 shi4 zhe3	我打败了世界吞噬者	我打败了世界吞噬者	wo3 da3 bai4 le5 shi4 jie4 tun1 shi4 zhe3
+Sentences/kill_QueenSlimeBoss	我打败了史莱姆皇后	wo3 da3 bai4 le5 shi3 lai2 mu3 huang2 hou4	我打败了是莱姆皇后	我打败了史莱姆皇后	wo3 da3 bai4 le5 shi4 lai2 mu3 huang2 hou4
+Sentences/kill_Deerclops	我打败了独眼巨鹿	wo3 da3 bai4 le5 du2 yan3 ju4 lu4	我打败了独演巨鹿	我打败了独眼巨录	wo3 da3 bai4 le5 du2 yan3 ju4 lu4
+Sentences/kill_TheDestroyer	我打败了毁灭者	wo3 da3 bai4 le5 hui3 mie4 zhe3	我打败了毁灭者	我打败了毁灭者	wo3 da3 bai4 le5 hui3 mie4 zhe3
+Sentences/kill_SkeletronPrime	我打败了机械骷髅王	wo3 da3 bai4 le5 ji1 xie4 ku1 lou2 wang2	我打败了机械骷髅王	我打败了机械骷髅王	bo2 da3 bai4 le5 ji1 xie4 ku1 lou2 wang2
+Sentences/kill_Retinazer	我打败了双子魔眼	wo3 da3 bai4 le5 shuang1 zi3 mo2 yan3	我打败了双子魔眼	我打败了双子魔眼	wo3 da3 bai4 le5 shuang1 zi5 mo2 yan2
+Sentences/kill_Plantera	我打败了世纪之花	wo3 da3 bai4 le5 shi4 ji4 zhi1 hua1	我打败了世纪之花	我打败了世纪之花	wo3 da3 bai4 le5 shi4 ji4 zhi1 hua1
+Sentences/kill_Golem	我打败了石巨人	wo3 da3 bai4 le5 shi2 ju4 ren2	我打败了石巨人	我打败了十巨人	wo3 da3 bai4 le5 shi2 ju4 ren2
+Sentences/kill_DukeFishron	我打败了猪鲨公爵	wo3 da3 bai4 le5 zhu1 sha1 gong1 jue2	我打败了朱砂公爵	我打败了朱砂公爵	wo3 da3 bai4 le5 zhu1 sha1 gong1 jue2
+Sentences/kill_HallowBoss	我打败了光之女皇	wo3 da3 bai4 le5 guang1 zhi1 nv3 huang2	我打败了光之女皇	我打败了光之女皇	wo3 da3 bai4 le5 guang1 zhi1 nv3 huang2
+Sentences/kill_CultistBoss	我打败了邪教徒	wo3 da3 bai4 le5 xie2 jiao4 tu2	我打败了邪教徒	我打败了邪教徒	bo2 da3 bai4 le5 xie2 jiao4 tu2
+Sentences/kill_MoonLordCore	我打败了月亮领主	wo3 da3 bai4 le5 yue4 liang5 ling3 zhu3	我打败了月亮领主	我打败了月亮领主	wo3 da3 bai4 le5 yue4 liang4 lin2 zhu3
+Sentences/talk_Guide	我问了向导	wo3 wen4 le5 xiang4 dao3	我问了向导	我问了向导	wo3 wen4 le5 xiang4 dao3
+Sentences/talk_Merchant	我问了商人	wo3 wen4 le5 shang1 ren2	我问了商人	我问了商人	wo3 wen4 le5 shang1 ren2
+Sentences/talk_Nurse	我问了护士	wo3 wen4 le5 hu4 shi5	我问了护士	我问了护士	wo3 wen4 le5 hu4 shi4
+Sentences/talk_Demolitionist	我问了爆破专家	wo3 wen4 le5 bao4 po4 zhuan1 jia1	我问了爆破专家	我问了爆破专家	wo3 wen4 le5 bao4 po4 zhuan1 jia1
+Sentences/talk_Dryad	我问了树妖	wo3 wen4 le5 shu4 yao1	我问了树腰	我问了树瑶	wo3 wen4 le5 shu4 yao1
+Sentences/talk_ArmsDealer	我问了军火商	wo3 wen4 le5 jun1 huo3 shang1	我问了军火商	我问了军火商	wo3 wen4 le5 jun1 huo3 shang1
+Sentences/talk_Angler	我问了渔夫	wo3 wen4 le5 yu2 fu1	我问了渔夫	我问了渔夫	wo3 wen4 le5 yu2 fu4
+Sentences/talk_Painter	我问了油漆工	wo3 wen4 le5 you2 qi1 gong1	我问了尤漆工	我问了尤七公	wo3 wen4 le5 you2 qi2 gong1
+Sentences/talk_DyeTrader	我问了染料商	wo3 wen4 le5 ran3 liao4 shang1	我问了染料商	我问了染料商	wo3 wen4 le5 ran3 liao4 shang1
+Sentences/talk_Stylist	我问了发型师	wo3 wen4 le5 fa4 xing2 shi1	我问了发型师	我问了发型师	wo3 wen4 le5 fa4 xing2 shi1
+Sentences/talk_GoblinTinkerer	我问了哥布林工匠	wo3 wen4 le5 ge1 bu4 lin2 gong1 jiang4	我问了哥布林工匠	我问了哥布林工匠	wo3 wen4 le5 ge1 bu4 lin2 gong1 jiang4
+Sentences/talk_Mechanic	我问了机械师	wo3 wen4 le5 ji1 xie4 shi1	我问了机械师	我问了机械师	wo3 wen4 le5 ji1 xie4 shi1
+Sentences/talk_Wizard	我问了巫师	wo3 wen4 le5 wu1 shi1	我问了巫师	我问了巫实	wo3 wen4 le5 wu1 shi2
+Sentences/talk_Clothier	我问了裁缝	wo3 wen4 le5 cai2 feng5	我问了裁缝	我问了裁缝	wo3 wen4 le5 cai2 feng2
+Sentences/talk_OldMan	我问了老人	wo3 wen4 le5 lao3 ren2	我问了老人	我问了老人	wo3 wen4 le5 lao3 ren2
+Sentences/talk_TravellingMerchant	我问了旅商	wo3 wen4 le5 lv3 shang1	我问了吕商	我问了吕商	wo3 wen4 le5 lv3 sheng1
+Sentences/talk_BestiaryGirl	我问了动物学家	wo3 wen4 le5 dong4 wu4 xue2 jia1	我问了动物学家	我问了动物学家	wo3 wen4 le5 dong4 wu4 xue2 jia1
+Sentences/talk_PartyGirl	我问了派对女孩	wo3 wen4 le5 pai4 dui4 nv3 hai2	我问了派对女孩	我问了派对女孩	wo3 wen4 le5 pai4 dui4 nv3 hai2
+Sentences/talk_DD2Bartender	我问了酒馆老板	wo3 wen4 le5 jiu3 guan3 lao3 ban3	我问了酒馆老板	我问了酒馆老板	wo3 wen4 le5 jiu3 guan3 lao3 ban3
+Sentences/talk_Pirate	我问了海盗船长	wo3 wen4 le5 hai3 dao4 chuan2 zhang3	我问了海盗船长	我问了海盗船长	wo3 wen4 le5 hai3 dao4 chuan2 zhang3
+Sentences/talk_SantaClaus	我问了圣诞老人	wo3 wen4 le5 sheng4 dan4 lao3 ren2	我问了圣诞老人	我问了圣诞老人	wo3 wen4 le5 sheng4 dan4 lao3 ren2
+Sentences/talk_Princess	我问了公主	wo3 wen4 le5 gong1 zhu3	我问了公主	我问了公主	wo3 wen4 le5 gong1 zhu3
+Sentences/talk_TaxCollector	我问了税务官	wo3 wen4 le5 shui4 wu4 guan1	我问了税务官	我问了税务关	wo3 wen4 le5 shui4 wu3 guan1
+Sentences/talk_WitchDoctor	我问了巫医	wo3 wen4 le5 wu1 yi1	我问了巫姨	我问了乌疑	wo3 wen4 le5 wu1 yi2
+Sentences/talk_TownCat	我摸了猫	wo3 mo1 le5 mao1	我摸了猫	我摸了猫	wo3 mo1 le5 mao1
+Sentences/talk_TownDog	我摸了狗	wo3 mo1 le5 gou3	我摸了狗	我摸了狗	wo3 mo1 le5 gou3
+Sentences/talk_Teacher	我问了老师	wo3 wen4 le5 lao3 shi1	我问了老师	我问了老师	wo3 wen4 le5 lao3 shi1
+Sentences/enter_Forest	我进入了森林	wo3 jin4 ru4 le5 sen1 lin2	我进入了森林	我进入了森林	wo3 jin4 ru4 le5 sen1 lin2
+Sentences/enter_Jungle	我进入了丛林	wo3 jin4 ru4 le5 cong2 lin2	我进入了丛林	我进入了丛林	wo3 jin4 ru4 le5 cong2 lin2
+Sentences/enter_Snow	我进入了雪原	wo3 jin4 ru4 le5 xue3 yuan2	我进入了血原	我进入了血缘	wo3 jin4 ru4 le5 xue3 yuan2
+Sentences/enter_Desert	我进入了沙漠	wo3 jin4 ru4 le5 sha1 mo4	我进入了沙漠	我进入了沙漠	wo3 jin4 ru4 le5 sha1 mo4
+Sentences/enter_Ocean	我进入了海洋	wo3 jin4 ru4 le5 hai3 yang2	我进入了海洋	我进入了海洋	wo3 jin4 ru4 le5 hai3 yang2
+Sentences/enter_Corruption	我进入了腐化之地	wo3 jin4 ru4 le5 fu3 hua4 zhi1 di4	我进入了腐化之地	我进入了孵化之地	wo3 jin4 ru4 le5 fu3 hua4 zhi1 di4
+Sentences/enter_Crimson	我进入了猩红之地	wo3 jin4 ru4 le5 xing1 hong2 zhi1 di4	我进入了猩红之地	我进入了星红之地	wo3 jin4 ru4 le5 xian1 hong2 zhi1 di4
+Sentences/enter_Hallow	我进入了神圣之地	wo3 jin4 ru4 le5 shen2 sheng4 zhi1 di4	我进入了神圣之地	我进入了神圣之地	wo3 jin4 ru4 le5 shen2 sheng4 zhi1 di4
+Sentences/enter_Dungeon	我进入了地牢	wo3 jin4 ru4 le5 di4 lao2	我进入了地牢	我进入了地牢	wo3 jin4 ru4 le5 di4 lao2
+Sentences/enter_Underworld	我进入了地狱	wo3 jin4 ru4 le5 di4 yu4	我进入了地狱	我进入了地狱	wo3 jin4 ru4 le5 di4 yu4
+Sentences/enter_Caverns	我进入了洞穴	wo3 jin4 ru4 le5 dong4 xue2	我进入了洞穴	我进入了洞穴	wo3 jin4 ru4 le5 dong4 xue2
+Sentences/enter_Space	我进入了太空	wo3 jin4 ru4 le5 tai4 kong1	我进入了太空	我进入了太空	wo3 jin4 ru4 le5 tai4 kong1
+Sentences/enter_Mushroom	我进入了蘑菇地	wo3 jin4 ru4 le5 mo2 gu5 di4	我进入了蘑菇地	我进入了蘑菇地	wo3 jin4 ru4 le5 mo2 gu3 di4
+Sentences/enter_Meteor	我进入了陨石坑	wo3 jin4 ru4 le5 yun3 shi2 keng1	我进入了运石坑	我进入了运石坑	wo3 jin4 ru4 le5 yun4 shi2 kang1
+Sentences/enter_Graveyard	我进入了墓地	wo3 jin4 ru4 le5 mu4 di4	我进入了墓地	我进入了墓地	wo3 jin4 ru4 le5 mu4 di4
+Sentences/fish_Any	我钓了鱼	wo3 diao4 le5 yu2	我钓了鱼	我钓了鱼	wo3 diao4 le5 yu2
+Sentences/fish_Bass	我钓了鲈鱼	wo3 diao4 le5 lu2 yu2	我钓了鲈鱼	我钓了鲈鱼	wo3 diao4 le5 lu2 yu2
+Sentences/fish_Trout	我钓了鳟鱼	wo3 diao4 le5 zun1 yu2	我钓了鳟鱼	我钓了尊鱼	wo3 diao4 le5 zun1 yu2
+Sentences/fish_Salmon	我钓了三文鱼	wo3 diao4 le5 san1 wen2 yu2	我钓了三文鱼	我钓了三文鱼	wo3 diao4 le5 san1 wen2 yu2
+Sentences/fish_Tuna	我钓了金枪鱼	wo3 diao4 le5 jin1 qiang1 yu2	我钓了金枪鱼	我钓了金枪鱼	wo3 diao4 le5 jin1 qiang2 yu2
+Sentences/fish_RedSnapper	我钓了红鲷鱼	wo3 diao4 le5 hong2 diao1 yu2	我钓了红鲷鱼	我钓了红貂鱼	wo3 diao4 le5 hong2 diao1 yu2
+Sentences/fish_AtlanticCod	我钓了鳕鱼	wo3 diao4 le5 xue3 yu2	我钓了鳕鱼	我钓了鳕鱼	wo3 diao4 le5 xue3 yu2
+Sentences/fish_Shrimp	我钓了虾	wo3 diao4 le5 xia1	我钓了虾	我掉了虾	wo3 diao4 le5 xia1
+Sentences/fish_Flounder	我钓了比目鱼	wo3 diao4 le5 bi3 mu4 yu2	我钓了比目鱼	我钓了比目鱼	wo3 diao4 le5 bi3 mu4 yu2
+Sentences/fish_OldShoe	我钓了旧鞋子	wo3 diao4 le5 jiu4 xie2 zi5	我掉了旧鞋子	我掉了旧鞋子	wo3 diao4 le5 jiu4 xie2 zi5
+Sentences/fish_TinCan	我钓了罐头	wo3 diao4 le5 guan4 tou5	我掉了罐头	我掉了罐头	wo3 diao4 le5 guan4 tou5
+Sentences/fish_FishingSeaweed	我钓了海草	wo3 diao4 le5 hai3 cao3	我掉了海草	我掉了海草	wo3 diao4 le5 hai3 cao3
+Sentences/fish_WoodenCrate	我钓了木箱	wo3 diao4 le5 mu4 xiang1	我掉了木箱	我掉了木箱	wo3 diao4 le5 mu4 xiang1
+Sentences/fish_GoldenCrate	我钓了金箱	wo3 diao4 le5 jin1 xiang1	我掉了金祥	我掉了金祥	wo3 diao4 le5 jin1 xiang2
+Sentences/use_LesserHealingPotion	我喝了治疗药水	wo3 he1 le5 zhi4 liao2 yao4 shui3	我喝了治疗药水	我喝了治疗药水	wo3 he1 le5 zhi4 liao2 yao4 shui3
+Sentences/use_LesserManaPotion	我喝了魔力药水	wo3 he1 le5 mo2 li4 yao4 shui3	我喝了魔力药水	我喝了魔力药水	wo3 he1 le5 mo2 li4 yao4 shui3
+Sentences/use_RecallPotion	我喝了回城药水	wo3 he1 le5 hui2 cheng2 yao4 shui3	我喝了回城药水	我喝了回程药水	wo3 he1 le5 hui2 cheng2 yao4 shui3
+Sentences/use_IronskinPotion	我喝了铁皮药水	wo3 he1 le5 tie3 pi2 yao4 shui3	我喝了铁皮药水	我喝了铁皮药水	wo3 he1 le5 tie3 pi2 yao4 shui3
+Sentences/use_SwiftnessPotion	我喝了敏捷药水	wo3 he1 le5 min3 jie2 yao4 shui3	我喝了敏捷药水	我喝了敏捷药水	wo3 he1 le5 min3 jie2 yao4 shui3
+Sentences/use_BottledWater	我喝了水	wo3 he1 le5 shui3	我喝了水	我喝了水	wo3 he1 le5 shui3
+Sentences/use_BowlofSoup	我喝了汤	wo3 he1 le5 tang1	我喝了汤	我喝了汤	wo3 he1 le5 tang1
+Sentences/use_Ale	我喝了啤酒	wo3 he1 le5 pi2 jiu3	我喝了啤酒	我喝了啤酒	wo3 he1 le5 pi2 jiu3
+Sentences/use_Apple	我吃了苹果	wo3 chi1 le5 ping2 guo3	我吃了苹果	我吃了苹果	wo3 chi1 le5 ping2 guo3
+Sentences/use_Mushroom	我吃了蘑菇	wo3 chi1 le5 mo2 gu5	我吃了蘑菇	我吃了蘑菇	wo3 chi1 le5 mo2 gu1
+Sentences/use_CookedFish	我吃了鱼	wo3 chi1 le5 yu2	我吃了鱼	我吃了鱼	wo3 chi1 le5 yu2
+Sentences/use_PumpkinPie	我吃了南瓜派	wo3 chi1 le5 nan2 gua1 pai4	我吃了南瓜派	我吃了南瓜派	wo3 chi1 le5 nan2 gua1 pai4
+Sentences/use_Banana	我吃了香蕉	wo3 chi1 le5 xiang1 jiao1	我吃了香蕉	我吃了香蕉	wo3 chi1 le5 xiang1 jiao1
+Sentences/use_Lemon	我吃了柠檬	wo3 chi1 le5 ning2 meng2	我吃了柠檬	我吃了柠檬	wo3 chi1 le5 ning2 meng2
+Sentences/use_Peach	我吃了桃子	wo3 chi1 le5 tao2 zi5	我吃了桃子	我吃了桃子	wo3 chi1 le5 tao2 zi5
+Sentences/use_Coconut	我吃了椰子	wo3 chi1 le5 ye1 zi5	我吃了椰子	我吃了椰子	wo3 chi1 le5 ye1 zi5
+Sentences/use_MagicMirror	我用了魔镜	wo3 yong4 le5 mo2 jing4	我用了魔镜	我用了魔镜	wo3 yong4 le5 mo2 jing4
+Sentences/use_LifeCrystal	我用了生命水晶	wo3 yong4 le5 sheng1 ming4 shui3 jing1	我用了生命水晶	我用了生命水晶	wo3 yong4 le5 sheng1 ming4 shui3 jing1
+Sentences/use_ManaCrystal	我用了魔力水晶	wo3 yong4 le5 mo2 li4 shui3 jing1	我用了魔力水晶	我用了魔力水晶	wo3 yong4 le5 mo2 li4 shui3 jing1
+Sentences/use_Bomb	我扔了炸弹	wo3 reng1 le5 zha4 dan4	我扔了炸弹	我扔了炸弹	wo3 reng1 le5 zha4 dan4
+Sentences/use_Grenade	我扔了手榴弹	wo3 reng1 le5 shou3 liu2 dan4	我扔了手榴弹	我扔了手榴弹	wo3 reng1 le5 shou4 liu2 dan4
+Sentences/buy_Any	我买了东西	wo3 mai3 le5 dong1 xi5	我买了东西	我买了东西	wo3 mai3 le5 dong1 xi1
+Sentences/sell_Any	我卖了东西	wo3 mai4 le5 dong1 xi5	我卖了东西	我卖了东西	wo3 mai4 le5 dong1 xi1
+Sentences/wear_CopperHelmet	我戴了铜头盔	wo3 dai4 le5 tong2 tou2 kui1	我戴了铜头盔	我戴了铜头盔	wo3 dai4 le5 tong2 tou2 kui1
+Sentences/wear_IronHelmet	我戴了铁头盔	wo3 dai4 le5 tie3 tou2 kui1	我戴了铁头盔	我戴了铁头盔	wo3 dai4 le5 te4 tou2 kui1
+Sentences/wear_SilverHelmet	我戴了银头盔	wo3 dai4 le5 yin2 tou2 kui1	我戴了银头盔	我戴了银头盔	wo3 dai4 le5 yin2 tou2 kui1
+Sentences/wear_GoldHelmet	我戴了金头盔	wo3 dai4 le5 jin1 tou2 kui1	我戴了金头盔	我戴了金头盔	wo3 dai4 le5 jin1 tou2 kui1
+Sentences/wear_WoodHelmet	我戴了木头盔	wo3 dai4 le5 mu4 tou2 kui1	我戴了木头盔	我戴了木头盔	wo3 dai4 le5 mu4 tou5 kui1
+Sentences/wear_MiningHelmet	我戴了矿工帽	wo3 dai4 le5 kuang4 gong1 mao4	我戴了矿工帽	我戴了矿工帽	wo3 dai4 le5 kuang4 gong1 mao4
+Sentences/wear_DivingHelmet	我戴了潜水头盔	wo3 dai4 le5 qian2 shui3 tou2 kui1	我戴了钱睡头盔	我带了钱睡头盔	wo3 dai4 le5 qian2 shui4 tou2 kui1
+Sentences/wear_Goggles	我戴了护目镜	wo3 dai4 le5 hu4 mu4 jing4	我戴了护目镜	我戴了护目镜	wo3 dai4 le5 hu4 mu3 jing4
+Sentences/wear_WoodBreastplate	我穿了木胸甲	wo3 chuan1 le5 mu4 xiong1 jia3	卧穿了木胸甲	我穿了木胸甲	wo3 chuan1 le5 mu4 xiong2 jia3
+Sentences/wear_CopperChainmail	我穿了铜胸甲	wo3 chuan1 le5 tong2 xiong1 jia3	卧穿了同胸甲	我穿了同胸甲	wo3 chuan1 le5 tong2 xiong1 jia3
+Sentences/wear_IronChainmail	我穿了铁胸甲	wo3 chuan1 le5 tie3 xiong1 jia3	卧穿了铁胸甲	我穿了铁胸甲	wo3 chuan1 le5 tie3 xiong1 jia3
+Sentences/wear_SilverChainmail	我穿了银胸甲	wo3 chuan1 le5 yin2 xiong1 jia3	卧穿了银胸夹	我穿了银胸夹	wo3 chuan1 le5 yin2 xiong1 jia3
+Sentences/wear_GoldChainmail	我穿了金胸甲	wo3 chuan1 le5 jin1 xiong1 jia3	卧穿了金胸夹	我穿了金胸甲	wo3 chuan1 le5 jin1 xiong1 jia3
+Sentences/wear_WoodGreaves	我穿了木护腿	wo3 chuan1 le5 mu4 hu4 tui3	我穿了木护腿	我穿了木护腿	wo3 chuan1 le5 mu4 hu4 tui3
+Sentences/wear_CopperGreaves	我穿了铜护腿	wo3 chuan1 le5 tong2 hu4 tui3	卧穿了同护腿	我穿了同裤腿	wo3 chuan1 le5 tong2 hu4 tui3
+Sentences/wear_IronGreaves	我穿了铁护腿	wo3 chuan1 le5 tie3 hu4 tui3	卧穿了铁护腿	我穿了铁护腿	wo3 chuan1 le5 tie3 hu4 tui3
+Sentences/wear_SilverGreaves	我穿了银护腿	wo3 chuan1 le5 yin2 hu4 tui3	卧穿了银护腿	我穿了银护腿	wo3 chuan1 le5 yin2 hu4 tui3
+Sentences/wear_GoldGreaves	我穿了金护腿	wo3 chuan1 le5 jin1 hu4 tui3	卧穿了金护腿	我穿了金护腿	wo3 chuan1 le5 jian1 hu4 tui3
+Sentences/wear_HermesBoots	我穿了疾行靴	wo3 chuan1 le5 ji2 xing2 xue1	卧穿了极形靴	我穿了急行靴	wo3 chuan1 le5 ji2 xing2 xue1
+Sentences/wear_BandofRegeneration	我戴了再生手环	wo3 dai4 le5 zai4 sheng1 shou3 huan2	我戴了再生手环	我带了再生手环	wo3 dai4 le5 zai4 sheng1 shou3 huan2
+Sentences/wear_LuckyHorseshoe	我戴了幸运马蹄铁	wo3 dai4 le5 xing4 yun4 ma3 ti2 tie3	我带了幸运马蹄帖	我带了幸运马蹄帖	wo3 dai4 le5 xing4 yun4 ma3 ti2 tie3
+Sentences/ride_Bunny	我骑了兔子	wo3 qi2 le5 tu4 zi5	我骑了兔子	我骑了兔子	wo3 qi2 le5 tu4 zi5
+Sentences/ride_Slime	我骑了史莱姆	wo3 qi2 le5 shi3 lai2 mu3	我齐了是莱姆	我骑了是莱姆	wo3 qi2 le5 shi4 lai2 mu3
+Sentences/ride_Bee	我骑了蜜蜂	wo3 qi2 le5 mi4 feng1	握齐了蜜蜂	我骑了蜜蜂	wo3 qi2 le5 mi4 feng1
+Sentences/ride_Unicorn	我骑了独角兽	wo3 qi2 le5 du2 jiao3 shou4	我骑了独角兽	我骑了独角兽	wo3 qi2 le5 du2 jiao3 shou4
+Sentences/ride_Turtle	我骑了乌龟	wo3 qi2 le5 wu1 gui1	我骑了乌龟	我骑了无鬼	wo3 qi2 le5 wu1 gui3
+Sentences/ride_Rudolph	我骑了驯鹿	wo3 qi2 le5 xun4 lu4	我齐了驯鹿	我齐了驯路	wo3 qi2 le5 xun4 lu4
+Sentences/ride_Pigron	我骑了猪龙	wo3 qi2 le5 zhu1 long2	我骑了猪笼	我骑了猪笼	wo3 qi2 le5 zhu1 long2
+Sentences/ride_PaintedHorse	我骑了马	wo3 qi2 le5 ma3	我骑了马	我骑了马	wo3 qi2 le5 ma3
+Sentences/ride_Minecart	我坐了矿车	wo3 zuo4 le5 kuang4 che1	我坐了矿车	我坐了矿车	wo3 zuo4 le5 kuang4 che1
+Sentences/ride_UFO	我坐了飞碟	wo3 zuo4 le5 fei1 die2	我做了飞碟	我做了飞碟	wo3 zuo4 le5 fei1 die2
+Sentences/kill_SandSlime	我杀了沙史莱姆	wo3 sha1 le5 sha1 shi3 lai2 mu3	我杀了杀史莱姆	我杀了杀史莱姆	wo3 sha1 le5 sha1 shi3 lai2 mu3
+Sentences/kill_MotherSlime	我杀了史莱姆妈妈	wo3 sha1 le5 shi3 lai2 mu3 ma1 ma5	我杀了史莱姆妈妈	我杀了史莱姆妈妈	wo3 sha1 le5 shi4 lai2 mu3 ma1 ma1
+Sentences/kill_Tumbleweed	我杀了风滚草	wo3 sha1 le5 feng1 gun3 cao3	我杀了风滚草	我杀了疯滚草	wo3 sha1 le5 feng1 gun3 cao3
+Sentences/kill_BloodCrawler	我杀了血爬虫	wo3 sha1 le5 xue4 pa2 chong2	我杀了血爬虫	我杀了血爬虫	wo3 sha1 le5 xue4 pa2 chong2
+Sentences/kill_Crawdad	我杀了小龙虾	wo3 sha1 le5 xiao3 long2 xia1	我杀了笑龙虾	我杀了小龙虾	wo3 sha1 le5 xiao4 long2 xia1
+Sentences/kill_Salamander	我杀了蝾螈	wo3 sha1 le5 rong2 yuan2	我杀了荣远	我杀了熔原	wo3 sha1 le5 rong2 yuan2
+Sentences/kill_GraniteGolem	我杀了花岗岩巨人	wo3 sha1 le5 hua1 gang1 yan2 ju4 ren2	我杀了花岗岩巨人	我杀了花岗岩巨人	wo3 sha1 le5 hua1 gang1 yan2 ju4 ren2
+Sentences/kill_BlackRecluse	我杀了黑寡妇蜘蛛	wo3 sha1 le5 hei1 gua3 fu5 zhi1 zhu1	我杀了黑寡妇之竹	我杀了黑寡妇之主	wo3 sha1 le5 hei1 gua3 fu4 zhi1 zhu1
+Sentences/kill_GiantBat	我杀了巨型蝙蝠	wo3 sha1 le5 ju4 xing2 bian1 fu2	我杀了巨型蝙蝠	我杀了巨型蝙蝠	wo3 sha1 le5 ju4 xing2 bian1 fu2
+Sentences/kill_Lavabat	我杀了熔岩蝙蝠	wo3 sha1 le5 rong2 yan2 bian1 fu2	过杀了熔岩蝙蝠	我杀了熔岩蝙蝠	wo3 sha1 le5 rong2 yan2 bian1 fu2
+Sentences/kill_RedDevil	我杀了红魔鬼	wo3 sha1 le5 hong2 mo2 gui3	我杀了红魔鬼	我杀了红魔鬼	wo3 sha1 le5 hong2 mo2 gui3
+Sentences/kill_ArmoredSkeleton	我杀了装甲骷髅	wo3 sha1 le5 zhuang1 jia3 ku1 lou2	我杀了装甲骷髅	我杀了装甲骷髅	wo3 sha1 le5 zhuang1 jia3 ku1 lou2
+Sentences/kill_SkeletonArcher	我杀了骷髅弓箭手	wo3 sha1 le5 ku1 lou2 gong1 jian4 shou3	我杀了骷髅弓箭手	我杀了骷髅弓箭手	wo3 sha1 le5 ku1 lou2 gong1 jian4 shou3
+Sentences/kill_PossessedArmor	我杀了鬼盔甲	wo3 sha1 le5 gui3 kui1 jia3	我杀了鬼盔甲	我杀了鬼盔甲	wo3 sha1 le5 gui3 kui1 jia3
+Sentences/kill_Corruptor	我杀了腐化者	wo3 sha1 le5 fu3 hua4 zhe3	我杀了腐化者	我杀了腐化者	wo3 sha1 le5 fu3 hua4 zhe3
+Sentences/kill_ChaosElemental	我杀了混沌元素	wo3 sha1 le5 hun4 dun4 yuan2 su4	我杀了混沌元素	我杀了混沌元素	wo3 sha1 le5 hun4 dun4 yuan2 su4
+Sentences/kill_IceGolem	我杀了冰巨人	wo3 sha1 le5 bing1 ju4 ren2	我杀了冰巨人	我杀了冰巨人	wo3 sha1 le5 bing1 ju4 ren2
+Sentences/kill_AnglerFish	我杀了鮟鱇鱼	wo3 sha1 le5 an1 kang1 yu2	我杀了安康于	我杀了安康鱼	wo3 sha1 le5 an1 kang1 yu2
+Sentences/kill_GreenJellyfish	我杀了绿水母	wo3 sha1 le5 lv4 shui3 mu3	我杀了绿水母	我杀了绿水母	wo3 sha1 le5 lv4 shui3 mu3
+Sentences/kill_Lihzahrd	我杀了蜥蜴人	wo3 sha1 le5 xi1 yi4 ren2	我杀了蜥蜴人	我杀了西蜴人	wo3 sha1 le5 xi1 yi4 ren2
+Sentences/kill_FlyingSnake	我杀了飞蛇	wo3 sha1 le5 fei1 she2	我杀了飞蛇	我杀了飞蛇	wo3 sha1 le5 fei1 she2
+Sentences/kill_Paladin	我杀了圣骑士	wo3 sha1 le5 sheng4 qi2 shi4	我杀了圣骑士	我杀了圣骑士	wo3 sha1 le5 sheng4 qi2 shi4
+Sentences/kill_Necromancer	我杀了死灵法师	wo3 sha1 le5 si3 ling2 fa3 shi1	我杀了死灵法师	我杀了死灵法师	wo3 sha1 le5 si4 ling2 fa3 shi1
+Sentences/kill_Vampire	我杀了吸血鬼	wo3 sha1 le5 xi1 xue4 gui3	我杀了吸血鬼	我杀了吸血鬼	wo3 sha1 le5 xi1 xue4 gui3
+Sentences/kill_Reaper	我杀了死神	wo3 sha1 le5 si3 shen2	我杀了死神	我杀了死神	wo3 sha1 le5 si3 shen2
+Sentences/kill_PirateCaptain	我杀了海盗船长	wo3 sha1 le5 hai3 dao4 chuan2 zhang3	我杀了海盗船长	我杀了海盗船长	wo3 sha1 le5 hai3 dao4 chuan2 zhang3
+Sentences/kill_Mothron	我打败了巨蛾	wo3 da3 bai4 le5 ju4 e2	我打败了巨鳄	我打败了巨合	wo3 da3 bai4 le5 ju4 e2
+Sentences/kill_Pumpking	我打败了南瓜王	wo3 da3 bai4 le5 nan2 gua1 wang2	我打败了南瓜王	我打败了南瓜王	wo3 da3 bai4 le5 nan2 gua1 wang2
+Sentences/kill_IceQueen	我打败了冰雪女王	wo3 da3 bai4 le5 bing1 xue3 nv3 wang2	我打败了冰雪女王	我打败了冰雪女王	wo3 da3 bai4 le5 bing1 xue3 nv3 wang2
+Sentences/kill_MartianSaucer	我打败了火星飞碟	wo3 da3 bai4 le5 huo3 xing1 fei1 die2	我打败了火星飞碟	我打败了火星飞碟	wo3 da3 bai4 le5 huo3 xing1 fei1 die2
+Sentences/pickup_SoulofFlight	我捡了飞翔之魂	wo3 jian3 le5 fei1 xiang2 zhi1 hun2	我捡了飞翔之魂	我捡了飞翔之魂	wo3 jian3 le5 fei1 xiang2 zhi1 hun2
+Sentences/pickup_CrystalShard	我捡了水晶碎片	wo3 jian3 le5 shui3 jing1 sui4 pian4	我捡了水精碎片	我捡了水晶碎片	wo3 jian3 le5 shui3 jing1 sui4 pian4
+Sentences/pickup_CursedFlame	我捡了诅咒火焰	wo3 jian3 le5 zu3 zhou4 huo3 yan4	我捡了诅咒火焰	我捡了诅咒火焰	wo3 jian3 le5 zu3 zhou4 huo3 yan4
+Sentences/pickup_Ichor	我捡了灵液	wo3 jian3 le5 ling2 ye4	我减了零叶	我剪了零叶	wo3 jian3 le5 ling2 ye4
+Sentences/pickup_HallowedBar	我捡了神圣锭	wo3 jian3 le5 shen2 sheng4 ding4	我捡了神圣定	我捡了神圣定	wo3 jian3 le5 shen2 sheng4 ding4
+Sentences/craft_CobaltBar	我炼了钴锭	wo3 lian4 le5 gu3 ding4	我练了鼓定	我练了古定	wo3 lian4 le5 gu3 ding4
+Sentences/craft_MythrilBar	我炼了秘银锭	wo3 lian4 le5 mi4 yin2 ding4	我练了密引定	我练了蜜银定	wo3 lian4 le5 mi4 yin2 ding4
+Sentences/craft_AdamantiteBar	我炼了精金锭	wo3 lian4 le5 jing1 jin1 ding4	我练了精津定	我练了京斤定	wo3 lian4 le5 jing1 jin1 ding4
+Sentences/craft_ChlorophyteBar	我炼了叶绿锭	wo3 lian4 le5 ye4 lv4 ding4	我练了叶吕定	我练了叶绿定	wo3 lian4 le5 ye4 lv4 ding4
+Sentences/craft_MythrilAnvil	我做了秘银砧	wo3 zuo4 le5 mi4 yin2 zhen1	我做了密银针	我做了密银针	wo3 zuo4 le5 mi4 yin2 zhen1
+Sentences/wear_TinHelmet	我戴了锡头盔	wo3 dai4 le5 xi1 tou2 kui1	我戴了吸头盔	我戴了洗头盔	wo3 dai4 le5 xi1 tou2 kui1
+Sentences/wear_TinChainmail	我穿了锡胸甲	wo3 chuan1 le5 xi1 xiong1 jia3	卧穿了西胸夹	我穿了西胸甲	wo3 chuan1 le5 xi1 xiong1 jia3
+Sentences/wear_TinGreaves	我穿了锡护腿	wo3 chuan1 le5 xi1 hu4 tui3	卧穿了西护腿	我穿了西裤腿	wo3 chuan1 le5 xi1 hu4 tui3
+Sentences/wear_LeadHelmet	我戴了铅头盔	wo3 dai4 le5 qian1 tou2 kui1	我戴了牵头盔	我戴了千头盔	wo3 dai4 le5 qian1 tou2 kui1
+Sentences/wear_LeadChainmail	我穿了铅胸甲	wo3 chuan1 le5 qian1 xiong1 jia3	卧穿了千雄甲	我穿了千胸甲	wo3 chuan1 le5 qian1 xiong2 jia3
+Sentences/wear_LeadGreaves	我穿了铅护腿	wo3 chuan1 le5 qian1 hu4 tui3	卧穿了千户腿	我穿了千护腿	wo3 chuan1 le5 qian1 hu4 tui3
+Sentences/wear_TungstenHelmet	我戴了钨头盔	wo3 dai4 le5 wu1 tou2 kui1	我戴了乌头盔	我戴了屋头盔	wo3 dai4 le5 wu1 tou2 kui1
+Sentences/wear_TungstenChainmail	我穿了钨胸甲	wo3 chuan1 le5 wu1 xiong1 jia3	卧穿了乌胸夹	我穿了乌胸夹	wo3 chuan1 le5 wu1 xiong2 jia3
+Sentences/wear_TungstenGreaves	我穿了钨护腿	wo3 chuan1 le5 wu1 hu4 tui3	卧穿了呜户腿	我穿了乌护腿	wo3 chuan1 le5 wu3 hu3 tui3
+Sentences/wear_PlatinumHelmet	我戴了铂金头盔	wo3 dai4 le5 bo2 jin1 tou2 kui1	我戴了铂金头盔	我戴了铂金头盔	wo3 dai4 le5 bo2 jin1 tou2 kui1
+Sentences/wear_PlatinumChainmail	我穿了铂金胸甲	wo3 chuan1 le5 bo2 jin1 xiong1 jia3	卧穿了铂金熊甲	我穿了铂金胸甲	wo3 chuan1 le5 bo2 jin1 xiong1 jia3
+Sentences/wear_PlatinumGreaves	我穿了铂金护腿	wo3 chuan1 le5 bo2 jin1 hu4 tui3	卧穿了铂金护腿	我穿了铂金护腿	wo3 chuan1 le5 bo2 jing1 hu4 tui3
+Greetings/g_hello	你好！	ni3 hao3	你好	你好	ni3 hao3
+Greetings/g_howareyou	你好吗？	ni3 hao3 ma5	你好吗	你好吗	ni3 hao3 ma5
+Greetings/g_welcome	欢迎！	huan1 ying2	欢迎	欢迎	huan1 ying2
+Greetings/g_gladtoseeyou	很高兴见到你。	hen3 gao1 xing4 jian4 dao4 ni3	很高兴见到你	很高兴见到你	hen3 gao1 xing4 jian4 dao4 ni3
+Greetings/g_learntoday	今天学什么？	jin1 tian1 xue2 shen2 me5	今天学什么	今天学什么	jin1 tian1 xue2 shen2 me5
+Greetings/g_together	我们一起学中文吧！	wo3 men5 yi4 qi3 xue2 zhong1 wen2 ba5	我们一起学中文吧	我们一起学中文吧	wo3 men5 yi4 qi3 xue2 zhong1 wen2 ba5
+Greetings/g_keepitup	加油！	jia1 you2	加油	加油	jia1 you2
+Greetings/g_takeyourtime	慢慢来。	man4 man4 lai2	慢慢来	慢慢来	man4 man4 lai2
+Greetings/g_morning	早上好！	zao3 shang5 hao3	早上好	早上好	zao4 shang3 hao3
+Greetings/g_evening	晚上好！	wan3 shang5 hao3	晚上好	晚上好	wan4 shang3 hao3
+Dialogues/r_hello	你好！	ni3 hao3	你好	你好	ni3 hao3
+Dialogues/r_fine	我很好，谢谢。	wo3 hen3 hao3 xie4 xie5	我很好谢谢	我很好谢谢	wo3 hen3 hao3 xie4 xie4
+Dialogues/r_welcome	不客气。	bu2 ke4 qi5	不客气	不客气呀	bu2 ke4 qi4
+Dialogues/r_nevermind	没关系。	mei2 guan1 xi5	没关系	没关系	mei2 guan1 xi4
+Dialogues/r_bye	再见！	zai4 jian4	再见	再见啊	zai4 jian4
+Dialogues/r_sorry	对不起。	dui4 bu5 qi3	对不起呀	对不起呀	dui4 bu4 qi3 a5
+Dialogues/r_thanks	谢谢！	xie4 xie5	谢谢哦	谢谢	xie4 xie4
+Dialogues/r_morning	早上好！	zao3 shang5 hao3	早上好	早上好	zao4 shang3 hao3
+Dialogues/r_night	晚安，老师。	wan3 an1 lao3 shi1	万安老师	万安老师	wan4 an1 lao3 shi1
+Dialogues/r_nottired	我不累。	wo3 bu2 lei4	我不累	我不累	wo3 bu4 lei4 a5
+Dialogues/r_understood	我明白了。	wo3 ming2 bai5 le5	我明白了	我明白了	wo4 ming2 bai2 le5
+Dialogues/r_student	是，我是学生。	shi4 wo3 shi4 xue2 sheng5	是我是学生	是我是学生	shi4 wo3 shi4 xue2 sheng1
+Dialogues/r_likeit	我很喜欢。	wo3 hen3 xi3 huan5	我很喜欢	我很喜欢	wo3 hen3 xi3 huan1
+Dialogues/r_hungry	我很饿。	wo3 hen3 e4	我很饿	我很饿	wo3 hen3 e4
+Dialogues/r_thanksteacher	谢谢老师！	xie4 xie5 lao3 shi1	谢谢老师	谢谢老师	xie4 xie4 lao3 shi1
+Dialogues/r_ok	好的！	hao3 de5	好的	好的	hao3 de5
+Dialogues/r_mining	我去挖矿。	wo3 qu4 wa1 kuang4	我去挖矿	我去挖矿	wo3 qu4 wa1 kuang4
+Dialogues/r_notteacher	不是，我是学生。	bu2 shi4 wo3 shi4 xue2 sheng5	不是我是学生	不是我是学生	bu2 shi4 wo3 shi4 xue2 sheng1
+Dialogues/r_notbusy	我不忙。	wo3 bu4 mang2	我不忙	我不忙	wo3 bu4 mang2
+Dialogues/r_alittle	会一点。	hui4 yi4 dian3	会一点	会一点	hui4 yi4 dian3
+Dialogues/r_nice	是啊，很好。	shi4 a5 hen3 hao3	是啊很好	是啊很好	shi4 a5 hen3 hao3
+Dialogues/r_yesplease	好的，谢谢。	hao3 de5 xie4 xie5	好的谢谢	好的谢谢	hao3 de2 xie4 xie4
+Dialogues/r_studying	我在学中文。	wo3 zai4 xue2 zhong1 wen2	我在学中文	我在学中文	wo3 zai4 xue2 zhong1 wen2
+Dialogues/r_gladtoo	我也很高兴。	wo3 ye3 hen3 gao1 xing4	我也很高兴	我也很高兴	wo3 ye3 hen3 gao1 xing4
+Dialogues/a_howareyou	你好吗？	ni3 hao3 ma5	你好吗	你好吗	ni3 hao3 ma5
+Dialogues/a_thanks	谢谢你！	xie4 xie5 ni3	谢谢你哟	谢谢你哦	xie4 xie4 ni3
+Dialogues/a_sorry	对不起。	dui4 bu5 qi3	对不起呀	对不起呀	dui4 bu4 qi3 a5
+Dialogues/a_night	祝你晚安。	zhu4 ni3 wan3 an1	祝你晚安	祝你晚安	zhu4 ni3 wan3 an1
+Dialogues/a_tired	你累吗？	ni3 lei4 ma5	你累吗	你累吗	ni3 lei4 ma5
+Dialogues/a_understand	你明白了吗？	ni3 ming2 bai5 le5 ma5	你明白了吗	你明白了吗	ni4 ming2 bai2 le5 ma5
+Dialogues/a_student	你是学生吗？	ni3 shi4 xue2 sheng5 ma5	你是学生吗	你是学生吗	ni3 shi4 xue2 sheng1 ma5
+Dialogues/a_likechinese	你喜欢中文吗？	ni3 xi3 huan5 zhong1 wen2 ma5	你喜欢中文吗	你喜欢中文吗	ni3 xi3 huan1 zhong1 wen2 ma5
+Dialogues/a_hungry	你饿吗？	ni3 e4 ma5	你饿吗	你饿吗	ni3 e4 ma5
+Dialogues/a_welldone	你做得很好！	ni3 zuo4 de5 hen3 hao3	你做的很好	你做的很好	ni3 zuo4 de5 hen3 hao3
+Dialogues/a_begin	我们开始吧？	wo3 men5 kai1 shi3 ba5	我们开始吧	我们开始吧	wo3 men5 kai1 shi3 ba5
+Dialogues/a_where	你去哪儿？	ni3 qu4 nar3	你去哪儿	你去哪儿啊	ni3 qu4 na3 er2
+Dialogues/a_teacher	你是老师吗？	ni3 shi4 lao3 shi1 ma5	你是老师吗	你是老师吗	ni3 shi4 lao3 shi1 ma5
+Dialogues/a_busy	你忙吗？	ni3 mang2 ma5	你忙吗	你忙吗	ni4 mang2 ma5
+Dialogues/a_speak	你会说中文吗？	ni3 hui4 shuo1 zhong1 wen2 ma5	你会说中文吗	你会说中文吗	ni3 hui4 shuo1 zhong1 wen2 ma5
+Dialogues/a_weather	今天天气很好。	jin1 tian1 tian1 qi4 hen3 hao3	今天天气很好	今天天气很好	jin1 tian1 tian1 qi4 hen3 hao3
+Dialogues/a_water	你想喝水吗？	ni3 xiang3 he1 shui3 ma5	你想喝水吗	你想喝水吗	ni3 xiang3 he1 shui3 ma5
+Dialogues/a_doing	你在做什么？	ni3 zai4 zuo4 shen2 me5	你在做什么	你在做什么	ni3 zai4 zuo4 shen2 me5
+Dialogues/a_meet	认识你很高兴。	ren4 shi5 ni3 hen3 gao1 xing4	认识你很高兴	认识你很高兴	ren4 shi2 ni3 hen3 gao1 xing4

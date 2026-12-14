@@ -395,4 +395,59 @@ public class PhraseDataTests
         };
         Assert.Empty(Book().All.Where(p => !Real(p)).Select(p => p.Key));
     }
+
+    [Fact]
+    public void TheClipAuditNamesRealRecordingsAndLeavesEnoughToAsk()
+    {
+        ClipAudit audit = ClipAudit.Parse(File.ReadAllText(Path.Combine(ModFolder, "Data", "clip-audit.tsv")), out var problems);
+        Assert.Empty(problems);
+        Assert.True(audit.Count > 0);
+        foreach (string clip in audit.Listed)
+            Assert.True(File.Exists(Path.Combine(ModFolder, "Sounds", clip + ".ogg")), "no such recording: " + clip);
+
+        PhraseBook book = Book();
+        // Only short single words are ever silenced; every phrase is still spoken.
+        Assert.All(book.All, p => Assert.True(audit.Playable(p.Clip), p.Hanzi));
+        Assert.All(book.Words.Where(w => !audit.Playable(w.Clip)), w => Assert.True(w.Syllables.Count <= 2, w.Hanzi));
+        Assert.InRange(book.Words.Count(w => !audit.Playable(w.Clip)), 0, 40);
+
+        // Plenty is left for both listening questions.
+        var settings = new QuizSettings(Rank.Master, Audit: audit);
+        var progress = new Progress();
+        foreach (Phrase p in book.All)
+            progress.Record(p.Key, true);
+        Assert.True(book.All.Count(p => QuizBuilder.KindsFor(p, progress, settings).Contains(QuizKind.Listening)) > 400);
+        Assert.True(book.All.Count(p => QuizBuilder.KindsFor(p, progress, settings).Contains(QuizKind.HearTones)) > 150);
+    }
+
+    [Fact]
+    public void ADoubtfulRecordingIsNotAskedAboutByEar()
+    {
+        PhraseBook book = Book();
+        Phrase stone = book.Find(ActionKind.Mine, "Stone")!;
+        var progress = new Progress();
+        progress.Record(stone.Key, true);
+        ClipAudit Audit(string grade) => ClipAudit.Parse(stone.Clip + "\t" + grade + "\n", out _);
+
+        List<QuizKind> good = QuizBuilder.KindsFor(stone, progress, new QuizSettings(Rank.Master, Audit: ClipAudit.Clean));
+        Assert.Contains(QuizKind.Listening, good);
+        Assert.Contains(QuizKind.HearTones, good);
+
+        List<QuizKind> tones = QuizBuilder.KindsFor(stone, progress, new QuizSettings(Rank.Master, Audit: Audit("tones")));
+        Assert.Contains(QuizKind.Listening, tones);
+        Assert.DoesNotContain(QuizKind.HearTones, tones);
+
+        foreach (string grade in new[] { "unclear", "mute" })
+        {
+            List<QuizKind> kinds = QuizBuilder.KindsFor(stone, progress, new QuizSettings(Rank.Master, Audit: Audit(grade)));
+            Assert.DoesNotContain(QuizKind.Listening, kinds);
+            Assert.DoesNotContain(QuizKind.HearTones, kinds);
+            Assert.Contains(QuizKind.Meaning, kinds);
+        }
+        Assert.True(Audit("unclear").Playable(stone.Clip));
+        Assert.False(Audit("mute").Playable(stone.Clip));
+
+        ClipAudit.Parse("Phrases/x\tloud\nonly-one-field\n# a comment\n", out var problems);
+        Assert.Equal(2, problems.Count);
+    }
 }

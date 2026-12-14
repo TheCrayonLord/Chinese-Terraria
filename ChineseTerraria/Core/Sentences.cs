@@ -27,7 +27,7 @@ public static class Sentences
         new("我会{P}", "wǒ huì {P}", "I know how to {base}", new[] { "我", "会" }),
         new("我喜欢{P}", "wǒ xǐhuan {P}", "I like {ing}", new[] { "我", "喜欢" }),
         new("别{P}!", "bié {P}!", "Don't {base}!", new[] { "别" }),
-        new("我们一起{P}吧", "wǒmen yīqǐ {P} ba", "Let's {base} together", new[] { "我们", "一起", "吧" }),
+        new("我们一起{P}吧", "wǒmen yìqǐ {P} ba", "Let's {base} together", new[] { "我们", "一起", "吧" }),
         new("你想{P}吗?", "nǐ xiǎng {P} ma?", "Do you want to {base}?", new[] { "你", "想", "吗" }),
     };
 

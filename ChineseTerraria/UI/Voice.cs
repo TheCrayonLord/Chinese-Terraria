@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ChineseTerraria.Content;
 using ChineseTerraria.Core;
 using ReLogic.Utilities;
@@ -26,13 +27,13 @@ public static class Voice
         _queue.Clear();
         if (!Enabled)
             return;
-        foreach (string clip in clips)
-        {
-            if (Has(clip))
-                _queue.Enqueue(clip);
-        }
-        if (_queue.Count > 0)
-            Play(_queue.Dequeue());
+        // All or nothing: a counted phrase with its number missing would teach the wrong thing.
+        List<string> all = clips.ToList();
+        if (all.Count == 0 || !all.All(c => Has(c)))
+            return;
+        foreach (string clip in all)
+            _queue.Enqueue(clip);
+        Play(_queue.Dequeue());
     }
 
     /// <summary>Call every tick: starts the next clip in line when the one before has finished.</summary>
@@ -56,7 +57,9 @@ public static class Voice
         }
     }
 
-    public static bool Has(string? clip) => clip != null && !Main.dedServ && ModContent.HasAsset(Folder + clip);
+    /// <summary>There is a recording, and the audit did not find it unrecognisable.</summary>
+    public static bool Has(string? clip) =>
+        clip != null && !Main.dedServ && ChineseTerraria.Audit.Playable(clip) && ModContent.HasAsset(Folder + clip);
 
     public static void Say(ILearnItem? item) => Say(item?.Clip);
 

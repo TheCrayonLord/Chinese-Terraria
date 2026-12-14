@@ -72,6 +72,8 @@ public static class Counting
                 number.Append('\'');
             number.Append(numeral.Pinyin);
         }
+        // Tones as they are said: 一 falls before 百 and 千 (yìbǎi, yìqiān). As the last digit, and in 一十, it stays yī.
+        string spoken = number.ToString().Replace("yībǎi", "yìbǎi").Replace("yīqiān", "yìqiān");
 
         var words = new List<Word> { phrase.Verb };
         words.AddRange(numerals);
@@ -79,7 +81,7 @@ public static class Counting
         words.Add(phrase.Object);
         return new Counted(
             phrase.Verb.Hanzi + Number(count) + measure.Hanzi + phrase.Object.Hanzi,
-            $"{phrase.Verb.Pinyin} {number} {measure.Pinyin} {phrase.Object.Pinyin}",
+            $"{phrase.Verb.Pinyin} {spoken} {measure.Pinyin} {phrase.Object.Pinyin}",
             $"{phrase.English} (x{count})",
             words);
     }

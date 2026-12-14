@@ -157,14 +157,14 @@ pickup	DirtBlock	捡土块	jiǎn tǔkuài	pick up dirt
 pickup	SandBlock	捡沙子	jiǎn shāzi	pick up sand
 pickup	SnowBlock	捡雪块	jiǎn xuěkuài	pick up snow
 pickup	ClayBlock	捡黏土	jiǎn niántǔ	pick up clay
-pickup	Acorn	捡橡子	jiǎn xiàngzi	pick up an acorn
+pickup	Acorn	捡橡子	jiǎn xiàngzǐ	pick up an acorn
 pickup	Mushroom	捡蘑菇	jiǎn mógu	pick up a mushroom
 pickup	GlowingMushroom	捡发光蘑菇	jiǎn fāguāng mógu	pick up a glowing mushroom
 pickup	Gel	捡凝胶	jiǎn níngjiāo	pick up gel
 pickup	CopperCoin	捡铜币	jiǎn tóngbì	pick up a copper coin
 pickup	SilverCoin	捡银币	jiǎn yínbì	pick up a silver coin
 pickup	GoldCoin	捡金币	jiǎn jīnbì	pick up a gold coin
-pickup	Heart	捡一颗心	jiǎn yī kē xīn	pick up a heart
+pickup	Heart	捡一颗心	jiǎn yì kē xīn	pick up a heart
 pickup	Star	捡星星	jiǎn xīngxing	pick up a star
 pickup	FallenStar	捡坠落之星	jiǎn zhuìluò zhī xīng	pick up a fallen star
 pickup	Lens	捡晶状体	jiǎn jīngzhuàngtǐ	pick up a lens
@@ -457,7 +457,7 @@ sell	Any	卖东西	mài dōngxi	sell something
 event	Day	天亮了	tiān liàng le	the sun is up
 event	Night	天黑了	tiān hēi le	night has fallen
 event	Rain	下雨了	xià yǔ le	it is raining
-event	BloodMoon	血月升起了	xuèyuè shēngqǐ le	the blood moon is rising
+event	BloodMoon	血月升起了	xuèyuè shēngqǐ le	the blood moon has risen
 event	Eclipse	日食开始了	rìshí kāishǐ le	a solar eclipse has begun
 event	Death	你死了	nǐ sǐ le	you died
 event	Respawn	你复活了	nǐ fùhuó le	you are alive again
@@ -503,7 +503,7 @@ kill	BloodCrawler	杀血爬虫	shā xuè páchóng	kill a blood crawler
 kill	Crawdad	杀小龙虾	shā xiǎolóngxiā	kill a crawdad
 kill	Salamander	杀蝾螈	shā róngyuán	kill a salamander
 kill	GraniteGolem	杀花岗岩巨人	shā huāgāngyán jùrén	kill a granite golem
-kill	BlackRecluse	杀黑寡妇蜘蛛	shā hēi guǎfu zhīzhū	kill a black recluse
+kill	BlackRecluse	杀黑寡妇蜘蛛	shā hēi guǎfu zhīzhū	kill a black widow spider
 kill	GiantBat	杀巨型蝙蝠	shā jùxíng biānfú	kill a giant bat
 kill	Lavabat	杀熔岩蝙蝠	shā róngyán biānfú	kill a lava bat
 kill	RedDevil	杀红魔鬼	shā hóng móguǐ	kill a red devil

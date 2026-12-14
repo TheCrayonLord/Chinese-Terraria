@@ -1052,3 +1052,61 @@ public class VariantTests
         }
     }
 }
+
+public class SpokenToneTests
+{
+    [Fact]
+    public void OneAndNotAreWrittenWithTheToneTheyAreSaidWith()
+    {
+        // 一 is yí before a fourth tone and yì before the others; 不 is bú before a fourth tone.
+        PhraseBook book = PhraseDataTests.Book();
+        int checkedCount = 0;
+        foreach (ILearnItem item in book.All.Cast<ILearnItem>().Concat(book.Words))
+        {
+            for (int i = 0; i + 1 < item.Syllables.Count && i < item.Hanzi.Length; i++)
+            {
+                if (item.Hanzi.Length != item.Syllables.Count)
+                    break;
+                int next = Pinyin.Tone(item.Syllables[i + 1]);
+                if (item.Hanzi[i] == '一')
+                {
+                    Assert.Equal(next == 4 ? 2 : 4, Pinyin.Tone(item.Syllables[i]));
+                    checkedCount++;
+                }
+                else if (item.Hanzi[i] == '不')
+                {
+                    Assert.Equal(next == 4 ? 2 : 4, Pinyin.Tone(item.Syllables[i]));
+                    checkedCount++;
+                }
+            }
+        }
+        Assert.True(checkedCount >= 2);
+        Assert.Equal("yī", book.WordByHanzi("一")!.Pinyin);   // on its own it keeps its first tone
+        Assert.Equal("bù", book.WordByHanzi("不")!.Pinyin);
+    }
+
+    [Fact]
+    public void CountingSaysOneHundredTheWayItIsSpoken()
+    {
+        PhraseBook book = PhraseDataTests.Book();
+        Phrase stone = book.Find(ActionKind.Pickup, "StoneBlock")!;
+        Assert.Equal("jiǎn yìbǎi kuài shítou", Counting.Make(book, stone, 100)!.Pinyin);
+        Assert.Equal("jiǎn yìqiān kuài shítou", Counting.Make(book, stone, 1000)!.Pinyin);
+        Assert.Equal("jiǎn yìbǎiyīshí kuài shítou", Counting.Make(book, stone, 110)!.Pinyin);
+        Assert.Equal("jiǎn èrshíyī kuài shítou", Counting.Make(book, stone, 21)!.Pinyin);
+        Assert.Equal("jiǎn liǎngqiānyìbǎi kuài shítou", Counting.Make(book, stone, 2100)!.Pinyin);
+    }
+
+    [Fact]
+    public void TheCounterAnswerShowsOneWithItsSpokenTone()
+    {
+        PhraseBook book = PhraseDataTests.Book();
+        QuizFace stone = QuizFacts.Face(book, QuizKind.Measure, book.WordByHanzi("石头")!.Key, 0)!;
+        Assert.Equal("yí kuài shítou", stone.RevealPinyin);
+        Assert.Equal("yí", stone.RevealSyllables![0]);
+        Assert.NotNull(Pinyin.Runs(stone.RevealPinyin, stone.RevealSyllables));
+        QuizFace tree = QuizFacts.Face(book, QuizKind.Measure, book.WordByHanzi("树")!.Key, 0)!;
+        Assert.Equal("yì kē shù", tree.RevealPinyin);
+        Assert.Equal("yí", QuizFacts.OneBefore(book.WordByHanzi("个")!));
+    }
+}

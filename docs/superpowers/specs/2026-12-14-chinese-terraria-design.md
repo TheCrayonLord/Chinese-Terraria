@@ -214,3 +214,18 @@ Chosen from the next list; the user said to keep going.
   where the written tones are not the spoken ones (一, 不, two third tones in a row), for ü, for single
   syllables (the synthetic voice is least dependable there) and above four syllables.
 
+## Addendum: version 0.9.1 (the audit)
+
+The user asked for a complete audit of the audio and the translations against open-source references. The
+method, the findings and what was changed are in `docs/audit/README.md`. What it added to the design:
+
+- **Spoken tones for 一 and 不.** One rule everywhere (written as said inside a word or phrase), enforced by a
+  test. `QuizFacts.OneBefore` gives 一 its tone before a counter word; `Counting` writes yìbǎi and yìqiān.
+- **A clip-quality list.** `Data/clip-audit.tsv`, written by `scripts/audit/audio_audit.py`, grades each
+  recording from what three speech recognisers heard. `Core/ClipAudit.cs` reads it: a "mute" recording is never
+  played, an "unclear" one is never asked about by ear, and tone listening needs a recording whose tones were
+  confirmed. `QuizSettings.CanAskByEar` is the one place that decides. Regenerate the list whenever recordings
+  change.
+- **Left for the owner:** whether short single words should be spoken by another voice (see the audit's last
+  section).
+
