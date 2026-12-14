@@ -86,8 +86,8 @@ public class Laoshi : ModNPC
         string progress = me == null ? "" : ProgressLine(me);
         if (greeting == null)
             return progress;
+        // Said aloud by LearnerPlayer once it has narrated the conversation, so it is not started twice.
         LastGreetingClip = greeting.Clip;
-        Voice.Say(greeting.Clip);
         return $"{greeting.Hanzi}\n{Glyphs.Fit(greeting.Pinyin)}\n\"{greeting.English}\"\n\n{progress}";
     }
 
@@ -114,9 +114,9 @@ public class Laoshi : ModNPC
             shopName = ShopName;
             return;
         }
-        // The question is drawn where the conversation was, so the conversation closes first.
-        Main.CloseNPCChatOrSign();
-        QuizSystem.StartPractice();
+        // The game is still drawing the conversation when this runs, so it is closed on the next update,
+        // and the question opens then.
+        QuizSystem.PracticeAfterChat = true;
     }
 
     public override void AddShops()

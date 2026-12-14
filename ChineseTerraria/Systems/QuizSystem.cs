@@ -113,7 +113,11 @@ public class QuizSystem : ModSystem
 
     public override void OnWorldLoad() => Reset();
 
-    public override void OnWorldUnload() => Reset();
+    public override void OnWorldUnload()
+    {
+        PracticeAfterChat = false;
+        Reset();
+    }
 
     private static void Reset()
     {
@@ -187,6 +191,9 @@ public class QuizSystem : ModSystem
     }
 
     /// <summary>The player asks for a question now. Nothing is won or lost, but the answer counts towards what they know.</summary>
+    /// <summary>Set by the teacher's "Quiz me" button: close the conversation, then ask.</summary>
+    public static bool PracticeAfterChat { get; set; }
+
     public static void StartPractice()
     {
         LearnerPlayer? me = LearnerPlayer.Local;
@@ -316,6 +323,13 @@ public class QuizSystem : ModSystem
 
     public override void UpdateUI(GameTime gameTime)
     {
+        if (PracticeAfterChat)
+        {
+            PracticeAfterChat = false;
+            Main.CloseNPCChatOrSign();
+            StartPractice();
+        }
+
         // Track the number keys every tick, quiz or not, so a key already held when a question appears is not an answer.
         int pressed = -1;
         bool anyDown = false;

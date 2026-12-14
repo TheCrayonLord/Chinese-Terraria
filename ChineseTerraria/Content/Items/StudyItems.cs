@@ -64,7 +64,13 @@ public class PraiseScroll : ModItem
         Item.consumable = true;
         Item.rare = ItemRarityID.Green;
         Item.value = Item.buyPrice(gold: 2);
-        Item.buffType = ModContent.BuffType<TeachersPraise>();
-        Item.buffTime = TeachersPraise.DurationTicks;
+    }
+
+    // Given here and not through the item's buff fields, so the quick-buff key does not spend scrolls.
+    public override bool? UseItem(Player player)
+    {
+        if (player.whoAmI == Main.myPlayer)
+            player.AddBuff(ModContent.BuffType<TeachersPraise>(), TeachersPraise.DurationTicks);
+        return true;
     }
 }

@@ -4,7 +4,8 @@
 
 Everything is drawn at half size and doubled, like Terraria's own art. The sheet follows the layout the game
 expects of a town NPC that throws things (25 frames of 40 x 56): 0 standing, 1 in the air, 2 to 15 walking,
-16 and 17 talking and blinking, 18 sitting, 19 and 20 gesturing, 21 to 24 throwing.
+16 and 17 talking, 18 sitting, 19 gesturing, 20 blinking, 21 to 24 throwing. The game flips the sheet when she
+faces right, so she is drawn facing left: things she throws leave to the left.
 """
 import os
 from PIL import Image, ImageDraw
@@ -59,8 +60,9 @@ def teacher(step=0, bob=0, blink=False, arm=0, sit=False):
         P(im, [(14, 17 + b)], SKIN)
         book = (14, 14 + b)
     elif arm == 5:
-        R(im, 14, 11 + b, 16, 12 + b, RED)
-        P(im, [(17, 12 + b)], SKIN)
+        R(im, 14, 11 + b, 14, 15 + b, RED)                               # the far arm stays down
+        R(im, 3, 11 + b, 5, 12 + b, RED)                                 # the near arm has thrown, forwards
+        P(im, [(2, 12 + b)], SKIN)
         book = None
     else:
         top = {1: 10, 2: 9, 3: 7, 4: 5}[arm] + b
@@ -98,7 +100,7 @@ def frames():
     out = [teacher(), teacher(step=1)]
     walk = [(1, 0), (1, 1), (0, 1), (0, 0), (2, 0), (2, 1), (0, 1)]    # (step, bob), played twice
     out += [teacher(step=s, bob=b) for s, b in walk + walk]
-    out += [teacher(arm=1), teacher(blink=True), teacher(sit=True), teacher(arm=2), teacher(arm=3)]
+    out += [teacher(arm=1), teacher(arm=2), teacher(sit=True), teacher(arm=3), teacher(blink=True)]
     out += [teacher(arm=2), teacher(arm=3), teacher(arm=4), teacher(arm=5)]
     return out
 
