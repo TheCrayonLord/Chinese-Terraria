@@ -329,6 +329,8 @@ Things to try in the game, since they could not be tried while writing the mod:
       conversation and opens a practice question. *Shop* sells three items, and each does what it says.
 - [ ] *Today's lesson* asks five questions one after another, shows "lesson, question 2 of 5" in the title, and
       ends with a score in chat and the reward. Afterwards the button reads *Quiz me* until the next day.
+- [ ] Picking up two different things at once shows both lines, the newer under the older (up to three), and
+      both are spoken one after the other.
 - [ ] In the dictionary, 挖 and 水 are silent when clicked (their single-word clips failed the audit) while
       挖石头 and 喝水 are spoken. 东西 inside 买东西 sounds like *dōngxi*, with a light second syllable.
 - [ ] The counter question's answer reads *yí kuài shítou* (not *yī*), and 一起 is shown as *yìqǐ*.

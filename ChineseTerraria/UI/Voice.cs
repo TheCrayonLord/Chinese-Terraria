@@ -36,6 +36,26 @@ public static class Voice
         Play(_queue.Dequeue());
     }
 
+    /// <summary>The most clips that may wait their turn. Beyond this, new narration is shown but not spoken.</summary>
+    private const int MaxWaiting = 8;
+
+    /// <summary>
+    /// Says these clips once whatever is being said has finished, so that two things narrated at the same moment
+    /// are both heard. All or nothing, like <see cref="SayInTurn"/>.
+    /// </summary>
+    public static void SayAfter(IEnumerable<string> clips)
+    {
+        if (!Enabled)
+            return;
+        List<string> all = clips.ToList();
+        if (all.Count == 0 || !all.All(c => Has(c)) || _queue.Count + all.Count > MaxWaiting)
+            return;
+        foreach (string clip in all)
+            _queue.Enqueue(clip);
+        if (!SoundEngine.TryGetActiveSound(_speaking, out _))
+            Play(_queue.Dequeue());
+    }
+
     /// <summary>Call every tick: starts the next clip in line when the one before has finished.</summary>
     public static void Update()
     {
