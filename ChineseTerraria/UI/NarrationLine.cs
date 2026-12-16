@@ -85,8 +85,8 @@ public static class NarrationLine
                     Draw2.Fit(line.Words, 0.85f, width), 0.5f, 0.5f);
                 y -= 22f;
             }
-            Utils.DrawBorderString(spriteBatch, line.Text, new Vector2(Main.screenWidth / 2f, y), new Color(255, 240, 170) * alpha,
-                Draw2.Fit(line.Text, 1.15f, width), 0.5f, 0.5f);
+            Draw2.Text(spriteBatch, line.Text, new Vector2(Main.screenWidth / 2f, y), new Color(255, 240, 170) * alpha,
+                1.15f, width, 0.5f, 0.5f);
             y -= 34f;
         }
     }

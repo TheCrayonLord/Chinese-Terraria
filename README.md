@@ -316,6 +316,8 @@ Things to try in the game, since they could not be tried while writing the mod:
       the pinyin and meaning appear.
 - [ ] A right answer gives Teacher's Praise; a wrong one gives Teacher's Scolding.
 - [ ] After a right answer, repeating that action is narrated as a sentence (我挖了土 · I dug dirt).
+- [ ] The large characters in a quiz, and in the look-alike answers, are sharp rather than blurry, and sit centred in
+  their space (they are drawn from the game's large font, not the small one stretched)
 - [ ] Picking up a stack of several blocks shows a counted line (捡三块石头) and the words are spoken one after
       another without overlapping or being cut off.
 - [ ] Putting on a helmet or an accessory, and getting on a mount or into a minecart, each show a line.

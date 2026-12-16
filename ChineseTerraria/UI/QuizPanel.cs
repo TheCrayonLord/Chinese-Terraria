@@ -42,7 +42,8 @@ public static class QuizPanel
         Draw2.Teacher(spriteBatch, new Vector2(panel.X + Pad, y));
         float textX = panel.X + Pad + Portrait + 10;
         string title = view.LessonLabel.Length > 0 ? "老师: " + view.LessonLabel : view.Practice ? "老师: practice" : multiplayer ? $"老师 asks {name}" : "老师 asks";
-        Utils.DrawBorderString(spriteBatch, title, new Vector2(textX, y + 2), Draw2.Gold, 0.9f);
+        Utils.DrawBorderString(spriteBatch, title, new Vector2(textX, y + 2), Draw2.Gold,
+            Draw2.Fit(title, 1f, inner - Portrait - 10));
         Utils.DrawBorderString(spriteBatch, face.Question, new Vector2(textX, y + 26), Color.White,
             Draw2.Fit(face.Question, 0.9f, inner - Portrait - 10));
         y += Portrait + 10;
@@ -50,8 +51,8 @@ public static class QuizPanel
         // The thing asked about. A listening question shows nothing until it is answered.
         bool listening = view.Kind is QuizKind.Listening or QuizKind.HearTones && !resultIn;
         string main = listening ? "?  ?  ?" : resultIn ? face.RevealHanzi : face.Main;
-        float mainScale = Draw2.Fit(main, view.Kind is QuizKind.Reverse or QuizKind.Character && !resultIn ? 1.3f : 1.9f, inner);
-        Utils.DrawBorderString(spriteBatch, main, new Vector2(panel.Center.X, y + 30), Color.White, mainScale, 0.5f, 0.5f);
+        Draw2.Text(spriteBatch, main, new Vector2(panel.Center.X, y + 30), Color.White,
+            view.Kind is QuizKind.Reverse or QuizKind.Character && !resultIn ? 1.3f : 1.9f, inner, 0.5f, 0.5f);
         y += 60;
 
         if (resultIn)
@@ -107,9 +108,9 @@ public static class QuizPanel
             Draw2.Panel(spriteBatch, row, fill);
 
             string label = $"[{i + 1}]  {Glyphs.Fit(view.Options[i])}";
-            Utils.DrawBorderString(spriteBatch, label, new Vector2(row.X + 12, row.Center.Y + 3), Color.White,
-                // Look-alike characters are drawn larger, so the differences can be seen.
-                Draw2.Fit(label, view.Kind == QuizKind.Character ? 1.3f : 0.95f, row.Width - 24), 0f, 0.5f);
+            // Look-alike characters are drawn larger, so the differences can be seen.
+            Draw2.Text(spriteBatch, label, new Vector2(row.X + 12, row.Center.Y + 3), Color.White,
+                view.Kind == QuizKind.Character ? 1.3f : 1f, row.Width - 24, 0f, 0.5f);
 
             if (hover && Mouse.Clicked)
                 QuizSystem.Answer(i);

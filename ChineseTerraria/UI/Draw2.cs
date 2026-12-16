@@ -4,9 +4,11 @@ using ChineseTerraria.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using ReLogic.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
+using Terraria.UI.Chat;
 
 namespace ChineseTerraria.UI;
 
@@ -28,6 +30,63 @@ public static class Draw2
             return scale;
         float natural = FontAssets.MouseText.Value.MeasureString(text).X;
         return natural * scale <= width || natural <= 0 ? scale : Math.Max(0.45f, width / natural);
+    }
+
+    /// <summary>
+    /// Draws text that may be larger than the game's ordinary font. The ordinary font is a small picture of each
+    /// letter, so stretching it blurs; anything drawn large uses the game's big font shrunk down instead, which stays
+    /// sharp. <paramref name="maxScale"/> is in the ordinary font's units either way, and the text shrinks to fit the width.
+    /// </summary>
+    public static void Text(SpriteBatch spriteBatch, string text, Vector2 position, Color color, float maxScale, float width,
+        float anchorX = 0f, float anchorY = 0f)
+    {
+        if (text.Length == 0)
+            return;
+        DynamicSpriteFont small = FontAssets.MouseText.Value;
+        DynamicSpriteFont font = small;
+        float unit = 1f; // how much of this font makes one unit of the ordinary one
+        if (maxScale > 1.05f && BigFontHas(text))
+        {
+            DynamicSpriteFont big = FontAssets.DeathText.Value;
+            string sample = small.IsCharacterSupported('国') && big.IsCharacterSupported('国') ? "国" : "A";
+            float bigWidth = big.MeasureString(sample).X;
+            if (bigWidth > 0)
+            {
+                font = big;
+                unit = small.MeasureString(sample).X / bigWidth;
+            }
+        }
+
+        Vector2 size = font.MeasureString(text);
+        float scale = maxScale * unit;
+        if (size.X * scale > width && size.X > 0)
+            scale = Math.Max(0.45f * unit, width / size.X);
+        // Whole pixels: text that starts between two pixels is smeared across both.
+        var corner = new Vector2(
+            MathF.Round(position.X - size.X * scale * anchorX),
+            MathF.Round(position.Y - size.Y * scale * anchorY));
+        ChatManager.DrawColorCodedStringWithShadow(spriteBatch, font, text, corner, color, 0f, Vector2.Zero, new Vector2(scale), -1f, 1.5f);
+    }
+
+    private static readonly Dictionary<string, bool> BigFontKnown = new();
+
+    private static bool BigFontHas(string text)
+    {
+        if (BigFontKnown.TryGetValue(text, out bool known))
+            return known;
+        DynamicSpriteFont big = FontAssets.DeathText.Value;
+        bool all = true;
+        foreach (char c in text)
+        {
+            if (!char.IsWhiteSpace(c) && !big.IsCharacterSupported(c))
+            {
+                all = false;
+                break;
+            }
+        }
+        if (BigFontKnown.Count < 4096)
+            BigFontKnown[text] = all;
+        return all;
     }
 
     private static readonly Color[] ToneColours =
