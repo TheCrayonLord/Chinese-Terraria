@@ -76,7 +76,7 @@
 平台	píngtái	píng tái	platform	place	个
 床	chuáng	chuáng	bed	place	张
 生	shēng	shēng	light (a fire)	verb
-营火	yínghuǒ	yíng huǒ	campfire	place	个
+篝火	gōuhuǒ	gōu huǒ	campfire	place	个
 挂	guà	guà	hang	verb
 绳子	shéngzi	shéng zi	rope	place	条
 砌	qì	qì	lay (bricks)	verb
@@ -97,7 +97,7 @@
 雕像	diāoxiàng	diāo xiàng	statue	place	个
 铺	pū	pū	lay out	verb
 轨道	guǐdào	guǐ dào	minecart track	place	条
-拉杆	lāgǎn	lā gǎn	lever	place	个
+控制杆	kòngzhìgǎn	kòng zhì gǎn	lever	place	个
 存钱罐	cúnqiánguàn	cún qián guàn	piggy bank	place	个
 浴缸	yùgāng	yù gāng	bathtub	place	个
 钢琴	gāngqín	gāng qín	piano	place	个
@@ -134,16 +134,16 @@
 汤	tāng	tāng	soup	craft	碗
 鱼	yú	yú	fish	craft	条
 书	shū	shū	book	craft	本
-铁链	tiěliàn	tiě liàn	chain	craft	条
+链条	liàntiáo	liàn tiáo	chain	craft	条
 水桶	shuǐtǒng	shuǐ tǒng	bucket	craft	个
 抓钩	zhuāgōu	zhuā gōu	grappling hook	craft	个
 木桶	mùtǒng	mù tǒng	barrel	craft	个
 木墙	mùqiáng	mù qiáng	wood wall	craft	面
 魔力水晶	mólì shuǐjīng	mó lì shuǐ jīng	mana crystal	craft	颗
-可疑的眼球	kěyí de yǎnqiú	kě yí de yǎn qiú	suspicious looking eye	craft	个
-金王冠	jīn wángguān	jīn wáng guān	gold crown	craft	顶
+可疑眼球	kěyí yǎnqiú	kě yí yǎn qiú	suspicious looking eye	craft	个
+金冠	jīnguān	jīn guān	gold crown	craft	顶
 墨镜	mòjìng	mò jìng	sunglasses	craft	副
-火焰箭	huǒyànjiàn	huǒ yàn jiàn	flaming arrows	craft	支
+烈焰箭	lièyànjiàn	liè yàn jiàn	flaming arrows	craft	支
 酿	niàng	niàng	brew	verb
 啤酒	píjiǔ	pí jiǔ	ale	craft	瓶
 矿车	kuàngchē	kuàng chē	minecart	craft	辆
@@ -182,7 +182,7 @@
 干草	gāncǎo	gān cǎo	hay	pickup	棵
 杀	shā	shā	kill	verb
 史莱姆	shǐláimǔ	shǐ lái mǔ	slime	kill	只
-冰史莱姆	bīng shǐláimǔ	bīng shǐ lái mǔ	ice slime	kill	只
+冰雪史莱姆	bīngxuě shǐláimǔ	bīng xuě shǐ lái mǔ	ice slime	kill	只
 熔岩史莱姆	róngyán shǐláimǔ	róng yán shǐ lái mǔ	lava slime	kill	只
 僵尸	jiāngshī	jiāng shī	zombie	kill	个
 恶魔眼	èmóyǎn	è mó yǎn	demon eye	kill	只
@@ -195,7 +195,7 @@
 黄蜂	huángfēng	huáng fēng	hornet	kill	只
 秃鹫	tūjiù	tū jiù	vulture	kill	只
 蚁狮	yǐshī	yǐ shī	antlion	kill	只
-鹰身女妖	yīngshēn nǚyāo	yīng shēn nǚ yāo	harpy	kill	只
+鸟妖	niǎoyāo	niǎo yāo	harpy	kill	只
 噬魂怪	shìhúnguài	shì hún guài	eater of souls	kill	只
 恶魔	èmó	è mó	demon	kill	个
 火焰小鬼	huǒyàn xiǎoguǐ	huǒ yàn xiǎo guǐ	fire imp	kill	个
@@ -208,7 +208,7 @@
 独角兽	dújiǎoshòu	dú jiǎo shòu	unicorn	kill	只
 木乃伊	mùnǎiyī	mù nǎi yī	mummy	kill	个
 鬼	guǐ	guǐ	ghost	kill	个
-幽灵	yōulíng	yōu líng	wraith	kill	个
+幻灵	huànlíng	huàn líng	wraith	kill	个
 小妖精	xiǎo yāojing	xiǎo yāo jing	pixie	kill	只
 企鹅	qǐ'é	qǐ é	penguin	kill	只
 鸭子	yāzi	yā zi	duck	kill	只
@@ -216,13 +216,13 @@
 老鼠	lǎoshǔ	lǎo shǔ	mouse	kill	只
 蜗牛	wōniú	wō niú	snail	kill	只
 蝎子	xiēzi	xiē zi	scorpion	kill	只
-虫子	chóngzi	chóng zi	worm	kill	条
+蠕虫	rúchóng	rú chóng	worm	kill	条
 蝴蝶	húdié	hú dié	butterfly	kill	只
 乌鸦	wūyā	wū yā	raven	kill	只
 哥布林	gēbùlín	gē bù lín	goblin	kill	个
-美杜莎	Měidùshā	měi dù shā	Medusa	kill	个
+蛇发女妖	shéfà nǚyāo	shé fà nǚ yāo	Medusa	kill	个
 蜘蛛	zhīzhū	zhī zhū	spider	kill	只
-食人花	shírénhuā	shí rén huā	man eater	kill	棵
+食人怪	shírénguài	shí rén guài	man eater	kill	棵
 打败	dǎbài	dǎ bài	defeat	verb
 史莱姆王	shǐláimǔ wáng	shǐ lái mǔ wáng	King Slime	kill	个
 克苏鲁之眼	Kèsūlǔ zhī yǎn	kè sū lǔ zhī yǎn	Eye of Cthulhu	kill	个
@@ -265,7 +265,7 @@
 泥块	níkuài	ní kuài	mud	pickup	块
 闪耀根	shǎnyàogēn	shǎn yào gēn	blinkroot	pickup	棵
 月光草	yuèguāngcǎo	yuè guāng cǎo	moonglow	pickup	棵
-水叶草	shuǐyècǎo	shuǐ yè cǎo	waterleaf	pickup	棵
+幌菊	huǎngjú	huǎng jú	waterleaf	pickup	棵
 火焰花	huǒyànhuā	huǒ yàn huā	fireblossom	pickup	朵
 死亡草	sǐwángcǎo	sǐ wáng cǎo	deathweed	pickup	棵
 荧光棒	yíngguāngbàng	yíng guāng bàng	glowstick	pickup	根
@@ -274,7 +274,7 @@
 丛林孢子	cónglín bāozǐ	cóng lín bāo zǐ	jungle spores	pickup	颗
 蜂蜡	fēnglà	fēng là	beeswax	pickup	块
 光明之魂	guāngmíng zhī hún	guāng míng zhī hún	soul of light	pickup	颗
-暗夜之魂	ànyè zhī hún	àn yè zhī hún	soul of night	pickup	颗
+暗影之魂	ànyǐng zhī hún	àn yǐng zhī hún	soul of night	pickup	颗
 妖精尘	yāojingchén	yāo jing chén	pixie dust	pickup	个
 独角兽角	dújiǎoshòu jiǎo	dú jiǎo shòu jiǎo	unicorn horn	pickup	根
 樱桃	yīngtao	yīng tao	cherry	pickup	颗
@@ -283,20 +283,20 @@
 葡萄	pútao	pú tao	grapes	pickup	颗
 脸怪	liǎnguài	liǎn guài	face monster	kill	只
 地狱蝙蝠	dìyù biānfú	dì yù biān fú	hellbat	kill	只
-冰蝙蝠	bīng biānfú	bīng biān fú	ice bat	kill	只
+冰雪蝙蝠	bīngxuě biānfú	bīng xuě biān fú	ice bat	kill	只
 丛林蝙蝠	cónglín biānfú	cóng lín biān fú	jungle bat	kill	只
 愤怒骷髅	fènnù kūlóu	fèn nù kū lóu	angry skeleton	kill	个
-黑暗法师	hēi'àn fǎshī	hēi àn fǎ shī	dark caster	kill	个
+暗黑法师	ànhēi fǎshī	àn hēi fǎ shī	dark caster	kill	个
 诅咒骷髅头	zǔzhòu kūlóutóu	zǔ zhòu kū lóu tóu	cursed skull	kill	个
-亡灵矿工	wánglíng kuànggōng	wáng líng kuàng gōng	undead miner	kill	个
+不死矿工	bùsǐ kuànggōng	bù sǐ kuàng gōng	undead miner	kill	个
 哥布林战士	gēbùlín zhànshì	gē bù lín zhàn shì	goblin warrior	kill	个
 哥布林弓箭手	gēbùlín gōngjiànshǒu	gē bù lín gōng jiàn shǒu	goblin archer	kill	个
-哥布林巫师	gēbùlín wūshī	gē bù lín wū shī	goblin sorcerer	kill	个
+哥布林巫士	gēbùlín wūshì	gē bù lín wū shì	goblin sorcerer	kill	个
 狼	láng	láng	wolf	kill	只
 小丑	xiǎochǒu	xiǎo chǒu	clown	kill	个
 鹦鹉	yīngwǔ	yīng wǔ	parrot	kill	只
 海盗	hǎidào	hǎi dào	pirate	kill	个
-巨龟	jùguī	jù guī	giant tortoise	kill	只
+巨型陆龟	jùxíng lùguī	jù xíng lù guī	giant tortoise	kill	只
 蜜蜂	mìfēng	mì fēng	bee	kill	只
 乌贼	wūzéi	wū zéi	squid	kill	只
 海鸥	hǎi'ōu	hǎi ōu	seagull	kill	只
@@ -307,15 +307,15 @@
 萤火虫	yínghuǒchóng	yíng huǒ chóng	firefly	kill	只
 海马	hǎimǎ	hǎi mǎ	seahorse	kill	只
 克苏鲁之脑	Kèsūlǔ zhī nǎo	kè sū lǔ zhī nǎo	Brain of Cthulhu	kill	个
-世界吞噬者	shìjiè tūnshìzhě	shì jiè tūn shì zhě	Eater of Worlds	kill	个
+世界吞噬怪	shìjiè tūnshìguài	shì jiè tūn shì guài	Eater of Worlds	kill	个
 史莱姆皇后	shǐláimǔ huánghòu	shǐ lái mǔ huáng hòu	Queen Slime	kill	个
-独眼巨鹿	dúyǎn jùlù	dú yǎn jù lù	Deerclops	kill	个
+鹿角怪	lùjiǎoguài	lù jiǎo guài	Deerclops	kill	个
 毁灭者	huǐmièzhě	huǐ miè zhě	Destroyer	kill	个
 机械骷髅王	jīxiè kūlóu wáng	jī xiè kū lóu wáng	Skeletron Prime	kill	个
 双子魔眼	shuāngzǐ móyǎn	shuāng zǐ mó yǎn	Twins	kill	个
 世纪之花	shìjì zhī huā	shì jì zhī huā	Plantera	kill	个
 石巨人	shíjùrén	shí jù rén	Golem	kill	个
-猪鲨公爵	zhūshā gōngjué	zhū shā gōng jué	Duke Fishron	kill	个
+猪龙鱼公爵	zhūlóngyú gōngjué	zhū lóng yú gōng jué	Duke Fishron	kill	个
 光之女皇	guāng zhī nǚhuáng	guāng zhī nǚ huáng	Empress of Light	kill	个
 邪教徒	xiéjiàotú	xié jiào tú	Lunatic Cultist	kill	个
 月亮领主	yuèliang lǐngzhǔ	yuè liang lǐng zhǔ	Moon Lord	kill	个
@@ -333,7 +333,7 @@
 哥布林工匠	gēbùlín gōngjiàng	gē bù lín gōng jiàng	goblin tinkerer	talk	位
 机械师	jīxièshī	jī xiè shī	mechanic	talk	位
 巫师	wūshī	wū shī	wizard	talk	位
-裁缝	cáifeng	cái feng	clothier	talk	位
+服装商	fúzhuāngshāng	fú zhuāng shāng	clothier	talk	位
 老人	lǎorén	lǎo rén	old man	talk	位
 旅商	lǚshāng	lǚ shāng	travelling merchant	talk	位
 动物学家	dòngwùxuéjiā	dòng wù xué jiā	zoologist	talk	位
@@ -342,7 +342,7 @@
 海盗船长	hǎidào chuánzhǎng	hǎi dào chuán zhǎng	pirate captain	talk	位
 圣诞老人	shèngdàn lǎorén	shèng dàn lǎo rén	Santa Claus	talk	位
 公主	gōngzhǔ	gōng zhǔ	princess	talk	位
-税务官	shuìwùguān	shuì wù guān	tax collector	talk	位
+税收官	shuìshōuguān	shuì shōu guān	tax collector	talk	位
 巫医	wūyī	wū yī	witch doctor	talk	位
 摸	mō	mō	stroke; pet	verb
 猫	māo	māo	cat	talk	只
@@ -374,13 +374,13 @@
 虾	xiā	xiā	shrimp	fish	只
 比目鱼	bǐmùyú	bǐ mù yú	flounder	fish	条
 旧鞋子	jiù xiézi	jiù xié zi	old shoe	fish	双
-罐头	guàntou	guàn tou	tin can	fish	个
+锡罐	xīguàn	xī guàn	tin can	fish	个
 海草	hǎicǎo	hǎi cǎo	seaweed	fish	棵
-木箱	mùxiāng	mù xiāng	wooden crate	fish	个
-金箱	jīnxiāng	jīn xiāng	golden crate	fish	个
+木匣	mùxiá	mù xiá	wooden crate	fish	个
+金匣	jīnxiá	jīn xiá	golden crate	fish	个
 喝	hē	hē	drink	verb
 魔力药水	mólì yàoshuǐ	mó lì yào shuǐ	mana potion	use	瓶
-回城药水	huíchéng yàoshuǐ	huí chéng yào shuǐ	recall potion	use	瓶
+回忆药水	huíyì yàoshuǐ	huí yì yào shuǐ	recall potion	use	瓶
 水	shuǐ	shuǐ	water	use	瓶
 吃	chī	chī	eat	verb
 用	yòng	yòng	use	verb
@@ -416,22 +416,22 @@
 戴	dài	dài	wear (on the head or hands)	verb
 银头盔	yín tóukuī	yín tóu kuī	silver helmet	wear	顶
 金头盔	jīn tóukuī	jīn tóu kuī	gold helmet	wear	顶
-矿工帽	kuànggōngmào	kuàng gōng mào	mining helmet	wear	顶
+挖矿头盔	wākuàng tóukuī	wā kuàng tóu kuī	mining helmet	wear	顶
 潜水头盔	qiánshuǐ tóukuī	qián shuǐ tóu kuī	diving helmet	wear	顶
 穿	chuān	chuān	wear (clothes, armour, shoes)	verb
 木胸甲	mù xiōngjiǎ	mù xiōng jiǎ	wooden breastplate	wear	件
-铜胸甲	tóng xiōngjiǎ	tóng xiōng jiǎ	copper chainmail	wear	件
-铁胸甲	tiě xiōngjiǎ	tiě xiōng jiǎ	iron chainmail	wear	件
-银胸甲	yín xiōngjiǎ	yín xiōng jiǎ	silver chainmail	wear	件
-金胸甲	jīn xiōngjiǎ	jīn xiōng jiǎ	gold chainmail	wear	件
-木护腿	mù hùtuǐ	mù hù tuǐ	wooden greaves	wear	件
-铜护腿	tóng hùtuǐ	tóng hù tuǐ	copper greaves	wear	件
-铁护腿	tiě hùtuǐ	tiě hù tuǐ	iron greaves	wear	件
-银护腿	yín hùtuǐ	yín hù tuǐ	silver greaves	wear	件
-金护腿	jīn hùtuǐ	jīn hù tuǐ	gold greaves	wear	件
-疾行靴	jíxíngxuē	jí xíng xuē	Hermes boots	wear	双
+铜链甲	tóng liànjiǎ	tóng liàn jiǎ	copper chainmail	wear	件
+铁链甲	tiě liànjiǎ	tiě liàn jiǎ	iron chainmail	wear	件
+银链甲	yín liànjiǎ	yín liàn jiǎ	silver chainmail	wear	件
+金链甲	jīn liànjiǎ	jīn liàn jiǎ	gold chainmail	wear	件
+木护胫	mù hùjìng	mù hù jìng	wooden greaves	wear	件
+铜护胫	tóng hùjìng	tóng hù jìng	copper greaves	wear	件
+铁护胫	tiě hùjìng	tiě hù jìng	iron greaves	wear	件
+银护胫	yín hùjìng	yín hù jìng	silver greaves	wear	件
+金护胫	jīn hùjìng	jīn hù jìng	gold greaves	wear	件
+赫尔墨斯靴	hè'ěrmòsī xuē	hè ěr mò sī xuē	Hermes boots	wear	双
 再生手环	zàishēng shǒuhuán	zài shēng shǒu huán	band of regeneration	wear	个
-幸运马蹄铁	xìngyùn mǎtítiě	xìng yùn mǎ tí tiě	lucky horseshoe	wear	个
+幸运马掌	xìngyùn mǎzhǎng	xìng yùn mǎ zhǎng	lucky horseshoe	wear	个
 骑	qí	qí	ride (astride)	verb
 驯鹿	xùnlù	xùn lù	reindeer	ride	只
 猪龙	zhūlóng	zhū lóng	pigron	ride	只
@@ -439,37 +439,37 @@
 坐	zuò	zuò	sit; ride in	verb
 飞碟	fēidié	fēi dié	flying saucer	ride	个
 沙史莱姆	shā shǐláimǔ	shā shǐ lái mǔ	sand slime	kill	只
-史莱姆妈妈	shǐláimǔ māma	shǐ lái mǔ mā ma	mother slime	kill	只
-风滚草	fēnggǔncǎo	fēng gǔn cǎo	tumbleweed	kill	个
+史莱姆之母	shǐláimǔ zhī mǔ	shǐ lái mǔ zhī mǔ	mother slime	kill	只
+愤怒翻滚怪	fènnù fāngǔnguài	fèn nù fān gǔn guài	angry tumbler	kill	个
 血爬虫	xuè páchóng	xuè pá chóng	blood crawler	kill	只
 小龙虾	xiǎolóngxiā	xiǎo lóng xiā	crawdad	kill	只
 蝾螈	róngyuán	róng yuán	salamander	kill	条
 花岗岩巨人	huāgāngyán jùrén	huā gāng yán jù rén	granite golem	kill	个
-黑寡妇蜘蛛	hēi guǎfu zhīzhū	hēi guǎ fu zhī zhū	black widow spider	kill	只
+黑隐士	hēi yǐnshì	hēi yǐn shì	black recluse	kill	只
 巨型蝙蝠	jùxíng biānfú	jù xíng biān fú	giant bat	kill	只
 熔岩蝙蝠	róngyán biānfú	róng yán biān fú	lava bat	kill	只
 红魔鬼	hóng móguǐ	hóng mó guǐ	red devil	kill	个
 装甲骷髅	zhuāngjiǎ kūlóu	zhuāng jiǎ kū lóu	armored skeleton	kill	个
 骷髅弓箭手	kūlóu gōngjiànshǒu	kū lóu gōng jiàn shǒu	skeleton archer	kill	个
-鬼盔甲	guǐ kuījiǎ	guǐ kuī jiǎ	possessed armor	kill	个
+装甲幻影魔	zhuāngjiǎ huànyǐngmó	zhuāng jiǎ huàn yǐng mó	possessed armor	kill	个
 腐化者	fǔhuàzhě	fǔ huà zhě	corruptor	kill	个
-混沌元素	hùndùn yuánsù	hùn dùn yuán sù	chaos elemental	kill	个
-冰巨人	bīng jùrén	bīng jù rén	ice golem	kill	个
-鮟鱇鱼	ānkāngyú	ān kāng yú	angler fish	kill	条
+混沌精	hùndùnjīng	hùn dùn jīng	chaos elemental	kill	个
+冰雪巨人	bīngxuě jùrén	bīng xuě jù rén	ice golem	kill	个
+琵琶鱼	pípayú	pí pa yú	angler fish	kill	条
 绿水母	lǜ shuǐmǔ	lǜ shuǐ mǔ	green jellyfish	kill	只
-蜥蜴人	xīyìrén	xī yì rén	lihzahrd	kill	个
+丛林蜥蜴	cónglín xīyì	cóng lín xī yì	lihzahrd	kill	个
 飞蛇	fēishé	fēi shé	flying snake	kill	条
 圣骑士	shèngqíshì	shèng qí shì	paladin	kill	个
 死灵法师	sǐlíng fǎshī	sǐ líng fǎ shī	necromancer	kill	个
 吸血鬼	xīxuèguǐ	xī xuè guǐ	vampire	kill	个
 死神	sǐshén	sǐ shén	reaper	kill	个
-巨蛾	jù'é	jù é	Mothron	kill	个
+蛾怪	éguài	é guài	Mothron	kill	个
 南瓜王	nánguā wáng	nán guā wáng	Pumpking	kill	个
 冰雪女王	bīngxuě nǚwáng	bīng xuě nǚ wáng	Ice Queen	kill	个
 火星飞碟	huǒxīng fēidié	huǒ xīng fēi dié	Martian saucer	kill	个
 飞翔之魂	fēixiáng zhī hún	fēi xiáng zhī hún	soul of flight	pickup	颗
-水晶碎片	shuǐjīng suìpiàn	shuǐ jīng suì piàn	crystal shard	pickup	片
-诅咒火焰	zǔzhòu huǒyàn	zǔ zhòu huǒ yàn	cursed flame	pickup	个
+水晶碎块	shuǐjīng suìkuài	shuǐ jīng suì kuài	crystal shard	pickup	片
+诅咒焰	zǔzhòuyàn	zǔ zhòu yàn	cursed flame	pickup	个
 灵液	língyè	líng yè	ichor	pickup	瓶
 神圣锭	shénshèngdìng	shén shèng dìng	hallowed bar	pickup	块
 钴锭	gǔdìng	gǔ dìng	cobalt bar	craft	块
@@ -518,14 +518,14 @@
 副	fù	fù	pair of (glasses, gloves)	measure
 台	tái	tái	(counter for machines)	measure
 锡头盔	xī tóukuī	xī tóu kuī	tin helmet	wear	顶
-锡胸甲	xī xiōngjiǎ	xī xiōng jiǎ	tin chainmail	wear	件
-锡护腿	xī hùtuǐ	xī hù tuǐ	tin greaves	wear	件
+锡链甲	xī liànjiǎ	xī liàn jiǎ	tin chainmail	wear	件
+锡护胫	xī hùjìng	xī hù jìng	tin greaves	wear	件
 铅头盔	qiān tóukuī	qiān tóu kuī	lead helmet	wear	顶
-铅胸甲	qiān xiōngjiǎ	qiān xiōng jiǎ	lead chainmail	wear	件
-铅护腿	qiān hùtuǐ	qiān hù tuǐ	lead greaves	wear	件
+铅链甲	qiān liànjiǎ	qiān liàn jiǎ	lead chainmail	wear	件
+铅护胫	qiān hùjìng	qiān hù jìng	lead greaves	wear	件
 钨头盔	wū tóukuī	wū tóu kuī	tungsten helmet	wear	顶
-钨胸甲	wū xiōngjiǎ	wū xiōng jiǎ	tungsten chainmail	wear	件
-钨护腿	wū hùtuǐ	wū hù tuǐ	tungsten greaves	wear	件
+钨链甲	wū liànjiǎ	wū liàn jiǎ	tungsten chainmail	wear	件
+钨护胫	wū hùjìng	wū hù jìng	tungsten greaves	wear	件
 铂金头盔	bójīn tóukuī	bó jīn tóu kuī	platinum helmet	wear	顶
-铂金胸甲	bójīn xiōngjiǎ	bó jīn xiōng jiǎ	platinum chainmail	wear	件
-铂金护腿	bójīn hùtuǐ	bó jīn hù tuǐ	platinum greaves	wear	件
+铂金链甲	bójīn liànjiǎ	bó jīn liàn jiǎ	platinum chainmail	wear	件
+铂金护胫	bójīn hùjìng	bó jīn hù jìng	platinum greaves	wear	件

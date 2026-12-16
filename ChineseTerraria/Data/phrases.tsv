@@ -70,7 +70,7 @@ place	ClosedDoor	装门	zhuāng mén	put in a door
 place	Containers	放箱子	fàng xiāngzi	place a chest
 place	Platforms	搭平台	dā píngtái	build a platform
 place	Beds	放床	fàng chuáng	place a bed
-place	Campfire	生营火	shēng yínghuǒ	light a campfire
+place	Campfire	生篝火	shēng gōuhuǒ	light a campfire
 place	Rope	挂绳子	guà shéngzi	hang a rope
 place	GrayBrick	砌砖	qì zhuān	lay bricks
 place	Glass	装玻璃	zhuāng bōli	put in glass
@@ -87,7 +87,7 @@ place	Sunflower	种向日葵	zhòng xiàngrìkuí	plant a sunflower
 place	Banners	挂旗子	guà qízi	hang a banner
 place	Statues	放雕像	fàng diāoxiàng	place a statue
 place	MinecartTrack	铺轨道	pū guǐdào	lay minecart track
-place	Lever	装拉杆	zhuāng lāgǎn	install a lever
+place	Lever	装控制杆	zhuāng kòngzhìgǎn	install a lever
 place	PiggyBank	放存钱罐	fàng cúnqiánguàn	place a piggy bank
 place	Bathtubs	放浴缸	fàng yùgāng	place a bathtub
 place	Pianos	放钢琴	fàng gāngqín	place a piano
@@ -116,7 +116,7 @@ craft	WoodenTable	做木桌	zuò mùzhuō	make a wooden table
 craft	Chest	做箱子	zuò xiāngzi	make a chest
 craft	WoodPlatform	做木平台	zuò mù píngtái	make a wood platform
 craft	Bed	做床	zuò chuáng	make a bed
-craft	Campfire	做营火	zuò yínghuǒ	make a campfire
+craft	Campfire	做篝火	zuò gōuhuǒ	make a campfire
 craft	CopperBar	炼铜锭	liàn tóngdìng	smelt a copper bar
 craft	IronBar	炼铁锭	liàn tiědìng	smelt an iron bar
 craft	SilverBar	炼银锭	liàn yíndìng	smelt a silver bar
@@ -135,16 +135,16 @@ craft	CookedFish	煮鱼	zhǔ yú	cook a fish
 craft	Book	做书	zuò shū	make a book
 craft	Bookcase	做书架	zuò shūjià	make a bookcase
 craft	Sign	做牌子	zuò páizi	make a sign
-craft	Chain	做铁链	zuò tiěliàn	make a chain
+craft	Chain	做链条	zuò liàntiáo	make a chain
 craft	EmptyBucket	做水桶	zuò shuǐtǒng	make a bucket
 craft	GrapplingHook	做抓钩	zuò zhuāgōu	make a grappling hook
 craft	Barrel	做木桶	zuò mùtǒng	make a barrel
 craft	WoodWall	做木墙	zuò mùqiáng	make a wood wall
 craft	ManaCrystal	做魔力水晶	zuò mólì shuǐjīng	make a mana crystal
-craft	SuspiciousLookingEye	做可疑的眼球	zuò kěyí de yǎnqiú	make a suspicious looking eye
-craft	GoldCrown	做金王冠	zuò jīn wángguān	make a gold crown
+craft	SuspiciousLookingEye	做可疑眼球	zuò kěyí yǎnqiú	make a suspicious looking eye
+craft	GoldCrown	做金冠	zuò jīnguān	make a gold crown
 craft	Sunglasses	做墨镜	zuò mòjìng	make sunglasses
-craft	FlamingArrow	做火焰箭	zuò huǒyànjiàn	make flaming arrows
+craft	FlamingArrow	做烈焰箭	zuò lièyànjiàn	make flaming arrows
 craft	Keg	做酒桶	zuò jiǔtǒng	make a keg
 craft	Ale	酿啤酒	niàng píjiǔ	brew ale
 craft	Candle	做蜡烛	zuò làzhú	make a candle
@@ -204,7 +204,7 @@ pickup	WoodenArrow	捡木箭	jiǎn mùjiàn	pick up wooden arrows
 
 # Fighting
 kill	BlueSlime	杀史莱姆	shā shǐláimǔ	kill a slime
-kill	IceSlime	杀冰史莱姆	shā bīng shǐláimǔ	kill an ice slime
+kill	IceSlime	杀冰雪史莱姆	shā bīngxuě shǐláimǔ	kill an ice slime
 kill	LavaSlime	杀熔岩史莱姆	shā róngyán shǐláimǔ	kill a lava slime
 kill	Zombie	杀僵尸	shā jiāngshī	kill a zombie
 kill	DemonEye	杀恶魔眼	shā èmóyǎn	kill a demon eye
@@ -217,7 +217,7 @@ kill	Goldfish	杀金鱼	shā jīnyú	kill a goldfish
 kill	Hornet	杀黄蜂	shā huángfēng	kill a hornet
 kill	Vulture	杀秃鹫	shā tūjiù	kill a vulture
 kill	Antlion	杀蚁狮	shā yǐshī	kill an antlion
-kill	Harpy	杀鹰身女妖	shā yīngshēn nǚyāo	kill a harpy
+kill	Harpy	杀鸟妖	shā niǎoyāo	kill a harpy
 kill	EaterofSouls	杀噬魂怪	shā shìhúnguài	kill an eater of souls
 kill	Demon	杀恶魔	shā èmó	kill a demon
 kill	FireImp	杀火焰小鬼	shā huǒyàn xiǎoguǐ	kill a fire imp
@@ -230,7 +230,7 @@ kill	Werewolf	杀狼人	shā lángrén	kill a werewolf
 kill	Unicorn	杀独角兽	shā dújiǎoshòu	kill a unicorn
 kill	Mummy	杀木乃伊	shā mùnǎiyī	kill a mummy
 kill	Ghost	杀鬼	shā guǐ	kill a ghost
-kill	Wraith	杀幽灵	shā yōulíng	kill a wraith
+kill	Wraith	杀幻灵	shā huànlíng	kill a wraith
 kill	Pixie	杀小妖精	shā xiǎo yāojing	kill a pixie
 kill	Penguin	杀企鹅	shā qǐ'é	kill a penguin
 kill	Duck	杀鸭子	shā yāzi	kill a duck
@@ -238,13 +238,13 @@ kill	Frog	杀青蛙	shā qīngwā	kill a frog
 kill	Mouse	杀老鼠	shā lǎoshǔ	kill a mouse
 kill	Snail	杀蜗牛	shā wōniú	kill a snail
 kill	Scorpion	杀蝎子	shā xiēzi	kill a scorpion
-kill	Worm	杀虫子	shā chóngzi	kill a worm
+kill	Worm	杀蠕虫	shā rúchóng	kill a worm
 kill	Butterfly	杀蝴蝶	shā húdié	kill a butterfly
 kill	Raven	杀乌鸦	shā wūyā	kill a raven
 kill	GoblinScout	杀哥布林	shā gēbùlín	kill a goblin
-kill	Medusa	杀美杜莎	shā Měidùshā	kill Medusa
+kill	Medusa	杀蛇发女妖	shā shéfà nǚyāo	kill Medusa
 kill	WallCreeper	杀蜘蛛	shā zhīzhū	kill a spider
-kill	ManEater	杀食人花	shā shírénhuā	kill a man eater
+kill	ManEater	杀食人怪	shā shírénguài	kill a man eater
 kill	KingSlime	打败史莱姆王	dǎbài shǐláimǔ wáng	defeat King Slime
 kill	EyeofCthulhu	打败克苏鲁之眼	dǎbài Kèsūlǔ zhī yǎn	defeat the Eye of Cthulhu
 kill	SkeletronHead	打败骷髅王	dǎbài kūlóu wáng	defeat Skeletron
@@ -307,7 +307,7 @@ pickup	MudBlock	捡泥块	jiǎn níkuài	pick up mud
 pickup	Cloud	捡云	jiǎn yún	pick up a cloud
 pickup	Blinkroot	采闪耀根	cǎi shǎnyàogēn	gather blinkroot
 pickup	Moonglow	采月光草	cǎi yuèguāngcǎo	gather moonglow
-pickup	Waterleaf	采水叶草	cǎi shuǐyècǎo	gather waterleaf
+pickup	Waterleaf	采幌菊	cǎi huǎngjú	gather waterleaf
 pickup	Fireblossom	采火焰花	cǎi huǒyànhuā	gather fireblossom
 pickup	Deathweed	采死亡草	cǎi sǐwángcǎo	gather deathweed
 pickup	Glowstick	捡荧光棒	jiǎn yíngguāngbàng	pick up a glowstick
@@ -316,7 +316,7 @@ pickup	ThrowingKnife	捡飞刀	jiǎn fēidāo	pick up a throwing knife
 pickup	JungleSpores	捡丛林孢子	jiǎn cónglín bāozǐ	pick up jungle spores
 pickup	BeeWax	捡蜂蜡	jiǎn fēnglà	pick up beeswax
 pickup	SoulofLight	捡光明之魂	jiǎn guāngmíng zhī hún	pick up a soul of light
-pickup	SoulofNight	捡暗夜之魂	jiǎn ànyè zhī hún	pick up a soul of night
+pickup	SoulofNight	捡暗影之魂	jiǎn ànyǐng zhī hún	pick up a soul of night
 pickup	PixieDust	捡妖精尘	jiǎn yāojingchén	pick up pixie dust
 pickup	UnicornHorn	捡独角兽角	jiǎn dújiǎoshòu jiǎo	pick up a unicorn horn
 pickup	Cherry	捡樱桃	jiǎn yīngtao	pick up a cherry
@@ -327,20 +327,20 @@ pickup	Grapes	捡葡萄	jiǎn pútao	pick up grapes
 # More fighting
 kill	FaceMonster	杀脸怪	shā liǎnguài	kill a face monster
 kill	Hellbat	杀地狱蝙蝠	shā dìyù biānfú	kill a hellbat
-kill	IceBat	杀冰蝙蝠	shā bīng biānfú	kill an ice bat
+kill	IceBat	杀冰雪蝙蝠	shā bīngxuě biānfú	kill an ice bat
 kill	JungleBat	杀丛林蝙蝠	shā cónglín biānfú	kill a jungle bat
 kill	AngryBones	杀愤怒骷髅	shā fènnù kūlóu	kill an angry skeleton
-kill	DarkCaster	杀黑暗法师	shā hēi'àn fǎshī	kill a dark caster
+kill	DarkCaster	杀暗黑法师	shā ànhēi fǎshī	kill a dark caster
 kill	CursedSkull	杀诅咒骷髅头	shā zǔzhòu kūlóutóu	kill a cursed skull
-kill	UndeadMiner	杀亡灵矿工	shā wánglíng kuànggōng	kill an undead miner
+kill	UndeadMiner	杀不死矿工	shā bùsǐ kuànggōng	kill an undead miner
 kill	GoblinWarrior	杀哥布林战士	shā gēbùlín zhànshì	kill a goblin warrior
 kill	GoblinArcher	杀哥布林弓箭手	shā gēbùlín gōngjiànshǒu	kill a goblin archer
-kill	GoblinSorcerer	杀哥布林巫师	shā gēbùlín wūshī	kill a goblin sorcerer
+kill	GoblinSorcerer	杀哥布林巫士	shā gēbùlín wūshì	kill a goblin sorcerer
 kill	Wolf	杀狼	shā láng	kill a wolf
 kill	Clown	杀小丑	shā xiǎochǒu	kill a clown
 kill	Parrot	杀鹦鹉	shā yīngwǔ	kill a parrot
 kill	PirateDeckhand	杀海盗	shā hǎidào	kill a pirate
-kill	GiantTortoise	杀巨龟	shā jùguī	kill a giant tortoise
+kill	GiantTortoise	杀巨型陆龟	shā jùxíng lùguī	kill a giant tortoise
 kill	Bee	杀蜜蜂	shā mìfēng	kill a bee
 kill	Squid	杀乌贼	shā wūzéi	kill a squid
 kill	Seagull	杀海鸥	shā hǎi'ōu	kill a seagull
@@ -351,15 +351,15 @@ kill	LadyBug	杀瓢虫	shā piáochóng	kill a ladybug
 kill	Firefly	杀萤火虫	shā yínghuǒchóng	kill a firefly
 kill	Seahorse	杀海马	shā hǎimǎ	kill a seahorse
 kill	BrainofCthulhu	打败克苏鲁之脑	dǎbài Kèsūlǔ zhī nǎo	defeat the Brain of Cthulhu
-kill	EaterofWorldsHead	打败世界吞噬者	dǎbài shìjiè tūnshìzhě	defeat the Eater of Worlds
+kill	EaterofWorldsHead	打败世界吞噬怪	dǎbài shìjiè tūnshìguài	defeat the Eater of Worlds
 kill	QueenSlimeBoss	打败史莱姆皇后	dǎbài shǐláimǔ huánghòu	defeat Queen Slime
-kill	Deerclops	打败独眼巨鹿	dǎbài dúyǎn jùlù	defeat Deerclops
+kill	Deerclops	打败鹿角怪	dǎbài lùjiǎoguài	defeat Deerclops
 kill	TheDestroyer	打败毁灭者	dǎbài huǐmièzhě	defeat the Destroyer
 kill	SkeletronPrime	打败机械骷髅王	dǎbài jīxiè kūlóu wáng	defeat Skeletron Prime
 kill	Retinazer	打败双子魔眼	dǎbài shuāngzǐ móyǎn	defeat the Twins
 kill	Plantera	打败世纪之花	dǎbài shìjì zhī huā	defeat Plantera
 kill	Golem	打败石巨人	dǎbài shíjùrén	defeat Golem
-kill	DukeFishron	打败猪鲨公爵	dǎbài zhūshā gōngjué	defeat Duke Fishron
+kill	DukeFishron	打败猪龙鱼公爵	dǎbài zhūlóngyú gōngjué	defeat Duke Fishron
 kill	HallowBoss	打败光之女皇	dǎbài guāng zhī nǚhuáng	defeat the Empress of Light
 kill	CultistBoss	打败邪教徒	dǎbài xiéjiàotú	defeat the Lunatic Cultist
 kill	MoonLordCore	打败月亮领主	dǎbài yuèliang lǐngzhǔ	defeat the Moon Lord
@@ -378,7 +378,7 @@ talk	Stylist	问发型师	wèn fàxíngshī	ask the stylist
 talk	GoblinTinkerer	问哥布林工匠	wèn gēbùlín gōngjiàng	ask the goblin tinkerer
 talk	Mechanic	问机械师	wèn jīxièshī	ask the mechanic
 talk	Wizard	问巫师	wèn wūshī	ask the wizard
-talk	Clothier	问裁缝	wèn cáifeng	ask the clothier
+talk	Clothier	问服装商	wèn fúzhuāngshāng	ask the clothier
 talk	OldMan	问老人	wèn lǎorén	ask the old man
 talk	TravellingMerchant	问旅商	wèn lǚshāng	ask the travelling merchant
 talk	BestiaryGirl	问动物学家	wèn dòngwùxuéjiā	ask the zoologist
@@ -387,7 +387,7 @@ talk	DD2Bartender	问酒馆老板	wèn jiǔguǎn lǎobǎn	ask the tavernkeep
 talk	Pirate	问海盗船长	wèn hǎidào chuánzhǎng	ask the pirate captain
 talk	SantaClaus	问圣诞老人	wèn shèngdàn lǎorén	ask Santa Claus
 talk	Princess	问公主	wèn gōngzhǔ	ask the princess
-talk	TaxCollector	问税务官	wèn shuìwùguān	ask the tax collector
+talk	TaxCollector	问税收官	wèn shuìshōuguān	ask the tax collector
 talk	WitchDoctor	问巫医	wèn wūyī	ask the witch doctor
 talk	TownCat	摸猫	mō māo	pet the cat
 talk	TownDog	摸狗	mō gǒu	pet the dog
@@ -421,15 +421,15 @@ fish	AtlanticCod	钓鳕鱼	diào xuěyú	catch a cod
 fish	Shrimp	钓虾	diào xiā	catch a shrimp
 fish	Flounder	钓比目鱼	diào bǐmùyú	catch a flounder
 fish	OldShoe	钓旧鞋子	diào jiù xiézi	catch an old shoe
-fish	TinCan	钓罐头	diào guàntou	catch a tin can
+fish	TinCan	钓锡罐	diào xīguàn	catch a tin can
 fish	FishingSeaweed	钓海草	diào hǎicǎo	catch seaweed
-fish	WoodenCrate	钓木箱	diào mùxiāng	catch a wooden crate
-fish	GoldenCrate	钓金箱	diào jīnxiāng	catch a golden crate
+fish	WoodenCrate	钓木匣	diào mùxiá	catch a wooden crate
+fish	GoldenCrate	钓金匣	diào jīnxiá	catch a golden crate
 
 # Eating, drinking and using things
 use	LesserHealingPotion	喝治疗药水	hē zhìliáo yàoshuǐ	drink a healing potion
 use	LesserManaPotion	喝魔力药水	hē mólì yàoshuǐ	drink a mana potion
-use	RecallPotion	喝回城药水	hē huíchéng yàoshuǐ	drink a recall potion
+use	RecallPotion	喝回忆药水	hē huíyì yàoshuǐ	drink a recall potion
 use	IronskinPotion	喝铁皮药水	hē tiěpí yàoshuǐ	drink an ironskin potion
 use	SwiftnessPotion	喝敏捷药水	hē mǐnjié yàoshuǐ	drink a swiftness potion
 use	BottledWater	喝水	hē shuǐ	drink water
@@ -468,22 +468,22 @@ wear	IronHelmet	戴铁头盔	dài tiě tóukuī	wear an iron helmet
 wear	SilverHelmet	戴银头盔	dài yín tóukuī	wear a silver helmet
 wear	GoldHelmet	戴金头盔	dài jīn tóukuī	wear a gold helmet
 wear	WoodHelmet	戴木头盔	dài mù tóukuī	wear a wooden helmet
-wear	MiningHelmet	戴矿工帽	dài kuànggōngmào	wear a mining helmet
+wear	MiningHelmet	戴挖矿头盔	dài wākuàng tóukuī	wear a mining helmet
 wear	DivingHelmet	戴潜水头盔	dài qiánshuǐ tóukuī	wear a diving helmet
 wear	Goggles	戴护目镜	dài hùmùjìng	wear goggles
 wear	WoodBreastplate	穿木胸甲	chuān mù xiōngjiǎ	wear a wooden breastplate
-wear	CopperChainmail	穿铜胸甲	chuān tóng xiōngjiǎ	wear copper chainmail
-wear	IronChainmail	穿铁胸甲	chuān tiě xiōngjiǎ	wear iron chainmail
-wear	SilverChainmail	穿银胸甲	chuān yín xiōngjiǎ	wear silver chainmail
-wear	GoldChainmail	穿金胸甲	chuān jīn xiōngjiǎ	wear gold chainmail
-wear	WoodGreaves	穿木护腿	chuān mù hùtuǐ	wear wooden greaves
-wear	CopperGreaves	穿铜护腿	chuān tóng hùtuǐ	wear copper greaves
-wear	IronGreaves	穿铁护腿	chuān tiě hùtuǐ	wear iron greaves
-wear	SilverGreaves	穿银护腿	chuān yín hùtuǐ	wear silver greaves
-wear	GoldGreaves	穿金护腿	chuān jīn hùtuǐ	wear gold greaves
-wear	HermesBoots	穿疾行靴	chuān jíxíngxuē	wear the Hermes boots
+wear	CopperChainmail	穿铜链甲	chuān tóng liànjiǎ	wear copper chainmail
+wear	IronChainmail	穿铁链甲	chuān tiě liànjiǎ	wear iron chainmail
+wear	SilverChainmail	穿银链甲	chuān yín liànjiǎ	wear silver chainmail
+wear	GoldChainmail	穿金链甲	chuān jīn liànjiǎ	wear gold chainmail
+wear	WoodGreaves	穿木护胫	chuān mù hùjìng	wear wooden greaves
+wear	CopperGreaves	穿铜护胫	chuān tóng hùjìng	wear copper greaves
+wear	IronGreaves	穿铁护胫	chuān tiě hùjìng	wear iron greaves
+wear	SilverGreaves	穿银护胫	chuān yín hùjìng	wear silver greaves
+wear	GoldGreaves	穿金护胫	chuān jīn hùjìng	wear gold greaves
+wear	HermesBoots	穿赫尔墨斯靴	chuān hè'ěrmòsī xuē	wear the Hermes boots
 wear	BandofRegeneration	戴再生手环	dài zàishēng shǒuhuán	wear the band of regeneration
-wear	LuckyHorseshoe	戴幸运马蹄铁	dài xìngyùn mǎtítiě	wear the lucky horseshoe
+wear	LuckyHorseshoe	戴幸运马掌	dài xìngyùn mǎzhǎng	wear the lucky horseshoe
 # Riding
 ride	Bunny	骑兔子	qí tùzi	ride a bunny
 ride	Slime	骑史莱姆	qí shǐláimǔ	ride a slime
@@ -497,39 +497,39 @@ ride	Minecart	坐矿车	zuò kuàngchē	ride a minecart
 ride	UFO	坐飞碟	zuò fēidié	ride a flying saucer
 # Harder enemies
 kill	SandSlime	杀沙史莱姆	shā shā shǐláimǔ	kill a sand slime
-kill	MotherSlime	杀史莱姆妈妈	shā shǐláimǔ māma	kill a mother slime
-kill	Tumbleweed	杀风滚草	shā fēnggǔncǎo	kill a tumbleweed
+kill	MotherSlime	杀史莱姆之母	shā shǐláimǔ zhī mǔ	kill a mother slime
+kill	Tumbleweed	杀愤怒翻滚怪	shā fènnù fāngǔnguài	kill an angry tumbler
 kill	BloodCrawler	杀血爬虫	shā xuè páchóng	kill a blood crawler
 kill	Crawdad	杀小龙虾	shā xiǎolóngxiā	kill a crawdad
 kill	Salamander	杀蝾螈	shā róngyuán	kill a salamander
 kill	GraniteGolem	杀花岗岩巨人	shā huāgāngyán jùrén	kill a granite golem
-kill	BlackRecluse	杀黑寡妇蜘蛛	shā hēi guǎfu zhīzhū	kill a black widow spider
+kill	BlackRecluse	杀黑隐士	shā hēi yǐnshì	kill a black recluse
 kill	GiantBat	杀巨型蝙蝠	shā jùxíng biānfú	kill a giant bat
 kill	Lavabat	杀熔岩蝙蝠	shā róngyán biānfú	kill a lava bat
 kill	RedDevil	杀红魔鬼	shā hóng móguǐ	kill a red devil
 kill	ArmoredSkeleton	杀装甲骷髅	shā zhuāngjiǎ kūlóu	kill an armored skeleton
 kill	SkeletonArcher	杀骷髅弓箭手	shā kūlóu gōngjiànshǒu	kill a skeleton archer
-kill	PossessedArmor	杀鬼盔甲	shā guǐ kuījiǎ	kill a possessed armor
+kill	PossessedArmor	杀装甲幻影魔	shā zhuāngjiǎ huànyǐngmó	kill a possessed armor
 kill	Corruptor	杀腐化者	shā fǔhuàzhě	kill a corruptor
-kill	ChaosElemental	杀混沌元素	shā hùndùn yuánsù	kill a chaos elemental
-kill	IceGolem	杀冰巨人	shā bīng jùrén	kill an ice golem
-kill	AnglerFish	杀鮟鱇鱼	shā ānkāngyú	kill an angler fish
+kill	ChaosElemental	杀混沌精	shā hùndùnjīng	kill a chaos elemental
+kill	IceGolem	杀冰雪巨人	shā bīngxuě jùrén	kill an ice golem
+kill	AnglerFish	杀琵琶鱼	shā pípayú	kill an angler fish
 kill	GreenJellyfish	杀绿水母	shā lǜ shuǐmǔ	kill a green jellyfish
-kill	Lihzahrd	杀蜥蜴人	shā xīyìrén	kill a lihzahrd
+kill	Lihzahrd	杀丛林蜥蜴	shā cónglín xīyì	kill a lihzahrd
 kill	FlyingSnake	杀飞蛇	shā fēishé	kill a flying snake
 kill	Paladin	杀圣骑士	shā shèngqíshì	kill a paladin
 kill	Necromancer	杀死灵法师	shā sǐlíng fǎshī	kill a necromancer
 kill	Vampire	杀吸血鬼	shā xīxuèguǐ	kill a vampire
 kill	Reaper	杀死神	shā sǐshén	kill a reaper
 kill	PirateCaptain	杀海盗船长	shā hǎidào chuánzhǎng	kill a pirate captain
-kill	Mothron	打败巨蛾	dǎbài jù'é	defeat Mothron
+kill	Mothron	打败蛾怪	dǎbài éguài	defeat Mothron
 kill	Pumpking	打败南瓜王	dǎbài nánguā wáng	defeat the Pumpking
 kill	IceQueen	打败冰雪女王	dǎbài bīngxuě nǚwáng	defeat the Ice Queen
 kill	MartianSaucer	打败火星飞碟	dǎbài huǒxīng fēidié	defeat the Martian saucer
 # Hardmode materials
 pickup	SoulofFlight	捡飞翔之魂	jiǎn fēixiáng zhī hún	pick up a soul of flight
-pickup	CrystalShard	捡水晶碎片	jiǎn shuǐjīng suìpiàn	pick up a crystal shard
-pickup	CursedFlame	捡诅咒火焰	jiǎn zǔzhòu huǒyàn	pick up a cursed flame
+pickup	CrystalShard	捡水晶碎块	jiǎn shuǐjīng suìkuài	pick up a crystal shard
+pickup	CursedFlame	捡诅咒焰	jiǎn zǔzhòuyàn	pick up a cursed flame
 pickup	Ichor	捡灵液	jiǎn língyè	pick up ichor
 pickup	HallowedBar	捡神圣锭	jiǎn shénshèngdìng	pick up a hallowed bar
 craft	CobaltBar	炼钴锭	liàn gǔdìng	smelt a cobalt bar
@@ -538,14 +538,14 @@ craft	AdamantiteBar	炼精金锭	liàn jīngjīndìng	smelt an adamantite bar
 craft	ChlorophyteBar	炼叶绿锭	liàn yèlǜdìng	smelt a chlorophyte bar
 craft	MythrilAnvil	做秘银砧	zuò mìyínzhēn	make a mythril anvil
 wear	TinHelmet	戴锡头盔	dài xī tóukuī	wear a tin helmet
-wear	TinChainmail	穿锡胸甲	chuān xī xiōngjiǎ	wear tin chainmail
-wear	TinGreaves	穿锡护腿	chuān xī hùtuǐ	wear tin greaves
+wear	TinChainmail	穿锡链甲	chuān xī liànjiǎ	wear tin chainmail
+wear	TinGreaves	穿锡护胫	chuān xī hùjìng	wear tin greaves
 wear	LeadHelmet	戴铅头盔	dài qiān tóukuī	wear a lead helmet
-wear	LeadChainmail	穿铅胸甲	chuān qiān xiōngjiǎ	wear lead chainmail
-wear	LeadGreaves	穿铅护腿	chuān qiān hùtuǐ	wear lead greaves
+wear	LeadChainmail	穿铅链甲	chuān qiān liànjiǎ	wear lead chainmail
+wear	LeadGreaves	穿铅护胫	chuān qiān hùjìng	wear lead greaves
 wear	TungstenHelmet	戴钨头盔	dài wū tóukuī	wear a tungsten helmet
-wear	TungstenChainmail	穿钨胸甲	chuān wū xiōngjiǎ	wear tungsten chainmail
-wear	TungstenGreaves	穿钨护腿	chuān wū hùtuǐ	wear tungsten greaves
+wear	TungstenChainmail	穿钨链甲	chuān wū liànjiǎ	wear tungsten chainmail
+wear	TungstenGreaves	穿钨护胫	chuān wū hùjìng	wear tungsten greaves
 wear	PlatinumHelmet	戴铂金头盔	dài bójīn tóukuī	wear a platinum helmet
-wear	PlatinumChainmail	穿铂金胸甲	chuān bójīn xiōngjiǎ	wear platinum chainmail
-wear	PlatinumGreaves	穿铂金护腿	chuān bójīn hùtuǐ	wear platinum greaves
+wear	PlatinumChainmail	穿铂金链甲	chuān bójīn liànjiǎ	wear platinum chainmail
+wear	PlatinumGreaves	穿铂金护胫	chuān bójīn hùjìng	wear platinum greaves

@@ -26,8 +26,8 @@ The references were only read. Nothing from them is included in the mod.
 
 ### Results
 
-- **Characters.** All Simplified. The one exception is deliberate: 鮟鱇鱼 (angler fish). Its Simplified forms
-  (𩽾𩾌) are in almost no font, and mainland text normally writes 鮟鱇.
+- **Characters.** All Simplified. (鮟鱇鱼, angler fish, was the one exception; since 0.9.5 the mod uses the
+  game's own name for it, 琵琶鱼.)
 - **Pinyin of the 528 words against CC-CEDICT.** 320 are in the dictionary with exactly our reading. 199 are
   compounds it does not list (铜头盔, 史莱姆王), built from characters whose readings it confirms. The rest:
 
@@ -123,10 +123,10 @@ Other checks: all 1,597 recordings decode with the game's audio library; none cl
 
 | Grade | Recordings | Meaning | Effect in the game |
 |---|---|---|---|
-| mute | 7 words (30 before the second voice) | one or two syllables, and no recogniser could find the word in it | not played |
-| unclear | 69 (39 words, 21 phrases, 6 sentences, 3 conversation lines; 153 before) | fewer than two recognisers heard it exactly | played, but never used for a listening question |
-| tones | 507 (482 before) | heard right, tones not confirmed | played and used for "listen, what does it mean?", but not for "listen, which tones?" |
-| good | 1,014 (932 before) | heard right and tones confirmed | everything |
+| mute | 2 words (30 before the second voice) | one or two syllables, and no recogniser could find the word in it | not played |
+| unclear | 43 (10 words, 24 phrases, 6 sentences, 3 conversation lines; 153 before) | fewer than two recognisers heard it exactly | played, but never used for a listening question |
+| tones | 514 (482 before) | heard right, tones not confirmed | played and used for "listen, what does it mean?", but not for "listen, which tones?" |
+| good | 1,038 (932 before) | heard right and tones confirmed | everything |
 
 A phrase spoken word by word (a counted phrase such as 捡三块石头) is now only spoken if all of its words can
 be played. Every muted word is still heard inside its phrases, which are clear.
@@ -168,8 +168,36 @@ Two costs. The teacher now has two voices, which no measurement here can judge; 
 the change is jarring. And the second voice's training data (the Data Baker corpus) is licensed for
 non-commercial use only, which the README states next to the voice credits.
 
+## Afterwards: the game's own names, and retakes (0.9.5)
+
+**Names.** The 104 differences from the game's Simplified Chinese names were each decided, after looking every
+name up again by its exact game id (the first comparison had matched a few to unrelated entries). The rule: a
+thing that exists only in the game takes the game's name; an everyday thing keeps the everyday word a learner
+needs. 59 words changed, and with them 60 phrases:
+
+- enemies, bosses and townspeople: 鸟妖 (was 鹰身女妖), 幻灵, 蠕虫, 蛇发女妖, 食人怪, 冰雪史莱姆, 冰雪蝙蝠, 冰雪巨人,
+  暗黑法师, 不死矿工, 哥布林巫士, 巨型陆龟, 史莱姆之母, 愤怒翻滚怪, 黑隐士, 装甲幻影魔, 混沌精, 琵琶鱼, 丛林蜥蜴,
+  蛾怪, 世界吞噬怪, 鹿角怪, 猪龙鱼公爵, 服装商, 税收官;
+- items: 篝火, 控制杆, 链条, 可疑眼球, 金冠, 烈焰箭, 幌菊, 暗影之魂, 锡罐, 木匣, 金匣, 回忆药水, 挖矿头盔,
+  赫尔墨斯靴, 幸运马掌, 水晶碎块, 诅咒焰, and all armour as 链甲 (was 胸甲) and 护胫 (was 护腿).
+
+Kept on purpose, although the game says otherwise: 石头, 沙子, 木头, 黏土, 淤泥, 砂岩, 云, 冰块 (the game names
+the block: 石块, 木材, ...); 兔子 (兔兔), 秃鹫 (秃鹰), 比目鱼 (偏口鱼), 橡子 (橡实); 箱子, 瓶子, 水桶, 牌子, 鱼竿, 飞刀,
+啤酒, 南瓜派; the plain 铁剑/金剑/银剑 and 铁甲; the gems as 红宝石, 蓝宝石, 绿宝石, 紫水晶 (the game transliterates
+two of them: 鲁比, 萨菲); and 双子魔眼 for the Twins. The 68 names that are a shorter or longer form of the game's
+(土 for 土块) were left alone. The new readings were checked like the rest: three (控制杆 gǎn, 蛇发女妖 fà, 琵琶鱼
+pa) needed a line in the pronunciation overrides, and the engine now reads all 1,597 lines as written. A learned
+word that was renamed starts again in the dictionary.
+
+**Retakes.** `scripts/audit/retake.py` gave every word still graded unclear or mute up to twelve takes in the
+second voice and kept the first take graded good (or the best, if better than what was there). 43 of 54 improved.
+Word grades are now **2 mute (凿, 东西), 10 unclear, 185 tones, 331 good**, and 173 words are in the second voice.
+Heard right by two or more recognisers: one-syllable words 97%, two-syllable 97%, longer 99%. Choosing the best
+of several takes with the same recognisers that grade them flatters these figures a little: some takes pass by
+luck. Phrases have 24 unclear (was 21): three of the new names are harder for the recognisers.
+
 ## Still open
 
-1. **Single-word recordings.** Much improved by the second voice (above), but 7 words are still silent in the
-   dictionary and 39 are doubtful in both voices.
+1. **Single-word recordings.** Much improved by the second voice (above), but 2 words are still silent in the
+   dictionary and 10 are doubtful in both voices.
 2. **A native speaker's ear and eye.** Nothing here replaces it.

@@ -263,9 +263,9 @@ silent until you generate its clip (see below). A bad line is skipped and report
 The voice is synthetic: 1,597 clips (every phrase, every word, an "I did it" sentence for every action
 phrase, the teacher's ten greetings and the 43 lines of her conversations) made with open-source text-to-speech run locally, and stored in
 `ChineseTerraria/Sounds`. There are two voices. The main one, Kokoro (Apache License 2.0), says every phrase,
-sentence and conversation line and most words. A second one says 142 single words the main voice could not say
+sentence and conversation line and most words. A second one says 173 single words the main voice could not say
 clearly (see below): a Matcha-TTS model trained on the Data Baker corpus, **which is licensed for non-commercial
-use only**. This mod is free; anyone who wants to sell something built on it must first regenerate those 142
+use only**. This mod is free; anyone who wants to sell something built on it must first regenerate those 173
 clips with another voice (`scripts/voice/second-voice-words.txt` lists them). The other sentence patterns are shown but not spoken, and a counted phrase is spoken
 word by word from the word clips. The clips are compressed harder than before (about a quarter smaller each;
 a clip this short is mostly file header, so there is little more to gain), which keeps the download at about
@@ -284,15 +284,17 @@ sound before or after the word and let the tone fall.
 
 So every word was also said by the second voice and judged the same way, and the second voice was given a word
 only where the evidence favoured it: a one-syllable word it was heard saying correctly, or a longer word whose
-main recording was unclear while its own was not (142 words in all; `scripts/audit/second_voice.py`). Measured
-again on the clips as shipped, one-syllable words are now heard right 83% of the time (was 25%) and
-two-syllable words 92% (was 76%). Changing voice mid-lesson is the price: a word clicked in the dictionary, or
+main recording was unclear while its own was not (`scripts/audit/second_voice.py`). The words still unclear after that were retaken: the
+second voice never says a word quite the same way twice, so each got up to twelve takes and the first one the
+recognisers understood was kept (`scripts/audit/retake.py`; 173 words in all are now in the second voice). On the
+clips as shipped, one- and two-syllable words are now heard right 97% of the time (were 25% and 76%); keeping
+the best of several takes flatters that figure a little. Changing voice mid-lesson is the price: a word clicked in the dictionary, or
 a counted phrase spoken word by word, may be in a slightly different voice from the phrase around it.
 
 The mod still uses the audit's result (`Data/clip-audit.tsv`):
 
-- 7 word clips nobody could make out in either voice are not played at all (was 30);
-- a clip that fewer than two recognisers heard correctly (39 words, was 123) is never used for a listening question;
+- 2 word clips nobody could make out in either voice (凿 and 东西) are not played at all (was 30);
+- a clip that fewer than two recognisers heard correctly (10 words, was 123) is never used for a listening question;
 - the tone-listening question only uses clips whose tones the tone recogniser confirmed.
 
 You still hear every one of those words inside its phrases, which are clear. No person has listened to the
@@ -344,8 +346,11 @@ Things to try in the game, since they could not be tried while writing the mod:
       ends with a score in chat and the reward. Afterwards the button reads *Quiz me* until the next day.
 - [ ] Picking up two different things at once shows both lines, the newer under the older (up to three), and
       both are spoken one after the other.
-- [ ] In the dictionary, 挖 is silent when clicked (its single-word clip failed the audit in both voices) while
-      挖石头 is spoken. 水, 土 and 十 are spoken clearly, in the second voice, at about the same loudness as the first. 东西 inside 买东西 sounds like *dōngxi*, with a light second syllable.
+- [ ] With the game's own language set to Chinese, enemy and item names match the mod's for game-specific
+      things (鸟妖 harpy, 篝火 campfire, 铜链甲 copper chainmail, 鹿角怪 Deerclops); everyday things keep the
+      everyday word (石头, 木头, 兔子).
+- [ ] In the dictionary, 凿 is silent when clicked (its single-word clip failed the audit in both voices) while
+      凿冰 is spoken. 挖, 水, 土 and 十 are spoken clearly, in the second voice, at about the same loudness as the first. 东西 inside 买东西 sounds like *dōngxi*, with a light second syllable.
 - [ ] The counter question's answer reads *yí kuài shítou* (not *yī*), and 一起 is shown as *yìqǐ*.
 - [ ] At Scholar, a Tone listening question shows "? ? ?", plays the word, and offers four pinyin spellings that
       differ in one tone mark only.

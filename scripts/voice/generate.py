@@ -22,6 +22,9 @@ another voice, a Matcha-TTS model trained on the Data Baker corpus (that corpus 
         --word-voice=path/to/matcha-icefall-zh-baker --vocoder=path/to/vocos-22khz-univ.onnx
 Without --word-voice those words are left as they are. scripts/audit/second_voice.py decides which words are listed.
 
+A clip is named after its phrase, not its text: after changing a phrase's Chinese, delete its clips in Sounds/Phrases
+and Sounds/Sentences (or use --all), or the old recording stays.
+
 pronunciation-overrides.txt fixes words the voice's dictionary reads wrongly (for example 种 as zhǒng instead of
 zhòng in 种向日葵). Add a line there, in the dictionary's own notation, if you hear a wrong reading.
 """
