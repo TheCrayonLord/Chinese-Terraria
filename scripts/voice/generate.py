@@ -14,10 +14,19 @@ Run from the repository root:
     python3 scripts/voice/generate.py path/to/kokoro-multi-lang-v1_1            # only what has no clip yet
     python3 scripts/voice/generate.py path/to/kokoro-multi-lang-v1_1 --all      # everything again
 
+Second voice: Kokoro says one-syllable words badly, so the words listed in second-voice-words.txt are said by
+another voice, a Matcha-TTS model trained on the Data Baker corpus (that corpus is for NON-COMMERCIAL use only):
+    curl -LO https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/matcha-icefall-zh-baker.tar.bz2
+    curl -LO https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models/vocos-22khz-univ.onnx
+    python3 scripts/voice/generate.py path/to/kokoro-multi-lang-v1_1 \
+        --word-voice=path/to/matcha-icefall-zh-baker --vocoder=path/to/vocos-22khz-univ.onnx
+Without --word-voice those words are left as they are. scripts/audit/second_voice.py decides which words are listed.
+
 pronunciation-overrides.txt fixes words the voice's dictionary reads wrongly (for example 种 as zhǒng instead of
 zhòng in 种向日葵). Add a line there, in the dictionary's own notation, if you hear a wrong reading.
 """
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -95,6 +104,68 @@ def make_tts(model_dir):
     return sherpa_onnx.OfflineTts(config)
 
 
+def second_voice_words():
+    """The words the second voice says."""
+    path = os.path.join(HERE, "second-voice-words.txt")
+    if not os.path.exists(path):
+        return set()
+    return {line.strip() for line in open(path, encoding="utf-8") if line.strip() and not line.startswith("#")}
+
+
+def word_readings():
+    """{word: its syllables as the second voice writes them}: tone as a number, none for the neutral tone, v for ü,
+    and a third tone before another third tone written as the second tone it is spoken with."""
+    import unicodedata
+    marks = {"\u0304": "1", "\u0301": "2", "\u030c": "3", "\u0300": "4"}
+    readings = {}
+    for row in rows("words.tsv"):
+        syllables = []
+        for syllable in row[2].split():
+            plain, tone = "", ""
+            for ch in unicodedata.normalize("NFD", syllable.lower()):
+                if ch in marks:
+                    tone = marks[ch]
+                elif ch == "\u0308":
+                    plain = plain[:-1] + "v"
+                else:
+                    plain += ch
+            syllables.append([plain, tone])
+        for a, b in zip(syllables, syllables[1:]):
+            if a[1] == "3" and b[1] == "3":
+                a[1] = "2"
+        readings[row[0]] = " ".join(a + t for a, t in syllables)
+    return readings
+
+
+def make_word_voice(model_dir, vocoder, work_dir):
+    """The second voice, made to read every word in words.tsv exactly as words.tsv writes it."""
+    readings = word_readings()
+    lexicon = os.path.join(work_dir, "lexicon.txt")
+    with open(lexicon, "w", encoding="utf-8") as out:
+        for line in open(os.path.join(model_dir, "lexicon.txt"), encoding="utf-8"):
+            if line.split(" ", 1)[0] not in readings:
+                out.write(line)
+        for word, reading in readings.items():
+            out.write(word + " " + reading + "\n")
+    config = sherpa_onnx.OfflineTtsConfig(
+        model=sherpa_onnx.OfflineTtsModelConfig(
+            matcha=sherpa_onnx.OfflineTtsMatchaModelConfig(
+                acoustic_model=os.path.join(model_dir, "model-steps-3.onnx"), vocoder=vocoder, lexicon=lexicon,
+                tokens=os.path.join(model_dir, "tokens.txt")),
+            num_threads=4),
+        max_num_sentences=1)
+    if not config.validate():
+        sys.exit("The second voice's model folder is incomplete: " + model_dir)
+    return sherpa_onnx.OfflineTts(config)
+
+
+def say_word(word_voice, word):
+    """One word in the second voice. The full stop makes it end the word as it would end a sentence."""
+    audio = word_voice.generate(word + "。", sid=0, speed=SPEED)
+    # At the same peak this voice sounds about 2 dB louder than the main one, so it is turned down to match.
+    return tidy(audio.samples, audio.sample_rate) * 0.79, audio.sample_rate
+
+
 def tidy(samples, rate):
     """Trim silence, leave a short pause at each end, and bring every clip to the same loudness."""
     samples = np.asarray(samples, dtype=np.float32)
@@ -116,10 +187,14 @@ def write_ogg(path, samples, rate):
             w.setsampwidth(2)
             w.setframerate(rate)
             w.writeframes((np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-c:a", "libvorbis", "-q:a", "1",
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ar", "24000", "-c:a", "libvorbis", "-q:a", "1",
                         "-map_metadata", "-1", "-fflags", "+bitexact", path], check=True)
     finally:
         os.unlink(wav)
+
+
+def option(name):
+    return next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith(name + "=")), None)
 
 
 def main():
@@ -128,18 +203,30 @@ def main():
         sys.exit(__doc__)
     everything = "--all" in sys.argv
     tts = make_tts(args[0])
+    second = second_voice_words()
+    work_dir = tempfile.mkdtemp()
+    word_voice = make_word_voice(option("--word-voice"), option("--vocoder"), work_dir) if option("--word-voice") else None
 
     for folder, wanted in wanted_clips().items():
         out = os.path.join(SOUNDS, folder)
         os.makedirs(out, exist_ok=True)
-        made = 0
+        made = skipped = 0
         for name, hanzi in wanted.items():
             path = os.path.join(out, name + ".ogg")
             if os.path.exists(path) and not everything:
                 continue
-            audio = tts.generate(hanzi, sid=SPEAKER, speed=SPEED)
-            write_ogg(path, tidy(audio.samples, audio.sample_rate), audio.sample_rate)
+            if folder == "Words" and hanzi in second:
+                if word_voice is None:
+                    skipped += 1
+                    continue
+                samples, rate = say_word(word_voice, hanzi)
+            else:
+                audio = tts.generate(hanzi, sid=SPEAKER, speed=SPEED)
+                samples, rate = tidy(audio.samples, audio.sample_rate), audio.sample_rate
+            write_ogg(path, samples, rate)
             made += 1
+        if skipped:
+            print(f"{folder}: {skipped} words belong to the second voice and were left alone (no --word-voice given)")
 
         removed = 0
         for file in os.listdir(out):
@@ -147,6 +234,7 @@ def main():
                 os.remove(os.path.join(out, file))
                 removed += 1
         print(f"{folder}: {made} clips made, {removed} old clips removed, {len(wanted)} in total", flush=True)
+    shutil.rmtree(work_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":

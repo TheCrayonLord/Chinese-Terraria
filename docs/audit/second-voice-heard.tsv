@@ -1,0 +1,529 @@
+# word recording	Chinese	written	SenseVoice heard	Paraformer heard	tone recogniser heard	second voice	main voice	said by
+Words/w_6316	挖	wa1	哇	花	hua1	unclear	mute	main
+Words/w_571F	土	tu3	土	土	tu3	good	unclear	second
+Words/w_77F3_5934	石头	shi2 tou5	石头	石扣	shi2 tou5	good	good	main
+Words/w_8349_5730	草地	cao3 di4	草地	草地	cao3 di4	good	good	main
+Words/w_780D	砍	kan3	谈	谈	tan2	mute	unclear	main
+Words/w_6811	树	shu4	树	树	shu4	good	mute	second
+Words/w_6C99_5B50	沙子	sha1 zi5	沙子	沙子子	sha1 he2 zi5	unclear	good	main
+Words/w_9ECF_571F	黏土	nian2 tu3	粘土	粘土	nian2 tu2	tones	tones	main
+Words/w_6CE5	泥	ni2	你	你	ni3	tones	unclear	second
+Words/w_96EA	雪	xue3	雪	血	shi4	tones	unclear	second
+Words/w_51FF	凿	zao2	走	走	cong2	mute	mute	main
+Words/w_51B0	冰	bing1	冰	冰	bing1	good	unclear	second
+Words/w_94DC_77FF	铜矿	tong2 kuang4	铜框	同框	tong2 kuang4	good	unclear	second
+Words/w_9521_77FF	锡矿	xi1 kuang4	希矿	西矿	qi1 kuang4	tones	tones	main
+Words/w_94C1_77FF	铁矿	tie3 kuang4	铁矿	铁矿	tie3 kuang4	good	good	main
+Words/w_94C5_77FF	铅矿	qian1 kuang4	铅况	签框	qian1 kuang4	good	good	main
+Words/w_94F6_77FF	银矿	yin2 kuang4	银控	银矿	yin2 kuang4	good	unclear	second
+Words/w_94A8_77FF	钨矿	wu1 kuang4	悟控	木况	bu4 kuang4	mute	tones	main
+Words/w_91D1_77FF	金矿	jin1 kuang4	金矿	金矿	jin1 kuang4	good	unclear	second
+Words/w_94C2_91D1_77FF	铂金矿	bo2 jin1 kuang4	铂金矿	铂金矿	bo2 jing1 hou4	tones	tones	main
+Words/w_9B54_77FF	魔矿	mo2 kuang4	魔后	国矿	wo3 hao4	mute	unclear	main
+Words/w_7329_7EA2_77FF	猩红矿	xing1 hong2 kuang4	星红框	星红框	xing1 hong2 kuang4	good	unclear	second
+Words/w_9668_77F3	陨石	yun3 shi2	陨石	陨石	yue4 shi2	tones	mute	second
+Words/w_72F1_77F3	狱石	yu4 shi2	玉石	玉石	yu4 shi2	good	tones	main
+Words/w_9ED1_66DC_77F3	黑曜石	hei1 yao4 shi2	黑曜石	黑曜石	hei1 yao4 shi2	good	tones	main
+Words/w_7070_70EC	灰烬	hui1 jin4	归烬	灰进	gui1 jin4	unclear	tones	main
+Words/w_6E05_9664	清除	qing1 chu2	清除	清除	qing1 chu2	good	tones	main
+Words/w_8718_86DB_7F51	蜘蛛网	zhi1 zhu1 wang3	蜘蛛网	蜘蛛网	zhi1 zhong1 wang3	tones	tones	main
+Words/w_6253_788E	打碎	da3 sui4	打碎	打碎	da3 sui4	good	tones	main
+Words/w_7F50_5B50	罐子	guan4 zi5	罐子	罐子	guan1 zi5	tones	unclear	second
+Words/w_5272	割	ge1	歌	哥	ge1	good	unclear	second
+Words/w_8349	草	cao3	草	草	cao3	good	good	second
+Words/w_751F_547D_6C34_6676	生命水晶	sheng1 ming4 shui3 jing1	生命水晶	生命水晶	sheng1 ming4 shui3 jing1	good	tones	main
+Words/w_84DD_5B9D_77F3	蓝宝石	lan2 bao3 shi2	蓝宝石	蓝宝石	lan2 bao3 shi2	good	tones	main
+Words/w_7EA2_5B9D_77F3	红宝石	hong2 bao3 shi2	红宝石	红宝石	hong2 bao3 shi2	good	good	main
+Words/w_7EFF_5B9D_77F3	绿宝石	lv4 bao3 shi2	绿宝石	绿宝石	lv4 bao3 shi2	good	good	main
+Words/w_9EC4_7389	黄玉	huang2 yu4	黄玉	黄玉	huang2 yu4	good	good	main
+Words/w_7D2B_6C34_6676	紫水晶	zi3 shui3 jing1	水晶	个水晶	shui3 jing1	unclear	tones	main
+Words/w_94BB_77F3	钻石	zuan4 shi2	钻石	钻石	zai4 shi2	tones	good	main
+Words/w_6DE4_6CE5	淤泥	yu1 ni2	淤泥	淤泥	yu3 ni3	tones	mute	second
+Words/w_7802_5CA9	砂岩	sha1 yan2	沙盐	砂盐	sha1 yan2	good	good	main
+Words/w_82B1_5C97_5CA9	花岗岩	hua1 gang1 yan2	花岗岩	花岗炎	hua1 gang1 yan2	good	tones	main
+Words/w_5927_7406_77F3	大理石	da4 li3 shi2	大理石	大理石	da4 li3 shi2	good	tones	main
+Words/w_4ED9_4EBA_638C	仙人掌	xian1 ren2 zhang3	仙人掌	仙人掌	xian1 ren2 zhang3	good	good	main
+Words/w_9ED1_6A80_77F3	黑檀石	hei1 tan2 shi2	黑檀石	黑磐石	hei1 tan2 shi2	good	tones	main
+Words/w_7329_7EA2_77F3	猩红石	xing1 hong2 shi2	青红石	兴红石	xin1 hong2 shi2	unclear	unclear	main
+Words/w_4E1B_6797_8349	丛林草	cong2 lin2 cao3	丛林草	丛林草	cong2 lin2 cao3	good	good	main
+Words/w_8702_5DE2	蜂巢	feng1 chao2	宫潮	公潮	gong1 chao2	mute	good	main
+Words/w_6697_5F71_73E0	暗影珠	an4 ying3 zhu1	暗影珠	暗影珠	an4 ying3 zhu1	good	tones	main
+Words/w_4E91	云	yun2	云	云	yun2	good	mute	second
+Words/w_85E4_8513	藤蔓	teng2 wan4	藤蔓	疼腕	teng2 wan4	good	tones	main
+Words/w_6458	摘	zhai1	摘	真	zhai1	good	mute	second
+Words/w_5411_65E5_8475	向日葵	xiang4 ri4 kui2	向日葵	向日葵	xiang4 ri4 kui2	good	good	main
+Words/w_5357_74DC	南瓜	nan2 gua1	南瓜	南瓜	nan2 gua1	good	good	main
+Words/w_94B4_77FF	钴矿	gu3 kuang4	苦况	苦旷	ku3 kuang4	mute	unclear	main
+Words/w_79D8_94F6_77FF	秘银矿	mi4 yin2 kuang4	密云矿	密云矿	mi4 ying2 kuang4	unclear	unclear	main
+Words/w_7CBE_91D1_77FF	精金矿	jing1 jin1 kuang4	精晶控	金金矿	jing1 jin1 hou4	unclear	unclear	main
+Words/w_53F6_7EFF_77FF	叶绿矿	ye4 lv4 kuang4	叶绿矿	叶绿矿	ye4 lv4 kuang1	tones	tones	main
+Words/w_63D2	插	cha1	叉	差	cha1	good	mute	second
+Words/w_706B_628A	火把	huo3 ba3	锅巴	锅巴	guo2 bo5	mute	tones	main
+Words/w_653E	放	fang4	放	放	fang4	good	good	main (its shipped recording graded worse on the final audit)
+Words/w_6728_5934	木头	mu4 tou5	木头	木头	meng4 tou2	tones	unclear	second
+Words/w_571F_5757	土块	tu3 kuai4	土块	土块	tu3 kuai4	good	good	main
+Words/w_5DE5_4F5C_53F0	工作台	gong1 zuo4 tai2	工作台	工作台	gong1 zuo4 tai2	good	good	main
+Words/w_7194_7089	熔炉	rong2 lu2	熔炉	熔炉	rong2 long2	tones	good	main
+Words/w_94C1_7827	铁砧	tie3 zhen1	撇针	铁针	tie3 zhen1	good	unclear	second
+Words/w_6905_5B50	椅子	yi3 zi5	椅子	椅子	yi3 zi5	good	mute	second
+Words/w_684C_5B50	桌子	zhuo1 zi5	桌子	桌子	zhuo1 zi5	good	tones	main
+Words/w_88C5	装	zhuang1	装	装	zhuang1	good	unclear	second
+Words/w_95E8	门	men2	门	门	men2	good	unclear	second
+Words/w_7BB1_5B50	箱子	xiang1 zi5	箱子	箱子	xiang1 zi5	good	tones	main
+Words/w_642D	搭	da1	八	八	ba4	mute	unclear	main
+Words/w_5E73_53F0	平台	ping2 tai2	平台	平台	ping2 tai2	good	good	main
+Words/w_5E8A	床	chuang2	成	床	chuang2	good	good	second
+Words/w_751F	生	sheng1	生	生	sheng1	good	unclear	second
+Words/w_8425_706B	营火	ying2 huo3	萤火	萤火	yuan2 huo3	tones	good	main
+Words/w_6302	挂	gua4	挂	挂	gua4	good	mute	second
+Words/w_7EF3_5B50	绳子	sheng2 zi5	绳子	绳子	sheng2 zi5	good	good	main
+Words/w_780C	砌	qi4	气	气	qi4	good	mute	second
+Words/w_7816	砖	zhuan1	砖	专	zhuan1	good	mute	second
+Words/w_73BB_7483	玻璃	bo1 li5	波段	波段	bo1 dun4	mute	good	main
+Words/w_79CD	种	zhong4	重	重	zhong4	good	good	second
+Words/w_7ACB	立	li4	利	力	li4	good	unclear	second
+Words/w_724C_5B50	牌子	pai2 zi5	牌子	牌子	pai2 zi5	good	good	main
+Words/w_4E66_67B6	书架	shu1 jia4	书架	书架	shu1 jia4	good	tones	main
+Words/w_952F_6728_673A	锯木机	ju4 mu4 ji1	锯母机	锯木机	ji4 mu4 ji1	tones	good	main
+Words/w_7EC7_5E03_673A	织布机	zhi1 bu4 ji1	织布机	织布机	zhi1 bu4 ji1	good	tones	main
+Words/w_74F6_5B50	瓶子	ping2 zi5	瓶子	瓶子	ping2 zi5	good	good	main
+Words/w_9505	锅	guo1	锅	锅	guo1	good	unclear	second
+Words/w_9152_6876	酒桶	jiu3 tong3	酒桶	酒痛	jiu3 tong4	tones	tones	main
+Words/w_70B9	点	dian3	电	点	dian4	tones	unclear	second
+Words/w_8721_70DB	蜡烛	la4 zhu2	蜡烛	蜡烛	la4 zhu2	good	good	main
+Words/w_65D7_5B50	旗子	qi2 zi5	其次	其次	qi2 ci4	mute	good	main
+Words/w_96D5_50CF	雕像	diao1 xiang4	雕像	标像	biao3 xiang4	unclear	tones	main
+Words/w_94FA	铺	pu1	扑	扑	pu1	good	mute	second
+Words/w_8F68_9053	轨道	gui3 dao4	轨道	轨道	gui3 dao4	good	good	main
+Words/w_62C9_6746	拉杆	la1 gan3	拉杆	拉杆	la1 gan3	good	tones	main
+Words/w_5B58_94B1_7F50	存钱罐	cun2 qian2 guan4	存钱罐	存钱罐	cong2 qian2 guan4	tones	good	main
+Words/w_6D74_7F38	浴缸	yu4 gang1	浴缸	浴缸	yu4 gang1	good	unclear	second
+Words/w_94A2_7434	钢琴	gang1 qin2	钢琴	钢琴	gang1 qin2	good	tones	main
+Words/w_68B3_5986_53F0	梳妆台	shu1 zhuang1 tai2	梳妆台	梳妆台	shu1 zhuang1 tai2	good	tones	main
+Words/w_6C34_69FD	水槽	shui3 cao2	水淘	水桃	shui3 tao2	mute	tones	main
+Words/w_706F	灯	deng1	灯	东	deng1	good	tones	main (its shipped recording graded worse on the final audit)
+Words/w_505A	做	zuo4	坐	做	zuo4	good	good	second
+Words/w_6728_5251	木剑	mu4 jian4	木剑	墨剑	mo4 jian4	unclear	good	main
+Words/w_6728_5F13	木弓	mu4 gong1	木工	木工	mu4 gong1	good	tones	main
+Words/w_6728_7BAD	木箭	mu4 jian4	木剑	木剑	mu4 jian4	good	good	main
+Words/w_6728_9524	木锤	mu4 chui2	木锤	木锤	mo4 chui2	tones	good	main
+Words/w_94DC_9550	铜镐	tong2 gao3	同稿	同稿	tong2 gao3	good	good	main
+Words/w_94DC_65A7	铜斧	tong2 fu3	同府	同府	tong2 fu3	good	tones	main
+Words/w_94DC_77ED_5251	铜短剑	tong2 duan3 jian4	同短见	同短件	tong2 ban3 jian4	tones	good	main
+Words/w_94C1_9550	铁镐	tie3 gao3	铁狗	铁镐	tie3 dao3	unclear	good	main
+Words/w_94C1_5251	铁剑	tie3 jian4	铁剑	铁剑	tie3 jie3	tones	unclear	second
+Words/w_91D1_9550	金镐	jin1 gao3	金搞	精稿	jing1 gao3	unclear	unclear	main
+Words/w_6728_95E8	木门	mu4 men2	木门	木门	mu4 men2	good	tones	main
+Words/w_6728_6905	木椅	mu4 yi3	木椅	莫以	mo4 yi4	unclear	mute	main
+Words/w_6728_684C	木桌	mu4 zhuo1	木桌	木桌	mu4 zhuo1	good	good	main
+Words/w_6728_5E73_53F0	木平台	mu4 ping2 tai2	木平台	木平台	mu4 ping2 tai2	good	good	main
+Words/w_70BC	炼	lian4	练	练	lian4	good	unclear	second
+Words/w_94DC_952D	铜锭	tong2 ding4	童定	同定	tong2 ding4	good	good	main
+Words/w_94C1_952D	铁锭	tie3 ding4	铁锭	铁定	tie3 ding4	good	unclear	second
+Words/w_94F6_952D	银锭	yin2 ding4	银定	银定	ying2 ding4	tones	unclear	second
+Words/w_91D1_952D	金锭	jin1 ding4	金锭	金锭	jin1 ding4	good	mute	second
+Words/w_70E7	烧	shao1	生	生	sheng1	mute	unclear	main
+Words/w_6CBB_7597_836F_6C34	治疗药水	zhi4 liao2 yao4 shui3	治疗药水	治疗药水	zhe4 liao2 yao4 shui3	tones	tones	main
+Words/w_6728_5934_76D4	木头盔	mu4 tou2 kui1	木头盔	木头盔	mo4 tou2 kui1	tones	tones	main
+Words/w_7EC7	织	zhi1	之	知	zhi1	good	unclear	second
+Words/w_4E1D_7EF8	丝绸	si1 chou2	丝绸	丝绸	si1 chou2	good	good	main
+Words/w_7897	碗	wan3	问	吻	bu4 wan2	unclear	mute	main
+Words/w_716E	煮	zhu3	猪	猪	zhu1	tones	mute	second
+Words/w_6C64	汤	tang1	汤	汤	tang1	good	unclear	second
+Words/w_9C7C	鱼	yu2	鱼	鱼	yu2	good	mute	second
+Words/w_4E66	书	shu1	书	书	shu1	good	mute	second
+Words/w_94C1_94FE	铁链	tie3 lian4	田爷	铁燕	tie3 yan4	mute	tones	main
+Words/w_6C34_6876	水桶	shui3 tong3	水桶	谁痛	shui2 tong4	tones	tones	main
+Words/w_6293_94A9	抓钩	zhua1 gou1	抓钩	抓钩	zhua1 gong1	tones	tones	main
+Words/w_6728_6876	木桶	mu4 tong3	木桶	木桶	mu4 tong2	tones	tones	main
+Words/w_6728_5899	木墙	mu4 qiang2	幕墙	幕墙	mu4 qiang2	good	good	main
+Words/w_9B54_529B_6C34_6676	魔力水晶	mo2 li4 shui3 jing1	魔力水晶	魔力水晶	mo2 li4 shui3 jing1	good	good	main
+Words/w_53EF_7591_7684_773C_7403	可疑的眼球	ke3 yi2 de5 yan3 qiu2	可疑的眼球	可疑的眼球	ke3 yi2 de5 yan3 qiu2	good	good	main
+Words/w_91D1_738B_51A0	金王冠	jin1 wang2 guan1	金王冠	七王冠	jie2 wang2 guan1	unclear	good	main
+Words/w_58A8_955C	墨镜	mo4 jing4	墨镜	墨镜	mo4 jing4	good	good	main
+Words/w_706B_7130_7BAD	火焰箭	huo3 yan4 jian4	我艳剑	我艳健	wo3 yuan4 jian4	unclear	good	main
+Words/w_917F	酿	niang4	尿	要	niang2	unclear	unclear	main
+Words/w_5564_9152	啤酒	pi2 jiu3	啤酒	啤酒	pi2 jiu3	good	good	main
+Words/w_77FF_8F66	矿车	kuang4 che1	矿车	矿车	kuang4 che1	good	tones	main
+Words/w_6361	捡	jian3	简	减	ji4 ran2	tones	unclear	second
+Words/w_96EA_5757	雪块	xue3 kuai4	雪块	雪块	qie3 kuai4	tones	tones	main
+Words/w_6A61_5B50	橡子	xiang4 zi3	笑死了	笑死了	xiang4 si3 le5	mute	good	main
+Words/w_8611_83C7	蘑菇	mo2 gu5	魔像	魔像	mo2 xing4	mute	good	main
+Words/w_53D1_5149_8611_83C7	发光蘑菇	fa1 guang1 mo2 gu5	发光魔镜	发光魔镜	fa1 guang1 mo2 jiang4	unclear	good	main
+Words/w_51DD_80F6	凝胶	ning2 jiao1	凝胶	宁江	ning2 jiang1	unclear	unclear	main
+Words/w_94DC_5E01	铜币	tong2 bi4	铜币	同币	tong2 bi4	good	tones	main
+Words/w_94F6_5E01	银币	yin2 bi4	银币	银币	yin2 bi4	good	unclear	second
+Words/w_91D1_5E01	金币	jin1 bi4	金币	金币	jian1 bi4	tones	unclear	second
+Words/w_4E00_9897_5FC3	一颗心	yi4 ke1 xin1	一颗心	一颗心	yi1 ke1 xin1	tones	tones	main
+Words/w_661F_661F	星星	xing1 xing5	星发	星发	xing1 zi5	mute	tones	main
+Words/w_5760_843D_4E4B_661F	坠落之星	zhui4 luo4 zhi1 xing1	坠落之星	坠落之星	zhui4 luo4 zhi1 xing1	good	tones	main
+Words/w_6676_72B6_4F53	晶状体	jing1 zhuang4 ti3	晶状体	晶状体	jing1 zhuang4 ti3	good	good	main
+Words/w_91C7	采	cai3	采	踩	cai2	tones	tones	second
+Words/w_592A_9633_82B1	太阳花	tai4 yang2 hua1	太阳花	太阳花	tai4 yang2 hua1	good	good	main
+Words/w_9AA8_5934	骨头	gu3 tou5	骨头	骨头	gu3 tou2	good	unclear	second
+Words/w_7FBD_6BDB	羽毛	yu3 mao2	羽谋	羽毛	yu4 mou2	unclear	tones	main
+Words/w_6BD2_523A	毒刺	du2 ci4	独自	独特	bu4 ce4	mute	good	main
+Words/w_70B8_5F39	炸弹	zha4 dan4	炸弹	炸弹	zha4 dan4	good	tones	main
+Words/w_8D1D_58F3	贝壳	bei4 ke2	贝壳	贝壳	bei4 ke2	good	good	main
+Words/w_6D77_661F	海星	hai3 xing1	海星	海星	hai3 xing1	good	unclear	second
+Words/w_73CA_745A	珊瑚	shan1 hu2	珊瑚	珊瑚	shan1 hu2	good	good	main
+Words/w_9CA8_9C7C_9CCD	鲨鱼鳍	sha1 yu2 qi2	鲨鱼鳍	鲨鱼鳍	sha1 yu2 qi2	good	good	main
+Words/w_76AE_9769	皮革	pi2 ge2	皮革	皮革	pi2 ge2	good	good	main
+Words/w_82F9_679C	苹果	ping2 guo3	苹果	苹果	ping2 guo3	good	good	main
+Words/w_67E0_6AAC	柠檬	ning2 meng2	柠檬	柠檬	ming2 meng2	tones	good	main
+Words/w_6843_5B50	桃子	tao2 zi5	桃子	桃子	tao2 zi5	good	good	main
+Words/w_9999_8549	香蕉	xiang1 jiao1	香蕉	香蕉	xiang1 jiao1	good	tones	main
+Words/w_6930_5B50	椰子	ye1 zi5	一子	因此	yi1 zi3	mute	tones	main
+Words/w_8150_8089	腐肉	fu3 rou4	佛右	服右	fu3 you4	mute	tones	main
+Words/w_624B_91CC_5251	手里剑	shou3 li3 jian4	手里箭	手里剑	shou3 li3 jian4	good	good	main
+Words/w_91D1_94A5_5319	金钥匙	jin1 yao4 shi5	金钥匙	金钥匙	jin1 yao4 shi4	good	tones	main
+Words/w_5E72_8349	干草	gan1 cao3	甘草	甘草	gan1 cao3	good	good	main
+Words/w_6740	杀	sha1	沙	杀	sha1	good	unclear	second
+Words/w_53F2_83B1_59C6	史莱姆	shi3 lai2 mu3	史莱姆	史莱姆	shi3 lai2 mu3	good	tones	main
+Words/w_51B0_53F2_83B1_59C6	冰史莱姆	bing1 shi3 lai2 mu3	冰史莱姆	冰史莱姆	bing1 shi4 lai2 mu3	tones	tones	main
+Words/w_7194_5CA9_53F2_83B1_59C6	熔岩史莱姆	rong2 yan2 shi3 lai2 mu3	熔岩史莱姆	熔岩史莱姆	rong2 yan2 shi3 lai2 mu3	good	tones	main
+Words/w_50F5_5C38	僵尸	jiang1 shi1	僵尸	僵尸	jiang1 shi1	good	tones	main
+Words/w_6076_9B54_773C	恶魔眼	e4 mo2 yan3	恶魔眼	恶魔眼	e4 mo2 yan3	good	good	main
+Words/w_9AB7_9AC5	骷髅	ku1 lou2	骷髅	骷髅	ku1 lou2	good	good	main
+Words/w_8759_8760	蝙蝠	bian1 fu2	蝙蝠	蝙蝠	bian1 fu2	good	good	main
+Words/w_5154_5B50	兔子	tu4 zi5	兔子	兔子	tu4 zi5	good	good	main
+Words/w_5C0F_9E1F	小鸟	xiao3 niao3	小鸟	小鸟	xiao3 niao3	good	good	main
+Words/w_677E_9F20	松鼠	song1 shu3	松鼠	松鼠	song1 shu3	good	good	main
+Words/w_91D1_9C7C	金鱼	jin1 yu2	金鱼	金鱼	jin1 yu2	good	unclear	second
+Words/w_9EC4_8702	黄蜂	huang2 feng1	黄蜂	狂风	huang2 feng1	good	unclear	second
+Words/w_79C3_9E6B	秃鹫	tu1 jiu4	秃鹫	突救	tu1 jiu4	good	unclear	second
+Words/w_8681_72EE	蚁狮	yi3 shi1	以诗	已诗	yi3 shi1	good	tones	main
+Words/w_9E70_8EAB_5973_5996	鹰身女妖	ying1 shen1 nv3 yao1	应身女妖	鹰身女妖	ying1 shen1 nv3 yao1	good	tones	main
+Words/w_566C_9B42_602A	噬魂怪	shi4 hun2 guai4	是魂怪	是魂外	shi4 hun2 wai4	unclear	good	main
+Words/w_6076_9B54	恶魔	e4 mo2	恶魔	恶魔	e4 mo2	good	good	main
+Words/w_706B_7130_5C0F_9B3C	火焰小鬼	huo3 yan4 xiao3 gui3	火焰小鬼	火焰小鬼	guo2 yan4 xiao3 gui3	tones	good	main
+Words/w_98DF_4EBA_9C7C	食人鱼	shi2 ren2 yu2	食人鱼	食人鱼	shi2 ren2 yu2	good	tones	main
+Words/w_9CA8_9C7C	鲨鱼	sha1 yu2	鲨鱼	鲨鱼	sha1 yu2	good	good	main
+Words/w_8783_87F9	螃蟹	pang2 xie4	螃蟹	螃蟹	pang2 xie4	good	good	main
+Words/w_6C34_6BCD	水母	shui3 mu3	水母	水母	shi2 mu3	tones	good	main
+Words/w_5B9D_7BB1_602A	宝箱怪	bao3 xiang1 guai4	宝箱怪	宝箱怪	bao3 xiang1 guai4	good	tones	main
+Words/w_72FC_4EBA	狼人	lang2 ren2	狼人	狼人	lang2 ren2	good	good	main
+Words/w_72EC_89D2_517D	独角兽	du2 jiao3 shou4	独角兽	独角兽	du2 jiao3 shou4	good	good	main
+Words/w_6728_4E43_4F0A	木乃伊	mu4 nai3 yi1	木乃伊	木乃伊	mu4 nai3 yi1	good	tones	main
+Words/w_9B3C	鬼	gui3	鬼	鬼	gui3	good	unclear	second
+Words/w_5E7D_7075	幽灵	you1 ling2	幽灵	幽灵	you1 ling2	good	good	main
+Words/w_5C0F_5996_7CBE	小妖精	xiao3 yao1 jing5	小妖贩	小妖贩	xiao3 yao1 fan4	unclear	good	main
+Words/w_4F01_9E45	企鹅	qi3 e2	企鹅	企鹅	qi4 e2	tones	tones	main
+Words/w_9E2D_5B50	鸭子	ya1 zi5	鸭子	鸭子	ya1 zi5	good	tones	main
+Words/w_9752_86D9	青蛙	qing1 wa1	青蛙	青蛙	qing1 wa1	good	good	main
+Words/w_8001_9F20	老鼠	lao3 shu3	老鼠	老鼠	lao3 shu3	good	good	main
+Words/w_8717_725B	蜗牛	wo1 niu2	蜗牛	蜗牛	bo1 niu2	tones	tones	main
+Words/w_874E_5B50	蝎子	xie1 zi5	妻子	妻子	qi1 zi3	mute	tones	main
+Words/w_866B_5B50	虫子	chong2 zi5	橙子	虫子	cheng2 zi5	unclear	unclear	main
+Words/w_8774_8776	蝴蝶	hu2 die2	蝴蝶	蝴蝶	hu2 die2	good	good	main
+Words/w_4E4C_9E26	乌鸦	wu1 ya1	乌鸦	乌鸦	wu1 ya1	good	tones	main
+Words/w_54E5_5E03_6797	哥布林	ge1 bu4 lin2	歌布灵	哥布林	ge1 bu4 ling2	unclear	tones	main
+Words/w_7F8E_675C_838E	美杜莎	mei3 du4 sha1	美杜莎	美杜莎	mei3 du4 sha1	good	good	main
+Words/w_8718_86DB	蜘蛛	zhi1 zhu1	蜘蛛	蜘蛛	zhi1 zhu1	good	tones	main
+Words/w_98DF_4EBA_82B1	食人花	shi2 ren2 hua1	食人花	食人花	shui2 ren2 hua1	tones	tones	main
+Words/w_6253_8D25	打败	da3 bai4	打败	打败	da3 bai4	good	good	main
+Words/w_53F2_83B1_59C6_738B	史莱姆王	shi3 lai2 mu3 wang2	史莱姆王	史莱姆王	shi4 lai2 mu3 wang2	tones	tones	main
+Words/w_514B_82CF_9C81_4E4B_773C	克苏鲁之眼	ke4 su1 lu3 zhi1 yan3	克苏鲁之眼	克苏鲁之眼	ke4 su1 lu3 zhi1 yan3	good	tones	main
+Words/w_9AB7_9AC5_738B	骷髅王	ku1 lou2 wang2	骷髅王	骷髅王	ku1 lou2 wang2	good	good	main
+Words/w_8702_738B	蜂王	feng1 wang2	蜂王	公王	feng1 wang2	good	good	main
+Words/w_8840_8089_5899	血肉墙	xue4 rou4 qiang2	血肉强	血肉强	xue4 rou4 qiang2	good	good	main
+Words/w_94AF_91D1_77FF	钯金矿	ba3 jin1 kuang4	打金控	打金控	da3 jin1 hou4	unclear	good	main
+Words/w_5C71_94DC_77FF	山铜矿	shan1 tong2 kuang4	山铜框	山铜矿	shan1 tong2 kuang4	good	good	main
+Words/w_949B_91D1_77FF	钛金矿	tai4 jin1 kuang4	钛监矿	太金矿	tai4 jin1 kuang4	good	tones	main
+Words/w_73CD_73E0_77F3	珍珠石	zhen1 zhu1 shi2	珍珠石	珍珠石	zhen1 zhu1 shi2	good	unclear	second
+Words/w_5316_77F3	化石	hua4 shi2	化石	化石	hua4 shi2	good	good	main
+Words/w_796D_575B	祭坛	ji4 tan2	祭坛	祭坛	ji4 tan2	good	good	main
+Words/w_751F_547D_679C	生命果	sheng1 ming4 guo3	生命果	生命果	sheng1 ming4 guo3	good	good	main
+Words/w_7AF9_5B50	竹子	zhu2 zi5	竹子	逐次	zhu2 zi5	good	good	main
+Words/w_753B	画	hua4	画	画	hua4	good	mute	second
+Words/w_949F	钟	zhong1	中	中	zhong1	good	unclear	second
+Words/w_9A6C_6876	马桶	ma3 tong3	马桶	马桶	ma3 tong3	good	good	main
+Words/w_58C1_7089	壁炉	bi4 lu2	壁炉	比如	bi4 lu2	good	unclear	second
+Words/w_957F_51F3	长凳	chang2 deng4	长凳	长凳	chang2 deng4	unclear	unclear	main
+Words/w_540A_706F	吊灯	diao4 deng1	吊灯	吊灯	diao4 deng1	good	unclear	second
+Words/w_706F_7B3C	灯笼	deng1 long5	当便	当面	dang1 dian3	mute	unclear	main
+Words/w_5F00_5173	开关	kai1 guan1	开关	开关	kai1 guan1	good	tones	main
+Words/w_70B8_836F	炸药	zha4 yao4	炸药	炸药	zha4 yao4	good	good	main
+Words/w_7194_5CA9_9550	熔岩镐	rong2 yan2 gao3	熔岩稿	熔岩稿	rong2 yan2 gao3	good	good	main
+Words/w_94C1_5934_76D4	铁头盔	tie3 tou2 kui1	铁头盔	铁头盔	tie3 tou2 kui1	good	good	main
+Words/w_94C1_7532	铁甲	tie3 jia3	铁甲	铁甲	pie1 jia1	tones	good	main
+Words/w_91D1_5251	金剑	jin1 jian4	金箭	金剑	jin1 jian4	good	unclear	second
+Words/w_94F6_5251	银剑	yin2 jian4	银剑	银剑	ying2 jian4	tones	unclear	second
+Words/w_56DE_65CB_9556	回旋镖	hui2 xuan2 biao1	回旋镖	回旋镖	guo2 xuan2 biao1	tones	good	main
+Words/w_94C1_76AE_836F_6C34	铁皮药水	tie3 pi2 yao4 shui3	铁皮药水	铁皮药水	tie3 pi2 yao4 shui3	good	good	main
+Words/w_654F_6377_836F_6C34	敏捷药水	min3 jie2 yao4 shui3	敏捷药水	敏捷药水	ming2 jie2 yao4 shui3	tones	unclear	second
+Words/w_5357_74DC_6D3E	南瓜派	nan2 gua1 pai4	南瓜派	南瓜派	nan2 gua1 pai4	good	good	main
+Words/w_91D1_8868	金表	jin1 biao3	金表	金表	jin1 biao3	good	good	main
+Words/w_738B_5EA7	王座	wang2 zuo4	王座	王座	wang2 zuo4	good	good	main
+Words/w_9C7C_7AFF	鱼竿	yu2 gan1	鱼竿	鱼竿	yu2 gan1	good	tones	main
+Words/w_94DC_5934_76D4	铜头盔	tong2 tou2 kui1	童头盔	铜头盔	teng2 tou2 kui1	tones	good	main
+Words/w_62A4_76EE_955C	护目镜	hu4 mu4 jing4	护物镜	护目镜	ku4 mu4 jing4	unclear	unclear	main
+Words/w_7425_73C0	琥珀	hu3 po4	琥珀	琥珀	hu3 po4	good	good	main
+Words/w_51B0_5757	冰块	bing1 kuai4	冰块	冰块	bing1 kuai4	good	tones	main
+Words/w_6CE5_5757	泥块	ni2 kuai4	一块	泥块	ni3 yi1 kuai4	unclear	tones	main
+Words/w_95EA_8000_6839	闪耀根	shan3 yao4 gen1	闪耀根	闪耀根	shui2 yao4 gen1	tones	good	main
+Words/w_6708_5149_8349	月光草	yue4 guang1 cao3	月光草	月光草	yue4 guang1 cao3	good	good	main
+Words/w_6C34_53F6_8349	水叶草	shui3 ye4 cao3	水叶草	水叶草	shui3 ye4 cao3	good	good	main
+Words/w_706B_7130_82B1	火焰花	huo3 yan4 hua1	火焰花	火焰花	huo3 yan4 hua1	good	good	main
+Words/w_6B7B_4EA1_8349	死亡草	si3 wang2 cao3	死亡草	死亡草	si4 wang2 cao3	tones	tones	main
+Words/w_8367_5149_68D2	荧光棒	ying2 guang1 bang4	荧光棒	荧光棒	ying2 guang1 bang4	good	tones	main
+Words/w_624B_69B4_5F39	手榴弹	shou3 liu2 dan4	手榴弹	手榴弹	she4 liu2 dan4	tones	tones	main
+Words/w_98DE_5200	飞刀	fei1 dao1	黑刀	黑刀	hei1 dao1	mute	tones	main
+Words/w_4E1B_6797_5B62_5B50	丛林孢子	cong2 lin2 bao1 zi3	丛林包子	丛林包子	cong2 lin2 bao1 zi5	good	good	main
+Words/w_8702_8721	蜂蜡	feng1 la4	疯蜡	风辣	feng1 le5	tones	unclear	main (its shipped recording graded worse on the final audit)
+Words/w_5149_660E_4E4B_9B42	光明之魂	guang1 ming2 zhi1 hun2	光明之魂	光明之魂	guang1 ming2 zhi1 hun2	good	good	main
+Words/w_6697_591C_4E4B_9B42	暗夜之魂	an4 ye4 zhi1 hun2	暗夜之魂	暗夜之魂	an4 ye4 zhi1 hun2	good	good	main
+Words/w_5996_7CBE_5C18	妖精尘	yao1 jing5 chen2	腰范沉	妖范辰	yao1 fan4 chen2	unclear	tones	main
+Words/w_72EC_89D2_517D_89D2	独角兽角	du2 jiao3 shou4 jiao3	独角兽脚	独角兽脚	du2 jiao3 shou4 jiao3	good	good	main
+Words/w_6A31_6843	樱桃	ying1 tao5	应着	迎着	ying1 zhe5	mute	tones	main
+Words/w_8292_679C	芒果	mang2 guo3	芒果	芒果	mang2 guo3	good	good	main
+Words/w_83E0_841D	菠萝	bo1 luo2	菠萝	菠萝	bo1 luo2	good	tones	main
+Words/w_8461_8404	葡萄	pu2 tao5	图着	图着	pu2 zhe5	mute	unclear	main
+Words/w_8138_602A	脸怪	lian3 guai4	脸怪	脸怪	lian3 guai4	good	good	main
+Words/w_5730_72F1_8759_8760	地狱蝙蝠	di4 yu4 bian1 fu2	地狱蝙蝠	地狱蝙蝠	di4 yu4 bian1 fu2	good	good	main
+Words/w_51B0_8759_8760	冰蝙蝠	bing1 bian1 fu2	冰蝙蝠	冰蝙蝠	bing1 bian1 fu2	good	tones	main
+Words/w_4E1B_6797_8759_8760	丛林蝙蝠	cong2 lin2 bian1 fu2	丛林蝙蝠	丛林蝙蝠	cong2 lin2 bian1 fu2	good	good	main
+Words/w_6124_6012_9AB7_9AC5	愤怒骷髅	fen4 nu4 ku1 lou2	愤露窟窿	更露窟窿	geng4 lu4 ku1 le5	unclear	tones	main
+Words/w_9ED1_6697_6CD5_5E08	黑暗法师	hei1 an4 fa3 shi1	黑暗法师	黑暗法师	hei1 an4 fa3 shi1	good	tones	main
+Words/w_8BC5_5492_9AB7_9AC5_5934	诅咒骷髅头	zu3 zhou4 ku1 lou2 tou2	诅咒骷髅头	诅咒骷髅头	zu3 zhou4 ku1 lou4 tou5	tones	good	main
+Words/w_4EA1_7075_77FF_5DE5	亡灵矿工	wang2 ling2 kuang4 gong1	亡林矿工	亡灵矿工	wang3 ling2 kuang4 gong1	tones	unclear	second
+Words/w_54E5_5E03_6797_6218_58EB	哥布林战士	ge1 bu4 lin2 zhan4 shi4	哥布林战士	哥布林战士	ge1 bu4 lin2 zhan4 shi4	good	good	main
+Words/w_54E5_5E03_6797_5F13_7BAD_624B	哥布林弓箭手	ge1 bu4 lin2 gong1 jian4 shou3	哥布林弓箭手	哥布林弓箭手	ge1 bo2 lin2 gong1 jian4 shou3	tones	good	main
+Words/w_54E5_5E03_6797_5DEB_5E08	哥布林巫师	ge1 bu4 lin2 wu1 shi1	哥布离巫师	哥布林巫师	ge1 bo2 li2 wu1 shi1	unclear	tones	main
+Words/w_72FC	狼	lang2	能	能	lang2	unclear	good	main
+Words/w_5C0F_4E11	小丑	xiao3 chou3	小丑	小丑	xiao3 chou3	good	good	main
+Words/w_9E66_9E49	鹦鹉	ying1 wu3	鹦鹉	鹦鹉	ying1 wu3	good	tones	main
+Words/w_6D77_76D7	海盗	hai3 dao4	海盗	海盗	hai3 dao4	good	good	main
+Words/w_5DE8_9F9F	巨龟	ju4 gui1	去归	去规	que4 gui1	mute	tones	main
+Words/w_871C_8702	蜜蜂	mi4 feng1	蜜蜂	蜜蜂	ni4 feng1	tones	unclear	second
+Words/w_4E4C_8D3C	乌贼	wu1 zei2	乌贼	乌髓	wu1 zei2	good	tones	main
+Words/w_6D77_9E25	海鸥	hai3 ou1	海鸥	海鸥	hai3 ou1	good	unclear	second
+Words/w_732B_5934_9E70	猫头鹰	mao1 tou2 ying1	猫头鹰	猫头鹰	mao1 tou2 ying1	good	good	main
+Words/w_4E4C_9F9F	乌龟	wu1 gui1	乌龟	乌龟	bu4 gui1	tones	tones	main
+Words/w_86B1_8722	蚱蜢	zha4 meng3	赵某	赵某	zhao4 mou3	mute	tones	main
+Words/w_74E2_866B	瓢虫	piao2 chong2	瓢虫	瓢虫	piao1 tong1	tones	good	main
+Words/w_8424_706B_866B	萤火虫	ying2 huo3 chong2	萤火虫	萤火虫	yin2 huo3 chong2	tones	tones	main
+Words/w_6D77_9A6C	海马	hai3 ma3	海马	海马	pai2 ma3	tones	good	main
+Words/w_514B_82CF_9C81_4E4B_8111	克苏鲁之脑	ke4 su1 lu3 zhi1 nao3	克苏鲁智脑	克松乳制脑	ke4 sou1 lu3 zhi4 nao3	unclear	good	main
+Words/w_4E16_754C_541E_566C_8005	世界吞噬者	shi4 jie4 tun1 shi4 zhe3	世界吞噬者	世界吞噬者	shi4 jie4 tun1 shi4 zhe3	good	good	main
+Words/w_53F2_83B1_59C6_7687_540E	史莱姆皇后	shi3 lai2 mu3 huang2 hou4	史莱姆皇后	史莱姆皇后	shi3 lai2 mu3 huang2 hou4	good	tones	main
+Words/w_72EC_773C_5DE8_9E7F	独眼巨鹿	du2 yan3 ju4 lu4	独眼巨鹿	独眼记录	du2 yan3 ju4 lu4	good	good	main
+Words/w_6BC1_706D_8005	毁灭者	hui3 mie4 zhe3	毁跃者	毁灭者	hui4 yue4 zhe3	unclear	good	main
+Words/w_673A_68B0_9AB7_9AC5_738B	机械骷髅王	ji1 xie4 ku1 lou2 wang2	机械骷髅王	机械骷髅王	ji1 xie4 ku1 lou2 wang2	good	good	main
+Words/w_53CC_5B50_9B54_773C	双子魔眼	shuang1 zi3 mo2 yan3	双子摸眼	双子魔眼	shuang1 zi5 mo2 yan3	good	tones	main
+Words/w_4E16_7EAA_4E4B_82B1	世纪之花	shi4 ji4 zhi1 hua1	世纪之花	世纪之花	shi4 ji4 zhi1 hua1	good	tones	main
+Words/w_77F3_5DE8_4EBA	石巨人	shi2 ju4 ren2	石巨人	实巨人	shi2 ju4 ren2	good	good	main
+Words/w_732A_9CA8_516C_7235	猪鲨公爵	zhu1 sha1 gong1 jue2	朱砂公爵	朱砂公爵	zhu1 sha1 gong1 jue2	good	tones	main
+Words/w_5149_4E4B_5973_7687	光之女皇	guang1 zhi1 nv3 huang2	光之女皇	光之女皇	guang1 zhi1 nv3 huang2	good	tones	main
+Words/w_90AA_6559_5F92	邪教徒	xie2 jiao4 tu2	邪教徒	邪教徒	xie2 jiao4 tu2	good	good	main
+Words/w_6708_4EAE_9886_4E3B	月亮领主	yue4 liang5 ling3 zhu3	月外领主	月外领主	yue4 wai4 ling2 zhu3	unclear	good	main
+Words/w_95EE	问	wen4	问	问	wen4	good	tones	second
+Words/w_5411_5BFC	向导	xiang4 dao3	向导	向导	xiang4 dao3	good	tones	main
+Words/w_5546_4EBA	商人	shang1 ren2	伤了人	伤了人	shang1 ren2	unclear	good	main
+Words/w_62A4_58EB	护士	hu4 shi5	护士	护士	po4 shi3	tones	good	main
+Words/w_7206_7834_4E13_5BB6	爆破专家	bao4 po4 zhuan1 jia1	爆破专家	爆破专家	bao4 pu4 zhuan1 jia1	tones	good	main
+Words/w_6811_5996	树妖	shu4 yao1	束腰	束腰	shu4 yao1	good	tones	main
+Words/w_519B_706B_5546	军火商	jun1 huo3 shang1	军火商	军火生	jing1 huo3 shang4	unclear	tones	main
+Words/w_6E14_592B	渔夫	yu2 fu1	渔夫	渔夫	yu2 fu1	good	mute	second
+Words/w_6CB9_6F06_5DE5	油漆工	you2 qi1 gong1	油漆工	油漆工	you2 qi1 gong1	good	tones	main
+Words/w_67D3_6599_5546	染料商	ran3 liao4 shang1	燃料商	燃料箱	ran2 liao4 shang1	tones	good	main
+Words/w_53D1_578B_5E08	发型师	fa4 xing2 shi1	发型师	发型师	fa4 xing2 shi1	good	tones	main
+Words/w_54E5_5E03_6797_5DE5_5320	哥布林工匠	ge1 bu4 lin2 gong1 jiang4	哥布林工匠	哥布林工匠	ge1 bu4 lin2 gong1 jiang4	good	good	main
+Words/w_673A_68B0_5E08	机械师	ji1 xie4 shi1	机械师	机械师	jie1 xian4 shi1	tones	tones	main
+Words/w_5DEB_5E08	巫师	wu1 shi1	巫师	巫师	wo3 shi1	tones	tones	main
+Words/w_88C1_7F1D	裁缝	cai2 feng5	厕所	慈所	ci3 ci4	mute	tones	main
+Words/w_8001_4EBA	老人	lao3 ren2	老人	老人	lao3 ren2	good	good	main
+Words/w_65C5_5546	旅商	lv3 shang1	女生	女生	lv3 sheng1	mute	tones	main
+Words/w_52A8_7269_5B66_5BB6	动物学家	dong4 wu4 xue2 jia1	动物学家	动物学家	dou4 wu4 xue2 jia1	tones	good	main
+Words/w_6D3E_5BF9_5973_5B69	派对女孩	pai4 dui4 nv3 hai2	派对女孩	派对女孩	pai1 dui4 nv3 hai2	tones	good	main
+Words/w_9152_9986_8001_677F	酒馆老板	jiu3 guan3 lao3 ban3	酒馆老板	酒馆老板	qiu2 ban1 lao3 ban3	tones	good	main
+Words/w_6D77_76D7_8239_957F	海盗船长	hai3 dao4 chuan2 zhang3	海盗船长	海盗船长	hai3 dao4 chuan2 zhang3	good	good	main
+Words/w_5723_8BDE_8001_4EBA	圣诞老人	sheng4 dan4 lao3 ren2	圣诞老人	圣诞老人	sheng4 dan4 lao3 ren2	good	tones	main
+Words/w_516C_4E3B	公主	gong1 zhu3	公主	公主	gong1 zhu3	good	good	main
+Words/w_7A0E_52A1_5B98	税务官	shui4 wu4 guan1	事务官	税务官	shi4 wu4 guan1	unclear	tones	main
+Words/w_5DEB_533B	巫医	wu1 yi1	巫衣	乌一	wu2 yi1	tones	tones	main
+Words/w_6478	摸	mo1	摸	摸	mo1	good	unclear	second
+Words/w_732B	猫	mao1	猫	猫	mao1	good	good	second
+Words/w_72D7	狗	gou3	狗	狗	gou3	good	tones	main (its shipped recording graded worse on the final audit)
+Words/w_8001_5E08	老师	lao3 shi1	老师	老师	lao3 shi1	good	tones	main
+Words/w_8FDB_5165	进入	jin4 ru4	进入	进入	jian4 ru4	tones	unclear	second
+Words/w_68EE_6797	森林	sen1 lin2	森林	森林	sen1 lin2	good	tones	main
+Words/w_4E1B_6797	丛林	cong2 lin2	丛林	丛林	ceng2 ling2	tones	good	main
+Words/w_96EA_539F	雪原	xue3 yuan2	序元	序缘	xue4 yuan2	unclear	tones	main
+Words/w_6C99_6F20	沙漠	sha1 mo4	沙漠	沙货	sha1 mo4	good	good	main
+Words/w_6D77_6D0B	海洋	hai3 yang2	海洋	海洋	hei1 yang2	tones	good	main
+Words/w_8150_5316_4E4B_5730	腐化之地	fu3 hua4 zhi1 di4	孵化之地	腐化之地	fu2 hua4 zhi1 di4	tones	tones	main
+Words/w_7329_7EA2_4E4B_5730	猩红之地	xing1 hong2 zhi1 di4	猩红之地	星红之地	xin1 hong2 zhi1 di4	tones	tones	main
+Words/w_795E_5723_4E4B_5730	神圣之地	shen2 sheng4 zhi1 di4	神圣之地	神圣之地	shen2 sheng4 zhi1 di4	good	tones	main
+Words/w_5730_7262	地牢	di4 lao2	地牢	地牢	di4 lao2	good	good	main
+Words/w_5730_72F1	地狱	di4 yu4	地狱	地狱	di4 yu4	good	mute	second
+Words/w_6D1E_7A74	洞穴	dong4 xue2	洞穴	洞穴	bao4 xue2	tones	tones	main
+Words/w_592A_7A7A	太空	tai4 kong1	太空	太空	tai4 kong1	good	good	main
+Words/w_8611_83C7_5730	蘑菇地	mo2 gu5 di4	魔像帝	魔像帝	mo2 xiang4 di4	unclear	good	main
+Words/w_9668_77F3_5751	陨石坑	yun3 shi2 keng1	陨石坑	陨石坑	yue4 shi2 keng1	tones	unclear	second
+Words/w_5893_5730	墓地	mu4 di4	墓地	目的	mu4 di4	good	good	main
+Words/w_9493	钓	diao4	掉	掉	diao4	good	unclear	second
+Words/w_9C88_9C7C	鲈鱼	lu2 yu2	鲈鱼	鲈鱼	lu2 yu2	good	tones	main
+Words/w_9CDF_9C7C	鳟鱼	zun1 yu2	鳟鱼	遵鱼	zi1 yu2	tones	tones	main
+Words/w_4E09_6587_9C7C	三文鱼	san1 wen2 yu2	三文鱼	三文鱼	san1 wei2 yu2	tones	good	main
+Words/w_91D1_67AA_9C7C	金枪鱼	jin1 qiang1 yu2	金枪鱼	金枪鱼	jin1 qiang1 yu2	good	tones	main
+Words/w_7EA2_9CB7_9C7C	红鲷鱼	hong2 diao1 yu2	红鲷鱼	红貂鱼	hong2 diao1 yu2	good	tones	main
+Words/w_9CD5_9C7C	鳕鱼	xue3 yu2	鳕鱼	是鱼	xue4 yu2	tones	mute	second
+Words/w_867E	虾	xia1	掐	枪	jia1	mute	mute	main
+Words/w_6BD4_76EE_9C7C	比目鱼	bi3 mu4 yu2	比目鱼	比目鱼	bi3 mo4 yu2	tones	unclear	second
+Words/w_65E7_978B_5B50	旧鞋子	jiu4 xie2 zi5	旧鞋子	就鞋子	jiu4 xie2 zi5	good	good	main
+Words/w_7F50_5934	罐头	guan4 tou5	罐头	罐头	guan4 tou5	good	unclear	second
+Words/w_6D77_8349	海草	hai3 cao3	海草	海草	hai2 cao3	good	good	main
+Words/w_6728_7BB1	木箱	mu4 xiang1	木箱	木箱	mu4 xiang1	good	good	main
+Words/w_91D1_7BB1	金箱	jin1 xiang1	金香	金香	jin1 xiang1	good	unclear	second
+Words/w_559D	喝	he1	呵	呵	he2	tones	unclear	main (its shipped recording graded worse on the final audit)
+Words/w_9B54_529B_836F_6C34	魔力药水	mo2 li4 yao4 shui3	魔力药水	魔力药水	mo2 li4 yao4 shui3	good	good	main
+Words/w_56DE_57CE_836F_6C34	回城药水	hui2 cheng2 yao4 shui3	回程药水	回城药水	hui2 cheng2 yao4 shui3	good	good	main
+Words/w_6C34	水	shui3	水	水	shui3	good	mute	second
+Words/w_5403	吃	chi1	吃	吃	chi1	good	unclear	second
+Words/w_7528	用	yong4	用	用	yong4	good	unclear	second
+Words/w_9B54_955C	魔镜	mo2 jing4	脖镜	魔镜	mo2 jing4	good	unclear	main (its shipped recording graded worse on the final audit)
+Words/w_6254	扔	reng1	扔	扔	reng1	good	unclear	main (its shipped recording graded worse on the final audit)
+Words/w_4E70	买	mai3	卖	买	mai3	good	unclear	second
+Words/w_4E1C_897F	东西	dong1 xi5	公然	东然	dong1 ran2	mute	mute	main
+Words/w_5356	卖	mai4	卖	卖	mai4	good	good	second
+Words/w_5929	天	tian1	天	天	tian1	good	unclear	second
+Words/w_4EAE	亮	liang4	要	要	yao4	mute	unclear	main
+Words/w_9ED1	黑	hei1	嘿	嘿	hei1	good	unclear	second
+Words/w_4E0B_96E8	下雨	xia4 yu3	下雨	下雨	xia4 yu3	good	good	main
+Words/w_8840_6708	血月	xue4 yue4	旭月	旭月	qu4 yue4	mute	unclear	main
+Words/w_5347_8D77	升起	sheng1 qi3	升起	升起	sheng1 qi3	good	tones	main
+Words/w_65E5_98DF	日食	ri4 shi2	日食	玉石	ri4 shi2	good	unclear	second
+Words/w_5F00_59CB	开始	kai1 shi3	开始	开始	kai1 shi3	good	good	main
+Words/w_6B7B	死	si3	死	四	ci3	tones	unclear	second
+Words/w_590D_6D3B	复活	fu4 huo2	复活	复活	fu4 huo2	good	good	main
+Words/w_7761_89C9	睡觉	shui4 jiao4	睡觉	睡觉	shui4 jiao4	good	good	main
+Words/w_4F60	你	ni3	你	你	ni3	good	unclear	second
+Words/w_4E86	了	le5	了	啦	lao3	unclear	unclear	main
+Words/w_6211	我	wo3	播	我	wo3	good	good	second
+Words/w_5728	在	zai4	在	在	zai4	good	good	second
+Words/w_60F3	想	xiang3	想	想	xiang3	good	tones	second
+Words/w_4E0D	不	bu4	不	不	bu4	good	good	second
+Words/w_4F1A	会	hui4	会	会	hui4	good	good	second
+Words/w_559C_6B22	喜欢	xi3 huan5	起点	洗脸	xi3 dian3	mute	tones	main
+Words/w_522B	别	bie2	别	别	bie2	good	unclear	second
+Words/w_6211_4EEC	我们	wo3 men5	我们	我们	wo3 men5	good	good	main
+Words/w_4E00_8D77	一起	yi4 qi3	一起	一起	yi4 qi3	good	unclear	second
+Words/w_5427	吧	ba5	八	八	ba4	good	unclear	second
+Words/w_5417	吗	ma5	妈	嘛	ma1	good	unclear	second
+Words/w_6234	戴	dai4	带	带	dai4 ke4	tones	unclear	second
+Words/w_94F6_5934_76D4	银头盔	yin2 tou2 kui1	银头盔	银头盔	yin2 tou2 kui1	good	tones	main
+Words/w_91D1_5934_76D4	金头盔	jin1 tou2 kui1	金头盔	金头盔	jin1 tou2 kui1	good	tones	main
+Words/w_77FF_5DE5_5E3D	矿工帽	kuang4 gong1 mao4	矿工帽	矿工帽	kuang4 gong1 mao4	good	good	main
+Words/w_6F5C_6C34_5934_76D4	潜水头盔	qian2 shui3 tou2 kui1	潜水头盔	潜水头盔	qian2 shui3 tou2 kui1	good	good	main
+Words/w_7A7F	穿	chuan1	穿	春	chuan1	good	tones	second
+Words/w_6728_80F8_7532	木胸甲	mu4 xiong1 jia3	木胸夹	木胸夹	mo4 xiong1 jia3	tones	good	main
+Words/w_94DC_80F8_7532	铜胸甲	tong2 xiong1 jia3	同胸甲	同胸甲	tong2 xiong1 jia3	good	good	main
+Words/w_94C1_80F8_7532	铁胸甲	tie3 xiong1 jia3	铁胸甲	铁胸甲	tie3 xiong1 jia3	good	good	main
+Words/w_94F6_80F8_7532	银胸甲	yin2 xiong1 jia3	迎胸夹	银胸夹	ying2 xiong1 jia3	unclear	tones	main
+Words/w_91D1_80F8_7532	金胸甲	jin1 xiong1 jia3	金胸甲	金胸甲	jin1 xiong1 jia3	good	tones	main
+Words/w_6728_62A4_817F	木护腿	mu4 hu4 tui3	木后腿	木后腿	mo4 huo4 tui3	unclear	unclear	main
+Words/w_94DC_62A4_817F	铜护腿	tong2 hu4 tui3	同护腿	头护腿	tou2 hu4 tui3	unclear	good	main
+Words/w_94C1_62A4_817F	铁护腿	tie3 hu4 tui3	铁护腿	铁护腿	tie3 hou4 tui3	tones	good	main
+Words/w_94F6_62A4_817F	银护腿	yin2 hu4 tui3	银护腿	银护腿	yin2 hou4 tui3	tones	tones	main
+Words/w_91D1_62A4_817F	金护腿	jin1 hu4 tui3	金后腿	金腹腿	jin1 fu4 tui3	unclear	tones	main
+Words/w_75BE_884C_9774	疾行靴	ji2 xing2 xue1	急行靴	急情靴	ji2 xing2 xue1	good	tones	main
+Words/w_518D_751F_624B_73AF	再生手环	zai4 sheng1 shou3 huan2	再生手环	再生手环	zai4 sheng1 shou3 huan2	good	good	main
+Words/w_5E78_8FD0_9A6C_8E44_94C1	幸运马蹄铁	xing4 yun4 ma3 ti2 tie3	幸运马蹄帖	幸运马蹄舔	xing4 yun4 ma3 ti2 tian2	unclear	good	main
+Words/w_9A91	骑	qi2	七	七	qi2	good	unclear	second
+Words/w_9A6F_9E7F	驯鹿	xun4 lu4	驯鹿	姓路	xun4 lu4	good	unclear	second
+Words/w_732A_9F99	猪龙	zhu1 long2	猪笼	出龙	chu1 long2	unclear	good	main
+Words/w_9A6C	马	ma3	马	妈	ma1	tones	unclear	second
+Words/w_5750	坐	zuo4	坐	做	zuo4	good	good	second
+Words/w_98DE_789F	飞碟	fei1 die2	菲林	飞廉	fei1 bie2	mute	tones	main
+Words/w_6C99_53F2_83B1_59C6	沙史莱姆	sha1 shi3 lai2 mu3	杀史莱姆	莎史莱姆	sha1 shi3 lai2 mu3	good	tones	main
+Words/w_53F2_83B1_59C6_5988_5988	史莱姆妈妈	shi3 lai2 mu3 ma1 ma5	史莱姆妈妈	史莱姆妈妈	shi4 lai2 mu3 ma1 ma1	tones	tones	main
+Words/w_98CE_6EDA_8349	风滚草	feng1 gun3 cao3	风滚草	风滚草	feng1 gun3 cao3	good	good	main
+Words/w_8840_722C_866B	血爬虫	xue4 pa2 chong2	血爬虫	血爬虫	xue4 pa2 chong2	good	good	main
+Words/w_5C0F_9F99_867E	小龙虾	xiao3 long2 xia1	小龙虾	小龙虾	xiao3 long2 xia1	good	tones	main
+Words/w_877E_8788	蝾螈	rong2 yuan2	蝾园	熔源	rong2 yuan2	good	good	main
+Words/w_82B1_5C97_5CA9_5DE8_4EBA	花岗岩巨人	hua1 gang1 yan2 ju4 ren2	花楞岩巨人	花楞言巨人	hua1 dang1 yan2 ju4 ren2	unclear	good	main
+Words/w_9ED1_5BE1_5987_8718_86DB	黑寡妇蜘蛛	hei1 gua3 fu5 zhi1 zhu1	黑寡锤蜘蛛	黑寡垂蜘蛛	hei1 gua3 zhe4 zhi1 zhu1	unclear	tones	main
+Words/w_5DE8_578B_8759_8760	巨型蝙蝠	ju4 xing2 bian1 fu2	巨型蝙蝠	巨型蝙蝠	ju4 xing2 bian1 fu2	good	good	main
+Words/w_7194_5CA9_8759_8760	熔岩蝙蝠	rong2 yan2 bian1 fu2	熔岩蝙蝠	熔岩蝙蝠	rong2 yan2 bian1 fu2	good	good	main
+Words/w_7EA2_9B54_9B3C	红魔鬼	hong2 mo2 gui3	红魔鬼	红魔鬼	hong2 mo2 gui3	good	good	main
+Words/w_88C5_7532_9AB7_9AC5	装甲骷髅	zhuang1 jia3 ku1 lou2	装甲骷髅	装甲骷髅	zhuang1 jia3 ku1 long2	tones	good	main
+Words/w_9AB7_9AC5_5F13_7BAD_624B	骷髅弓箭手	ku1 lou2 gong1 jian4 shou3	骷髅弓箭手	骷髅弓箭手	ku1 lou2 gong1 jian4 shou3	good	good	main
+Words/w_9B3C_76D4_7532	鬼盔甲	gui3 kui1 jia3	鬼盔甲	鬼盔甲	gui3 gui1 jia3	tones	tones	main
+Words/w_8150_5316_8005	腐化者	fu3 hua4 zhe3	腐化者	孵化者	fu2 hua4 zhe3	tones	tones	main
+Words/w_6DF7_6C8C_5143_7D20	混沌元素	hun4 dun4 yuan2 su4	混沌元素	混沌元素	hun4 dun4 yuan2 su4	good	tones	main
+Words/w_51B0_5DE8_4EBA	冰巨人	bing1 ju4 ren2	冰巨人	冰巨人	bing1 ju4 ren2	good	good	main
+Words/w_9B9F_9C47_9C7C	鮟鱇鱼	an1 kang1 yu2	安康鱼	安康鱼	an1 kang1 yu2	good	tones	main
+Words/w_7EFF_6C34_6BCD	绿水母	lv4 shui3 mu3	绿水母	绿水母	lv4 shui3 mu3	good	good	main
+Words/w_8725_8734_4EBA	蜥蜴人	xi1 yi4 ren2	蜥蜴人	西蜴人	xi1 yi4 ren2	good	good	main
+Words/w_98DE_86C7	飞蛇	fei1 she2	飞蛇	飞蛇	fei1 she2	good	good	main
+Words/w_5723_9A91_58EB	圣骑士	sheng4 qi2 shi4	圣骑士	圣骑士	shang4 qi2 shi4	tones	unclear	second
+Words/w_6B7B_7075_6CD5_5E08	死灵法师	si3 ling2 fa3 shi1	紫灵法师	死灵法师	zi4 ling2 fa3 shi1	unclear	tones	main
+Words/w_5438_8840_9B3C	吸血鬼	xi1 xue4 gui3	吸血鬼	吸血鬼	xi1 xue4 gui3	good	good	main
+Words/w_6B7B_795E	死神	si3 shen2	四神	四旋	si4 shen2	tones	tones	main
+Words/w_5DE8_86FE	巨蛾	ju4 e2	巨额	巨额	ju4 e2	good	good	main
+Words/w_5357_74DC_738B	南瓜王	nan2 gua1 wang2	南瓜王	南瓜王	nan2 gua1 wang2	good	tones	main
+Words/w_51B0_96EA_5973_738B	冰雪女王	bing1 xue3 nv3 wang2	冰雪女王	冰雪女王	bing1 xue3 nv3 wang2	good	good	main
+Words/w_706B_661F_98DE_789F	火星飞碟	huo3 xing1 fei1 die2	火星飞碟	火星飞碟	huo3 xing1 fei1 die2	good	tones	main
+Words/w_98DE_7FD4_4E4B_9B42	飞翔之魂	fei1 xiang2 zhi1 hun2	飞翔之魂	飞翔之魂	fei1 xiang2 zhi1 hun2	good	good	main
+Words/w_6C34_6676_788E_7247	水晶碎片	shui3 jing1 sui4 pian4	水晶碎片	水晶碎片	shui3 jing1 sui4 pian4	good	good	main
+Words/w_8BC5_5492_706B_7130	诅咒火焰	zu3 zhou4 huo3 yan4	诅咒火焰	诅咒火焰	zu3 zhou4 huo3 yan4	good	good	main
+Words/w_7075_6DB2	灵液	ling2 ye4	林业	林业	lin2 ye4	mute	unclear	main
+Words/w_795E_5723_952D	神圣锭	shen2 sheng4 ding4	神圣定	神圣病	shen2 sheng4 ding4	good	tones	main
+Words/w_94B4_952D	钴锭	gu3 ding4	固定	固定	gu3 ding4	good	tones	main
+Words/w_79D8_94F6_952D	秘银锭	mi4 yin2 ding4	密淫定	蜜银定	mi4 yin3 ding4	tones	unclear	second
+Words/w_7CBE_91D1_952D	精金锭	jing1 jin1 ding4	经津定	京津定	jin1 jin1 ding4	tones	unclear	second
+Words/w_53F6_7EFF_952D	叶绿锭	ye4 lv4 ding4	叶绿定	叶绿定	ye4 lv4 ding4	good	unclear	second
+Words/w_79D8_94F6_7827	秘银砧	mi4 yin2 zhen1	蜜银针	蜜营针	mi4 ying2 zhen1	unclear	unclear	main
+Words/w_4E2A	个	ge4	哥	哥	ge1	tones	good	second
+Words/w_5757	块	kuai4	快	快	kuai4	good	good	second
+Words/w_6839	根	gen1	跟	跟	gen1	good	mute	second
+Words/w_6761	条	tiao2	着	找	zhao3	mute	unclear	main
+Words/w_53EA	只	zhi1	之	之	zhi1	good	unclear	second
+Words/w_628A	把	ba3	八	八	ba4	tones	tones	second
+Words/w_9897	颗	ke1	科	科	ke1	good	unclear	second
+Words/w_74F6	瓶	ping2	平	平	ping2	good	unclear	second
+Words/w_679A	枚	mei2	没	没	mei2	good	unclear	second
+Words/w_6735	朵	duo3	得	夺	de2	unclear	unclear	main
+Words/w_5F20	张	zhang1	张	张	zhang1	good	good	second
+Words/w_4EF6	件	jian4	剑	见	jian4	good	good	second
+Words/w_9876	顶	ding3	顶	顶	ding4	tones	unclear	second
+Words/w_68F5	棵	ke1	科	科	ke1	good	unclear	second
+Words/w_6247	扇	shan4	上	上	shang4	mute	unclear	main
+Words/w_76CF	盏	zhan3	站	卷	zhan4	tones	mute	second
+Words/w_652F	支	zhi1	之	知	zhi1	good	unclear	second
+Words/w_7247	片	pian4	骗	骗	pian4	good	unclear	second
+Words/w_53CC	双	shuang1	霜	双	shuang1	good	unclear	second
+Words/w_4F4D	位	wei4	喂	喂	wei4	good	good	second
+Words/w_5339	匹	pi3			pi4	unclear	unclear	main
+Words/w_8F86	辆	liang4	用	用	rang4	mute	unclear	main
+Words/w_672C	本	ben3	本	本	ben3	good	unclear	second
+Words/w_9762	面	mian4	面	面	mian4	good	unclear	second
+Words/w_4E00	一	yi1	一	一	yi1	good	unclear	second
+Words/w_4E8C	二	er4	二	二	er4	good	unclear	second
+Words/w_4E24	两	liang3	两	两	liang2	tones	tones	second
+Words/w_4E09	三	san1	三	三	san1	good	good	second
+Words/w_56DB	四	si4	四	四	ci4	tones	unclear	second
+Words/w_4E94	五	wu3	五	五	wo3	tones	mute	second
+Words/w_516D	六	liu4	六	六	liu4	good	good	second
+Words/w_4E03	七	qi1	七	七	qi1	good	unclear	second
+Words/w_516B	八	ba1	八	八	ba1	good	unclear	second
+Words/w_4E5D	九	jiu3	九	九	jiu3	good	unclear	second
+Words/w_5341	十	shi2	十	十	shi2	good	mute	second
+Words/w_767E	百	bai3	白	白	bai2	tones	unclear	second
+Words/w_5343	千	qian1	千	千	qian1	good	unclear	second
+Words/w_96F6	零	ling2	零	零	ling2	good	tones	second
+Words/w_526F	副	fu4	父	父	fu4	good	good	second
+Words/w_53F0	台	tai2	台	台	pai2	tones	unclear	second
+Words/w_9521_5934_76D4	锡头盔	xi1 tou2 kui1	吸头盔	吸头盔	xi1 tou2 kui1	good	good	main
+Words/w_9521_80F8_7532	锡胸甲	xi1 xiong1 jia3	西胸侠	西胸夹	qi1 xiong1 jia3	unclear	good	main
+Words/w_9521_62A4_817F	锡护腿	xi1 hu4 tui3	西护腿	西护腿	xi1 huo4 tui3	tones	good	main
+Words/w_94C5_5934_76D4	铅头盔	qian1 tou2 kui1	牵头盔	千头盔	qian1 tou2 kui1	good	tones	main
+Words/w_94C5_80F8_7532	铅胸甲	qian1 xiong1 jia3	千胸甲	切胸甲	qian1 xiong1 jia3	good	tones	main
+Words/w_94C5_62A4_817F	铅护腿	qian1 hu4 tui3	切物腿	千物腿	qian1 wu3 tui3	unclear	good	main
+Words/w_94A8_5934_76D4	钨头盔	wu1 tou2 kui1	乌头盔	屋头盔	wu1 tou2 kui1	good	good	main
+Words/w_94A8_80F8_7532	钨胸甲	wu1 xiong1 jia3	悟胸侠	悟胸下	wu4 xiong1 xia2	unclear	tones	main
+Words/w_94A8_62A4_817F	钨护腿	wu1 hu4 tui3	摸护腿	乌护腿	wu1 huo4 tui3	unclear	good	main
+Words/w_94C2_91D1_5934_76D4	铂金头盔	bo2 jin1 tou2 kui1	铂金头盔	铂金头盔	bo2 jin1 tou2 kui1	good	good	main
+Words/w_94C2_91D1_80F8_7532	铂金胸甲	bo2 jin1 xiong1 jia3	铂金胸甲	铂金胸甲	bo2 jing1 xiang1 jia3	tones	tones	main
+Words/w_94C2_91D1_62A4_817F	铂金护腿	bo2 jin1 hu4 tui3	铂金护腿	铂金护腿	bo2 jin1 hou4 tui3	tones	good	main

@@ -512,37 +512,37 @@ Phrases/wear_PlatinumHelmet	戴铂金头盔	dai4 bo2 jin1 tou2 kui1	戴伯金头
 Phrases/wear_PlatinumChainmail	穿铂金胸甲	chuan1 bo2 jin1 xiong1 jia3	穿舶金胸甲	川伯金胸甲	chuan1 bo2 jin1 xiong1 jia3
 Phrases/wear_PlatinumGreaves	穿铂金护腿	chuan1 bo2 jin1 hu4 tui3	穿舶金护腿	穿脖金护腿	chuan1 bo2 jian1 hu4 tui3
 Words/w_6316	挖	wa1	无赖	五爱	wu3 wan4
-Words/w_571F	土	tu3	吐了		tu3
+Words/w_571F	土	tu3	土	土	tu3
 Words/w_77F3_5934	石头	shi2 tou5	石头	石头	shi2 tou5
 Words/w_8349_5730	草地	cao3 di4	草地	草地	cao3 di4
 Words/w_780D	砍	kan3	看你	看着你	kan4
-Words/w_6811	树	shu4	瘦了	瘦了	shou4 le5
+Words/w_6811	树	shu4	树	树	shu4
 Words/w_6C99_5B50	沙子	sha1 zi5	啥子	傻子	sha1 zi5
 Words/w_9ECF_571F	黏土	nian2 tu3	粘土	粘土	nian2 tou2
-Words/w_6CE5	泥	ni2	问你	和礼	wo3 ni3
-Words/w_96EA	雪	xue3	胡雪	胡许卫	hu2 xue2
+Words/w_6CE5	泥	ni2	你	你	ni3
+Words/w_96EA	雪	xue3	雪	雪	xue3
 Words/w_51FF	凿	zao2	咋哥	是少哥	sao3 zi5
-Words/w_51B0	冰	bing1	我病了	老病了	bing1 le5
-Words/w_94DC_77FF	铜矿	tong2 kuang4	铜矿也	同矿也	tong2 kuang4 yi3
+Words/w_51B0	冰	bing1	冰	冰	bing1
+Words/w_94DC_77FF	铜矿	tong2 kuang4	铜框	同框	tong2 kuang4
 Words/w_9521_77FF	锡矿	xi1 kuang4	西矿	西矿	xi1 kuang4 le5
 Words/w_94C1_77FF	铁矿	tie3 kuang4	铁矿	铁矿	tie3 kuang4
 Words/w_94C5_77FF	铅矿	qian1 kuang4	铅矿	千矿了	qian1 kuang4
-Words/w_94F6_77FF	银矿	yin2 kuang4	银矿	银矿啊	yin2 kuang4 le5
+Words/w_94F6_77FF	银矿	yin2 kuang4	银控	银控	yin2 kuang4
 Words/w_94A8_77FF	钨矿	wu1 kuang4	钨矿	污矿	wo1 kuang4
-Words/w_91D1_77FF	金矿	jin1 kuang4	金矿	金矿了	jin1 kuang4 le5
+Words/w_91D1_77FF	金矿	jin1 kuang4	金矿	金矿	jin1 kuang4
 Words/w_94C2_91D1_77FF	铂金矿	bo2 jin1 kuang4	铂金矿	铂金矿	bo2 jing1 kuang4
 Words/w_9B54_77FF	魔矿	mo2 kuang4	模矿也	模矿也	mo2 kuang4 ye3
-Words/w_7329_7EA2_77FF	猩红矿	xing1 hong2 kuang4	新红矿	新红矿	xin1 hong2 kuang4
-Words/w_9668_77F3	陨石	yun3 shi2	问下事	问你啥事	wen4 yi1 xia4 shi3
+Words/w_7329_7EA2_77FF	猩红矿	xing1 hong2 kuang4	星红框	新红框	xin1 hong2 kuang4
+Words/w_9668_77F3	陨石	yun3 shi2	陨石	陨石	yue4 shi2
 Words/w_72F1_77F3	狱石	yu4 shi2	玉石	玉石	yue4 shi2
 Words/w_9ED1_66DC_77F3	黑曜石	hei1 yao4 shi2	黑曜石	黑曜石	pei4 yao4 shi2
 Words/w_7070_70EC	灰烬	hui1 jin4	汇进	会进	hui4 jin4
 Words/w_6E05_9664	清除	qing1 chu2	清楚	清除	qing1 chu3
 Words/w_8718_86DB_7F51	蜘蛛网	zhi1 zhu1 wang3	蜘蛛王	蜘蛛王	zhi1 zhu1 wang2
 Words/w_6253_788E	打碎	da3 sui4	大碎	大蒜	da4 sui4
-Words/w_7F50_5B50	罐子	guan4 zi5	罐子而已	罐子已	guan4 zi5
-Words/w_5272	割	ge1	如果	如果	bu4 ge1
-Words/w_8349	草	cao3	操	操	cao3
+Words/w_7F50_5B50	罐子	guan4 zi5	罐子	罐子	guan4 zi5
+Words/w_5272	割	ge1	歌	哥	ge1
+Words/w_8349	草	cao3	草	草	cao3
 Words/w_751F_547D_6C34_6676	生命水晶	sheng1 ming4 shui3 jing1	生命水晶	生命水晶	shang4 ming4 shui3 jing1
 Words/w_84DD_5B9D_77F3	蓝宝石	lan2 bao3 shi2	蓝宝石	蓝宝石	lan2 bao3 shi1
 Words/w_7EA2_5B9D_77F3	红宝石	hong2 bao3 shi2	红宝石	红宝石	hong2 bao3 shi2
@@ -550,7 +550,7 @@ Words/w_7EFF_5B9D_77F3	绿宝石	lv4 bao3 shi2	绿宝石	绿宝石	lv4 bao3 shi2
 Words/w_9EC4_7389	黄玉	huang2 yu4	黄玉	黄玉	huang2 yu4
 Words/w_7D2B_6C34_6676	紫水晶	zi3 shui3 jing1	紫水晶	紫水晶	ze2 shui3 jing1
 Words/w_94BB_77F3	钻石	zuan4 shi2	钻石	钻石	zuan4 shi2
-Words/w_6DE4_6CE5	淤泥	yu1 ni2	约你	约你啊	yin1 wei4 ni3
+Words/w_6DE4_6CE5	淤泥	yu1 ni2	淤泥	淤泥	yu3 ni3
 Words/w_7802_5CA9	砂岩	sha1 yan2	沙盐	沙岩	sha1 yan2
 Words/w_82B1_5C97_5CA9	花岗岩	hua1 gang1 yan2	化岗岩	化肛炎	hua4 gang1 yan2
 Words/w_5927_7406_77F3	大理石	da4 li3 shi2	大理石	大理石	da4 li4 shi2
@@ -560,61 +560,61 @@ Words/w_7329_7EA2_77F3	猩红石	xing1 hong2 shi2	鲜红时	西红柿	xian1 hong
 Words/w_4E1B_6797_8349	丛林草	cong2 lin2 cao3	丛林草	丛林草	cong2 lin2 cao3
 Words/w_8702_5DE2	蜂巢	feng1 chao2	风潮	蜂巢	feng1 chao2
 Words/w_6697_5F71_73E0	暗影珠	an4 ying3 zhu1	暗影住	暗影住	an4 ying3 zhu4
-Words/w_4E91	云	yun2	无人	无人塔	wu2 yuan2 ta1
+Words/w_4E91	云	yun2	云	云	yun2
 Words/w_85E4_8513	藤蔓	teng2 wan4	藤蔓	疼晚	teng2 wai4
-Words/w_6458	摘	zhai1	在	在	za3 ya5
+Words/w_6458	摘	zhai1	摘	摘	zhai1
 Words/w_5411_65E5_8475	向日葵	xiang4 ri4 kui2	向日葵	向日葵	xiang4 ri4 kui2
 Words/w_5357_74DC	南瓜	nan2 gua1	难瓜啊	南瓜	nan2 gua1
 Words/w_94B4_77FF	钴矿	gu3 kuang4	故旷也	故旷野	gu3 kuang4 ye3
 Words/w_79D8_94F6_77FF	秘银矿	mi4 yin2 kuang4	密银矿	密岩矿	mi4 yan2 kuang4
 Words/w_7CBE_91D1_77FF	精金矿	jing1 jin1 kuang4	经济况	精进框	jing1 jing4 kuang4
 Words/w_53F6_7EFF_77FF	叶绿矿	ye4 lv4 kuang4	叶绿矿	叶绿矿	ye4 lv4 kuang1
-Words/w_63D2	插	cha1	唱	唱	yu3 chang4
+Words/w_63D2	插	cha1	叉	差	cha2
 Words/w_706B_628A	火把	huo3 ba3	火把	火把	huo3 ba3 a1 yi2 ge4
 Words/w_653E	放	fang4	放	放	fang4
-Words/w_6728_5934	木头	mu4 tou5	木头	木头椅	mo4 tou2 yi3
+Words/w_6728_5934	木头	mu4 tou5	木头	木头	mu4 tou5
 Words/w_571F_5757	土块	tu3 kuai4	兔块	土块	tu3 kuai4
 Words/w_5DE5_4F5C_53F0	工作台	gong1 zuo4 tai2	工作台	工作台	gong1 zuo4 tai2
 Words/w_7194_7089	熔炉	rong2 lu2	熔炉	荣炉	rong2 lu2
-Words/w_94C1_7827	铁砧	tie3 zhen1	铁站	铁站了	tie3 zhen4
-Words/w_6905_5B50	椅子	yi3 zi5	意思	意色	yi4 se4
+Words/w_94C1_7827	铁砧	tie3 zhen1	铁针	铁针	tie3 zhen1
+Words/w_6905_5B50	椅子	yi3 zi5	椅子	椅子	yi3 zi5
 Words/w_684C_5B50	桌子	zhuo1 zi5	桌子	桌子	zhu4 zi5
-Words/w_88C5	装	zhuang1	撞了	撞了	zhuang1 zi5
-Words/w_95E8	门	men2	无门	湖门	hu2 men2
+Words/w_88C5	装	zhuang1	中	装	zhuang1
+Words/w_95E8	门	men2	门	门	men2
 Words/w_7BB1_5B50	箱子	xiang1 zi5	巷子	巷子	xiang4 zi5
 Words/w_642D	搭	da1	五大	有大	wu2 da4
 Words/w_5E73_53F0	平台	ping2 tai2	平台	平台	ping2 tai2
 Words/w_5E8A	床	chuang2	床	床	chuang2
-Words/w_751F	生	sheng1	胜	上了	shang4
+Words/w_751F	生	sheng1	生	生	shang1
 Words/w_8425_706B	营火	ying2 huo3	萤火	萤火	ying2 huo3
-Words/w_6302	挂	gua4	怪	怪	bu4 guai4
+Words/w_6302	挂	gua4	挂	挂	gua4
 Words/w_7EF3_5B50	绳子	sheng2 zi5	绳子	绳子	sheng2 zi5
-Words/w_780C	砌	qi4	记	谢谢	xie4 xie4
-Words/w_7816	砖	zhuan1	软	帅了	shu4 ran2
+Words/w_780C	砌	qi4	气	气	qi4
+Words/w_7816	砖	zhuan1	砖	专	zhuan1
 Words/w_73BB_7483	玻璃	bo1 li5	玻璃	玻璃	bo1 li2
 Words/w_79CD	种	zhong4	重	重	zhong4
-Words/w_7ACB	立	li4	力呀	力呀	li4 ya5
+Words/w_7ACB	立	li4	利	力	li4
 Words/w_724C_5B50	牌子	pai2 zi5	牌子	牌子	pai2 zi5
 Words/w_4E66_67B6	书架	shu1 jia4	书架	书架	shu1 jia1
 Words/w_952F_6728_673A	锯木机	ju4 mu4 ji1	锯目机	锯母机	ju4 mu4 ji1
 Words/w_7EC7_5E03_673A	织布机	zhi1 bu4 ji1	织补剂	止补剂啊	zhi1 bu3 ji4
 Words/w_74F6_5B50	瓶子	ping2 zi5	瓶子	瓶子	ping2 zi5
-Words/w_9505	锅	guo1	过去	过去	guo4
+Words/w_9505	锅	guo1	锅	锅	gu1
 Words/w_9152_6876	酒桶	jiu3 tong3	就痛	就痛	jiu4 tong4
-Words/w_70B9	点	dian3	五点	五点	wu2 dian4
+Words/w_70B9	点	dian3	点	点	bian4
 Words/w_8721_70DB	蜡烛	la4 zhu2	蜡烛	蜡烛	la4 zhu2
 Words/w_65D7_5B50	旗子	qi2 zi5	旗子	起子	qi2 zi5
 Words/w_96D5_50CF	雕像	diao1 xiang4	雕像	雕像	diao4 xiang4
-Words/w_94FA	铺	pu1	破点	破物点	po4 ye3
+Words/w_94FA	铺	pu1	坡	泼	pu1
 Words/w_8F68_9053	轨道	gui3 dao4	轨道	轨道	gui3 dao4
 Words/w_62C9_6746	拉杆	la1 gan3	拉杆	拉杆	lao3 gan3
 Words/w_5B58_94B1_7F50	存钱罐	cun2 qian2 guan4	存钱罐	存钱罐	cun2 qian2 guan4
-Words/w_6D74_7F38	浴缸	yu4 gang1	浴缸	浴缸啊	yu4 gang1 le5
+Words/w_6D74_7F38	浴缸	yu4 gang1	浴缸	浴缸	yu4 gang1
 Words/w_94A2_7434	钢琴	gang1 qin2	钢琴	钢琴	gao4 qin2
 Words/w_68B3_5986_53F0	梳妆台	shu1 zhuang1 tai2	树状台	树状台	shu4 zhuang4 tai4
 Words/w_6C34_69FD	水槽	shui3 cao2	睡槽	睡槽	shui4 cao2
 Words/w_706F	灯	deng1	等	等	dang1
-Words/w_505A	做	zuo4	做	做	zuo4
+Words/w_505A	做	zuo4	坐	做	zuo4
 Words/w_6728_5251	木剑	mu4 jian4	木剑	木件	mu4 jian4
 Words/w_6728_5F13	木弓	mu4 gong1	木工	木工	mu4 gong1 ye3
 Words/w_6728_7BAD	木箭	mu4 jian4	木剑	木件	mu4 jian4
@@ -623,27 +623,27 @@ Words/w_94DC_9550	铜镐	tong2 gao3	同稿	同稿	tong2 gao3
 Words/w_94DC_65A7	铜斧	tong2 fu3	同府	同府	tong2 fu4
 Words/w_94DC_77ED_5251	铜短剑	tong2 duan3 jian4	同短见	同短剑	tong2 duan3 jian4
 Words/w_94C1_9550	铁镐	tie3 gao3	铁镐	铁镐	tie3 gao3
-Words/w_94C1_5251	铁剑	tie3 jian4	铁剑了	铁剑子	tie3 jian4
+Words/w_94C1_5251	铁剑	tie3 jian4	铁剑	铁剑	tie3 jie3
 Words/w_91D1_9550	金镐	jin1 gao3	金狗	金	jin1 gao3
 Words/w_6728_95E8	木门	mu4 men2	木门	木门	mo4 men2
 Words/w_6728_6905	木椅	mu4 yi3	木业	莫易	mo4 yi4
 Words/w_6728_684C	木桌	mu4 zhuo1	木桌	木桌	mu4 zhuo1
 Words/w_6728_5E73_53F0	木平台	mu4 ping2 tai2	木平台	木平台	mu4 ping2 tai2
-Words/w_70BC	炼	lian4	练上	练他	lian4 ta1
+Words/w_70BC	炼	lian4	练	练	lian4
 Words/w_94DC_952D	铜锭	tong2 ding4	同定	同定也	tong2 ding4
-Words/w_94C1_952D	铁锭	tie3 ding4	铁定了	铁匠了	tie3 ding4 le5
-Words/w_94F6_952D	银锭	yin2 ding4	银定了	淫定啊	yan2 ding4 a5
-Words/w_91D1_952D	金锭	jin1 ding4	鉴定了	坚定了	jian1 ding4 le5
+Words/w_94C1_952D	铁锭	tie3 ding4	铁锭	铁定	tie3 ding4
+Words/w_94F6_952D	银锭	yin2 ding4	银锭	银定	ying2 ding4
+Words/w_91D1_952D	金锭	jin1 ding4	金锭	金定	jin1 ding4
 Words/w_70E7	烧	shao1	少了	少了	shao4 zi5
 Words/w_6CBB_7597_836F_6C34	治疗药水	zhi4 liao2 yao4 shui3	治疗药水	治疗药水	zhe4 liao2 yao4 shui3
 Words/w_6728_5934_76D4	木头盔	mu4 tou2 kui1	木头盔	木头盔	mu4 tou5 kui4
-Words/w_7EC7	织	zhi1	你只是	你这是	ni3 zhi3 shi4
+Words/w_7EC7	织	zhi1	之	知	zhi1
 Words/w_4E1D_7EF8	丝绸	si1 chou2	丝绸	丝绸	si1 chou2
 Words/w_7897	碗	wan3	我你	外你	wai4 ni3
-Words/w_716E	煮	zhu3	乳	很柔	ru2
-Words/w_6C64	汤	tang1	汤椅	太郎椅	tang2 ye2
-Words/w_9C7C	鱼	yu2	吴月	五月	wu1 yue4
-Words/w_4E66	书	shu1	瘦了	瘦了	shou4 le5
+Words/w_716E	煮	zhu3	住	祝	zhu4
+Words/w_6C64	汤	tang1	汤	汤	tang1
+Words/w_9C7C	鱼	yu2	鱼	鱼	yu2
+Words/w_4E66	书	shu1	书	书	shu1
 Words/w_94C1_94FE	铁链	tie3 lian4	铁脸	铁脸	tie3 lian3
 Words/w_6C34_6876	水桶	shui3 tong3	水桶	水桶	shui4 tong4
 Words/w_6293_94A9	抓钩	zhua1 gou1	抓钩	抓够	zhu1 er3 gou4
@@ -657,27 +657,27 @@ Words/w_706B_7130_7BAD	火焰箭	huo3 yan4 jian4	火焰剑	火焰剑	huo3 yan4 j
 Words/w_917F	酿	niang4	酿	酿了	niang4 le5
 Words/w_5564_9152	啤酒	pi2 jiu3	啤酒	啤酒	pi2 jiu3
 Words/w_77FF_8F66	矿车	kuang4 che1	矿彻	旷彻	kuang4 che4
-Words/w_6361	捡	jian3	吴建	不见	wu2 jian4
+Words/w_6361	捡	jian3	捡	减	ji4 ran2
 Words/w_96EA_5757	雪块	xue3 kuai4	血块	血块	xue4 kuai4
 Words/w_6A61_5B50	橡子	xiang4 zi3	向子	巷子	xiang4 zi5
 Words/w_8611_83C7	蘑菇	mo2 gu5	蘑菇	蘑菇	mo2 gu1
 Words/w_53D1_5149_8611_83C7	发光蘑菇	fa1 guang1 mo2 gu5	发光蘑菇	发光蘑菇	fa1 guang1 mo2 gu1
 Words/w_51DD_80F6	凝胶	ning2 jiao1	名叫	名叫	ning2 jiao4
 Words/w_94DC_5E01	铜币	tong2 bi4	同比	同币	tong2 bi3
-Words/w_94F6_5E01	银币	yin2 bi4	银币呀	银币呀	ren2 bi4 ya5
-Words/w_91D1_5E01	金币	jin1 bi4	金币呀	金臂呀	jian1 bi4 ya5
+Words/w_94F6_5E01	银币	yin2 bi4	银币	银币	ying2 bi4
+Words/w_91D1_5E01	金币	jin1 bi4	金币	金币	qin1 bi4
 Words/w_4E00_9897_5FC3	一颗心	yi4 ke1 xin1	一颗心	一颗心	yi1 ke4 xin1
 Words/w_661F_661F	星星	xing1 xing5	姓行	性行	xing4 xiang2
 Words/w_5760_843D_4E4B_661F	坠落之星	zhui4 luo4 zhi1 xing1	坠落执行	坠落执行	zhui4 luo4 zhi1 xing2
 Words/w_6676_72B6_4F53	晶状体	jing1 zhuang4 ti3	晶状体	晶状体	jing1 zhuang4 ti3
-Words/w_91C7	采	cai3	菜	菜	cai4
+Words/w_91C7	采	cai3	才	才	cai2
 Words/w_592A_9633_82B1	太阳花	tai4 yang2 hua1	太阳花	太阳花	tai4 yang2 hua1
-Words/w_9AA8_5934	骨头	gu3 tou5	故头	顾头已	guo4 tou2 yi3
+Words/w_9AA8_5934	骨头	gu3 tou5	骨头	骨头	gu4 tou2
 Words/w_7FBD_6BDB	羽毛	yu3 mao2	预谋	羽毛	yu4 mao2
 Words/w_6BD2_523A	毒刺	du2 ci4	独自	独次	du2 ci4
 Words/w_70B8_5F39	炸弹	zha4 dan4	炸弹	炸弹	zhe4 hao3 dan4
 Words/w_8D1D_58F3	贝壳	bei4 ke2	贝壳	贝壳	bei4 ke2
-Words/w_6D77_661F	海星	hai3 xing1	海信	海星子	hai3 xing4
+Words/w_6D77_661F	海星	hai3 xing1	海星	海星	hai3 xing1
 Words/w_73CA_745A	珊瑚	shan1 hu2	珊瑚	珊瑚	shan1 hu2
 Words/w_9CA8_9C7C_9CCD	鲨鱼鳍	sha1 yu2 qi2	鲨鱼鳍	鲨鱼鳍	sha1 yu2 qi2
 Words/w_76AE_9769	皮革	pi2 ge2	皮革	皮革	pi2 ge2
@@ -690,7 +690,7 @@ Words/w_8150_8089	腐肉	fu3 rou4	腐肉	腹肉	fu4 rou4
 Words/w_624B_91CC_5251	手里剑	shou3 li3 jian4	手里剑	手里剑	shou3 li3 jian4
 Words/w_91D1_94A5_5319	金钥匙	jin1 yao4 shi5	进钥匙	金钥匙	jin4 yao4 shi4
 Words/w_5E72_8349	干草	gan1 cao3	甘草	甘草	gan1 cao3
-Words/w_6740	杀	sha1	下了		sha1 le5
+Words/w_6740	杀	sha1	沙	杀	sha1
 Words/w_53F2_83B1_59C6	史莱姆	shi3 lai2 mu3	史莱姆	史莱姆	shi4 lai2 mu3
 Words/w_51B0_53F2_83B1_59C6	冰史莱姆	bing1 shi3 lai2 mu3	冰史莱姆	冰史莱姆	bing1 shi4 lai2 mu3
 Words/w_7194_5CA9_53F2_83B1_59C6	熔岩史莱姆	rong2 yan2 shi3 lai2 mu3	熔岩史莱姆	熔岩是莱姆	rong2 yan2 shi4 lai2 mu3
@@ -701,9 +701,9 @@ Words/w_8759_8760	蝙蝠	bian1 fu2	蝙蝠	蝙蝠	bian1 fu2
 Words/w_5154_5B50	兔子	tu4 zi5	兔子	兔子	tu4 zi5
 Words/w_5C0F_9E1F	小鸟	xiao3 niao3	小鸟	小鸟	xiao3 niao3
 Words/w_677E_9F20	松鼠	song1 shu3	松鼠	松鼠	song1 shu3
-Words/w_91D1_9C7C	金鱼	jin1 yu2	监鱼	金鱼啊	jian1 yu2
-Words/w_9EC4_8702	黄蜂	huang2 feng1	黄凤义	黄凤义	huang2 feng4 ye3
-Words/w_79C3_9E6B	秃鹫	tu1 jiu4	脱臼啊	呼叫我	tu1 jiu4
+Words/w_91D1_9C7C	金鱼	jin1 yu2	金鱼	金鱼	jin1 yu2
+Words/w_9EC4_8702	黄蜂	huang2 feng1	黄蜂	狂风	kuang2 feng1
+Words/w_79C3_9E6B	秃鹫	tu1 jiu4	秃鹫	突救	tu1 jiu4
 Words/w_8681_72EE	蚁狮	yi3 shi1	意识	意事了	yi4 shi4
 Words/w_9E70_8EAB_5973_5996	鹰身女妖	ying1 shen1 nv3 yao1	应身女妖	鹰身女药	ying1 shen1 nv3 yao4
 Words/w_566C_9B42_602A	噬魂怪	shi4 hun2 guai4	是魂怪	是魂怪	shi4 hun2 guai4
@@ -717,7 +717,7 @@ Words/w_5B9D_7BB1_602A	宝箱怪	bao3 xiang1 guai4	爆箱怪	宝香怪	bao4 xian
 Words/w_72FC_4EBA	狼人	lang2 ren2	狼人	狼人	lang2 ren2
 Words/w_72EC_89D2_517D	独角兽	du2 jiao3 shou4	独角兽	独角兽	du2 jiao3 shou4
 Words/w_6728_4E43_4F0A	木乃伊	mu4 nai3 yi1	木乃伊	木乃伊	mu4 nai3 yi4
-Words/w_9B3C	鬼	gui3	龟	无鬼	bu4 gui4
+Words/w_9B3C	鬼	gui3	鬼	鬼	gui3
 Words/w_5E7D_7075	幽灵	you1 ling2	幽灵	幽灵	you1 ling2
 Words/w_5C0F_5996_7CBE	小妖精	xiao3 yao1 jing5	笑妖精	小妖精	xiao3 yao1 jing3
 Words/w_4F01_9E45	企鹅	qi3 e2	企鹅	企鹅	qi2 e2
@@ -742,28 +742,28 @@ Words/w_8840_8089_5899	血肉墙	xue4 rou4 qiang2	血肉强	血肉墙	xue4 rou4 
 Words/w_94AF_91D1_77FF	钯金矿	ba3 jin1 kuang4	把金矿	把金矿	ba3 jin1 kuang4
 Words/w_5C71_94DC_77FF	山铜矿	shan1 tong2 kuang4	山铜矿	山同矿异	shan1 tong2 kuang4
 Words/w_949B_91D1_77FF	钛金矿	tai4 jin1 kuang4	钛金矿	钛金矿	ta1 yi3 jing1 kuang4
-Words/w_73CD_73E0_77F3	珍珠石	zhen1 zhu1 shi2	站住时	站住时	zhan4 zhu4 shi2
+Words/w_73CD_73E0_77F3	珍珠石	zhen1 zhu1 shi2	珍珠石	珍珠石	zhen1 zhu1 shi2
 Words/w_5316_77F3	化石	hua4 shi2	化石	化石	hua4 shi2
 Words/w_796D_575B	祭坛	ji4 tan2	祭坛	祭坛	ji4 tan2
 Words/w_751F_547D_679C	生命果	sheng1 ming4 guo3	生命果	生命果	sheng1 ming4 guo3
 Words/w_7AF9_5B50	竹子	zhu2 zi5	竹子	竹子	zhu2 zi5
-Words/w_753B	画	hua4	坏	坏	huai4
-Words/w_949F	钟	zhong1	荣	种	yi1 zhong3
+Words/w_753B	画	hua4	画	画	hua4
+Words/w_949F	钟	zhong1	中	中	zhong1
 Words/w_9A6C_6876	马桶	ma3 tong3	马桶	马桶	ma3 tong3
-Words/w_58C1_7089	壁炉	bi4 lu2	壁炉	壁如	bi4 lu2 hen3
+Words/w_58C1_7089	壁炉	bi4 lu2	壁炉	比如	bi4 lu2
 Words/w_957F_51F3	长凳	chang2 deng4	长凳	长等	chang2 deng4
-Words/w_540A_706F	吊灯	diao4 deng1	吊灯	吊灯了	diao4 dong4
+Words/w_540A_706F	吊灯	diao4 deng1	吊灯	吊灯	diao4 deng1
 Words/w_706F_7B3C	灯笼	deng1 long5	邓龙	邓龙怡	deng4 long2 yi3
 Words/w_5F00_5173	开关	kai1 guan1	开罐	开关	tai4 guan4
 Words/w_70B8_836F	炸药	zha4 yao4	炸药	炸药	zha4 yao4
 Words/w_7194_5CA9_9550	熔岩镐	rong2 yan2 gao3	容岩稿	熔岩稿	rong2 yan2 gao3
 Words/w_94C1_5934_76D4	铁头盔	tie3 tou2 kui1	剃头盔	贴头盔	tie3 tou2 kui1
 Words/w_94C1_7532	铁甲	tie3 jia3	铁甲	铁角	tie3 jia3
-Words/w_91D1_5251	金剑	jin1 jian4	金剑了	金剑啊	jin1 jian4
-Words/w_94F6_5251	银剑	yin2 jian4	银剑了	银剑了	yin2 jian4 le5
+Words/w_91D1_5251	金剑	jin1 jian4	金箭	金剑	jin1 jian4
+Words/w_94F6_5251	银剑	yin2 jian4	银剑	银剑	ying2 jian4
 Words/w_56DE_65CB_9556	回旋镖	hui2 xuan2 biao1	回旋标	回旋镖	hui2 xuan2 biao1
 Words/w_94C1_76AE_836F_6C34	铁皮药水	tie3 pi2 yao4 shui3	铁皮药水	铁皮药水	tie3 pi2 yao4 shui3
-Words/w_654F_6377_836F_6C34	敏捷药水	min3 jie2 yao4 shui3	面捷药水	免捷药水	mian4 jie2 yao4 shui3
+Words/w_654F_6377_836F_6C34	敏捷药水	min3 jie2 yao4 shui3	敏捷药水	敏捷药水	ming2 jie2 yao4 shui3
 Words/w_5357_74DC_6D3E	南瓜派	nan2 gua1 pai4	南瓜派	南瓜派	nan2 gua1 pai4
 Words/w_91D1_8868	金表	jin1 biao3	金表	金表	jin1 biao3
 Words/w_738B_5EA7	王座	wang2 zuo4	王座	王座	wang2 zuo4
@@ -798,7 +798,7 @@ Words/w_4E1B_6797_8759_8760	丛林蝙蝠	cong2 lin2 bian1 fu2	丛林蝙蝠	丛�
 Words/w_6124_6012_9AB7_9AC5	愤怒骷髅	fen4 nu4 ku1 lou2	愤怒骷髅	愤怒骷髅	fan4 nu4 ku1 lou2
 Words/w_9ED1_6697_6CD5_5E08	黑暗法师	hei1 an4 fa3 shi1	黑暗法师	黑暗法师	pei4 an4 fa3 shi4
 Words/w_8BC5_5492_9AB7_9AC5_5934	诅咒骷髅头	zu3 zhou4 ku1 lou2 tou2	诅咒骷髅头	诅咒骷髅头	zu3 zhou4 ku1 lou2 tou2
-Words/w_4EA1_7075_77FF_5DE5	亡灵矿工	wang2 ling2 kuang4 gong1	王林矿工	王林矿工	wang2 ling2 kuang4 gong1
+Words/w_4EA1_7075_77FF_5DE5	亡灵矿工	wang2 ling2 kuang4 gong1	亡灵矿工	亡灵矿工	wang3 ling2 huan4 gong1
 Words/w_54E5_5E03_6797_6218_58EB	哥布林战士	ge1 bu4 lin2 zhan4 shi4	哥布林战士	哥布林战士	ge1 bu4 lin2 zhan4 shi4
 Words/w_54E5_5E03_6797_5F13_7BAD_624B	哥布林弓箭手	ge1 bu4 lin2 gong1 jian4 shou3	哥布林弓箭手	哥布林弓箭手	ge1 bu4 lin2 gong1 jian4 shou3
 Words/w_54E5_5E03_6797_5DEB_5E08	哥布林巫师	ge1 bu4 lin2 wu1 shi1	歌布林屋时	哥布林屋石	ge1 bu4 lin2 wu1 shi2
@@ -807,9 +807,9 @@ Words/w_5C0F_4E11	小丑	xiao3 chou3	小丑	小丑	xiao3 chou3
 Words/w_9E66_9E49	鹦鹉	ying1 wu3	鹦鹉	鹦鹉	ying2 wu3
 Words/w_6D77_76D7	海盗	hai3 dao4	海盗	海盗	hai3 dao4
 Words/w_5DE8_9F9F	巨龟	ju4 gui1	聚贵	巨贵	ju4 gui4
-Words/w_871C_8702	蜜蜂	mi4 feng1	蜜缝啊	蜜蜂啊	mi4 feng4 le5
+Words/w_871C_8702	蜜蜂	mi4 feng1	蜜蜂	蜜蜂	mi4 feng1
 Words/w_4E4C_8D3C	乌贼	wu1 zei2	乌贼	乌贼	wu4 zei2
-Words/w_6D77_9E25	海鸥	hai3 ou1	海鸥	海肉	hai3 lou4
+Words/w_6D77_9E25	海鸥	hai3 ou1	海鸥	海鸥	hai3 ou1
 Words/w_732B_5934_9E70	猫头鹰	mao1 tou2 ying1	猫头鹰	猫头鹰	mao1 tou2 ying1
 Words/w_4E4C_9F9F	乌龟	wu1 gui1	物柜	物柜	wo3 gui4
 Words/w_86B1_8722	蚱蜢	zha4 meng3	蚱蜢	加盟	zha4 meng4
@@ -829,14 +829,14 @@ Words/w_732A_9CA8_516C_7235	猪鲨公爵	zhu1 sha1 gong1 jue2	注煞共爵	驻�
 Words/w_5149_4E4B_5973_7687	光之女皇	guang1 zhi1 nv3 huang2	光之女皇	光之女皇	guang3 zhi2 nv3 huang2
 Words/w_90AA_6559_5F92	邪教徒	xie2 jiao4 tu2	邪教徒	邪教图	xie2 jiao4 tu2
 Words/w_6708_4EAE_9886_4E3B	月亮领主	yue4 liang5 ling3 zhu3	月亮领主	月亮领主	yue4 liang4 ling3 zhu3
-Words/w_95EE	问	wen4	问	问	hu2 wen4
+Words/w_95EE	问	wen4	问	问	wen4
 Words/w_5411_5BFC	向导	xiang4 dao3	香导	香岛	xiang1 dao3
 Words/w_5546_4EBA	商人	shang1 ren2	商人	商人	shang1 ren2
 Words/w_62A4_58EB	护士	hu4 shi5	护士	护士	hu4 shi4
 Words/w_7206_7834_4E13_5BB6	爆破专家	bao4 po4 zhuan1 jia1	爆破专家	爆破专家	bao4 po4 zhuan1 jia1
 Words/w_6811_5996	树妖	shu4 yao1	束腰	束腰	shu4 yao4
 Words/w_519B_706B_5546	军火商	jun1 huo3 shang1	军火上	军火上	jun1 huo3 shang4
-Words/w_6E14_592B	渔夫	yu2 fu1	渔否	与否	yue1 fu1
+Words/w_6E14_592B	渔夫	yu2 fu1	渔夫	渔夫	yu2 fu1
 Words/w_6CB9_6F06_5DE5	油漆工	you2 qi1 gong1	有其供	尤其供	you3 qi3 gong1
 Words/w_67D3_6599_5546	染料商	ran3 liao4 shang1	染料商	染料商	ran3 liao4 shang1
 Words/w_53D1_578B_5E08	发型师	fa4 xing2 shi1	发型是	发型是	fa1 xing2 shi4
@@ -854,11 +854,11 @@ Words/w_5723_8BDE_8001_4EBA	圣诞老人	sheng4 dan4 lao3 ren2	圣诞老人	圣�
 Words/w_516C_4E3B	公主	gong1 zhu3	公主	公主	gong1 zhu3
 Words/w_7A0E_52A1_5B98	税务官	shui4 wu4 guan1	税务官	税务官	shui4 wu3 guan1
 Words/w_5DEB_533B	巫医	wu1 yi1	物意	物意	wu4 yi4
-Words/w_6478	摸	mo1	母	莫	wo3
-Words/w_732B	猫	mao1	某	猫	mao1
+Words/w_6478	摸	mo1	摸	摸	mo1
+Words/w_732B	猫	mao1	猫	猫	mao1
 Words/w_72D7	狗	gou3	够		gou4
 Words/w_8001_5E08	老师	lao3 shi1	闹事	老是	lao3 shi4
-Words/w_8FDB_5165	进入	jin4 ru4	进入	进入啊	jin4 ru4 a5
+Words/w_8FDB_5165	进入	jin4 ru4	进入	进入	jin4 ru4
 Words/w_68EE_6797	森林	sen1 lin2	森林	森林	san1 lin2
 Words/w_4E1B_6797	丛林	cong2 lin2	丛林	丛林	cong2 lin2
 Words/w_96EA_539F	雪原	xue3 yuan2	血缘	血缘	xue4 yuan2
@@ -868,67 +868,67 @@ Words/w_8150_5316_4E4B_5730	腐化之地	fu3 hua4 zhi1 di4	腐化之地	孵化�
 Words/w_7329_7EA2_4E4B_5730	猩红之地	xing1 hong2 zhi1 di4	猩红之地	星红之地	xian1 hong2 zhi1 di4
 Words/w_795E_5723_4E4B_5730	神圣之地	shen2 sheng4 zhi1 di4	神圣之地	神圣之地	shen2 shang4 zhi1 di4
 Words/w_5730_7262	地牢	di4 lao2	地牢	地牢	di4 lao2
-Words/w_5730_72F1	地狱	di4 yu4	订阅啊	订阅啊	dian4 yue4
+Words/w_5730_72F1	地狱	di4 yu4	地狱	地狱	di4 yu4
 Words/w_6D1E_7A74	洞穴	dong4 xue2	洞穴	洞穴	dong4 xue1
 Words/w_592A_7A7A	太空	tai4 kong1	太空	太空也	tai4 kong1
 Words/w_8611_83C7_5730	蘑菇地	mo2 gu5 di4	蘑菇地	蘑菇地	mo2 gu3 di4
-Words/w_9668_77F3_5751	陨石坑	yun3 shi2 keng1	运石控	运食控	yun4 shi2 keng1
+Words/w_9668_77F3_5751	陨石坑	yun3 shi2 keng1	陨石坑	陨石坑	yue4 shi2 keng1
 Words/w_5893_5730	墓地	mu4 di4	墓地	墓的	mu4 di4
-Words/w_9493	钓	diao4	一定要	一掉	yi2 ding4 yao4
+Words/w_9493	钓	diao4	掉	掉	diao4
 Words/w_9C88_9C7C	鲈鱼	lu2 yu2	鲁宇	卢语	luo2 yu3
 Words/w_9CDF_9C7C	鳟鱼	zun1 yu2	鳟鱼	钻鱼	zun1 yu3
 Words/w_4E09_6587_9C7C	三文鱼	san1 wen2 yu2	三文鱼	三文鱼	san1 wen2 yu2
 Words/w_91D1_67AA_9C7C	金枪鱼	jin1 qiang1 yu2	金枪鱼	金枪鱼	jian4 qiang4 yu2
 Words/w_7EA2_9CB7_9C7C	红鲷鱼	hong2 diao1 yu2	红钓鱼	红钓鱼	hong2 diao4 yu2
-Words/w_9CD5_9C7C	鳕鱼	xue3 yu2	下雨	下雨	xu1 yao4 yu3
+Words/w_9CD5_9C7C	鳕鱼	xue3 yu2	鳕鱼	鳕鱼	xue4 yu2
 Words/w_867E	虾	xia1	想	想	xiang4
-Words/w_6BD4_76EE_9C7C	比目鱼	bi3 mu4 yu2	比墨语	笔墨雨	bi3 mo4 yu2
+Words/w_6BD4_76EE_9C7C	比目鱼	bi3 mu4 yu2	比目鱼	比目鱼	bi3 mu4 yu2
 Words/w_65E7_978B_5B50	旧鞋子	jiu4 xie2 zi5	旧鞋子	旧鞋子	jiu4 xie2 zi5
-Words/w_7F50_5934	罐头	guan4 tou5	罐头	罐头以	guan4 tou2 yi3
+Words/w_7F50_5934	罐头	guan4 tou5	罐头	罐头	guan4 tou5
 Words/w_6D77_8349	海草	hai3 cao3	海草	海草	hai3 cao3
 Words/w_6728_7BB1	木箱	mu4 xiang1	木箱	木箱	mu4 xiang1
-Words/w_91D1_7BB1	金箱	jin1 xiang1	进像了	进像了	jin4 xiang4
+Words/w_91D1_7BB1	金箱	jin1 xiang1	金香	金香	jin1 xiang1
 Words/w_559D	喝	he1	喝你	喝了你	he1 jie3
 Words/w_9B54_529B_836F_6C34	魔力药水	mo2 li4 yao4 shui3	魔力药水	魔力药水	mo2 li4 yao4 shui3
 Words/w_56DE_57CE_836F_6C34	回城药水	hui2 cheng2 yao4 shui3	回程药水	回城药水	hui2 cheng2 yao4 shui3
-Words/w_6C34	水	shui3	率影	率影	shuai4 ying3
-Words/w_5403	吃	chi1	啊吃	啊吃	chi1
-Words/w_7528	用	yong4	用了	用的	yong4 le5
+Words/w_6C34	水	shui3	水	水	shui3
+Words/w_5403	吃	chi1	吃	吃	chi1
+Words/w_7528	用	yong4	用	用	yong4
 Words/w_9B54_955C	魔镜	mo2 jing4	魔镜	魔镜呀	mo2 jing4 ye3
 Words/w_6254	扔	reng1	扔	一张	yi1 zhang1
-Words/w_4E70	买	mai3	我买	妈呀	mai4 ye3
+Words/w_4E70	买	mai3	买	买	mai3
 Words/w_4E1C_897F	东西	dong1 xi5	洞鞋	动鞋	beng4 xie2
-Words/w_5356	卖	mai4	卖		mai4
-Words/w_5929	天	tian1	天鹅	天啊	tian1 le5
+Words/w_5356	卖	mai4	卖	卖	mai4
+Words/w_5929	天	tian1	天	天	tian1
 Words/w_4EAE	亮	liang4	亮了	亮了	liang4 a5
-Words/w_9ED1	黑	hei1	我黑以	嘿	wo3 hai2 yi3
+Words/w_9ED1	黑	hei1	嘿	嘿	hei1
 Words/w_4E0B_96E8	下雨	xia4 yu3	下雨	下雨	xia4 yu3
 Words/w_8840_6708	血月	xue4 yue4	血月啊	血月	xue4 yue4 a5
 Words/w_5347_8D77	升起	sheng1 qi3	升起	升起	shang1 qi3
-Words/w_65E5_98DF	日食	ri4 shi2	日食	认识	ren4 shi2
+Words/w_65E5_98DF	日食	ri4 shi2	玉食	玉石	ri4 shi2
 Words/w_5F00_59CB	开始	kai1 shi3	开始	开始	kai1 shi3
-Words/w_6B7B	死	si3	哇斯	啊是	si1
+Words/w_6B7B	死	si3	四	四	ci3
 Words/w_590D_6D3B	复活	fu4 huo2	复活	复活	fu4 huo2
 Words/w_7761_89C9	睡觉	shui4 jiao4	睡觉	睡觉	shui4 jiao4
-Words/w_4F60	你	ni3	我你	和你	wo3 ni3
+Words/w_4F60	你	ni3	你	你	ni3
 Words/w_4E86	了	le5	了	蓝	na4
-Words/w_6211	我	wo3	我	我	wo3
-Words/w_5728	在	zai4	在	在	zai4
-Words/w_60F3	想	xiang3	像	像	xiang4
+Words/w_6211	我	wo3	不	我	wo3
+Words/w_5728	在	zai4	在	在	zai4 ya5
+Words/w_60F3	想	xiang3	行	想	xiang3
 Words/w_4E0D	不	bu4	不	不	bu4
 Words/w_4F1A	会	hui4	会	会	hui4
 Words/w_559C_6B22	喜欢	xi3 huan5	喜欢	喜环	xie4 huan2
-Words/w_522B	别	bie2	别	无边啊	wu2 bie2 ha1
+Words/w_522B	别	bie2	别	别	bie2
 Words/w_6211_4EEC	我们	wo3 men5	我们	我们	wo3 men5
-Words/w_4E00_8D77	一起	yi4 qi3	围起	位起	wo3 yi4 qi3
-Words/w_5427	吧	ba5	八瘾	八银	wo3 ba4 ye2
-Words/w_5417	吗	ma5	我妈	我的妈呀	wo3 ma3
-Words/w_6234	戴	dai4	带	等代	bu4 dai4
+Words/w_4E00_8D77	一起	yi4 qi3	一起	一起	yi4 qi3
+Words/w_5427	吧	ba5	八	八	ba1
+Words/w_5417	吗	ma5	啊	妈	ma1
+Words/w_6234	戴	dai4	带	带	dai4 fu1
 Words/w_94F6_5934_76D4	银头盔	yin2 tou2 kui1	银头盔	银头盔	yin2 tou2 kui4
 Words/w_91D1_5934_76D4	金头盔	jin1 tou2 kui1	金头盔	金头盔	jian1 tou2 kui1
 Words/w_77FF_5DE5_5E3D	矿工帽	kuang4 gong1 mao4	矿工贸	矿工帽	kuang4 gong1 mao4
 Words/w_6F5C_6C34_5934_76D4	潜水头盔	qian2 shui3 tou2 kui1	潜水头盔	潜水头盔	qian2 shui3 tou2 kui1
-Words/w_7A7F	穿	chuan1	穿	穿	chu1 lai2
+Words/w_7A7F	穿	chuan1	穿	穿	chuan1
 Words/w_6728_80F8_7532	木胸甲	mu4 xiong1 jia3	木胸甲	木胸甲	mu4 xiong1 jia3
 Words/w_94DC_80F8_7532	铜胸甲	tong2 xiong1 jia3	同胸甲	同胸夹	tong2 xiong1 jia3
 Words/w_94C1_80F8_7532	铁胸甲	tie3 xiong1 jia3	铁胸甲	铁胸脚	tie3 xiong1 jia3
@@ -942,11 +942,11 @@ Words/w_91D1_62A4_817F	金护腿	jin1 hu4 tui3	金护腿	金护腿	jian1 hu4 tui
 Words/w_75BE_884C_9774	疾行靴	ji2 xing2 xue1	急行血	畸形穴	ji2 xing3 xue4
 Words/w_518D_751F_624B_73AF	再生手环	zai4 sheng1 shou3 huan2	再生手环	再生手环	zai4 sheng1 shou3 huan2
 Words/w_5E78_8FD0_9A6C_8E44_94C1	幸运马蹄铁	xing4 yun4 ma3 ti2 tie3	幸运马提铁	幸运马蹄铁	xing4 yun4 ma3 ti2 tie3
-Words/w_9A91	骑	qi2	你气	你去	qi1 ye2
-Words/w_9A6F_9E7F	驯鹿	xun4 lu4	驯路	驯路啊	xuan4 lu4
+Words/w_9A91	骑	qi2	七	七	qi2
+Words/w_9A6F_9E7F	驯鹿	xun4 lu4	驯鹿	去路	xian4 lu4
 Words/w_732A_9F99	猪龙	zhu1 long2	猪笼	猪笼	zhu1 long2
-Words/w_9A6C	马	ma3	你买	我妈的	ma1
-Words/w_5750	坐	zuo4	做	做	zuo4
+Words/w_9A6C	马	ma3	马	马	ma1
+Words/w_5750	坐	zuo4	不	做	zuo4
 Words/w_98DE_789F	飞碟	fei1 die2	废碟	沸碟	fei4 die2
 Words/w_6C99_53F2_83B1_59C6	沙史莱姆	sha1 shi3 lai2 mu3	杀士莱姆	莎史莱姆	sha1 shi4 lai2 mu3
 Words/w_53F2_83B1_59C6_5988_5988	史莱姆妈妈	shi3 lai2 mu3 ma1 ma5	史莱姆妈妈	史莱姆妈妈	shi4 lai2 mu3 ma1 ma1
@@ -969,7 +969,7 @@ Words/w_9B9F_9C47_9C7C	鮟鱇鱼	an1 kang1 yu2	安康鱼	安康鱼	an4 kang4 yu3
 Words/w_7EFF_6C34_6BCD	绿水母	lv4 shui3 mu3	绿水母	绿水母	lv4 shui3 mu3
 Words/w_8725_8734_4EBA	蜥蜴人	xi1 yi4 ren2	蜥蜴人	心一人	xi1 yi4 ren2
 Words/w_98DE_86C7	飞蛇	fei1 she2	飞蛇	飞蛇	fei1 she2
-Words/w_5723_9A91_58EB	圣骑士	sheng4 qi2 shi4	圣骑士	上骑事儿	shang4 qi2 shi4
+Words/w_5723_9A91_58EB	圣骑士	sheng4 qi2 shi4	圣骑士	圣骑士	sheng4 qi2 shi4
 Words/w_6B7B_7075_6CD5_5E08	死灵法师	si3 ling2 fa3 shi1	四零法是	四零法是	se4 ling3 fa3 shi4
 Words/w_5438_8840_9B3C	吸血鬼	xi1 xue4 gui3	吸血鬼	吸血鬼	xi1 xue4 gui3
 Words/w_6B7B_795E	死神	si3 shen2	四神	四神	si4 shen2
@@ -983,50 +983,50 @@ Words/w_8BC5_5492_706B_7130	诅咒火焰	zu3 zhou4 huo3 yan4	诅咒火焰	诅咒
 Words/w_7075_6DB2	灵液	ling2 ye4	灵业啊	林业啊	ling2 ye4
 Words/w_795E_5723_952D	神圣锭	shen2 sheng4 ding4	神圣定	神圣定	shen2 shang4 ding4
 Words/w_94B4_952D	钴锭	gu3 ding4	固定	固定	gu4 ding4
-Words/w_79D8_94F6_952D	秘银锭	mi4 yin2 ding4	密淫定了	蜜银掉了	mi4 yin3 diao4 le5
-Words/w_7CBE_91D1_952D	精金锭	jing1 jin1 ding4	经鉴定了	将近定了	jing1 jin3 ding4 le5
-Words/w_53F6_7EFF_952D	叶绿锭	ye4 lv4 ding4	叶绿定	叶绿定了	ye4 lv4 ding4 le5
+Words/w_79D8_94F6_952D	秘银锭	mi4 yin2 ding4	密淫锭	蜜银定	mi4 yan2 ding4
+Words/w_7CBE_91D1_952D	精金锭	jing1 jin1 ding4	经鉴定	金金定	jing1 jian1 ding4
+Words/w_53F6_7EFF_952D	叶绿锭	ye4 lv4 ding4	叶绿定	叶绿定	ye4 lv4 ding4
 Words/w_79D8_94F6_7827	秘银砧	mi4 yin2 zhen1	密淫战	密营战	mi4 yin2 zhen4
-Words/w_4E2A	个	ge4	个	个	ge4
-Words/w_5757	块	kuai4	快	快饮	kuai4
-Words/w_6839	根	gen1	我感	好感	wo3 gan3
+Words/w_4E2A	个	ge4	哥	哥	ge1
+Words/w_5757	块	kuai4	快	快	kuai4
+Words/w_6839	根	gen1	跟	跟	gen1
 Words/w_6761	条	tiao2	跳河	跳熬歌	tiao1 e2
-Words/w_53EA	只	zhi1	你只是	应该是这个	ni3 zhi3 shi4
-Words/w_628A	把	ba3	怎爸	爸	ba4
-Words/w_9897	颗	ke1	可	五科	wu2 ke4
-Words/w_74F6	瓶	ping2	平了	平安	ping2 le5
-Words/w_679A	枚	mei2	我美蚁	红蚂蚁	hu2 man3 yi3
+Words/w_53EA	只	zhi1	之	知	zhi1
+Words/w_628A	把	ba3	八	答	ba4
+Words/w_9897	颗	ke1	科	科	ke1
+Words/w_74F6	瓶	ping2	平	平	ping2
+Words/w_679A	枚	mei2	喂	没	mei2
 Words/w_6735	朵	duo3	对	对	duo1
-Words/w_5F20	张	zhang1	长	让	zhang1
-Words/w_4EF6	件	jian4	剑	火箭	jian4
-Words/w_9876	顶	ding3	额定	额定	wo3 ding3
-Words/w_68F5	棵	ke1	可	你课	wu2 ke4
+Words/w_5F20	张	zhang1	张	张	zhang1
+Words/w_4EF6	件	jian4	剑	见	jian4
+Words/w_9876	顶	ding3	顶	顶	ding4
+Words/w_68F5	棵	ke1	科	科	ke1
 Words/w_6247	扇	shan4	扇子	扇子	shan4 zi5
-Words/w_76CF	盏	zhan3	然恶	扇子	ran2 le5
-Words/w_652F	支	zhi1	你只是	你只是个	ni3 zhi3 ren4 wei2
-Words/w_7247	片	pian4	骗了	骗子	pian4
-Words/w_53CC	双	shuang1	双子	双子	shuang1 ying2
+Words/w_76CF	盏	zhan3	蠢	乘	chuan1
+Words/w_652F	支	zhi1	之	知	zhi1
+Words/w_7247	片	pian4	片	骗	pian4
+Words/w_53CC	双	shuang1	生	生	shuang1
 Words/w_4F4D	位	wei4	喂	喂	wei4
 Words/w_5339	匹	pi3	我屁	屁	wo3 men5 pei4
 Words/w_8F86	辆	liang4	亮了	亮了	liang4 a5
-Words/w_672C	本	ben3	我笨	我笨	wo3 ben3
-Words/w_9762	面	mian4	蔑他	灭了	mian4 zi5
-Words/w_4E00	一	yi1	累呀	对呀	suo3 yi3 a5
-Words/w_4E8C	二	er4	二	哈尔行	er4 xing1
-Words/w_4E24	两	liang3	两	凉	liang4
+Words/w_672C	本	ben3	本	本	ben3
+Words/w_9762	面	mian4	面	面	mian4
+Words/w_4E00	一	yi1	一	一	yi1
+Words/w_4E8C	二	er4	二	二	er4
+Words/w_4E24	两	liang3	两	两	liang2
 Words/w_4E09	三	san1	三	三	san1
-Words/w_56DB	四	si4	好死	啊是	si1
-Words/w_4E94	五	wu3	饿了	嗯	wo3
+Words/w_56DB	四	si4	四	四	si4
+Words/w_4E94	五	wu3	五	五	wo3
 Words/w_516D	六	liu4	六	六	liu4
-Words/w_4E03	七	qi1	记	冷气	zhe4 yi4
-Words/w_516B	八	ba1	五八岁	五八十	wo3 ba4
-Words/w_4E5D	九	jiu3	依旧	一九	yi1 jiu3
-Words/w_5341	十	shi2	直接同	觉得他	zhi2 jie1 ta1
-Words/w_767E	百	bai3	五百	五百	wu3 bai3
-Words/w_5343	千	qian1	千了	钱呢	qian1
-Words/w_96F6	零	ling2	零	零	wu2 ling2
-Words/w_526F	副	fu4	富	负	fu4
-Words/w_53F0	台	tai2	太乙	他爱以	tai4 ye3
+Words/w_4E03	七	qi1	七	七	qi1
+Words/w_516B	八	ba1	八	八	ba1
+Words/w_4E5D	九	jiu3	九	九	jiu3
+Words/w_5341	十	shi2	十	十	shi2
+Words/w_767E	百	bai3	白	白	bai2
+Words/w_5343	千	qian1	千	千	qian1
+Words/w_96F6	零	ling2	零	零	ling2
+Words/w_526F	副	fu4	父	父	fu4
+Words/w_53F0	台	tai2	台	台	tai2
 Words/w_9521_5934_76D4	锡头盔	xi1 tou2 kui1	吸头盔	洗头盔	xi1 tou2 kui1
 Words/w_9521_80F8_7532	锡胸甲	xi1 xiong1 jia3	细胸甲	吸胸脚	xi1 xiong1 jia3
 Words/w_9521_62A4_817F	锡护腿	xi1 hu4 tui3	西护腿	西护腿	xi1 hu4 tui3
@@ -1280,7 +1280,7 @@ Sentences/kill_QueenBee	我打败了蜂王	wo3 da3 bai4 le5 feng1 wang2	我打�
 Sentences/kill_WallofFlesh	我打败了血肉墙	wo3 da3 bai4 le5 xue4 rou4 qiang2	我打败了血肉强	我打败了血肉墙	wo3 da3 bai4 le5 xue4 rou4 qiang2
 Sentences/mine_Palladium	我挖了钯金矿	wo3 wa1 le5 ba3 jin1 kuang4	我挖了把金矿	我挖了把金矿	wo3 wa1 le5 ba3 jin1 kuang4
 Sentences/mine_Orichalcum	我挖了山铜矿	wo3 wa1 le5 shan1 tong2 kuang4	我挖了山铜矿	我挖了山铜矿	wo3 wa1 le5 shan1 tong2 kuang4
-Sentences/mine_Titanium	我挖了钛金矿	wo3 wa1 le5 tai4 jin1 kuang4	我挖了钛金矿	我挖了太金矿	wo3 wa1 le5 tai4 jin1 kuang4
+Sentences/mine_Titanium	我挖了钛金矿	wo3 wa1 le5 tai4 jin1 kuang4	我挖了钛金矿	我挖了太金矿	wo3 wa1 le5 tai4 jing1 kuang2
 Sentences/mine_Pearlstone	我挖了珍珠石	wo3 wa1 le5 zhen1 zhu1 shi2	我挖了珍珠石	我挖了珍珠石	wo3 wa4 le5 zhen1 zhu1 shi2
 Sentences/mine_DesertFossil	我挖了化石	wo3 wa1 le5 hua4 shi2	我挖了化石	我挖了化石	wo3 wa1 le5 hua4 shi2
 Sentences/mine_DemonAltar	我打碎了祭坛	wo3 da3 sui4 le5 ji4 tan2	我打碎了祭坛	我打碎了祭坛	wo3 da3 sui4 le5 ji4 tan2

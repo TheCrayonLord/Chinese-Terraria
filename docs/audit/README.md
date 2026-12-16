@@ -123,22 +123,53 @@ Other checks: all 1,597 recordings decode with the game's audio library; none cl
 
 | Grade | Recordings | Meaning | Effect in the game |
 |---|---|---|---|
-| mute | 30 words | one or two syllables, and no recogniser could find the word in it | not played |
-| unclear | 153 (123 words, 21 phrases, 6 sentences, 3 conversation lines) | fewer than two recognisers heard it exactly | played, but never used for a listening question |
-| tones | 482 | heard right, tones not confirmed | played and used for "listen, what does it mean?", but not for "listen, which tones?" |
-| good | 932 | heard right and tones confirmed | everything |
+| mute | 7 words (30 before the second voice) | one or two syllables, and no recogniser could find the word in it | not played |
+| unclear | 69 (39 words, 21 phrases, 6 sentences, 3 conversation lines; 153 before) | fewer than two recognisers heard it exactly | played, but never used for a listening question |
+| tones | 507 (482 before) | heard right, tones not confirmed | played and used for "listen, what does it mean?", but not for "listen, which tones?" |
+| good | 1,014 (932 before) | heard right and tones confirmed | everything |
 
 A phrase spoken word by word (a counted phrase such as 捡三块石头) is now only spoken if all of its words can
 be played. Every muted word is still heard inside its phrases, which are clear.
 
 What each recogniser heard for every recording is in [heard.tsv](heard.tsv), so a doubtful one can be looked up.
 
+## Afterwards: a second voice for single words (0.9.4)
+
+The project owner asked for the second voice to be used only if it would sound better, so that was measured word
+by word (`scripts/audit/second_voice.py`, results in [second-voice-heard.tsv](second-voice-heard.tsv)). The
+Matcha-TTS Data Baker voice said all 528 words, forced to the readings in `words.tsv`, and each clip went to the
+same three recognisers.
+
+| Words | Count | Main voice heard right | Second voice heard right |
+|---|---|---|---|
+| One syllable | 117 | 30 | 101 |
+| Two syllables | 214 | 164 | 170 |
+| Three or more | 197 | 181 | 163 |
+
+So it is better for one-syllable words, about level for two, and worse for longer ones. It was given a word
+only where it won: a one-syllable word it was heard saying correctly, or a longer word whose main recording
+was unclear or mute while its own was not. This voice is not the same twice (it starts from random noise), so the
+recordings were audited again as made, and seven words whose recording came out worse than the main voice's went
+back to the main voice. That leaves 142 words with the second voice: 96 of one syllable, 36 of two, 10 longer.
+The other 386 words, and every phrase, sentence and conversation
+line, stay with the main voice. Its clips are turned down 2 dB to match the main voice's loudness.
+
+The whole set was then audited again as shipped ([heard.tsv](heard.tsv) is now from that run; the tables in section 2 are the original audit):
+
+| Words | Heard right before | Heard right now | Tones confirmed now |
+|---|---|---|---|
+| One syllable | 25% | 83% | 66% |
+| Two syllables | 76% | 92% | 55% |
+| Three or more | 92% | 96% | 54% |
+
+Word grades went from 30 mute, 123 unclear, 157 tones, 218 good to **7 mute, 39 unclear, 181 tones, 301 good**.
+
+Two costs. The teacher now has two voices, which no measurement here can judge; only a listener can say whether
+the change is jarring. And the second voice's training data (the Data Baker corpus) is licensed for
+non-commercial use only, which the README states next to the voice credits.
+
 ## Still open
 
-1. **Single-word recordings.** The gating above stops the worst of them doing harm, but 30 words are silent in
-   the dictionary and 123 more are doubtful. The current voice cannot do better. The one voice tested that
-   can (a Matcha-TTS model trained on the Data Baker corpus: 80% of one-syllable words heard right against 25%)
-   is worse on phrases and sentences (76% and 87% against 96% and 98%), would make the teacher speak with two
-   voices, and its training data is licensed for non-commercial use only. That is a decision for the project
-   owner, not for an audit, so nothing was changed.
+1. **Single-word recordings.** Much improved by the second voice (above), but 7 words are still silent in the
+   dictionary and 39 are doubtful in both voices.
 2. **A native speaker's ear and eye.** Nothing here replaces it.

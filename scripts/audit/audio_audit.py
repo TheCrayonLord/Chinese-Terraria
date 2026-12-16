@@ -40,7 +40,8 @@ def parse(text):
     return [(s[:-1], int(s[-1])) for s in text.split()]
 
 
-def listen(dirs):
+def ears(dirs):
+    """A function that plays 16 kHz samples to the three recognisers: (SenseVoice, Paraformer, toned syllables)."""
     import numpy as np
     import sherpa_onnx
     from common import num
@@ -77,48 +78,57 @@ def listen(dirs):
                 initial = ""
         return out
 
+    return lambda samples: (characters(sv, samples), characters(pf, samples), toned(samples))
+
+
+def samples_of(path):
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
+def listen(dirs):
+    hear = ears(dirs)
     os.makedirs(os.path.dirname(HEARD), exist_ok=True)
     with open(HEARD, "w", encoding="utf-8") as out:
         out.write("# recording\tChinese\twritten\tSenseVoice heard\tParaformer heard\ttone recogniser heard\n")
         for folder, name, hanzi, mine in spoken_lines():
-            raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(SOUNDS, folder, name + ".ogg"),
-                                  "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
-            samples = np.frombuffer(raw, dtype=np.float32)
-            out.write("\t".join([folder + "/" + name, hanzi, show(mine), characters(sv, samples),
-                                 characters(pf, samples), show(toned(samples))]) + "\n")
+            sense, para, tones = hear(samples_of(os.path.join(SOUNDS, folder, name + ".ogg")))
+            out.write("\t".join([folder + "/" + name, hanzi, show(mine), sense, para, show(tones)]) + "\n")
             out.flush()
 
 
-def grade():
+def verdict(clip, mine, sense, para, heard):
+    """good, tones, unclear or mute for one recording, from what the three recognisers heard."""
     def plain(characters):
         return [s.replace("ü", "v") for s in lazy_pinyin(characters)]
 
-    def inside(heard, wanted):
-        return any(heard[i:i + len(wanted)] == wanted for i in range(len(heard) - len(wanted) + 1))
+    def inside(got, wanted):
+        return any(got[i:i + len(wanted)] == wanted for i in range(len(got) - len(wanted) + 1))
 
+    wanted = [a for a, _ in mine]
+    versions = [plain(sense), plain(para), [a for a, _ in heard]]
+    if "nar" in wanted:   # 哪儿 is one syllable; the recognisers write it as two
+        versions = [" ".join(v).replace("na er", "nar").split() for v in versions]
+    exact = sum(v == wanted for v in versions)
+    tones_ok = versions[2] == wanted and all(
+        t == u or 5 in (t, u) or (u == 3 and t == 2 and i + 1 < len(mine) and mine[i + 1][1] == 3)
+        for i, ((_, t), (_, u)) in enumerate(zip(heard, mine)))
+    if clip.startswith("Words/") and len(wanted) <= 2 and not any(inside(v, wanted) for v in versions):
+        return "mute"
+    if exact < 2:
+        return "unclear"
+    return "good" if tones_ok else "tones"
+
+
+def grade():
     counts, listed = {}, []
     for line in open(HEARD, encoding="utf-8"):
         if line.startswith("#"):
             continue
         clip, hanzi, written, sense, para, tones = line.rstrip("\n").split("\t")
-        mine, heard = parse(written), parse(tones)
-        wanted = [a for a, _ in mine]
-        versions = [plain(sense), plain(para), [a for a, _ in heard]]
-        if "nar" in wanted:   # 哪儿 is one syllable; the recognisers write it as two
-            versions = [" ".join(v).replace("na er", "nar").split() for v in versions]
-        exact = sum(v == wanted for v in versions)
-        tones_ok = versions[2] == wanted and all(
-            t == u or 5 in (t, u) or (u == 3 and t == 2 and i + 1 < len(mine) and mine[i + 1][1] == 3)
-            for i, ((_, t), (_, u)) in enumerate(zip(heard, mine)))
-        is_word = clip.startswith("Words/")
-        if is_word and len(wanted) <= 2 and not any(inside(v, wanted) for v in versions):
-            result = "mute"
-        elif exact < 2:
-            result = "unclear"
-        elif not tones_ok:
-            result = "tones"
-        else:
-            result = "good"
+        result = verdict(clip, parse(written), sense, para, parse(tones))
         key = (clip.split("/")[0], result)
         counts[key] = counts.get(key, 0) + 1
         if result != "good":
