@@ -28,17 +28,65 @@ def P(im, pts, c):
         im.putpixel((x, y), c)
 
 
+PAL = {
+    "h": (62, 48, 66), "H": (104, 84, 108), "d": (40, 30, 44),          # hair: mid, shine, shade
+    "s": (240, 200, 165), "S": (212, 166, 134), "t": (190, 90, 90),     # skin, skin in shade, mouth
+    "w": (245, 245, 245), "l": (84, 84, 108), "L": (200, 225, 255),     # collar, glasses frame, lens
+    "r": (184, 46, 54), "R": (214, 78, 80), "q": (136, 28, 40),         # jacket: mid, light, shade
+    "g": (240, 200, 80), "G": (196, 146, 48),                           # gold trim
+    "b": (120, 80, 50), "B": (90, 58, 36), "p": (235, 225, 200),        # book cover, its shade, page
+    "n": (52, 58, 96), "N": (78, 86, 134), "k": (34, 26, 34),           # trousers, their light side, shoes
+    "x": (224, 72, 72),                                                 # hair pins
+}
+
+HEAD = [            # rows 1 to 10; she faces left
+    "........hHhd........",
+    ".......xhhhdx.......",
+    "......hhHHhhdd......",
+    ".....hhHhhhhhdd.....",
+    ".....hhhssshhhd.....",
+    ".....hsssssssSd.....",
+    ".....hlLlslLlSd.....",
+    ".....hsssssssSd.....",
+    "......ssttssSd......",
+    ".......sssSS........",
+]
+BODY = [            # rows 11 to 20: collar, jacket to the knee, without the arms
+    "........rwwq........",
+    "......rRgrrrqq......",
+    "......rRgrrrq.......",
+    "......RRgGrrq.......",
+    "......RRgrrrq.......",
+    "......RRgGrrq.......",
+    ".......Rgrrrq.......",
+    ".......RgGrrq.......",
+    "......RRgrrrqq......",
+    "......qqGqqqqq......",
+]
+
+
+def stamp(im, rows, top):
+    for y, row in enumerate(rows):
+        assert len(row) == W, row
+        for x, ch in enumerate(row):
+            if ch != "." and 0 <= top + y < H:
+                im.putpixel((x, top + y), PAL[ch] + (255,))
+
+
 def outline(im, floor=None):
-    """A dark line, one (doubled) pixel wide, around the whole shape. Nothing is drawn below the floor row, so
-    her feet stay on the ground."""
+    """A dark line, one (doubled) pixel wide, around the whole shape, tinted by what it runs along (dark red by
+    the jacket, dark plum by the hair) as on the game's own characters. Nothing is drawn below the floor row,
+    so her feet stay on the ground."""
     src = im.copy().load()
     for y in range(im.height):
         for x in range(im.width):
             if src[x, y][3] or (floor is not None and y > floor):
                 continue
-            near = ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
-            if any(0 <= a < im.width and 0 <= c < im.height and src[a, c][3] for a, c in near):
-                im.putpixel((x, y), LINE + (255,))
+            near = [src[a, c] for a, c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+                    if 0 <= a < im.width and 0 <= c < im.height and src[a, c][3]]
+            if near:
+                red, green, blue = (sum(n[k] for n in near) / len(near) for k in range(3))
+                im.putpixel((x, y), (int(red * 0.22 + 8), int(green * 0.18 + 4), int(blue * 0.22 + 10), 255))
     return im
 
 
@@ -46,77 +94,67 @@ def teacher(step=0, bob=0, blink=False, arm=0, sit=False):
     """step: 0 feet together, 1 and 2 the two strides. arm: 0 book at her side, 1 to 4 raised higher, 5 thrown."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     b = bob
-    R(im, 8, 1 + b, 11, 2 + b, HAIR)                                   # bun (one row is left above it for the line)
-    P(im, [(7, 2 + b), (12, 2 + b)], (200, 60, 60))                    # hair pin
-    R(im, 6, 3 + b, 13, 5 + b, HAIR)
-    R(im, 7, 4 + b, 12, 9 + b, SKIN)
-    R(im, 7, 9 + b, 12, 9 + b, SKIN2)
-    if blink:
-        P(im, [(8, 6 + b), (11, 6 + b)], SKIN2)
+    c = PAL
+
+    # Legs first, so the jacket's hem covers their tops.
+    if sit:                                                            # knees forward
+        R(im, 4, 21, 10, 22, c["n"])
+        R(im, 4, 21, 10, 21, c["N"])
+        R(im, 4, 23, 6, 24, c["n"])
+        P(im, [(5, 23), (5, 24)], c["N"])
+        R(im, 3, 25, 6, 25, c["k"])
     else:
-        P(im, [(8, 6 + b), (11, 6 + b)], (200, 225, 255))
-    P(im, [(7, 6 + b), (9, 6 + b), (10, 6 + b), (12, 6 + b)], (90, 90, 110))   # glasses
-    P(im, [(9, 8 + b), (10, 8 + b)], (190, 90, 90))
-    R(im, 6, 4 + b, 6, 8 + b, HAIR)
-    R(im, 13, 4 + b, 13, 8 + b, HAIR)
-    R(im, 7, 4 + b, 12, 4 + b, HAIR)
-    P(im, [(9, 1 + b), (8, 3 + b), (9, 3 + b)], (96, 78, 100))          # a shine on the hair
-    R(im, 13, 3 + b, 13, 8 + b, HAIR2)                                 # the far side of the hair, in shade
-    P(im, [(11, 1 + b), (11, 2 + b)], HAIR2)
-    P(im, [(12, 7 + b), (12, 8 + b)], SKIN2)                           # and of the face
+        near, far = {0: (7, 11), 1: (6, 12), 2: (8, 10)}[step]         # where each leg's lower half starts
+        R(im, 11, 21, 13, 22, c["n"])                                  # far leg
+        R(im, far, 23, far + 2, 24, c["n"])
+        R(im, 7, 21, 9, 22, c["n"])                                    # near leg, with light down the middle
+        R(im, near, 23, near + 2, 24, c["n"])
+        P(im, [(8, 21), (8, 22), (near + 1, 23), (near + 1, 24)], c["N"])
+        if step == 0:
+            R(im, 6, 25, 9, 25, c["k"])
+            R(im, 11, 25, 14, 25, c["k"])
+        elif step == 1:                                                # near foot forward, far foot back
+            R(im, 4, 25, 8, 25, c["k"])
+            R(im, 12, 25, 15, 25, c["k"])
+        else:                                                          # legs passing each other
+            R(im, 7, 25, 10, 25, c["k"])
+            R(im, 9, 25, 12, 25, c["k"])
 
-    hem = 21 if sit else 23
-    R(im, 6, 10 + b, 13, hem, RED)                                     # robe
-    R(im, 6, hem - 1, 13, hem, RED2)
-    R(im, 9, 10 + b, 10, 10 + b, WHT)                                  # collar
-    R(im, 9, 11 + b, 9, hem, GOLD)
-    P(im, [(8, 13 + b), (8, 16 + b), (8, 19 + b)], GOLD)
-    R(im, 12, 11 + b, 13, hem - 2, RED2)                               # the far side of the robe, in shade
-    R(im, 7, 11 + b, 7, hem - 2, RED3)                                 # light down the near side
-    R(im, 5, 11 + b, 5, 16 + b, RED3)                                  # left sleeve
-    R(im, 6, 12 + b, 6, 16 + b, RED2)                                  # the line between sleeve and robe
-    P(im, [(5, 17 + b)], SKIN)
+    stamp(im, BODY, 11 + b)
+    head = list(HEAD)
+    if blink:
+        head[6] = head[6].replace("L", "S")
+    stamp(im, head, 1 + b)
 
-    # Right arm and the book.
-    if arm == 0:
-        R(im, 14, 11 + b, 14, 16 + b, RED)
-        P(im, [(14, 17 + b)], SKIN)
-        book = (14, 14 + b)
-    elif arm == 5:
-        R(im, 14, 11 + b, 14, 15 + b, RED)                               # the far arm stays down
-        R(im, 3, 11 + b, 5, 12 + b, RED)                                 # the near arm has thrown, forwards
-        P(im, [(2, 12 + b)], SKIN)
-        book = None
+    # Near arm (in front of her, on the left).
+    if arm == 5:                                                       # it has thrown, forwards
+        R(im, 3, 12 + b, 5, 13 + b, c["r"])
+        R(im, 3, 12 + b, 5, 12 + b, c["R"])
+        P(im, [(2, 13 + b)], c["s"])
+    else:
+        R(im, 5, 13 + b, 5, 16 + b, c["r"])
+        P(im, [(5, 17 + b)], c["s"])
+
+    # Far arm, and the book it holds.
+    book = None
+    if arm in (0, 5):
+        R(im, 13, 13 + b, 13, 16 + b, c["r"])
+        R(im, 14, 13 + b, 14, 16 + b, c["q"])
+        R(im, 13, 17 + b, 14, 17 + b, c["s"])
+        if arm == 0:
+            book = (15, 15 + b)
     else:
         top = {1: 10, 2: 9, 3: 7, 4: 5}[arm] + b
-        R(im, 14, top + 2, 14, 12 + b, RED)
-        R(im, 15, top + 1, 15, top + 3, RED)
-        P(im, [(15, top)], SKIN)
+        R(im, 13, 13 + b, 13, 14 + b, c["q"])
+        R(im, 14, top + 2, 14, 13 + b, c["r"])
+        R(im, 15, top + 1, 15, top + 3, c["q"])
+        P(im, [(15, top)], c["s"])
         book = (15, top - 4)
     if book:
         x, y = book
-        R(im, x, y, x + 3, y + 3, COVER)
-        R(im, x + 1, y + 1, x + 2, y + 2, PAGE)
-        P(im, [(x + 3, y + 1), (x + 3, y + 2), (x + 1, y + 3), (x + 2, y + 3)], (92, 58, 36))
-
-    if sit:                                                            # knees forward
-        R(im, 3, 20, 8, 22, RED)
-        R(im, 3, 22, 8, 22, RED2)
-        R(im, 3, 23, 5, 25, RED2)
-        R(im, 2, 25, 5, 25, K)
-    elif step == 0:
-        R(im, 7, 24, 12, 24, RED2)
-        R(im, 7, 25, 9, 25, K)
-        R(im, 10, 25, 12, 25, K)
-    else:
-        R(im, 6, 24, 8, 24, RED2)
-        R(im, 11, 24, 13, 24, RED2)
-        if step == 1:
-            R(im, 4, 25, 7, 25, K)
-            R(im, 11, 25, 13, 25, K)
-        else:
-            R(im, 6, 25, 8, 25, K)
-            R(im, 12, 25, 15, 25, K)
+        R(im, x, y, x + 3, y + 3, c["b"])
+        R(im, x + 1, y + 1, x + 2, y + 2, c["p"])
+        P(im, [(x + 3, y + 1), (x + 3, y + 2), (x + 1, y + 3), (x + 2, y + 3), (x + 3, y + 3)], c["B"])
     return outline(im, floor=25)
 
 
@@ -192,7 +230,7 @@ def main():
         double(art).save(os.path.join(MOD, "Content", "Items", name + ".png"))
 
     # A sheet for people to look at, not used by the game.
-    preview = Image.new("RGBA", (25 * 44 * 2 + 8, 56 * 2 + 16 + 64), (46, 56, 104, 255))
+    preview = Image.new("RGBA", (25 * 44 * 2 + 8, 56 * 2 + 16 + 72), (120, 170, 230, 255))
     for i, frame in enumerate(all_frames):
         preview.alpha_composite(double(frame, 4), (8 + i * 88, 8))
     for i, art in enumerate((item(scroll()), item(bell()), item(dictionary()))):
