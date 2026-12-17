@@ -349,6 +349,8 @@ Things to try in the game, since they could not be tried while writing the mod:
 - [ ] With the game's own language set to Chinese, enemy and item names match the mod's for game-specific
       things (鸟妖 harpy, 篝火 campfire, 铜链甲 copper chainmail, 鹿角怪 Deerclops); everyday things keep the
       everyday word (石头, 木头, 兔子).
+- [ ] When an enemy comes near the teacher she throws a spinning book at it (not a shuriken), and it hurts the
+      enemy but never a player.
 - [ ] In the dictionary, 凿 is silent when clicked (its single-word clip failed the audit in both voices) while
       凿冰 is spoken. 挖, 水, 土 and 十 are spoken clearly, in the second voice, at about the same loudness as the first. 东西 inside 买东西 sounds like *dōngxi*, with a light second syllable.
 - [ ] The counter question's answer reads *yí kuài shítou* (not *yī*), and 一起 is shown as *yìqǐ*.

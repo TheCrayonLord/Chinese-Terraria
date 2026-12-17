@@ -214,6 +214,17 @@ def dictionary():
     return im
 
 
+def thrown_book():
+    """The book in the air: the one she carries, a little larger so it can be seen."""
+    im = Image.new("RGBA", (6, 6), (0, 0, 0, 0))
+    R(im, 0, 0, 5, 5, PAL["b"])
+    R(im, 1, 1, 4, 4, PAL["p"])
+    R(im, 5, 1, 5, 5, PAL["B"])
+    R(im, 1, 5, 5, 5, PAL["B"])
+    P(im, [(2, 2), (3, 2), (2, 3)], PAL["r"])                           # a red mark on the cover
+    return item(im)
+
+
 def main():
     all_frames = frames()
     assert len(all_frames) == 25
@@ -228,6 +239,8 @@ def main():
 
     for name, art in (("PraiseScroll", item(scroll())), ("QuizBell", item(bell())), ("PocketDictionary", item(dictionary()))):
         double(art).save(os.path.join(MOD, "Content", "Items", name + ".png"))
+
+    double(thrown_book()).save(os.path.join(MOD, "Content", "Projectiles", "ThrownBook.png"))
 
     # A sheet for people to look at, not used by the game.
     preview = Image.new("RGBA", (25 * 44 * 2 + 8, 56 * 2 + 16 + 72), (120, 170, 230, 255))

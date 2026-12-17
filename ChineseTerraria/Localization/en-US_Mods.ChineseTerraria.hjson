@@ -187,3 +187,5 @@ Difficulty: {
 	Apprentice.Label: Apprentice
 	Scholar.Label: Scholar
 }
+
+Projectiles.ThrownBook.DisplayName: Thrown Book

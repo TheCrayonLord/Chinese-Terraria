@@ -158,7 +158,7 @@ public class Laoshi : ModNPC
 
     public override void TownNPCAttackProj(ref int projType, ref int attackDelay)
     {
-        projType = ProjectileID.Shuriken;
+        projType = ModContent.ProjectileType<Projectiles.ThrownBook>();
         attackDelay = 1;
     }
 
