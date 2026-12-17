@@ -13,8 +13,10 @@ from PIL import Image, ImageDraw
 MOD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ChineseTerraria")
 W, H = 20, 28
 SKIN, SKIN2, K, WHT = (240, 200, 165), (214, 170, 138), (30, 24, 30), (245, 245, 245)
-RED, RED2, GOLD, HAIR = (178, 44, 52), (140, 30, 40), (240, 200, 80), (34, 26, 34)
+RED, RED2, GOLD, HAIR = (178, 44, 52), (140, 30, 40), (240, 200, 80), (62, 48, 66)
+HAIR2, RED3, GOLD2 = (40, 30, 44), (206, 70, 74), (200, 150, 50)
 COVER, PAGE = (120, 80, 50), (235, 225, 200)
+LINE = (22, 14, 22)   # the dark line around everything, as on the game's own characters
 
 
 def R(im, x0, y0, x1, y1, c):
@@ -26,13 +28,27 @@ def P(im, pts, c):
         im.putpixel((x, y), c)
 
 
+def outline(im, floor=None):
+    """A dark line, one (doubled) pixel wide, around the whole shape. Nothing is drawn below the floor row, so
+    her feet stay on the ground."""
+    src = im.copy().load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if src[x, y][3] or (floor is not None and y > floor):
+                continue
+            near = ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+            if any(0 <= a < im.width and 0 <= c < im.height and src[a, c][3] for a, c in near):
+                im.putpixel((x, y), LINE + (255,))
+    return im
+
+
 def teacher(step=0, bob=0, blink=False, arm=0, sit=False):
     """step: 0 feet together, 1 and 2 the two strides. arm: 0 book at her side, 1 to 4 raised higher, 5 thrown."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     b = bob
-    R(im, 8, 0 + b, 11, 2 + b, HAIR)                                   # bun
-    P(im, [(7, 1 + b), (12, 1 + b)], (200, 60, 60))                    # hair pin
-    R(im, 6, 2 + b, 13, 5 + b, HAIR)
+    R(im, 8, 1 + b, 11, 2 + b, HAIR)                                   # bun (one row is left above it for the line)
+    P(im, [(7, 2 + b), (12, 2 + b)], (200, 60, 60))                    # hair pin
+    R(im, 6, 3 + b, 13, 5 + b, HAIR)
     R(im, 7, 4 + b, 12, 9 + b, SKIN)
     R(im, 7, 9 + b, 12, 9 + b, SKIN2)
     if blink:
@@ -44,6 +60,10 @@ def teacher(step=0, bob=0, blink=False, arm=0, sit=False):
     R(im, 6, 4 + b, 6, 8 + b, HAIR)
     R(im, 13, 4 + b, 13, 8 + b, HAIR)
     R(im, 7, 4 + b, 12, 4 + b, HAIR)
+    P(im, [(9, 1 + b), (8, 3 + b), (9, 3 + b)], (96, 78, 100))          # a shine on the hair
+    R(im, 13, 3 + b, 13, 8 + b, HAIR2)                                 # the far side of the hair, in shade
+    P(im, [(11, 1 + b), (11, 2 + b)], HAIR2)
+    P(im, [(12, 7 + b), (12, 8 + b)], SKIN2)                           # and of the face
 
     hem = 21 if sit else 23
     R(im, 6, 10 + b, 13, hem, RED)                                     # robe
@@ -51,7 +71,10 @@ def teacher(step=0, bob=0, blink=False, arm=0, sit=False):
     R(im, 9, 10 + b, 10, 10 + b, WHT)                                  # collar
     R(im, 9, 11 + b, 9, hem, GOLD)
     P(im, [(8, 13 + b), (8, 16 + b), (8, 19 + b)], GOLD)
-    R(im, 5, 11 + b, 5, 16 + b, RED)                                   # left sleeve
+    R(im, 12, 11 + b, 13, hem - 2, RED2)                               # the far side of the robe, in shade
+    R(im, 7, 11 + b, 7, hem - 2, RED3)                                 # light down the near side
+    R(im, 5, 11 + b, 5, 16 + b, RED3)                                  # left sleeve
+    R(im, 6, 12 + b, 6, 16 + b, RED2)                                  # the line between sleeve and robe
     P(im, [(5, 17 + b)], SKIN)
 
     # Right arm and the book.
@@ -74,6 +97,7 @@ def teacher(step=0, bob=0, blink=False, arm=0, sit=False):
         x, y = book
         R(im, x, y, x + 3, y + 3, COVER)
         R(im, x + 1, y + 1, x + 2, y + 2, PAGE)
+        P(im, [(x + 3, y + 1), (x + 3, y + 2), (x + 1, y + 3), (x + 2, y + 3)], (92, 58, 36))
 
     if sit:                                                            # knees forward
         R(im, 3, 20, 8, 22, RED)
@@ -93,7 +117,7 @@ def teacher(step=0, bob=0, blink=False, arm=0, sit=False):
         else:
             R(im, 6, 25, 8, 25, K)
             R(im, 12, 25, 15, 25, K)
-    return im
+    return outline(im, floor=25)
 
 
 def frames():
@@ -107,6 +131,13 @@ def frames():
 
 def double(im, n=2):
     return im.resize((im.width * n, im.height * n), Image.NEAREST)
+
+
+def item(art):
+    """An item's picture with a spare pixel all round and the dark line in it."""
+    im = Image.new("RGBA", (art.width + 2, art.height + 2), (0, 0, 0, 0))
+    im.paste(art, (1, 1))
+    return outline(im)
 
 
 def scroll():
@@ -157,14 +188,14 @@ def main():
     double(head).save(os.path.join(MOD, "Content", "NPCs", "Laoshi_Head.png"))
     double(teacher().crop((4, 0, 16, 12)), 4).save(os.path.join(MOD, "Images", "Teacher.png"))
 
-    for name, art in (("PraiseScroll", scroll()), ("QuizBell", bell()), ("PocketDictionary", dictionary())):
+    for name, art in (("PraiseScroll", item(scroll())), ("QuizBell", item(bell())), ("PocketDictionary", item(dictionary()))):
         double(art).save(os.path.join(MOD, "Content", "Items", name + ".png"))
 
     # A sheet for people to look at, not used by the game.
     preview = Image.new("RGBA", (25 * 44 * 2 + 8, 56 * 2 + 16 + 64), (46, 56, 104, 255))
     for i, frame in enumerate(all_frames):
         preview.alpha_composite(double(frame, 4), (8 + i * 88, 8))
-    for i, art in enumerate((scroll(), bell(), dictionary())):
+    for i, art in enumerate((item(scroll()), item(bell()), item(dictionary()))):
         preview.alpha_composite(double(art, 4), (8 + i * 72, 124))
     preview.alpha_composite(double(head, 4), (240, 124))
     preview.save(os.path.join(MOD, "..", "docs", "teacher-designs", "teacher-in-game.png"))
