@@ -52,7 +52,7 @@ public static class QuizPanel
         bool listening = view.Kind is QuizKind.Listening or QuizKind.HearTones && !resultIn;
         string main = listening ? "?  ?  ?" : resultIn ? face.RevealHanzi : face.Main;
         Draw2.Text(spriteBatch, main, new Vector2(panel.Center.X, y + 30), Color.White,
-            view.Kind is QuizKind.Reverse or QuizKind.Character && !resultIn ? 1.3f : 1.9f, inner, 0.5f, 0.5f);
+            view.Kind is QuizKind.Reverse or QuizKind.Character or QuizKind.WordOrder && !resultIn ? 1.3f : 1.9f, inner, 0.5f, 0.5f);
         y += 60;
 
         if (resultIn)

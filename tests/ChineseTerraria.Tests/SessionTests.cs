@@ -266,9 +266,10 @@ public class SessionTests
         Assert.Equal(new[] { QuizKind.Meaning }, perRank[Rank.Beginner]);
         Assert.Equal(4, perRank[Rank.Apprentice].Count);
         Assert.Contains(QuizKind.Measure, perRank[Rank.Apprentice]);
-        Assert.Equal(9, perRank[Rank.Scholar].Count);
+        Assert.Equal(10, perRank[Rank.Scholar].Count);
         Assert.Contains(QuizKind.Character, perRank[Rank.Scholar]);
-        Assert.Equal(9, perRank[Rank.Master].Count);
+        Assert.Equal(10, perRank[Rank.Master].Count);
+        Assert.Contains(QuizKind.WordOrder, perRank[Rank.Scholar]);
         Assert.Contains(QuizKind.HearTones, perRank[Rank.Scholar]);
         Assert.Contains(itemsAsked, k => k.StartsWith("word:"));
         Assert.True(itemsAsked.Count > 300, $"only {itemsAsked.Count} different items were ever asked about");

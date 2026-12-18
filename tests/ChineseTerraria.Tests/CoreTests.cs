@@ -458,7 +458,7 @@ public class QuizTests
             Assert.Equal(quiz.Options.Count, quiz.Options.Distinct().Count());
             Assert.Equal(quiz.CorrectIndex, QuizFacts.Check(book, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options));
         }
-        Assert.Equal(8, kinds.Count); // every kind but the counter question: this small book has no counter words
+        Assert.Equal(9, kinds.Count); // every kind but the counter question: this small book has no counter words
         Assert.DoesNotContain(QuizKind.Measure, kinds);
     }
 
@@ -1108,5 +1108,74 @@ public class SpokenToneTests
         QuizFace tree = QuizFacts.Face(book, QuizKind.Measure, book.WordByHanzi("树")!.Key, 0)!;
         Assert.Equal("yì kē shù", tree.RevealPinyin);
         Assert.Equal("yí", QuizFacts.OneBefore(book.WordByHanzi("个")!));
+    }
+}
+
+public class WordOrderTests
+{
+    [Fact]
+    public void EveryPatternHasWrongOrdersThatAreTrulyWrong()
+    {
+        PhraseBook book = Sample.Book();
+        Phrase stone = (Phrase)book.Item("mine:Stone")!;
+        for (int frame = 0; frame < Sentences.Count; frame++)
+        {
+            Sentence sentence = Sentences.Make(stone, frame)!;
+            IReadOnlyList<string> words = Sentences.WordsInOrder(stone, frame)!;
+            // The pieces, put together, are the sentence itself, less its full stop.
+            Assert.Equal(sentence.Hanzi.TrimEnd('。', '！', '？', '.', '!', '?'), string.Concat(words));
+            string right = Sentences.RightOrder(stone, frame)!;
+            List<string> wrong = Sentences.WrongOrders(stone, frame);
+            Assert.True(wrong.Count >= 3, "pattern " + frame);
+            Assert.DoesNotContain(right, wrong);
+            Assert.Equal(wrong.Count, wrong.Distinct().Count());
+            foreach (string order in wrong)
+            {
+                // The same pieces, each once, in another order.
+                Assert.Equal(words.OrderBy(w => w, StringComparer.Ordinal),
+                    order.Split(Sentences.WordGap).OrderBy(w => w, StringComparer.Ordinal));
+            }
+        }
+        Assert.Null(Sentences.WordsInOrder(stone, Sentences.Count));
+        Assert.Null(Sentences.RightOrder(stone, -1));
+    }
+
+    [Fact]
+    public void TheQuestionShowsTheEnglishAndAsksForTheOrder()
+    {
+        PhraseBook book = Sample.Book();
+        QuizFace face = QuizFacts.Face(book, QuizKind.WordOrder, "mine:Stone", 0)!;
+        Phrase stone = (Phrase)book.Item("mine:Stone")!;
+        Sentence sentence = Sentences.Make(stone, 0)!;
+        Assert.Equal(sentence.English, face.Main);
+        Assert.Equal(Sentences.RightOrder(stone, 0), face.Answer);
+        Assert.Equal(sentence.Hanzi, face.RevealHanzi);
+        Assert.Null(QuizFacts.Face(book, QuizKind.WordOrder, "word:石头", 0));
+        Assert.Null(QuizFacts.Face(book, QuizKind.WordOrder, "mine:Stone", Sentences.Count));
+    }
+
+    [Fact]
+    public void ItIsAskedOnlyWhenSentencesAre()
+    {
+        PhraseBook book = Sample.Book();
+        var progress = new Progress();
+        foreach (Phrase p in book.All)
+        {
+            progress.MarkSeen(p.Key);
+            for (int i = 0; i < 4; i++)
+                progress.Record(p.Key, true);
+        }
+        int asked = 0;
+        for (int seed = 0; seed < 400; seed++)
+        {
+            Quiz quiz = QuizBuilder.Build(book, progress, new QuizSettings(Rank.Master), new Random(seed))!;
+            if (quiz.Kind != QuizKind.WordOrder)
+                continue;
+            asked++;
+            Assert.Equal(quiz.CorrectIndex, QuizFacts.Check(book, quiz.Kind, quiz.ItemKey, quiz.Variant, quiz.Options));
+            Quiz off = QuizBuilder.Build(book, progress, new QuizSettings(Rank.Master, Sentences: false), new Random(seed))!;
+            Assert.NotEqual(QuizKind.WordOrder, off.Kind);
+        }
+        Assert.True(asked > 5, "asked " + asked);
     }
 }

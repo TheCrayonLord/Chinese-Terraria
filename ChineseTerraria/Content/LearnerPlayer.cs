@@ -187,6 +187,7 @@ public class LearnerPlayer : ModPlayer
         _wornKnown = false;
         _mount = -1;
         _teacherAsked = false;
+        _bossesDown = null;
 
         if (Player.whoAmI == Main.myPlayer && Progress.SeenKeys.Count == 0)
         {
@@ -201,6 +202,8 @@ public class LearnerPlayer : ModPlayer
     {
         if (Player.whoAmI != Main.myPlayer || Main.dedServ)
             return;
+
+        WatchBosses();
 
         // Talking to a townsperson.
         int talking = Player.talkNPC;
@@ -321,6 +324,78 @@ public class LearnerPlayer : ModPlayer
         if (p.ZoneRockLayerHeight) return "Caverns";
         if (p.ZoneForest) return "Forest";
         return null;
+    }
+
+    // ------------------------------------------------------------------ bosses
+
+    /// <summary>
+    /// The world's record of each boss having been defeated, what the teacher starts selling then, and which of
+    /// her lines fits. Read from the world's own flags, which every player's game has, so this needs no messages
+    /// in multiplayer.
+    /// </summary>
+    private static readonly (Func<bool> Down, string When, string? NewStock)[] Bosses =
+    {
+        (() => NPC.downedSlimeKing, Greetings.Boss, null),
+        (() => NPC.downedBoss1, Greetings.Boss, "the Scholar's Brush, and calligraphy 永"),
+        (() => NPC.downedBoss2, Greetings.Boss, "the Jade Pendant"),
+        (() => NPC.downedQueenBee, Greetings.Boss, null),
+        (() => NPC.downedDeerclops, Greetings.Boss, null),
+        (() => NPC.downedBoss3, Greetings.Boss, "the Ink Stone, and calligraphy 师"),
+        (() => Main.hardMode, Greetings.Hardmode, "the Master's Scroll, and calligraphy 福"),
+        (() => NPC.downedQueenSlime, Greetings.Boss, null),
+        (() => NPC.downedMechBossAny, Greetings.Boss, "calligraphy 道"),
+        (() => NPC.downedMechBoss1 && NPC.downedMechBoss2 && NPC.downedMechBoss3, Greetings.Boss, null),
+        (() => NPC.downedPlantBoss, Greetings.Boss, "the Teacher's Fan, and calligraphy 龙"),
+        (() => NPC.downedGolemBoss, Greetings.Boss, "calligraphy 寿"),
+        (() => NPC.downedFishron, Greetings.Boss, null),
+        (() => NPC.downedEmpressOfLight, Greetings.Boss, null),
+        (() => NPC.downedAncientCultist, Greetings.Boss, null),
+        (() => NPC.downedMoonlord, Greetings.MoonLord, "calligraphy 天"),
+    };
+
+    private static readonly Random BossRng = new();
+    private bool[]? _bossesDown;
+
+    /// <summary>When a boss is defeated for the first time in this world, the teacher says so, and what is new in her shop.</summary>
+    private void WatchBosses()
+    {
+        if (_bossesDown == null)
+        {
+            // Just arrived: what is already defeated is not news.
+            _bossesDown = Bosses.Select(b => b.Down()).ToArray();
+            return;
+        }
+        string? when = null;
+        var stock = new List<string>();
+        for (int i = 0; i < Bosses.Length; i++)
+        {
+            if (_bossesDown[i] || !Bosses[i].Down())
+                continue;
+            _bossesDown[i] = true;
+            // The rarest occasion wins when two are recorded at once.
+            if (when == null || Bosses[i].When != Greetings.Boss)
+                when = Bosses[i].When;
+            if (Bosses[i].NewStock != null)
+                stock.Add(Bosses[i].NewStock!);
+        }
+        if (when == null)
+            return;
+
+        var clips = new List<string>();
+        Greeting? praise = Greetings.PickFor(ChineseTerraria.TeacherGreetings, when, BossRng);
+        if (praise != null)
+        {
+            Main.NewText($"老师: {Glyphs.Fit(praise.Hanzi)} ({Glyphs.Fit(praise.Pinyin)}) {praise.English}", Draw2.Gold);
+            clips.Add(praise.Clip);
+        }
+        Greeting? news = stock.Count > 0 ? Greetings.PickFor(ChineseTerraria.TeacherGreetings, Greetings.Stock, BossRng) : null;
+        if (news != null)
+        {
+            Main.NewText($"老师: {Glyphs.Fit(news.Hanzi)} ({Glyphs.Fit(news.Pinyin)}) {news.English} "
+                + $"New in my shop: {string.Join("; ", stock)}.", Draw2.Gold);
+            clips.Add(news.Clip);
+        }
+        Voice.SayAfter(clips);
     }
 
     // ------------------------------------------------------------------ the quiz

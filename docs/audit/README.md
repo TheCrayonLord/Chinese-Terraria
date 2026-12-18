@@ -205,6 +205,21 @@ recordings were played to the three recognisers. Seven of the eight words and se
 heard right; 寿字 and 挂寿字 are graded unclear in both voices, so they are spoken but not used for listening
 questions. The figures in the sections above are from before these were added.
 
+## Afterwards: boss lines and word order (0.11.0)
+
+Eight short lines were added for the teacher to say when a boss is defeated (打得好！, 你真厉害！, 太棒了！, 恭喜恭喜！,
+你赢了！, 世界变了。, 你救了世界！, 我有新东西卖。), which makes 1,629 recordings. The engine first read 厉害 with a full
+fourth tone on 害; it is now forced to the neutral tone we write (lìhai). All 1,629 lines are read as written.
+Played to the recognisers, six of the eight were heard right, 你赢了 was heard with the right words but a
+doubtful tone, and 打得好 was heard as 打的好, which sounds the same. An earlier wording, 恭喜你！, came out with
+an extra syllable at the end and was replaced.
+
+The word-order question has no recordings of its own. Its wrong answers are not made by shuffling: for each
+of the nine sentence patterns, four orders were picked by hand that are wrong whatever the verb and thing
+are. Orders that are also good Chinese were left out, among them 石头我挖了 (the thing put first as the topic),
+我挖石头了, 我想不挖石头 and anything that puts the verb straight before 会 (学会 is a word). No native speaker has
+checked this list.
+
 ## Still open
 
 1. **Single-word recordings.** Much improved by the second voice (above), but 2 words are still silent in the

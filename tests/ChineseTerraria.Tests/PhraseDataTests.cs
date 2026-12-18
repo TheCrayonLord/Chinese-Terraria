@@ -315,6 +315,13 @@ public class PhraseDataTests
             Assert.NotEqual("day", Greetings.Pick(greetings, day: false, rng)!.When);
         }
         Assert.Null(Greetings.Pick(new List<Greeting>(), true, rng));
+        // What she says when a boss falls is never a greeting, and there is a line for each occasion.
+        for (int i = 0; i < 200; i++)
+            Assert.Contains(Greetings.Pick(greetings, i % 2 == 0, rng)!.When, new[] { "any", "day", "night" });
+        foreach (string when in new[] { Greetings.Boss, Greetings.Hardmode, Greetings.MoonLord, Greetings.Stock })
+            Assert.Equal(when, Greetings.PickFor(greetings, when, rng)!.When);
+        Assert.True(greetings.Count(g => g.When == Greetings.Boss) >= 4);
+        Assert.Null(Greetings.PickFor(greetings, "never", rng));
     }
 
     [Fact]

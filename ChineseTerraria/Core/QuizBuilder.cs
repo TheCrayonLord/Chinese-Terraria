@@ -30,6 +30,8 @@ public enum QuizKind
     Dialogue,
     /// <summary>Chinese heard and not shown, pick the pinyin with the tones that were said.</summary>
     HearTones,
+    /// <summary>An English sentence shown, pick the Chinese with its words in the right order.</summary>
+    WordOrder,
 }
 
 /// <summary>
@@ -85,7 +87,7 @@ public static class QuizFacts
             return null;
         ILearnItem item = book.Item(itemKey)!;
         IReadOnlyList<Word> parts = item is Phrase { Words.Count: > 1 } phrase ? phrase.Words : System.Array.Empty<Word>();
-        IReadOnlyList<string>? syllables = kind == QuizKind.Sentence ? null : item.Syllables;
+        IReadOnlyList<string>? syllables = kind is QuizKind.Sentence or QuizKind.WordOrder ? null : item.Syllables;
         if (kind == QuizKind.Measure && item is Word { Measure: { } measure } && book.WordByHanzi("一") is { } one)
         {
             // The answer shown is 一 + counter + thing, so its syllables and parts are those three words'.
@@ -144,6 +146,14 @@ public static class QuizFacts
                     return null;
                 string? clip = variant == Sentences.Past ? "Sentences/" + phrase.ClipName : null;
                 return new QuizFace("What does this sentence mean?", s.Hanzi, s.Pinyin, s.English, clip, s.Hanzi, s.Pinyin, s.English);
+            }
+            case QuizKind.WordOrder when item is Phrase phrase:
+            {
+                Sentence? s = Sentences.Make(phrase, variant);
+                string? order = Sentences.RightOrder(phrase, variant);
+                if (s == null || order == null)
+                    return null;
+                return new QuizFace("Which is the right word order?", s.English, "", order, null, s.Hanzi, s.Pinyin, s.English);
             }
             default:
                 return null;
@@ -288,6 +298,7 @@ public static class QuizBuilder
             // Twice, so that sentences come up as often as the two tone kinds together.
             kinds.Add(QuizKind.Sentence);
             kinds.Add(QuizKind.Sentence);
+            kinds.Add(QuizKind.WordOrder);
         }
         return kinds;
     }
@@ -362,6 +373,18 @@ public static class QuizBuilder
                         break;
                 }
                 wrong = Pick(candidates, right.English, count - 1);
+                break;
+            }
+            case QuizKind.WordOrder:
+            {
+                if (asked is not Phrase phrase)
+                    return null;
+                variant = rng.Next(Sentences.Count);
+                if (Sentences.RightOrder(phrase, variant) is not { } rightOrder)
+                    return null;
+                List<string> orders = Sentences.WrongOrders(phrase, variant);
+                Shuffle(orders, rng);
+                wrong = Pick(orders, rightOrder, count - 1);
                 break;
             }
             default:

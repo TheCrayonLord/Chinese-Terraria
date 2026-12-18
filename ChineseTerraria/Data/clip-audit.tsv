@@ -554,6 +554,8 @@ Sentences/kill_Necromancer	tones	我杀了死灵法师
 Sentences/wear_TungstenGreaves	tones	我穿了钨护胫
 Greetings/g_morning	tones	早上好！
 Greetings/g_evening	tones	晚上好！
+Greetings/g_welldone	unclear	打得好！
+Greetings/g_youwon	tones	你赢了！
 Dialogues/r_sorry	unclear	对不起。
 Dialogues/r_morning	tones	早上好！
 Dialogues/r_night	tones	晚安，老师。

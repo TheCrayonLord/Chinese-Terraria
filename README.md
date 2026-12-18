@@ -41,7 +41,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   sentence: 我挖了石头 (wǒ wā le shítou, "I mined stone").
 - **Voice.** The teacher says each phrase, word and sentence when it appears, reads quiz questions aloud, and
   says the answer again afterwards. Click a row in the dictionary, or *Hear it again* in a quiz, to replay it.
-- **Nine kinds of question**, opening up as you learn (see [Ranks](#ranks)):
+- **Ten kinds of question**, opening up as you learn (see [Ranks](#ranks)):
   1. *Meaning*: Chinese shown, pick the English.
   2. *Listening*: Chinese heard but not shown, pick the English.
   3. *Reverse*: English shown, pick the Chinese.
@@ -56,6 +56,9 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   9. *Tone listening*: the word is heard but not shown; pick the pinyin with the tones you heard (shítou,
      shìtou, shǐtou, shītou). Every wrong choice is exactly one tone off. Only asked where the tones are said
      as written: nothing with 一 or 不, no two third tones in a row, and no single syllables.
+  10. *Word order*: the English of a sentence is shown ("I want to mine stone"); pick the Chinese with its
+      words in the right order (我  想  挖  石头, not 我  挖  想  石头). The wrong choices use the same words and
+      were chosen by hand for each sentence pattern, so that none of them is another correct way to say it.
 - **Look-alike enemies count.** A bald zombie, a sleepy eye or a pantless skeleton teaches the same phrase as
   the plain one (over 120 of the game's variants are covered).
 
@@ -103,6 +106,9 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   standing near it gives Scholar's Calm: a little healing, and a scolding passes twice as fast. Walking her whole
   path earns a **Graduation Cap** to wear. The calligraphy is written with Ma Shan Zheng, a brush typeface under
   the SIL Open Font License; only pictures made from it are in the mod.
+  When a boss is defeated for the first time in a world she says so in the chat, in Chinese with pinyin and
+  English and in her voice (打得好！ *dǎ de hǎo!* Well fought!), with a line of its own for the start of
+  hardmode and for the Moon Lord, and she tells you what is new in her shop (我有新东西卖。).
   In multiplayer she arrives when any player has met ten phrases.
 - **Conversations.** *Chat in Chinese* starts a short exchange: the teacher says something (你好吗? "How are
   you?") and you pick what to say back from four replies written in characters and pinyin (我很好，谢谢。).
@@ -124,7 +130,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 |---|---|---|
 | 初学者 Beginner | 0 | Meaning, three choices |
 | 学徒 Apprentice | 8 | adds Listening, Reverse and Counter, four choices |
-| 学者 Scholar | 25 | adds Pinyin, Tone, Tone listening, Character and Sentence |
+| 学者 Scholar | 25 | adds Pinyin, Tone, Tone listening, Character, Sentence and Word order |
 | 大师 Master | 80 | the same questions; the title is the reward |
 
 You can fix the difficulty instead of following your rank; see [Settings](#settings).
@@ -192,7 +198,7 @@ Each player has their own **Chinese Terraria Study** settings:
 |---|---|---|
 | Difficulty | Auto | Auto follows your rank; or fix it at Beginner, Apprentice or Scholar |
 | Ask about single words | on | Quiz the words inside phrases, not only whole phrases |
-| Ask about whole sentences | on | Sentence questions (from Scholar) |
+| Ask about whole sentences | on | Sentence and Word order questions (from Scholar) |
 | Narrate in whole sentences | on | "I mined stone" instead of "mine stone" once you know the phrase |
 | Count things | on | Count a stack you pick up or craft, with its counter word |
 | Colour pinyin by tone | on | Colour each syllable by its tone in the dictionary and with quiz answers |
@@ -280,8 +286,8 @@ silent until you generate its clip (see below). A bad line is skipped and report
 
 ### The voice
 
-The voice is synthetic: 1,621 clips (every phrase, every word, an "I did it" sentence for every action
-phrase, the teacher's ten greetings and the 43 lines of her conversations) made with open-source text-to-speech run locally, and stored in
+The voice is synthetic: 1,629 clips (every phrase, every word, an "I did it" sentence for every action
+phrase, the teacher's ten greetings, her eight lines for defeated bosses and the 43 lines of her conversations) made with open-source text-to-speech run locally, and stored in
 `ChineseTerraria/Sounds`. There are two voices. The main one, Kokoro (Apache License 2.0), says every phrase,
 sentence and conversation line and most words. A second one says 173 single words the main voice could not say
 clearly (see below): a Matcha-TTS model trained on the Data Baker corpus, **which is licensed for non-commercial
@@ -291,7 +297,7 @@ word by word from the word clips. The clips are compressed harder than before (a
 a clip this short is mostly file header, so there is little more to gain), which keeps the download at about
 14 MB even with 245 more clips.
 
-To check them, every clip was decoded with the game's own audio library (all 1,621 play), and the whole
+To check them, every clip was decoded with the game's own audio library (all 1,629 play), and the whole
 set went through a full audit ([docs/audit](docs/audit/README.md)): how the voice engine reads each line was
 compared with the written pinyin (every line now agrees; 19 words it read with the wrong tone were corrected in
 `scripts/voice/pronunciation-overrides.txt`), and every clip was played back to three open-source speech
@@ -374,6 +380,10 @@ Things to try in the game, since they could not be tried while writing the mod:
       and the Teacher's Fan after Plantera, each doing what its tooltip says.
 - [ ] A calligraphy scroll hangs on a wall as a 3 x 3 picture with a readable character, is narrated when hung
       (挂福字) and then appears in the dictionary, shows its meaning when pointed at, gives Scholar's Calm nearby, and drops as the same item when broken.
+- [ ] Defeating a boss for the first time makes the teacher speak in the chat and aloud, once, and name what
+      is new in her shop; entering a world where bosses are already defeated says nothing.
+- [ ] At Scholar rank a *Word order* question appears now and then: English on top, four orderings of the
+      same Chinese words below, all fitting inside their buttons.
 - [ ] The Graduation Cap sits on the player's head (not floating above or sunk into it) standing and walking.
 - [ ] The Teacher's Fan flies out and returns, and its damage number grows with a run of right answers.
 - [ ] When an enemy comes near the teacher she throws a spinning book at it (not a shuriken), and it hurts the

@@ -13,7 +13,11 @@ public sealed record Greeting(string Name, string When, string Hanzi, string Pin
 
 public static class Greetings
 {
-    public static readonly string[] Times = { "any", "day", "night" };
+    /// <summary>When a line is said. The first three are greetings; the rest are what she says when a boss falls.</summary>
+    public static readonly string[] Times = { "any", "day", "night", Boss, Hardmode, MoonLord, Stock };
+
+    /// <summary>Praise for defeating a boss; for the boss that changes the world; for the last one; and "I have new things to sell".</summary>
+    public const string Boss = "boss", Hardmode = "hardmode", MoonLord = "moonlord", Stock = "stock";
 
     public static List<Greeting> Parse(string tsv, out List<string> problems)
     {
@@ -32,7 +36,7 @@ public static class Greetings
             else if (!f[0].All(c => c is >= 'a' and <= 'z'))
                 problems.Add($"greetings line {number}: the name must be lower-case letters only");
             else if (Array.IndexOf(Times, f[1]) < 0)
-                problems.Add($"greetings line {number}: when must be any, day or night");
+                problems.Add($"greetings line {number}: when must be one of {string.Join(", ", Times)}");
             else if (list.Any(g => g.Name == f[0]))
                 problems.Add($"greetings line {number}: the name {f[0]} is used twice");
             else
@@ -45,6 +49,13 @@ public static class Greetings
     public static Greeting? Pick(IReadOnlyList<Greeting> all, bool day, Random rng)
     {
         List<Greeting> fitting = all.Where(g => g.When == "any" || g.When == (day ? "day" : "night")).ToList();
+        return fitting.Count == 0 ? null : fitting[rng.Next(fitting.Count)];
+    }
+
+    /// <summary>A line said on one occasion (see <see cref="Boss"/> and the others). Null when there are none.</summary>
+    public static Greeting? PickFor(IReadOnlyList<Greeting> all, string when, Random rng)
+    {
+        List<Greeting> fitting = all.Where(g => g.When == when).ToList();
         return fitting.Count == 0 ? null : fitting[rng.Next(fitting.Count)];
     }
 }

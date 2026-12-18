@@ -1,5 +1,6 @@
 # What the teacher says when you talk to her (Mandarin). Tab separated: a short name (used for the voice clip),
-# when it is said (any, day or night), Chinese, pinyin, English. Lines starting with # are ignored.
+# when it is said, Chinese, pinyin, English. Lines starting with # are ignored. When is any, day or night for a
+# greeting; boss, hardmode or moonlord for what she says when a boss falls; stock when her shop has something new.
 hello	any	你好！	nǐ hǎo!	Hello!
 howareyou	any	你好吗？	nǐ hǎo ma?	How are you?
 welcome	any	欢迎！	huānyíng!	Welcome!
@@ -10,3 +11,11 @@ keepitup	any	加油！	jiāyóu!	Keep it up!
 takeyourtime	any	慢慢来。	mànmàn lái.	Take your time.
 morning	day	早上好！	zǎoshang hǎo!	Good morning!
 evening	night	晚上好！	wǎnshang hǎo!	Good evening!
+welldone	boss	打得好！	dǎ de hǎo!	Well fought!
+amazing	boss	你真厉害！	nǐ zhēn lìhai!	You are really something!
+wonderful	boss	太棒了！	tài bàng le!	Wonderful!
+congratulations	boss	恭喜恭喜！	gōngxǐ gōngxǐ!	Congratulations!
+youwon	boss	你赢了！	nǐ yíng le!	You won!
+worldchanged	hardmode	世界变了。	shìjiè biàn le.	The world has changed.
+savedworld	moonlord	你救了世界！	nǐ jiù le shìjiè!	You saved the world!
+newthings	stock	我有新东西卖。	wǒ yǒu xīn dōngxi mài.	I have new things to sell.
