@@ -225,6 +225,19 @@ def thrown_book():
     return item(im)
 
 
+def icon(size, scale):
+    """The mod's icon: the teacher's head and shoulders in a gold-edged blue frame, like the quiz panel."""
+    im = Image.new("RGBA", (size, size), (33, 43, 90, 255))
+    edge = max(2, size // 40)
+    R(im, 0, 0, size - 1, size - 1, (22, 14, 22))
+    R(im, edge, edge, size - 1 - edge, size - 1 - edge, PAL["g"])
+    R(im, 2 * edge, 2 * edge, size - 1 - 2 * edge, size - 1 - 2 * edge, (33, 43, 90))
+    R(im, 2 * edge, size // 2, size - 1 - 2 * edge, size - 1 - 2 * edge, (26, 34, 74))   # a darker lower half
+    face = double(teacher().crop((3, 0, 17, 14)), scale)
+    im.alpha_composite(face, ((size - face.width) // 2, size - 2 * edge - face.height))
+    return im
+
+
 def main():
     all_frames = frames()
     assert len(all_frames) == 25
@@ -240,6 +253,8 @@ def main():
     for name, art in (("PraiseScroll", item(scroll())), ("QuizBell", item(bell())), ("PocketDictionary", item(dictionary()))):
         double(art).save(os.path.join(MOD, "Content", "Items", name + ".png"))
 
+    icon(80, 5).save(os.path.join(MOD, "icon.png"))                      # shown in the game's mod list
+    icon(512, 32).save(os.path.join(MOD, "icon_workshop.png"))           # shown on the Steam Workshop page
     double(thrown_book()).save(os.path.join(MOD, "Content", "Projectiles", "ThrownBook.png"))
 
     # A sheet for people to look at, not used by the game.
