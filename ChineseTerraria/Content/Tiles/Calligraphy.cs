@@ -40,6 +40,13 @@ public class Calligraphy : ModTile
             Main.LocalPlayer.AddBuff(ModContent.BuffType<ScholarsCalm>(), 60);
     }
 
+    /// <summary>Hanging one is something the teacher names, so its character becomes a word to learn.</summary>
+    public override void PlaceInWorld(int i, int j, Item item)
+    {
+        if (!Main.dedServ && item.placeStyle >= 0 && item.placeStyle < Core.Targets.Calligraphy.Count)
+            LearnerPlayer.Notice(Core.ActionKind.Place, Core.Targets.Calligraphy[item.placeStyle]);
+    }
+
     /// <summary>Pointing at a scroll shows what it says.</summary>
     public override void MouseOver(int i, int j)
     {

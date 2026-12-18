@@ -383,6 +383,7 @@ public class PhraseDataTests
 
         bool Real(Phrase p) => p.Kind switch
         {
+            ActionKind.Place when Targets.Calligraphy.Contains(p.Target) => true,
             ActionKind.Mine or ActionKind.Place => Has(tiles, p.Target),
             ActionKind.Craft or ActionKind.Pickup or ActionKind.Use or ActionKind.Wear => Has(items, p.Target),
             ActionKind.Ride => Targets.Mounts.Contains(p.Target) && Has(mounts, p.Target),

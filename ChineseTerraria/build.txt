@@ -1,5 +1,5 @@
 displayName = Chinese Terraria
 author = TheCrayonLord
-version = 0.10.0
+version = 0.10.1
 homepage = https://github.com/TheCrayonLord/chinese-terraria
 side = Both

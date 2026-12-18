@@ -3,6 +3,7 @@
 
     pip install sherpa-onnx numpy pypinyin        (ffmpeg on the PATH)
     python3 scripts/audit/audio_audit.py SENSEVOICE_DIR PARAFORMER_DIR KWS_DIR
+    python3 scripts/audit/audio_audit.py SENSEVOICE_DIR PARAFORMER_DIR KWS_DIR --new    # only new or changed lines
     python3 scripts/audit/audio_audit.py --grade-only      # grade again from docs/audit/heard.tsv
 
 The recognisers (all from https://github.com/k2-fsa/sherpa-onnx/releases):
@@ -88,12 +89,22 @@ def samples_of(path):
     return np.frombuffer(raw, dtype=np.float32)
 
 
-def listen(dirs):
+def listen(dirs, only_new=False):
+    """only_new: keep what heard.tsv already says about a recording whose Chinese has not changed."""
+    known = {}
+    if only_new and os.path.exists(HEARD):
+        for line in open(HEARD, encoding="utf-8"):
+            if line.strip() and not line.startswith("#"):
+                fields = line.rstrip("\n").split("\t")
+                known[(fields[0], fields[1])] = fields
     hear = ears(dirs)
     os.makedirs(os.path.dirname(HEARD), exist_ok=True)
     with open(HEARD, "w", encoding="utf-8") as out:
         out.write("# recording\tChinese\twritten\tSenseVoice heard\tParaformer heard\ttone recogniser heard\n")
         for folder, name, hanzi, mine in spoken_lines():
+            if (folder + "/" + name, hanzi) in known:
+                out.write("\t".join(known[(folder + "/" + name, hanzi)]) + "\n")
+                continue
             sense, para, tones = hear(samples_of(os.path.join(SOUNDS, folder, name + ".ogg")))
             out.write("\t".join([folder + "/" + name, hanzi, show(mine), sense, para, show(tones)]) + "\n")
             out.flush()
@@ -145,7 +156,8 @@ def grade():
 
 if __name__ == "__main__":
     if "--grade-only" not in sys.argv:
-        if len(sys.argv) != 4:
+        dirs = [a for a in sys.argv[1:] if not a.startswith("--")]
+        if len(dirs) != 3:
             sys.exit(__doc__)
-        listen(sys.argv[1:])
+        listen(dirs, only_new="--new" in sys.argv)
     grade()

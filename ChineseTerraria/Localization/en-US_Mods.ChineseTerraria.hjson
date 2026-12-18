@@ -110,7 +110,7 @@ Items: {
 		Tooltip:
 			'''
 			学 (xué): to study
-			Hang it on a wall. Standing near calligraphy is calming
+			Hang it on a wall to learn the character. Standing near calligraphy is calming
 			'''
 	}
 
@@ -119,7 +119,7 @@ Items: {
 		Tooltip:
 			'''
 			永 (yǒng): forever
-			Hang it on a wall. Standing near calligraphy is calming
+			Hang it on a wall to learn the character. Standing near calligraphy is calming
 			'''
 	}
 
@@ -128,7 +128,7 @@ Items: {
 		Tooltip:
 			'''
 			师 (shī): teacher
-			Hang it on a wall. Standing near calligraphy is calming
+			Hang it on a wall to learn the character. Standing near calligraphy is calming
 			'''
 	}
 
@@ -137,7 +137,7 @@ Items: {
 		Tooltip:
 			'''
 			福 (fú): good fortune
-			Hang it on a wall. Standing near calligraphy is calming
+			Hang it on a wall to learn the character. Standing near calligraphy is calming
 			'''
 	}
 
@@ -146,7 +146,7 @@ Items: {
 		Tooltip:
 			'''
 			道 (dào): the way
-			Hang it on a wall. Standing near calligraphy is calming
+			Hang it on a wall to learn the character. Standing near calligraphy is calming
 			'''
 	}
 
@@ -155,7 +155,7 @@ Items: {
 		Tooltip:
 			'''
 			龙 (lóng): dragon
-			Hang it on a wall. Standing near calligraphy is calming
+			Hang it on a wall to learn the character. Standing near calligraphy is calming
 			'''
 	}
 
@@ -164,7 +164,7 @@ Items: {
 		Tooltip:
 			'''
 			寿 (shòu): long life
-			Hang it on a wall. Standing near calligraphy is calming
+			Hang it on a wall to learn the character. Standing near calligraphy is calming
 			'''
 	}
 
@@ -173,7 +173,7 @@ Items: {
 		Tooltip:
 			'''
 			天 (tiān): heaven
-			Hang it on a wall. Standing near calligraphy is calming
+			Hang it on a wall to learn the character. Standing near calligraphy is calming
 			'''
 	}
 }

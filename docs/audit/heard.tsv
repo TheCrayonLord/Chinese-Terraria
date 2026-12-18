@@ -511,6 +511,14 @@ Phrases/wear_TungstenGreaves	穿钨护胫	chuan1 wu1 hu4 jing4	穿无护镜	窗�
 Phrases/wear_PlatinumHelmet	戴铂金头盔	dai4 bo2 jin1 tou2 kui1	戴伯金头盔	戴搏金头盔	dai4 bo2 jian1 tou2 kui1
 Phrases/wear_PlatinumChainmail	穿铂金链甲	chuan1 bo2 jin1 lian4 jia3	穿舶金链甲	穿伯金链夹	chuan1 bo2 jing1 lian4 jia3
 Phrases/wear_PlatinumGreaves	穿铂金护胫	chuan1 bo2 jin1 hu4 jing4	川舶金沪境	穿舶金护镜	chuan1 bo2 jian1 hu4 jing4
+Phrases/place_CalligraphyXue	挂学字	gua4 xue2 zi4	挂学字	挂学字	gua4 xue2 zi4
+Phrases/place_CalligraphyYong	挂永字	gua4 yong3 zi4	挂永字	挂泳字	gua4 yong3 zi4
+Phrases/place_CalligraphyShi	挂师字	gua4 shi1 zi4	挂十字	挂十字	gua4 shi2 zi4
+Phrases/place_CalligraphyFu	挂福字	gua4 fu2 zi4	挂胡字	挂福字	gua4 fu2 zi5
+Phrases/place_CalligraphyDao	挂道字	gua4 dao4 zi4	挂到字	挂到字	gua4 dao4 zi4
+Phrases/place_CalligraphyLong	挂龙字	gua4 long2 zi4	挂笼子	挂笼子	gua4 long2 zi5
+Phrases/place_CalligraphyShou	挂寿字	gua4 shou4 zi4	挂数字	挂数字	gua4 shou4 zi4
+Phrases/place_CalligraphyTian	挂天字	gua4 tian1 zi4	挂天字	挂天字	gua4 tian1 zi5
 Words/w_6316	挖	wa1	哇	花	wa5
 Words/w_571F	土	tu3	土	土	tu3
 Words/w_77F3_5934	石头	shi2 tou5	石头	石头	shi2 tou5
@@ -626,7 +634,7 @@ Words/w_94C1_9550	铁镐	tie3 gao3	铁镐	铁镐	tie3 gao3
 Words/w_94C1_5251	铁剑	tie3 jian4	铁剑	铁剑	tie3 jie3
 Words/w_91D1_9550	金镐	jin1 gao3	金狗	金稿	jin1 gao3
 Words/w_6728_95E8	木门	mu4 men2	木门	木门	mo4 men2
-Words/w_6728_6905	木椅	mu4 yi3	木椅	莫以	mo4 yi4
+Words/w_6728_6905	木椅	mu4 yi3	木椅	木以	mo4 yi4
 Words/w_6728_684C	木桌	mu4 zhuo1	木桌	木桌	mu4 zhuo1
 Words/w_6728_5E73_53F0	木平台	mu4 ping2 tai2	木平台	木平台	mu4 ping2 tai2
 Words/w_70BC	炼	lian4	练	练	lian4
@@ -1039,6 +1047,14 @@ Words/w_94A8_62A4_80EB	钨护胫	wu1 hu4 jing4	呜户镜	乌护镜	wu1 hu4 jing4
 Words/w_94C2_91D1_5934_76D4	铂金头盔	bo2 jin1 tou2 kui1	铂金头盔	铂金头盔	bo2 jin1 tou2 kui1
 Words/w_94C2_91D1_94FE_7532	铂金链甲	bo2 jin1 lian4 jia3	铂金链甲	铂金链夹	bo2 jin1 lian4 jia3
 Words/w_94C2_91D1_62A4_80EB	铂金护胫	bo2 jin1 hu4 jing4	铂金护镜	铂金护颈	bo2 jian1 hu4 jing4
+Words/w_5B66_5B57	学字	xue2 zi4	学子	靴子	xue2 zi5
+Words/w_6C38_5B57	永字	yong3 zi4	用字	勇字	yong3 zi4
+Words/w_5E08_5B57	师字	shi1 zi4	狮子	狮子	shi1 zi5
+Words/w_798F_5B57	福字	fu2 zi4	福字	福字	fu2 zi5
+Words/w_9053_5B57	道字	dao4 zi4	倒字	道字	dao4 zi4
+Words/w_9F99_5B57	龙字	long2 zi4	笼子	笼子	long2 zi5
+Words/w_5BFF_5B57	寿字	shou4 zi4	数字	数字	shou4 zi4
+Words/w_5929_5B57	天字	tian1 zi4	天字	天字	tian1 zi5
 Sentences/mine_Dirt	我挖了土	wo3 wa1 le5 tu3	我挖了土	我挖了土	wo3 wa1 le5 tu2
 Sentences/mine_Stone	我挖了石头	wo3 wa1 le5 shi2 tou5	我挖了石头	我挖了石头	wo3 wa1 le5 shi2 tou5
 Sentences/mine_Grass	我挖了草地	wo3 wa1 le5 cao3 di4	我挖了草地	我挖了草地	wo3 wa1 le5 cao3 di4
@@ -1543,6 +1559,14 @@ Sentences/wear_TungstenGreaves	我穿了钨护胫	wo3 chuan1 le5 wu1 hu4 jing4	�
 Sentences/wear_PlatinumHelmet	我戴了铂金头盔	wo3 dai4 le5 bo2 jin1 tou2 kui1	我戴了铂金头盔	我戴了铂金头盔	wo3 dai4 le5 bo2 jin1 tou2 kui1
 Sentences/wear_PlatinumChainmail	我穿了铂金链甲	wo3 chuan1 le5 bo2 jin1 lian4 jia3	卧穿了铂金链甲	我穿了铂金链夹	wo3 chuan1 le5 bo2 jin1 lian4 jia3
 Sentences/wear_PlatinumGreaves	我穿了铂金护胫	wo3 chuan1 le5 bo2 jin1 hu4 jing4	卧穿了铂金护颈	我穿了铂金护颈	wo3 chuan1 le5 bo2 jin1 hu4 jing4
+Sentences/place_CalligraphyXue	我挂了学字	wo3 gua4 le5 xue2 zi4	我挂了学字	我挂了学子	wo3 gua4 le5 xue2 zi5
+Sentences/place_CalligraphyYong	我挂了永字	wo3 gua4 le5 yong3 zi4	我挂了永字	我挂了泳字	wo3 gua4 le5 yong3 zi4
+Sentences/place_CalligraphyShi	我挂了师字	wo3 gua4 le5 shi1 zi4	我挂了狮子	我挂了狮子	wo3 gua4 le5 shi1 zi5
+Sentences/place_CalligraphyFu	我挂了福字	wo3 gua4 le5 fu2 zi4	我挂了福字	我挂了福字	wo3 gua4 le5 fu2 zi5
+Sentences/place_CalligraphyDao	我挂了道字	wo3 gua4 le5 dao4 zi4	我挂了道字	我挂了道字	wo3 gua4 le5 dao4 zi4
+Sentences/place_CalligraphyLong	我挂了龙字	wo3 gua4 le5 long2 zi4	我挂了笼子	我挂了笼子	wo3 gua4 le5 long2 zi5
+Sentences/place_CalligraphyShou	我挂了寿字	wo3 gua4 le5 shou4 zi4	我挂了寿字	我挂了寿字	wo3 gua4 le5 shou4 zi5
+Sentences/place_CalligraphyTian	我挂了天字	wo3 gua4 le5 tian1 zi4	我挂了天子	我挂了天子	wo3 gua4 le5 tian1 zi5
 Greetings/g_hello	你好！	ni3 hao3	你好	你好	ni3 hao3
 Greetings/g_howareyou	你好吗？	ni3 hao3 ma5	你好吗	你好吗	ni3 hao3 ma5
 Greetings/g_welcome	欢迎！	huan1 ying2	欢迎	欢迎	huan1 ying2

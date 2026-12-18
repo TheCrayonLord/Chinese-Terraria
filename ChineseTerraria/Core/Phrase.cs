@@ -99,6 +99,13 @@ public static class Targets
         "Caverns", "Space", "Mushroom", "Meteor", "Graveyard",
     };
 
+    /// <summary>The mod's own calligraphy, for the place action, in the order of the tile's styles.</summary>
+    public static readonly IReadOnlyList<string> Calligraphy = new[]
+    {
+        "CalligraphyXue", "CalligraphyYong", "CalligraphyShi", "CalligraphyFu", "CalligraphyDao", "CalligraphyLong",
+        "CalligraphyShou", "CalligraphyTian",
+    };
+
     /// <summary>The mod's own teacher, for the talk action.</summary>
     public const string Teacher = "Teacher";
 

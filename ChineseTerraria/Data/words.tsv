@@ -529,3 +529,12 @@
 铂金头盔	bójīn tóukuī	bó jīn tóu kuī	platinum helmet	wear	顶
 铂金链甲	bójīn liànjiǎ	bó jīn liàn jiǎ	platinum chainmail	wear	件
 铂金护胫	bójīn hùjìng	bó jīn hù jìng	platinum greaves	wear	件
+# Calligraphy the teacher sells. A character is named by saying it and then 字 (zì, character): 福字 is "the character 福".
+学字	xué zì	xué zì	the character "study"	place	个
+永字	yǒng zì	yǒng zì	the character "forever"	place	个
+师字	shī zì	shī zì	the character "teacher"	place	个
+福字	fú zì	fú zì	the character "good fortune"	place	个
+道字	dào zì	dào zì	the character "the way"	place	个
+龙字	lóng zì	lóng zì	the character "dragon"	place	个
+寿字	shòu zì	shòu zì	the character "long life"	place	个
+天字	tiān zì	tiān zì	the character "heaven"	place	个

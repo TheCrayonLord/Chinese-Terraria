@@ -254,6 +254,8 @@ Phrases/wear_TungstenGreaves	tones	穿钨护胫
 Phrases/wear_PlatinumHelmet	tones	戴铂金头盔
 Phrases/wear_PlatinumChainmail	tones	穿铂金链甲
 Phrases/wear_PlatinumGreaves	tones	穿铂金护胫
+Phrases/place_CalligraphyShi	tones	挂师字
+Phrases/place_CalligraphyShou	unclear	挂寿字
 Words/w_780D	tones	砍
 Words/w_9ECF_571F	tones	黏土
 Words/w_6CE5	tones	泥
@@ -302,7 +304,7 @@ Words/w_6728_5F13	tones	木弓
 Words/w_94DC_65A7	tones	铜斧
 Words/w_94C1_5251	tones	铁剑
 Words/w_6728_95E8	tones	木门
-Words/w_6728_6905	unclear	木椅
+Words/w_6728_6905	tones	木椅
 Words/w_94F6_952D	tones	银锭
 Words/w_6CBB_7597_836F_6C34	tones	治疗药水
 Words/w_6728_5934_76D4	tones	木头盔
@@ -451,6 +453,7 @@ Words/w_767E	tones	百
 Words/w_9521_62A4_80EB	tones	锡护胫
 Words/w_94C5_5934_76D4	tones	铅头盔
 Words/w_94C2_91D1_62A4_80EB	tones	铂金护胫
+Words/w_5BFF_5B57	unclear	寿字
 Sentences/mine_Dirt	tones	我挖了土
 Sentences/mine_ClayBlock	tones	我挖了黏土
 Sentences/mine_Mud	tones	我挖了泥

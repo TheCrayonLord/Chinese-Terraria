@@ -196,6 +196,15 @@ Heard right by two or more recognisers: one-syllable words 97%, two-syllable 97%
 of several takes with the same recognisers that grade them flatters these figures a little: some takes pass by
 luck. Phrases have 24 unclear (was 21): three of the new names are harder for the recognisers.
 
+## Afterwards: calligraphy (0.10.1)
+
+Eight phrases and eight words were added for the calligraphy the teacher sells (挂福字, hang the character "good
+fortune"; 福字, the character "good fortune"), which brings the mod to 520 phrases, 536 words and 1,621
+recordings. They went through the same checks: the engine reads all 1,621 lines as written, and the 24 new
+recordings were played to the three recognisers. Seven of the eight words and seven of the eight phrases were
+heard right; 寿字 and 挂寿字 are graded unclear in both voices, so they are spoken but not used for listening
+questions. The figures in the sections above are from before these were added.
+
 ## Still open
 
 1. **Single-word recordings.** Much improved by the second voice (above), but 2 words are still silent in the

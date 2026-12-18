@@ -29,7 +29,7 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
 - **Narration.** The teacher names what you do: mining, placing, crafting, picking things up, killing enemies,
   talking to townspeople, fishing, eating and drinking, buying and selling, putting on armour and accessories,
   getting on a mount, walking into a new kind of place (jungle, desert, the Underworld...), and things that
-  happen (night falls, it rains, you die). 512 phrases, built from 528 words, from the first copper pickaxe to
+  happen (night falls, it rains, you die). 520 phrases, built from 536 words, from the first copper pickaxe to
   hardmode bars, souls and the invasion bosses.
 - **Counting.** Pick up or craft several things at once and the teacher counts them, with the counter word
   (measure word) that Mandarin puts between a number and a thing: 捡三块石头 (jiǎn sān kuài shítou, "pick up
@@ -97,7 +97,9 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   | Golem | Calligraphy 寿 (*shòu*, long life) |
   | Moon Lord | Calligraphy 天 (*tiān*, heaven) |
 
-  Calligraphy hangs on a wall (three tiles square); pointing at it shows the character, its pinyin and meaning, and
+  Calligraphy hangs on a wall (three tiles square). Hanging one is narrated like any other action (挂福字,
+  *guà fú zì*, hang the character "good fortune"), so each character joins your dictionary and the quizzes.
+  Pointing at it shows the character, its pinyin and meaning, and
   standing near it gives Scholar's Calm: a little healing, and a scolding passes twice as fast. Walking her whole
   path earns a **Graduation Cap** to wear. The calligraphy is written with Ma Shan Zheng, a brush typeface under
   the SIL Open Font License; only pictures made from it are in the mod.
@@ -278,7 +280,7 @@ silent until you generate its clip (see below). A bad line is skipped and report
 
 ### The voice
 
-The voice is synthetic: 1,597 clips (every phrase, every word, an "I did it" sentence for every action
+The voice is synthetic: 1,621 clips (every phrase, every word, an "I did it" sentence for every action
 phrase, the teacher's ten greetings and the 43 lines of her conversations) made with open-source text-to-speech run locally, and stored in
 `ChineseTerraria/Sounds`. There are two voices. The main one, Kokoro (Apache License 2.0), says every phrase,
 sentence and conversation line and most words. A second one says 173 single words the main voice could not say
@@ -289,7 +291,7 @@ word by word from the word clips. The clips are compressed harder than before (a
 a clip this short is mostly file header, so there is little more to gain), which keeps the download at about
 14 MB even with 245 more clips.
 
-To check them, every clip was decoded with the game's own audio library (all 1,597 play), and the whole
+To check them, every clip was decoded with the game's own audio library (all 1,621 play), and the whole
 set went through a full audit ([docs/audit](docs/audit/README.md)): how the voice engine reads each line was
 compared with the written pinyin (every line now agrees; 19 words it read with the wrong tone were corrected in
 `scripts/voice/pronunciation-overrides.txt`), and every clip was played back to three open-source speech
@@ -370,8 +372,8 @@ Things to try in the game, since they could not be tried while writing the mod:
 - [ ] The teacher's shop grows with the world: the Scholar's Brush appears after the Eye of Cthulhu, the Jade
       Pendant after the Eater of Worlds or Brain, the Ink Stone after Skeletron, the Master's Scroll in hardmode
       and the Teacher's Fan after Plantera, each doing what its tooltip says.
-- [ ] A calligraphy scroll hangs on a wall as a 3 x 3 picture with a readable character, shows its meaning when
-      pointed at, gives Scholar's Calm nearby, and drops as the same item when broken.
+- [ ] A calligraphy scroll hangs on a wall as a 3 x 3 picture with a readable character, is narrated when hung
+      (挂福字) and then appears in the dictionary, shows its meaning when pointed at, gives Scholar's Calm nearby, and drops as the same item when broken.
 - [ ] The Graduation Cap sits on the player's head (not floating above or sunk into it) standing and walking.
 - [ ] The Teacher's Fan flies out and returns, and its damage number grows with a run of right answers.
 - [ ] When an enemy comes near the teacher she throws a spinning book at it (not a shuriken), and it hurts the
