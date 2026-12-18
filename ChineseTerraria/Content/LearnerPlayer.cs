@@ -22,6 +22,22 @@ public class LearnerPlayer : ModPlayer
 
     private readonly NarrationThrottle _throttle = new();
 
+    /// <summary>Wearing the Scholar's Brush: praise lasts half as long again and adds a little damage.</summary>
+    public bool Brush;
+    /// <summary>Wearing the Jade Pendant: a scolding does not lower defence.</summary>
+    public bool Pendant;
+    /// <summary>The lesson in progress was started with an Ink Stone, not by the teacher.</summary>
+    public bool ExtraLesson;
+
+    public override void ResetEffects()
+    {
+        Brush = false;
+        Pendant = false;
+    }
+
+    /// <summary>How long a praise of this length lasts for this player.</summary>
+    public int PraiseTicks(int ticks) => Brush ? ticks * 3 / 2 : ticks;
+
     public static LearnerPlayer? Local =>
         Main.dedServ || Main.gameMenu || Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers || !Main.LocalPlayer.active
             ? null
@@ -333,7 +349,7 @@ public class LearnerPlayer : ModPlayer
         if (correct)
         {
             int ticks = answeredByMe ? TeachersPraise.DurationFor(Progress.Streak) : TeachersPraise.DurationTicks;
-            Player.AddBuff(ModContent.BuffType<TeachersPraise>(), ticks, quiet: false);
+            Player.AddBuff(ModContent.BuffType<TeachersPraise>(), PraiseTicks(ticks), quiet: false);
             return;
         }
 
@@ -392,12 +408,21 @@ public class LearnerPlayer : ModPlayer
 
     /// <summary>How many stages of the teacher's path this character has been rewarded for.</summary>
     public int GoalsClaimed { get; private set; }
+    /// <summary>The graduation cap for finishing the path has been handed over.</summary>
+    public bool CapGiven { get; private set; }
 
     /// <summary>Rewards each stage of the path the first time it is found complete.</summary>
     private void CheckGoals()
     {
         IReadOnlyList<GoalStage> path = ChineseTerraria.Path;
         int done = GoalPath.Completed(path, Progress);
+        if (!CapGiven && path.Count > 0 && done >= path.Count)
+        {
+            // Once, for the whole path; also for a character who finished it before the cap existed.
+            CapGiven = true;
+            Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ModContent.ItemType<Items.GraduationCap>());
+            Main.NewText("老师: 毕业了! (bìyè le, you have graduated!) This cap is yours.", Draw2.Gold);
+        }
         if (GoalsClaimed >= done)
             return;
         // Usually one goal at a time; a character from before the path existed may have finished several already.
@@ -428,6 +453,19 @@ public class LearnerPlayer : ModPlayer
     /// <summary>The lesson is over: remember the day and hand out the reward.</summary>
     public void FinishLesson(Lesson lesson)
     {
+        if (ExtraLesson)
+        {
+            // An Ink Stone's lesson: no daily reward, but a scroll for a perfect score.
+            ExtraLesson = false;
+            LessonsDone++;
+            bool perfect = lesson.Total > 0 && lesson.Right >= lesson.Total;
+            if (perfect)
+                Player.QuickSpawnItem(Player.GetSource_GiftOrReward(),
+                    Main.hardMode ? ModContent.ItemType<Items.MastersScroll>() : ModContent.ItemType<Items.PraiseScroll>());
+            Main.NewText($"老师: extra lesson over. {lesson.Right} of {lesson.Total} right. "
+                + (perfect ? "很好! (hěn hǎo, very good!) A scroll for a perfect score." : "加油! (jiāyóu, keep it up!) All right earns a scroll."), Draw2.Gold);
+            return;
+        }
         bool first = LessonAvailable;
         LessonDay = Lesson.DayNumber(DateTime.Now);
         LessonsDone++;
@@ -435,7 +473,7 @@ public class LearnerPlayer : ModPlayer
         // The reward is for the first lesson of the day only.
         LessonReward reward = first ? lesson.Reward : LessonReward.Encouragement;
         if (reward >= LessonReward.Praise)
-            Player.AddBuff(ModContent.BuffType<TeachersPraise>(), TeachersPraise.DurationFor(100), quiet: false);
+            Player.AddBuff(ModContent.BuffType<TeachersPraise>(), PraiseTicks(TeachersPraise.DurationFor(100)), quiet: false);
         if (reward == LessonReward.PraiseAndScroll)
             Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ModContent.ItemType<Items.PraiseScroll>());
         string words = reward switch
@@ -450,6 +488,7 @@ public class LearnerPlayer : ModPlayer
     public override void SaveData(TagCompound tag)
     {
         tag["goalsClaimed"] = GoalsClaimed;
+        tag["capGiven"] = CapGiven;
         tag["lessonDay"] = LessonDay;
         tag["lessonsDone"] = LessonsDone;
         var rows = Progress.Export().ToList();
@@ -468,6 +507,7 @@ public class LearnerPlayer : ModPlayer
     {
         Progress = new Progress();
         GoalsClaimed = tag.ContainsKey("goalsClaimed") ? tag.GetInt("goalsClaimed") : 0;
+        CapGiven = tag.ContainsKey("capGiven") && tag.GetBool("capGiven");
         LessonDay = tag.ContainsKey("lessonDay") ? tag.GetInt("lessonDay") : 0;
         LessonsDone = tag.ContainsKey("lessonsDone") ? tag.GetInt("lessonsDone") : 0;
         if (!tag.ContainsKey("keys") || !tag.ContainsKey("right") || !tag.ContainsKey("wrong"))

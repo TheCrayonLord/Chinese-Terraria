@@ -31,6 +31,10 @@ public class ChineseTerraria : Mod
 
     public override void Load()
     {
+        // One calligraphy item for each character; they share a class, so they are added by hand.
+        for (int style = 0; style < Content.Tiles.Calligraphy.Pieces.Length; style++)
+            AddContent(new Content.Items.CalligraphyScroll(Content.Tiles.Calligraphy.Pieces[style].Name, style));
+
         string phrases = Encoding.UTF8.GetString(GetFileBytes("Data/phrases.tsv"));
         string words = Encoding.UTF8.GetString(GetFileBytes("Data/words.tsv"));
         Book = PhraseBook.Parse(phrases, words, out List<string> problems);

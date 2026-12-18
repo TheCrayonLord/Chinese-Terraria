@@ -83,6 +83,24 @@ platform for Terraria. You need Terraria on Steam (or GOG) and tModLoader instal
   like any other townsperson. Talk to her and she greets you in Mandarin, aloud, and tells you how far you have
   come. Her first button is *Today's lesson* when one is ready and *Chat in Chinese* otherwise; her shop sells a Pocket Dictionary (opens the dictionary), a Quiz
   Bell (rings for a practice question) and Praise Scrolls (two minutes of Teacher's Praise without a question).
+  She stocks more as the world's bosses fall, and a new piece of calligraphy with each step:
+
+  | When | New in her shop |
+  |---|---|
+  | From the start | Calligraphy 学 (*xué*, to study) |
+  | Eye of Cthulhu | **Scholar's Brush** (accessory: praise lasts half as long again and adds 6% damage), calligraphy 永 (*yǒng*, forever) |
+  | Eater of Worlds or Brain of Cthulhu | **Jade Pendant** (accessory: a wrong answer no longer lowers your defence) |
+  | Skeletron | **Ink Stone** (an extra lesson on demand; all right earns a scroll), calligraphy 师 (*shī*, teacher) |
+  | Hardmode | **Master's Scroll** (five minutes of Master's Praise, a stronger praise), calligraphy 福 (*fú*, good fortune) |
+  | Any mechanical boss | Calligraphy 道 (*dào*, the way) |
+  | Plantera | **Teacher's Fan** (a returning thrown weapon, up to 50% stronger with a run of 25 right answers), calligraphy 龙 (*lóng*, dragon) |
+  | Golem | Calligraphy 寿 (*shòu*, long life) |
+  | Moon Lord | Calligraphy 天 (*tiān*, heaven) |
+
+  Calligraphy hangs on a wall (three tiles square); pointing at it shows the character, its pinyin and meaning, and
+  standing near it gives Scholar's Calm: a little healing, and a scolding passes twice as fast. Walking her whole
+  path earns a **Graduation Cap** to wear. The calligraphy is written with Ma Shan Zheng, a brush typeface under
+  the SIL Open Font License; only pictures made from it are in the mod.
   In multiplayer she arrives when any player has met ten phrases.
 - **Conversations.** *Chat in Chinese* starts a short exchange: the teacher says something (你好吗? "How are
   you?") and you pick what to say back from four replies written in characters and pinyin (我很好，谢谢。).
@@ -349,6 +367,13 @@ Things to try in the game, since they could not be tried while writing the mod:
 - [ ] With the game's own language set to Chinese, enemy and item names match the mod's for game-specific
       things (鸟妖 harpy, 篝火 campfire, 铜链甲 copper chainmail, 鹿角怪 Deerclops); everyday things keep the
       everyday word (石头, 木头, 兔子).
+- [ ] The teacher's shop grows with the world: the Scholar's Brush appears after the Eye of Cthulhu, the Jade
+      Pendant after the Eater of Worlds or Brain, the Ink Stone after Skeletron, the Master's Scroll in hardmode
+      and the Teacher's Fan after Plantera, each doing what its tooltip says.
+- [ ] A calligraphy scroll hangs on a wall as a 3 x 3 picture with a readable character, shows its meaning when
+      pointed at, gives Scholar's Calm nearby, and drops as the same item when broken.
+- [ ] The Graduation Cap sits on the player's head (not floating above or sunk into it) standing and walking.
+- [ ] The Teacher's Fan flies out and returns, and its damage number grows with a run of right answers.
 - [ ] When an enemy comes near the teacher she throws a spinning book at it (not a shuriken), and it hurts the
       enemy but never a player.
 - [ ] In the dictionary, 凿 is silent when clicked (its single-word clip failed the audit in both voices) while

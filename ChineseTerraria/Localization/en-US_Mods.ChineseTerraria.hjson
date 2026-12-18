@@ -4,6 +4,16 @@ Buffs: {
 		Description: Right answer! You heal, move and mine faster. Answer right several times in a row and it lasts longer
 	}
 
+	MastersPraise: {
+		DisplayName: Master's Praise
+		Description: The teacher's highest praise. You heal, move and mine faster, are harder to hurt and hit a little harder
+	}
+
+	ScholarsCalm: {
+		DisplayName: Scholar's Calm
+		Description: Calligraphy hangs nearby. You heal a little, and a scolding passes twice as fast
+	}
+
 	TeachersScolding: {
 		DisplayName: Teacher's Scolding
 		Description: Wrong answer. You are slower and easier to hurt
@@ -35,7 +45,7 @@ NPCs: {
 	}
 }
 
-Bestiary.Laoshi: A patient scholar who moves in once you have met ten phrases. She greets you in Mandarin, asks a practice question whenever you like, and sells a few things for study.
+Bestiary.Laoshi: A patient scholar who moves in once you have met ten phrases. She greets you in Mandarin, asks a practice question whenever you like, and sells things for study: more of them, and more calligraphy, as the world's bosses fall.
 
 Items: {
 	PocketDictionary: {
@@ -51,6 +61,120 @@ Items: {
 	PraiseScroll: {
 		DisplayName: Praise Scroll
 		Tooltip: A kind note from the teacher. Gives Teacher's Praise for two minutes
+	}
+
+	ScholarsBrush: {
+		DisplayName: Scholar's Brush
+		Tooltip:
+			'''
+			Teacher's Praise lasts half as long again
+			While praised you do 6% more damage
+			'''
+	}
+
+	JadePendant: {
+		DisplayName: Jade Pendant
+		Tooltip: A wrong answer still slows you, but no longer lowers your defense
+	}
+
+	MastersScroll: {
+		DisplayName: Master's Scroll
+		Tooltip: The teacher's highest praise. Gives Master's Praise for five minutes
+	}
+
+	InkStone: {
+		DisplayName: Ink Stone
+		Tooltip:
+			'''
+			Grinds ink for an extra lesson on what you know least well
+			Every answer right earns a scroll
+			'''
+	}
+
+	TeachersFan: {
+		DisplayName: Teacher's Fan
+		Tooltip:
+			'''
+			A thrown fan that comes back
+			2% more damage for each right answer in a row, up to 50% at 25
+			'''
+	}
+
+	GraduationCap: {
+		DisplayName: Graduation Cap
+		Tooltip: For walking the teacher's whole path
+	}
+
+	CalligraphyXue: {
+		DisplayName: Calligraphy: 学
+		Tooltip:
+			'''
+			学 (xué): to study
+			Hang it on a wall. Standing near calligraphy is calming
+			'''
+	}
+
+	CalligraphyYong: {
+		DisplayName: Calligraphy: 永
+		Tooltip:
+			'''
+			永 (yǒng): forever
+			Hang it on a wall. Standing near calligraphy is calming
+			'''
+	}
+
+	CalligraphyShi: {
+		DisplayName: Calligraphy: 师
+		Tooltip:
+			'''
+			师 (shī): teacher
+			Hang it on a wall. Standing near calligraphy is calming
+			'''
+	}
+
+	CalligraphyFu: {
+		DisplayName: Calligraphy: 福
+		Tooltip:
+			'''
+			福 (fú): good fortune
+			Hang it on a wall. Standing near calligraphy is calming
+			'''
+	}
+
+	CalligraphyDao: {
+		DisplayName: Calligraphy: 道
+		Tooltip:
+			'''
+			道 (dào): the way
+			Hang it on a wall. Standing near calligraphy is calming
+			'''
+	}
+
+	CalligraphyLong: {
+		DisplayName: Calligraphy: 龙
+		Tooltip:
+			'''
+			龙 (lóng): dragon
+			Hang it on a wall. Standing near calligraphy is calming
+			'''
+	}
+
+	CalligraphyShou: {
+		DisplayName: Calligraphy: 寿
+		Tooltip:
+			'''
+			寿 (shòu): long life
+			Hang it on a wall. Standing near calligraphy is calming
+			'''
+	}
+
+	CalligraphyTian: {
+		DisplayName: Calligraphy: 天
+		Tooltip:
+			'''
+			天 (tiān): heaven
+			Hang it on a wall. Standing near calligraphy is calming
+			'''
 	}
 }
 
@@ -188,4 +312,9 @@ Difficulty: {
 	Scholar.Label: Scholar
 }
 
-Projectiles.ThrownBook.DisplayName: Thrown Book
+Projectiles: {
+	ThrownBook.DisplayName: Thrown Book
+	ThrownFan.DisplayName: Teacher's Fan
+}
+
+Tiles.Calligraphy.MapEntry: Calligraphy

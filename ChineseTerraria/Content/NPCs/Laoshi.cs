@@ -137,10 +137,25 @@ public class Laoshi : ModNPC
 
     public override void AddShops()
     {
+        // She stocks more as the world's bosses fall; each step also brings a new piece of calligraphy.
+        int Scroll(string name) => Mod.Find<ModItem>("Calligraphy" + name).Type;
         new NPCShop(Type, ShopName)
             .Add<PocketDictionary>()
             .Add<QuizBell>()
             .Add<PraiseScroll>()
+            .Add(Scroll("Xue"))
+            .Add<ScholarsBrush>(Condition.DownedEyeOfCthulhu)
+            .Add(Scroll("Yong"), Condition.DownedEyeOfCthulhu)
+            .Add<JadePendant>(Condition.DownedEowOrBoc)
+            .Add<InkStone>(Condition.DownedSkeletron)
+            .Add(Scroll("Shi"), Condition.DownedSkeletron)
+            .Add<MastersScroll>(Condition.Hardmode)
+            .Add(Scroll("Fu"), Condition.Hardmode)
+            .Add(Scroll("Dao"), Condition.DownedMechBossAny)
+            .Add<TeachersFan>(Condition.DownedPlantera)
+            .Add(Scroll("Long"), Condition.DownedPlantera)
+            .Add(Scroll("Shou"), Condition.DownedGolem)
+            .Add(Scroll("Tian"), Condition.DownedMoonLord)
             .Register();
     }
 

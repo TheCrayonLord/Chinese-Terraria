@@ -242,21 +242,30 @@ public class QuizSystem : ModSystem
     private static Lesson? _lesson;
 
     /// <summary>Begins the teacher's lesson: a few practice questions in a row on what the player knows least well.</summary>
-    public static void StartLesson()
+    /// <param name="extra">Started with an Ink Stone: rewarded differently, and it does not count as today's lesson.</param>
+    public static void StartLesson(bool extra = false)
     {
         LearnerPlayer? me = LearnerPlayer.Local;
         if (me == null || Current != null || ScreenBusy())
             return;
         _lesson = Lesson.Plan(ChineseTerraria.Book, me.Progress, StudyConfig.For(me.Progress, Voice.Enabled, Voice.Has));
+        me.ExtraLesson = extra && _lesson != null;
         if (_lesson == null)
         {
             // Too little met for a lesson yet: one question instead.
             StartPractice();
             return;
         }
-        Main.NewText($"老师: today's lesson is {_lesson.Total} questions on what you know least well. Nothing is lost for a mistake.", Draw2.Gold);
+        Main.NewText(extra
+            ? $"老师: an extra lesson, {_lesson.Total} questions on what you know least well. All right earns a scroll."
+            : $"老师: today's lesson is {_lesson.Total} questions on what you know least well. Nothing is lost for a mistake.", Draw2.Gold);
         NextLessonQuestion();
     }
+
+    /// <summary>An Ink Stone can start a lesson now: nothing is on screen and enough has been met for one.</summary>
+    public static bool CanStartExtraLesson =>
+        LearnerPlayer.Local is { } me && Current == null && _lesson == null && !ScreenBusy()
+        && Lesson.Plan(ChineseTerraria.Book, me.Progress, StudyConfig.For(me.Progress, false, _ => false)) != null;
 
     /// <summary>Asks the lesson's next question, or ends the lesson when there are none left.</summary>
     private static void NextLessonQuestion()

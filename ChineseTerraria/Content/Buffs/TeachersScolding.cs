@@ -17,6 +17,7 @@ public class TeachersScolding : ModBuff
     public override void Update(Player player, ref int buffIndex)
     {
         player.moveSpeed -= 0.15f;
-        player.statDefense -= 6;
+        if (!player.GetModPlayer<LearnerPlayer>().Pendant)
+            player.statDefense -= 6;
     }
 }

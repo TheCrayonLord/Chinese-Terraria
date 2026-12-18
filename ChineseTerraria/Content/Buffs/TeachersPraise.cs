@@ -19,5 +19,7 @@ public class TeachersPraise : ModBuff
         player.lifeRegen += 4;
         player.moveSpeed += 0.15f;
         player.pickSpeed -= 0.15f;
+        if (player.GetModPlayer<LearnerPlayer>().Brush)
+            player.GetDamage(DamageClass.Generic) += Items.ScholarsBrush.DamageBonus;
     }
 }
